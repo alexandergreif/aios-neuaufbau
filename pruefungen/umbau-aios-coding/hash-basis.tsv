@@ -1,0 +1,904 @@
+# Hash-Basis der produktiven Ablage, erzeugt 2026-12-07T16:08:32
+# Spalten: klasse, art, rechte, groesse, mtime, sha256 oder linkziel, pfad
+# art zugang: Datei mit Zugangsdaten, nur Metadaten, nicht gelesen
+# art repo: Zustand eines Git-Repos (Kopf, Hash der Statusausgabe, Hash von git diff HEAD)
+# art sammel: ganzer Ordner als eine Zeile, groesse nennt die Zahl der Dateien, Dateinamen nicht aufgeführt
+# art eintrag: nicht erfasster Eintrag der obersten Ebene, nur Name und Typ (ordner, datei, link)
+# ausgelassen überall: .DS_Store, __pycache__
+# ausgenommen: ~/.claude.json (Client-Zustandsdatei, der laufende Client schreibt sie ständig)
+# ausgenommen: ~/.claude/projects, ~/.claude/sessions, ~/.claude/history.jsonl (Sitzungslogs und Verlauf)
+# ausgenommen: ~/.claude/zeiten/.raw, ~/.claude/logs (laufende Protokolle der Zeit-Hooks und des Workhours-Snapshots)
+# ausgenommen: ~/.claude/plugins: cache außer aios-local, marketplaces, data, store, synced, repos und Katalogdateien (Caches, Marktplätze und Daten fremder Plugins)
+# ausgenommen: ~/.claude/backups (vom Client rollierend geschriebene Sicherungen von ~/.claude.json)
+# ausgenommen: ~/.claude/skills/synced, ~/.agents/skills/synced (vom Client synchronisierte Skills)
+# ausgenommen: ~/.codex/sessions, ~/.codex/archived_sessions, ~/.codex/history.jsonl (Sitzungslogs und Verlauf)
+# ausgenommen: ~/.codex/skills/.system (vom Client bei jedem Start neu geschriebene Systemskills)
+# ausgenommen: ~/.codex/plugins außer cache/aios-local (Caches fremder Plugins)
+# ausgenommen: ~/aios-output (Arbeitsergebnisse, keine Systemablage)
+# ausgelassen: ~/.claude/skills/synced
+# ausgelassen: ~/.claude/zeiten/.raw
+# ausgelassen: ~/.codex/skills/.system
+# ausgelassen: ~/.agents/skills/synced
+fest	crontab	-	-	-	keine-crontab	crontab
+fest	datei	644	0	2026-09-19T21:12:42	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	~/.agent-rules/.sync.lock
+fest	datei	600	1460	2026-09-23T11:32:40	86b2deea75377ae2718e445f1eb483ede50d99adc4fa0079cf2cbbf382217f63	~/.agent-rules/README.md
+fest	datei	644	1404	2026-09-20T14:38:42	1eff5e9f5238edb4af25933d81434db4baecc4eae9a29585e9c87d50338f43d6	~/.agent-rules/aios.md
+fest	datei	644	4452	2026-09-19T21:12:42	b1c4f5caca68bf4bc43626f2294883928fdf204ca778a537ffa6358662a0bdbc	~/.agent-rules/backups/20260919T191242.853786Z/claude.md
+fest	datei	644	3623	2026-09-19T21:12:42	642773e9bf9a1bb4d6e1977716ad3ef5ec96b6caa1c55120f863ba1440f35224	~/.agent-rules/backups/20260919T191242.853786Z/codex.md
+fest	datei	644	6766	2026-09-19T21:35:20	ab84395b436bfbf1019ed10e981d66521cc5dc8b0a3d033289b56caaf81b7e1d	~/.agent-rules/backups/20260919T193520.340952Z/claude.md
+fest	datei	644	6646	2026-09-19T21:35:20	445889bece065f5b08f321373f316453fc04f6818db7d3e42fa4683b35ab27f2	~/.agent-rules/backups/20260919T193520.340952Z/codex.md
+fest	datei	644	6955	2026-09-20T14:39:02	a7ca9d06df9de8f453966bf160c4ea3b0a823366f7c70406b79ad0aeca037798	~/.agent-rules/backups/20260920T123902.150165Z/claude.md
+fest	datei	644	6835	2026-09-20T14:39:02	399f0b5a4215662f9a0adec22c1f2445f2de53df80213b8198b496fda8fe9c97	~/.agent-rules/backups/20260920T123902.150165Z/codex.md
+fest	datei	644	7470	2026-09-23T11:32:41	f9cc3dc05e27c4020468421de576bc6fc2d76926baf666fc30ed53b22a0238e9	~/.agent-rules/backups/20260923T093241.129825Z/claude.md
+fest	datei	644	7350	2026-09-23T11:32:41	40476b780dd51df3f96f316fa2f2429856733536057ba473aeac5b40bec7e19a	~/.agent-rules/backups/20260923T093241.129825Z/codex.md
+fest	datei	644	7911	2026-09-27T13:02:03	e47aa5fc997ba1efbd208241a3b59620c9f28f054f091e0399e2243d229544d3	~/.agent-rules/backups/20260927T110203.567025Z/claude.md
+fest	datei	644	7791	2026-09-27T13:02:03	fb531484b385354b6698128fd8e89cbcd23f2cf61c01d7ff4558ecf0dd600cb1	~/.agent-rules/backups/20260927T110203.567025Z/codex.md
+fest	datei	644	8079	2026-09-29T08:03:05	95dde78ec5619ec026613394e6257aaf0a1ba875418faed0eaee8dcde40cde65	~/.agent-rules/backups/20260929T060305.307256Z/claude.md
+fest	datei	644	7959	2026-09-29T08:03:05	4a830199cb2cc4be2e3d972b64faa919b7db5eb791ab82467489d94dc928b6fc	~/.agent-rules/backups/20260929T060305.307256Z/codex.md
+fest	datei	644	9117	2026-10-04T22:50:37	e3da920c31befbb892edc54dc4deca7b6d655720de0ed0f51938ab9eef940930	~/.agent-rules/backups/20261004T205037.835634Z/claude.md
+fest	datei	644	8997	2026-10-04T22:50:37	14fd9c91cc4d7e9d97c7f6b9009cfca871cbb1d1d134c75841ef725a3d57f3cb	~/.agent-rules/backups/20261004T205037.835634Z/codex.md
+fest	zugang	600	10330	2026-09-23T11:44:35	nicht-gelesen	~/.agent-rules/backups/codex-cli-compat-20260923T094435Z.toml
+fest	datei	600	1999	2026-09-23T11:32:40	87c35a739f9fadac92285fb18133dfce9e5375bc4e37a8cd1ee58cba1aa04b07	~/.agent-rules/backups/modellwahl-20260923T093240Z/0
+fest	datei	600	1704	2026-09-23T11:32:40	9a2a9294f5966f0c63bf0e974148532ea18c3c6b58a19275d50ebc2af82f72ed	~/.agent-rules/backups/modellwahl-20260923T093240Z/10
+fest	datei	600	3116	2026-09-23T11:32:40	390ac4443b8db545e68c70266179fd7377ecc32a548561095beedf8dd1bfd79a	~/.agent-rules/backups/modellwahl-20260923T093240Z/11
+fest	datei	600	1762	2026-09-23T11:32:40	1f06fc40d4b566eb377b1d054b347f5fecb7ad9842dc7589e42c3f6e84676352	~/.agent-rules/backups/modellwahl-20260923T093240Z/12
+fest	datei	600	5585	2026-09-23T11:32:40	d91593a4feb87c28f6e4e55ce936a20f8983d651f1be4d8e4fce20bdd00942f4	~/.agent-rules/backups/modellwahl-20260923T093240Z/13
+fest	datei	600	1725	2026-09-23T11:32:40	231879daeb15511811725b4690817b6b54185e8effada35f1d44d394f868ca8c	~/.agent-rules/backups/modellwahl-20260923T093240Z/14
+fest	datei	600	2228	2026-09-23T11:32:40	f4fd674d2548b9850b7efc295088ce5fe2c0aa38e35f24f31b02b60dc3dd948a	~/.agent-rules/backups/modellwahl-20260923T093240Z/15
+fest	datei	600	2622	2026-09-23T11:32:40	9b56c468cf2ef9a3fffc5ae61c85f58fa6786ea87907a049a35378457039b19a	~/.agent-rules/backups/modellwahl-20260923T093240Z/16
+fest	datei	600	2045	2026-09-23T11:32:40	68103cb3420b26da2a56a2cc9a954c3450dc2c3f964e709ae781d63c9a80199e	~/.agent-rules/backups/modellwahl-20260923T093240Z/17
+fest	datei	600	1658	2026-09-23T11:32:40	e2f08e0b9fe2f3885063c1eac89048b0c36a2df7efc263d404bac51978264a61	~/.agent-rules/backups/modellwahl-20260923T093240Z/18
+fest	datei	600	2241	2026-09-23T11:32:40	676f729144aee0213f133f8b88c6e29ba616b0984ab2f198b5b6c8bc3e5f0c9a	~/.agent-rules/backups/modellwahl-20260923T093240Z/19
+fest	datei	600	1366	2026-09-23T11:32:40	eacb5bae9aaf7693f9ea86c2a9c1feabc7e2d8026ab1183a355d90b030124566	~/.agent-rules/backups/modellwahl-20260923T093240Z/2
+fest	datei	600	2836	2026-09-23T11:32:40	f71d24f47d88e5d6dd3546b4106c02a418170c409ca5693a356efb1d36e25cf0	~/.agent-rules/backups/modellwahl-20260923T093240Z/20
+fest	datei	600	6631	2026-09-23T11:32:40	4a6ecd500138e76549c20c25536e8e7e0d13cbd5e8ebb9788620ec2722235533	~/.agent-rules/backups/modellwahl-20260923T093240Z/21
+fest	datei	600	2428	2026-09-23T11:32:40	01e058a06caec429dc90876747b6545658954864e06be828d1e6ce2a961d000f	~/.agent-rules/backups/modellwahl-20260923T093240Z/22
+fest	datei	600	6573	2026-09-23T11:32:40	78bac6a6c2e6cb735bdec00bba572dbde2b213d31f9a99af84e51b477f1720aa	~/.agent-rules/backups/modellwahl-20260923T093240Z/23
+fest	datei	600	1665	2026-09-23T11:32:40	9503ef3e91f59073ecc931f60dd33f87b5290779959a356f8aa2dca2436ff201	~/.agent-rules/backups/modellwahl-20260923T093240Z/24
+fest	datei	600	3084	2026-09-23T11:32:40	6eb708d325bdc43eb1d0eec5db2a56e1d66d944cf0f41a09020bbe1aa7d076bc	~/.agent-rules/backups/modellwahl-20260923T093240Z/25
+fest	datei	600	1723	2026-09-23T11:32:40	ee43432d4d59bae4e4150f142fd7565359c4de0d9ce318b892e3a960b80b11d2	~/.agent-rules/backups/modellwahl-20260923T093240Z/26
+fest	datei	600	5609	2026-09-23T11:32:40	9791f5869b3765ddbd0ac19e8ad152215948294345573767ff466641c11f411d	~/.agent-rules/backups/modellwahl-20260923T093240Z/27
+fest	datei	600	1701	2026-09-23T11:32:40	c0b863d88c3c4e6ea3a44a0db301ad1ae1d20d84b4d4fc4c2eea0a37cc2356a7	~/.agent-rules/backups/modellwahl-20260923T093240Z/28
+fest	datei	600	2204	2026-09-23T11:32:40	88c6c0ef744a703f95588e580e60c30cb33cbe8c80cccc84dea558f47573f54c	~/.agent-rules/backups/modellwahl-20260923T093240Z/29
+fest	zugang	600	10126	2026-09-23T11:32:40	nicht-gelesen	~/.agent-rules/backups/modellwahl-20260923T093240Z/3
+fest	datei	600	2583	2026-09-23T11:32:40	53469b999f037cee23d4d955c2e9df91afce88d95f801a3d36089bc5ebff96d4	~/.agent-rules/backups/modellwahl-20260923T093240Z/30
+fest	datei	600	2006	2026-09-23T11:32:40	7a706c371f8c85115fb8d2ac6ae40b78aa553e99b2702e5e0dd5c6d295e64b49	~/.agent-rules/backups/modellwahl-20260923T093240Z/31
+fest	datei	600	1626	2026-09-23T11:32:40	21c25f56ef7ceb9eb8429f2bd67e39a6b541b1b5aad52031d6c93c90972af110	~/.agent-rules/backups/modellwahl-20260923T093240Z/32
+fest	datei	600	3333	2026-09-23T11:32:40	2c03df7e852ba9536b45ec81d2d570c51d658e7fe293f1e6c05fb28dcfed09f1	~/.agent-rules/backups/modellwahl-20260923T093240Z/4
+fest	datei	600	2265	2026-09-23T11:32:40	6c6a102e1a2769af59c0d633fc349de041e750d65388ad1d0329e476c25a3d20	~/.agent-rules/backups/modellwahl-20260923T093240Z/5
+fest	datei	600	2860	2026-09-23T11:32:40	55479daba324c5254df1f1341b83778fd62e7983a657264ced4e68cd67ff175c	~/.agent-rules/backups/modellwahl-20260923T093240Z/6
+fest	datei	600	6734	2026-09-23T11:32:40	133793c8e91351afcdba8abc29cbebf7bc64067d539b88c12f512954e53e97bb	~/.agent-rules/backups/modellwahl-20260923T093240Z/7
+fest	datei	600	2467	2026-09-23T11:32:40	b6493548005b2b9d5df1502d9e345fec67fce203832fb07f659dbbd4db97525c	~/.agent-rules/backups/modellwahl-20260923T093240Z/8
+fest	datei	600	6599	2026-09-23T11:32:40	acd2480e8c87c263302fc680276765bd0b02650eb0ef51c64bd1af7a756bdbec	~/.agent-rules/backups/modellwahl-20260923T093240Z/9
+fest	datei	644	10655	2026-09-23T11:32:40	4391b226dd9ee36dc63a3bb607aa5cfc426a2313dce6aa9c2ed4603368494f77	~/.agent-rules/backups/modellwahl-20260923T093240Z/manifest.json
+fest	datei	644	1600	2026-09-19T21:12:37	655b44a275b20e3e761ac6e6c00c1a483973c458bdfe8f1dcffa052207fcf443	~/.agent-rules/claude.md
+fest	datei	644	1480	2026-09-19T21:12:37	6d01d1f20e001907f1357dcbfcc7fc6c5ec56cc2f03bea20350a8c92aeabb0aa	~/.agent-rules/codex.md
+fest	datei	600	4374	2026-10-04T22:50:33	42f40a907afd3e7ac2b08b4790617a90b394b0e7ffad2fb927e2a5baff6d66bb	~/.agent-rules/common.md
+fest	datei	600	6333	2026-09-23T11:32:40	79fd82101855513d87ffa6f2c1a859ef94c4d9dcd416bd2db51a0a2ae0e7a039	~/.agent-rules/modellwahl.md
+fest	datei	644	339	2026-09-19T21:12:37	f297c53bce82182ace6506ab775fd25d9939d6ed25489f07c5af1d2c7bbf22a7	~/.agent-rules/sources.json
+fest	datei	600	184	2026-10-04T22:50:37	d3f9d4300f41daacb493915a7b2a4509cb508cd63aecd472ad0d94b6f8287d5f	~/.agent-rules/state.json
+fest	datei	644	4894	2026-09-19T21:36:12	709c8284197bd072e45ed600997ba803fced340255f7fd2f58a3a28fdc70fa09	~/.agent-rules/sync.py
+fest	datei	644	4539	2026-09-19T21:36:12	931c0ee5dea27e4b82c947f46a6d4bd0083958ec0c6c59961188e1074b0af2b4	~/.agent-rules/test_sync.py
+beweglich	datei	644	5546	2026-12-03T13:18:55	84b16725051ce02b2f8367140294db7d735b1b2a316e5f671d9f4a402dcc1c15	~/.agents/.skill-lock.json
+beweglich	datei	644	10679	2026-09-18T07:30:20	123a54cb83675df7c9ce73dd4fa091b3774379d69fc20024d05d6ad7838fcd14	~/.agents/skills/.trash/1789627300852-27950-KgLM7z/import-memory/SKILL.md
+beweglich	datei	644	11357	2026-09-17T08:36:39	58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd	~/.agents/skills/.trash/1789627300873-27950-Mi3gmH/brand-guidelines/LICENSE.txt
+beweglich	datei	644	2235	2026-09-18T07:30:20	1120b3769e2985cefb3d25be981b1f914abeba57ae079b83c20c666c164fa9fe	~/.agents/skills/.trash/1789627300873-27950-Mi3gmH/brand-guidelines/SKILL.md
+beweglich	datei	644	15783	2026-09-18T07:30:20	e9fafa32ea79c19f2d17d7507d4008c0f978294023ecf788c175426b8ce19831	~/.agents/skills/.trash/1789627300905-27950-82yWS0/doc-coauthoring/SKILL.md
+beweglich	datei	644	11357	2026-09-17T08:36:39	58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/LICENSE.txt
+beweglich	datei	644	9092	2026-09-18T07:30:20	0f4592dcb53cf2b5d6b7febee6b4152018b565551a1c29e3c612f57b218ab295	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/SKILL.md
+beweglich	datei	644	21663	2026-09-17T08:36:39	8c99479f8a2d22a636c38e274537aac3610879e26f34e0709825077c4576f427	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/reference/evaluation.md
+beweglich	datei	644	7330	2026-09-17T08:36:39	80fb4369a349447cf18ecdd7494fe7938b6065377e9f08c077cec411093a3007	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/reference/mcp_best_practices.md
+beweglich	datei	644	28550	2026-09-17T08:36:39	c3ba35a4f599dd53be9c6555ae72c19a7bf412cd5426576c2c08d42755482c66	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/reference/node_mcp_server.md
+beweglich	datei	644	25099	2026-09-17T08:36:39	2da52f77e675191014ca2e146a4b95aa04d0ca7dd7e2b100322df15ade685e80	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/reference/python_mcp_server.md
+beweglich	datei	644	4875	2026-09-17T08:36:39	9403668a2041568772082a8b334122c1f88daf0541fb393af4522d0094a47a6e	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/scripts/connections.py
+beweglich	datei	644	12579	2026-09-17T08:36:39	49ed1d17cdce5da101b210197740713f49b935c29d4f339542a14b132658e6f7	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/scripts/evaluation.py
+beweglich	datei	644	1194	2026-09-17T08:36:39	9272b348ddcc4b06ba562367ccd0770e018158c0068ac5116d5e34aaeff8777a	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/scripts/example_evaluation.xml
+beweglich	datei	644	29	2026-09-17T08:36:39	d5d7558b2368ecea9dfeed7d1fbc71ee9e0750bebd1282faa527d528a344c3c7	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/scripts/requirements.txt
+beweglich	datei	644	11854	2026-09-17T08:36:39	9530b3f57034792e0242a3abfe8b3c296466329551916f2ff6c5a70db78f7e44	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/FORMS.md
+beweglich	datei	644	1467	2026-09-17T08:36:39	79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/LICENSE.txt
+beweglich	datei	644	16692	2026-09-17T08:36:39	03a5f964f8abecbbe156f363356e927e864d7ee964f1012c84ee1bfc8acbeb95	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/REFERENCE.md
+beweglich	datei	644	8072	2026-09-18T07:30:20	9f78b8359fbd4943ad260a7a1e436e5a96503406d6c34e99f69223d647d85b9c	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/SKILL.md
+beweglich	datei	644	2774	2026-09-17T08:36:39	0ced522402dd7b3c82a0be9518cf4e485fa9cc0467d7beab6ddb04cb36fcc3e1	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/check_bounding_boxes.py
+beweglich	datei	644	268	2026-09-17T08:36:39	1fe10b9980a5493c9bbec8c20630c603eaa475b45403751c08f26738736647b8	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/check_fillable_fields.py
+beweglich	datei	644	1008	2026-09-17T08:36:39	7f58e292a67e18a8ff000d30bad2469389546731f7e8a698cc1d0aed001ea15d	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/convert_pdf_to_images.py
+beweglich	datei	644	1258	2026-09-17T08:36:39	8fa9fd7962c9f940045b81cf6b991e7c1057c1838e3f9cc6d305007a222ffebf	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/create_validation_image.py
+beweglich	datei	644	4300	2026-09-17T08:36:39	bb235b36f497bbb1c7c6821cecf527bbba7213520de11219da99f7b13a38c109	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/extract_form_field_info.py
+beweglich	datei	755	3945	2026-09-17T08:36:39	6814e3fe8f78c2b16d766c132b5a727ff7a31b71d76a7d46bd6e40fe50bc97c5	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/extract_form_structure.py
+beweglich	datei	644	3819	2026-09-17T08:36:39	d140872c2e92e41b1e05370ae8d270c5b7f5ebdf55d9905f03bc974a9c708ff5	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/fill_fillable_fields.py
+beweglich	datei	644	3235	2026-09-17T08:36:39	8a56e063a49ed53c0b0e1d312ecf8023af76816ed139486ec3b539873de202fd	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/fill_pdf_form_with_annotations.py
+beweglich	datei	644	34017	2026-09-18T07:30:20	243aecdafecb5e11c2d45e2e088b7876e3f6eee34aa50c53f624d8468039afa8	~/.agents/skills/.trash/1789627301026-27950-8Ix7ru/humanizer/SKILL.md
+beweglich	datei	644	18157	2026-09-18T07:30:20	9c7677b95f783e480c546f2d0621056adb57557442dcd72c2b406fbdf94ee9bb	~/.agents/skills/.trash/1789627301041-27950-6bhEcn/morning/SKILL.md
+beweglich	datei	644	4483	2026-09-17T08:36:39	0bc0daaa78b715774d4ad27d7f4ee8b436f48cef8e2f773531a8f22e27c06248	~/.agents/skills/.trash/1789627301041-27950-6bhEcn/morning/assets/fonts/Fraunces-OFL.txt
+beweglich	datei	644	18096	2026-09-17T08:36:39	3a1de7711d147bad4422825045f87597fd77cca72e7c96d3b0a81735d00dda82	~/.agents/skills/.trash/1789627301041-27950-6bhEcn/morning/assets/fonts/fraunces-latin-600-normal.woff2
+beweglich	datei	644	11357	2026-09-17T08:36:39	58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/LICENSE.txt
+beweglich	datei	644	33308	2026-09-18T07:30:20	614cc82a45173d04a481eb7e2a3c78d060a6c9ce13dfe4234212aeb23aae5b63	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/SKILL.md
+beweglich	datei	644	10376	2026-09-17T08:36:39	bf68f4cac5a56c673a928c2e6d619586c5b93ea364026ab37547772cb45a663a	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/agents/analyzer.md
+beweglich	datei	644	7287	2026-09-17T08:36:39	fe1fc9787c495d864c5d6eada47396478572325fde1b33a96d78bf4b849b7a3e	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/agents/comparator.md
+beweglich	datei	644	9049	2026-09-17T08:36:39	57134da0c1a4eea33fbd74a1c9c44aa814f07d6bc64de303edb586f941e5d21a	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/agents/grader.md
+beweglich	datei	644	7058	2026-09-17T08:36:39	ce477dcc74dc1c0d1d3352646a79167b5a63634e936b1019160025065974e452	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/assets/eval_review.html
+beweglich	datei	644	16365	2026-09-17T08:36:39	fc9d1b9243fe5ab6012ebd579bd76d0035de1b79fd3b969de114defab26478fb	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/eval-viewer/generate_review.py
+beweglich	datei	644	44998	2026-09-17T08:36:39	a53213426ee1100441d701a3a0d49cda7a842f992d2c36463f4d3cc0258575fa	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/eval-viewer/viewer.html
+beweglich	datei	644	12061	2026-09-17T08:36:39	8e8876180a8989b406a4d3edddf875b04cdfd5805cc8616686d552b11ce4455f	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/references/schemas.md
+beweglich	datei	644	0	2026-09-17T08:36:39	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/__init__.py
+beweglich	datei	755	14386	2026-09-17T08:36:39	123ef128ea5ccc01a4b1ac212ef5567f21e9c13d3d240609780beeb3200c49aa	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/aggregate_benchmark.py
+beweglich	datei	755	12847	2026-09-17T08:36:39	13df7118a3c50c83c4c3250a606d5f2b20b25a3d44cbc392b3d669ec75281453	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/generate_report.py
+beweglich	datei	755	11116	2026-09-17T08:36:39	87d864570220b699fac52da309d2d6efdb060647bfebc74f768128e646accf80	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/improve_description.py
+beweglich	datei	755	4234	2026-09-17T08:36:39	1a33059b0db1ef73375d46d513e5ea81369d2e8838c970597b0d52ddef8d1c0f	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/package_skill.py
+beweglich	datei	755	6021	2026-09-17T08:36:39	f65315971b2a723349234947062de2ffae76cad98884b7f441e453e6dbe01892	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/quick_validate.py
+beweglich	datei	755	11464	2026-09-17T08:36:39	43e3b8f80dbf69c343967ba77e268fae991d9fa3ed68b32a0ff02532cd48657f	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/run_eval.py
+beweglich	datei	755	13605	2026-09-17T08:36:39	7bd6f674203168520517eec94c55f493c0d154339b061b4d7c0f0dad187d0f21	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/run_loop.py
+beweglich	datei	644	1661	2026-09-17T08:36:39	3af8ae62c40c73ab712207436a0d9a981e845f25c5a7040229eb189cc8e45bb1	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/utils.py
+beweglich	datei	644	1226	2026-09-18T07:30:20	ce633e638ef0b0083dcf222429993b888b970bb90979fc639853abc07f387ec1	~/.agents/skills/.trash/1789627301135-27950-no6yii/docs/SKILL.md
+beweglich	datei	644	5702	2026-09-18T07:30:20	794ec0fa6e24531879cc410418cda2f0fe897e5874a8e06a5340445dbeff4e2e	~/.agents/skills/.trash/1789627301143-27950-gtzdzW/deepresearch/SKILL.md
+beweglich	datei	644	37640	2026-09-06T09:18:13	ad817b632fa183478272135181169ab651f80d0f3841ae0c39806044fd58818d	~/.agents/skills/.trash/planhat-timetracking.vor-aios-20260927-planhat/SKILL.md
+beweglich	datei	644	6177	2026-09-06T09:18:13	253b77f7192a61c63ffdfa8c7e564e4b44472c6bf7f589befbd188129918347a	~/.agents/skills/.trash/planhat-wochenabschluss.vor-aios-20260927-planhat/SKILL.md
+fest	link	755	-	2026-10-23T16:24:21	-> /Users/alexandergreif/aios-extras/skills/agentic-workflow-bauen	~/.agents/skills/agentic-workflow-bauen
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/aios-audit	~/.agents/skills/aios-audit
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/aufgabenassistenz	~/.agents/skills/aufgabenassistenz
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/auftrag-vorbereiten	~/.agents/skills/auftrag-vorbereiten
+fest	link	755	-	2026-10-23T16:24:21	-> /Users/alexandergreif/aios-extras/skills/blockbrain-slides	~/.agents/skills/blockbrain-slides
+fest	link	755	-	2026-10-23T16:26:14	-> /Users/alexandergreif/aios-extras/skills/excalidraw-diagram	~/.agents/skills/excalidraw-diagram
+fest	datei	644	5592	2026-09-08T06:55:50	a2b22de23e33bbe87f0d1f158810268885afcbd922b0b4ba947d43a36c121b8c	~/.agents/skills/external-pr-review/SKILL.md
+fest	datei	644	9187	2026-09-06T09:18:13	1b782c7a09d58092dc66fbacdf5da7f513e32b5b6a1df43f957aa6ae1872e5f1	~/.agents/skills/fable-mode/SKILL.md
+fest	datei	644	18320	2026-09-28T00:29:00	4da7cfc99c102af3b61d18cf23cfb63208a9843a31e8096b8432da3c936cf627	~/.agents/skills/fable-prompting/SKILL.md
+fest	link	755	-	2026-10-23T16:26:24	-> /Users/alexandergreif/aios-extras/skills/faceless-explainer	~/.agents/skills/faceless-explainer
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/frontend-gestaltung	~/.agents/skills/frontend-gestaltung
+fest	link	755	-	2026-10-23T16:26:24	-> /Users/alexandergreif/aios-extras/skills/general-video	~/.agents/skills/general-video
+fest	datei	644	34017	2026-09-06T09:18:13	243aecdafecb5e11c2d45e2e088b7876e3f6eee34aa50c53f624d8468039afa8	~/.agents/skills/humanizer/SKILL.md
+fest	link	755	-	2026-10-23T16:26:23	-> /Users/alexandergreif/aios-extras/skills/hyperframes	~/.agents/skills/hyperframes
+fest	link	755	-	2026-10-23T16:26:23	-> /Users/alexandergreif/aios-extras/skills/hyperframes-animation	~/.agents/skills/hyperframes-animation
+fest	link	755	-	2026-10-23T16:26:23	-> /Users/alexandergreif/aios-extras/skills/hyperframes-audio	~/.agents/skills/hyperframes-audio
+fest	link	755	-	2026-10-23T16:26:23	-> /Users/alexandergreif/aios-extras/skills/hyperframes-cli	~/.agents/skills/hyperframes-cli
+fest	link	755	-	2026-10-23T16:26:24	-> /Users/alexandergreif/aios-extras/skills/hyperframes-core	~/.agents/skills/hyperframes-core
+fest	link	755	-	2026-10-23T16:26:24	-> /Users/alexandergreif/aios-extras/skills/hyperframes-creative	~/.agents/skills/hyperframes-creative
+fest	link	755	-	2026-10-23T16:26:24	-> /Users/alexandergreif/aios-extras/skills/hyperframes-keyframes	~/.agents/skills/hyperframes-keyframes
+fest	link	755	-	2026-10-23T16:26:24	-> /Users/alexandergreif/aios-extras/skills/hyperframes-registry	~/.agents/skills/hyperframes-registry
+fest	link	755	-	2026-10-23T16:26:24	-> /Users/alexandergreif/aios-extras/skills/hyperframes-studio	~/.agents/skills/hyperframes-studio
+fest	link	755	-	2026-10-23T16:24:21	-> /Users/alexandergreif/aios-extras/skills/lernvideo	~/.agents/skills/lernvideo
+fest	link	755	-	2026-10-23T16:26:24	-> /Users/alexandergreif/aios-extras/skills/media-use	~/.agents/skills/media-use
+beweglich	datei	644	0	2026-12-03T13:18:54	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	~/.agents/skills/microsoft-foundry/.gitignore
+beweglich	datei	644	30823	2026-12-03T13:18:55	c12b2721dd79a0fac4945e0c0f532731c98fe7dea3f927ae3f5916bde54a8b55	~/.agents/skills/microsoft-foundry/SKILL.md
+beweglich	datei	644	5509	2026-12-03T13:18:55	7a17789cb61e026a52071564b00624f2880e7b35c89fec9aa06c0dfcc8fe1e31	~/.agents/skills/microsoft-foundry/finetuning/SKILL.md
+beweglich	datei	644	3234	2026-12-03T13:18:55	25a6ed20523edd2a2cf1bdf2d0a9c25de1bab291ea8194ad19d380fd49e021e6	~/.agents/skills/microsoft-foundry/finetuning/references/agentic-rft.md
+beweglich	datei	644	3740	2026-12-03T13:18:55	8456024eae5fd85c06d4f2467d0e331c611a1531ea8972a7948afd0ea2c00261	~/.agents/skills/microsoft-foundry/finetuning/references/dataset-formats.md
+beweglich	datei	644	3503	2026-12-03T13:18:55	7553f178d5ca7152868302c84a0f7beb6b3074bf8dba73910e6e3717438647cb	~/.agents/skills/microsoft-foundry/finetuning/references/deployment.md
+beweglich	datei	644	5924	2026-12-03T13:18:55	3fd3337851a556c26c0424f3d2ad44bbe2af7a26c72deb85797523500e8b16c8	~/.agents/skills/microsoft-foundry/finetuning/references/evaluation.md
+beweglich	datei	644	3437	2026-12-03T13:18:55	556dc698a79576445fd88f6a19b0bcb0e95211df53c5cdd81ec1431c0065ba7d	~/.agents/skills/microsoft-foundry/finetuning/references/grader-design.md
+beweglich	datei	644	3233	2026-12-03T13:18:55	a1d63c6d13eb3e71b8bde0bff3b44a0c6038c4796fdcacb61f6d4b523b7d0365	~/.agents/skills/microsoft-foundry/finetuning/references/hyperparameters.md
+beweglich	datei	644	927	2026-12-03T13:18:55	88384d73903fca7e2e7400edd8fbac41c35352d7e06150183e87c9fcee122c8c	~/.agents/skills/microsoft-foundry/finetuning/references/large-file-uploads.md
+beweglich	datei	644	2069	2026-12-03T13:18:55	151b9da08d7ea2cdb6868ba21bfbaa13c32bb5ea957180506560035ff25cf961	~/.agents/skills/microsoft-foundry/finetuning/references/platform-gotchas.md
+beweglich	datei	644	2945	2026-12-03T13:18:55	d9f2c8a8182f6dba29bf7c0bb1116e3efe61b3dc9611d39aefa97f7aec67f7d1	~/.agents/skills/microsoft-foundry/finetuning/references/reward-hacking.md
+beweglich	datei	644	4183	2026-12-03T13:18:55	ee19133aced08178d9ef98d14b581def8f58d7025c4224cc043687dd50875823	~/.agents/skills/microsoft-foundry/finetuning/references/training-curves.md
+beweglich	datei	644	3161	2026-12-03T13:18:55	e7daef4b11660eebba7d2fdfe7e09ddcd408103f86aff11e5ddda16f8aa4349e	~/.agents/skills/microsoft-foundry/finetuning/references/training-types.md
+beweglich	datei	644	4205	2026-12-03T13:18:55	8b4f409d6644bfa06ae0194360f9bb0c37eb9199bf3d3bcd170e8e9e7201fc09	~/.agents/skills/microsoft-foundry/finetuning/references/vision-fine-tuning.md
+beweglich	datei	644	9493	2026-12-03T13:18:55	f97ac3a5343ef569bdd781ff0650aea22816a0dec570f4bb69a62d2e748382b9	~/.agents/skills/microsoft-foundry/finetuning/scripts/calibrate_grader.py
+beweglich	datei	644	7987	2026-12-03T13:18:55	34593bdac7355ab2c265efbd25e689164c17421e5c4affd90edbb461f1b76a56	~/.agents/skills/microsoft-foundry/finetuning/scripts/check_training.py
+beweglich	datei	644	9687	2026-12-03T13:18:55	e04a087b127e3ad378e0f8847e157e61126f7fc895d6acad8bec78b47e9495ae	~/.agents/skills/microsoft-foundry/finetuning/scripts/cleanup.py
+beweglich	datei	644	11839	2026-12-03T13:18:55	75dd258322005d8e8a0b17dbaf36b4f9c2d9bb107dc6862469450d357a3a75a8	~/.agents/skills/microsoft-foundry/finetuning/scripts/common.py
+beweglich	datei	644	10936	2026-12-03T13:18:55	50a72efeabb1132ab795b892ef961bc4bb4bd62115b7adee4076d1f3259fb044	~/.agents/skills/microsoft-foundry/finetuning/scripts/convert_dataset.py
+beweglich	datei	644	9618	2026-12-03T13:18:55	a3e3fb22cabc91671b7e622d303fa330b105e5b3fe6fbc56908ab30edc1e8bdc	~/.agents/skills/microsoft-foundry/finetuning/scripts/deploy_model.py
+beweglich	datei	644	11690	2026-12-03T13:18:55	966913bec449b4ac15da7f5e7a936b44901da417f8934c618c6be4aa2afa18dc	~/.agents/skills/microsoft-foundry/finetuning/scripts/evaluate_model.py
+beweglich	datei	644	10299	2026-12-03T13:18:55	5b2c7ec9dff8750e309a8d46693ce80c9cd7921e5a5192451dbfa46fcddb3e96	~/.agents/skills/microsoft-foundry/finetuning/scripts/generate_distillation_data.py
+beweglich	datei	644	5866	2026-12-03T13:18:55	75c4e7f80edb25a769141f160f6142949c6c58a08a975a842ccd7fa56728c542	~/.agents/skills/microsoft-foundry/finetuning/scripts/monitor_training.py
+beweglich	datei	644	7873	2026-12-03T13:18:55	c9f1813f040672e6daa043de10c2da3fcf82d3eb36092ed4a1c2766c1c30403f	~/.agents/skills/microsoft-foundry/finetuning/scripts/score_dataset.py
+beweglich	datei	644	11170	2026-12-03T13:18:55	43884b7963ae430d40ae60e093c7e9dae1e57175eee81d77b84f3918e2d41084	~/.agents/skills/microsoft-foundry/finetuning/scripts/submit_training.py
+beweglich	datei	644	6331	2026-12-03T13:18:55	b2e1ef031e942188b4b1574e95e06b0d473e0d911571ee994dd30ea8d50859e9	~/.agents/skills/microsoft-foundry/finetuning/scripts/validate/data_stats.py
+beweglich	datei	644	3807	2026-12-03T13:18:55	a8ea5352d6a2195100fed04316fa737cf41329299f3ed6ed1c4066db96dc8806	~/.agents/skills/microsoft-foundry/finetuning/scripts/validate/validate_dpo.py
+beweglich	datei	644	8799	2026-12-03T13:18:55	96c962064aa6ef871fb470ed55cd202f3531d3d8d6ab4d101a030602e8e731d7	~/.agents/skills/microsoft-foundry/finetuning/scripts/validate/validate_rft.py
+beweglich	datei	644	4573	2026-12-03T13:18:55	0112dc3c3f5b6c9ac00c3ebefab66a672ac54944d5f2515dc0267ce69c9b9c57	~/.agents/skills/microsoft-foundry/finetuning/scripts/validate/validate_sft.py
+beweglich	datei	644	3161	2026-12-03T13:18:55	7b7c25ae419e73e4690a64063f9fcefca2682d8fc0d9984cac2c82aaf07453b3	~/.agents/skills/microsoft-foundry/finetuning/workflows/dataset-creation.md
+beweglich	datei	644	2401	2026-12-03T13:18:55	90e78266bc5db65be2fd73b66a39c095c6639ef4be909251b4421f7432411d1c	~/.agents/skills/microsoft-foundry/finetuning/workflows/diagnose-poor-results.md
+beweglich	datei	644	3167	2026-12-03T13:18:55	236123ba5105fb4da1d43f0d35d76888c34507310b5252f81593abdc3cb1467e	~/.agents/skills/microsoft-foundry/finetuning/workflows/full-pipeline.md
+beweglich	datei	644	3178	2026-12-03T13:18:55	38cbb4c241935ba147880d5c483822f448621e2d465cbb92cb395f5ba78c3c43	~/.agents/skills/microsoft-foundry/finetuning/workflows/iterative-training.md
+beweglich	datei	644	4600	2026-12-03T13:18:55	1b660580c6c1ac4f45ed20ff298472ee9691898731ef501d61e232fca4bb8d66	~/.agents/skills/microsoft-foundry/finetuning/workflows/quickstart.md
+beweglich	datei	644	3372	2026-12-03T13:18:55	f7cb8e650820d49f0387f118f77081bfe6ce0d7fc70f78e84d1dd852e3024c70	~/.agents/skills/microsoft-foundry/foundry-agent/agent-optimizer/agent-optimizer.md
+beweglich	datei	644	1221	2026-12-03T13:18:55	f3a94545ac1c17281f1d33c39c87b044483b84f83e1803747ea86a2ebdf7684e	~/.agents/skills/microsoft-foundry/foundry-agent/agent-optimizer/references/azd-setup.md
+beweglich	datei	644	3311	2026-12-03T13:18:55	4d76aa71d6ff96cd0feb8b2b5b49f5af157d5d0e2e20c6340e54c9b129143909	~/.agents/skills/microsoft-foundry/foundry-agent/agent-optimizer/references/eval-yaml.md
+beweglich	datei	644	2187	2026-12-03T13:18:55	d43f8c80576de3414598f903afba5661dc296fe63662cc6f3a9316f1ef824e98	~/.agents/skills/microsoft-foundry/foundry-agent/agent-optimizer/references/optimize-workflow.md
+beweglich	datei	644	4096	2026-12-03T13:18:55	e4581a6b29b78a8392c66f77aaec36f8081ed0bebc76b586f3bf0e4da11ba666	~/.agents/skills/microsoft-foundry/foundry-agent/agent-optimizer/references/python-patterns.md
+beweglich	datei	644	3415	2026-12-03T13:18:55	1d5c620eff8dee8f13ba2669f89dedbd7b5bfd1bafd2f9056de19c75fa422db3	~/.agents/skills/microsoft-foundry/foundry-agent/agent-optimizer/references/scaffold.md
+beweglich	datei	644	1230	2026-12-03T13:18:55	ec0ca086da1be842b7be511f836ba71e670cb5d77171bdf10240dd994760e4aa	~/.agents/skills/microsoft-foundry/foundry-agent/azd-guidance/azd-guidance.md
+beweglich	datei	644	10627	2026-12-03T13:18:55	a3d061c3fd28b895d03dce1e953738a61b56ec4371ea99e7f17e88db96258f0d	~/.agents/skills/microsoft-foundry/foundry-agent/azd-guidance/references/azd-ai-cli.md
+beweglich	datei	644	301	2026-12-03T13:18:55	ee026ffda91466b0d8c04fac336ae1ef385784734ee80a486d706ab7a4d070fb	~/.agents/skills/microsoft-foundry/foundry-agent/cicd/cicd.md
+beweglich	datei	644	36103	2026-12-03T13:18:55	8a90c0265c59d9a6958bf35cc84dab56d18f82f755fc7e00352e24c62a5199fa	~/.agents/skills/microsoft-foundry/foundry-agent/create/create-hosted.md
+beweglich	datei	644	7351	2026-12-03T13:18:55	cf2f0377349dbd9f2643c6e766431380999666b10db57b3b73db83e030ddcb0d	~/.agents/skills/microsoft-foundry/foundry-agent/create/create-managed-harness.md
+beweglich	datei	644	4692	2026-12-03T13:18:55	5a36ffc95a2b9c0891b8b4bcb35489f26a4c0c26dff259207207bd64aace28bc	~/.agents/skills/microsoft-foundry/foundry-agent/create/create-prompt.md
+beweglich	datei	644	17358	2026-12-03T13:18:55	be8d287230175dc492237583562076483a93c70fbf7fdc6a516beb7fe7d4c48a	~/.agents/skills/microsoft-foundry/foundry-agent/create/create-voice.md
+beweglich	datei	644	25707	2026-12-03T13:18:55	3d1aa2ef8f59189847565a087917ac28c8cc55f20e5ffb486a1c007a6e88f2fd	~/.agents/skills/microsoft-foundry/foundry-agent/create/quick-start-hosted.md
+beweglich	datei	644	647	2026-12-03T13:18:55	8feade97bc35deb7d747d57ee774a9ea25c04702dff1ec97267e8d439dafe8aa	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/detect-existing-python-framework.md
+beweglich	datei	644	3740	2026-12-03T13:18:55	e0710be9d7441d9a5523c5f5d13b5985daf6828f946abdd6051944a949d89527	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/enable-incoming-a2a.md
+beweglich	datei	644	1598	2026-12-03T13:18:55	2604669d2a19b7d408a26de75144030746f0777402eb22d88b25d208f8551e76	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/foundry-model.md
+beweglich	datei	644	43918	2026-12-03T13:18:55	4300e98615e73d9574d15cd219ce169decc7d575f1f75ec7d950a31a0b77d65d	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/foundry-tool-catalog.md
+beweglich	datei	644	3860	2026-12-03T13:18:55	d8f941d59f6d928b37462ae16c1ca1358002fdf6ca2a50240641f8bba9c42623	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/guardrails/guardrail-api-create.md
+beweglich	datei	644	3855	2026-12-03T13:18:55	dfc99c7eaaaaf4fad9f43a947bd8448f4dc9e449d1677cf54a4ca7cbb29d7082	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/guardrails/guardrail-attach.md
+beweglich	datei	644	2197	2026-12-03T13:18:55	2ed914bcde3aff7f88a7ef97e951ed9444644b2f05c5faca94a634c56604f5d3	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/guardrails/guardrail-manage.md
+beweglich	datei	644	7316	2026-12-03T13:18:55	4ec2539a4c023408d56823db0a5d06b2d4665c7ed2a031db6f873981a0f2eea0	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/langchain-langgraph-hosting.md
+beweglich	datei	644	11534	2026-12-03T13:18:55	115cd6adc75acd40ba4ee61a3dcc2661f0141099eaf093b91ac8c5bbfb648f1b	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/local-run.md
+beweglich	datei	644	3616	2026-12-03T13:18:55	ad355f074c24920dd30b83f2d6f03600972ef6b8291e9e2d9254470c91c3e58a	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/managed-harness-agent.md
+beweglich	datei	644	3824	2026-12-03T13:18:55	a0c56be900ccca5631edbfab831c4aca452eb2bc72780372477ca6b954555acb	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/re-host.md
+beweglich	datei	644	2216	2026-12-03T13:18:55	08eba1bf38d3bb44d321ea1e15ed209efd6d9e6444c775d3f5018e99dbc55d0b	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/sdk-operations.md
+beweglich	datei	644	1312	2026-12-03T13:18:55	8385641a32b171735fa14b200e382c89025c6b748bfb6c4129b6d5e2a1badfdd	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/skills/managed-harness-agent-skill-attach.md
+beweglich	datei	644	7176	2026-12-03T13:18:55	169d21b35fc7fa0f9e2c38f4d97ead446f41672a193a3ea02da16cfc894bdeba	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/skills/skill-attach.md
+beweglich	datei	644	5490	2026-12-03T13:18:55	430c2f9fbb113bc6952a50eef496966ec55c5564951330da25f2aa0894b39457	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/skills/skill-manage.md
+beweglich	datei	644	5226	2026-12-03T13:18:55	45177496c2fa0f485ec392d651c96dfce3f117de95a02291b748213b4c293158	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/skills/skill-toolbox-attach.md
+beweglich	datei	644	1819	2026-12-03T13:18:55	999ec6cc000c8d247070382b917053ef0807ddca7cea9fd59ba8e2dcd41fdf39	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/agent-tools.md
+beweglich	datei	644	1171	2026-12-03T13:18:55	35ae4d6269c177c5dde5cb3c5a5aad6608fb9e78e9f99892fedfbc5852ccef1f	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-a2a.md
+beweglich	datei	644	1271	2026-12-03T13:18:55	f1383f58f90845d98c8b0dd82486502928f7c2d559dd62cccef97bbe96a6932c	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-azure-ai-search.md
+beweglich	datei	644	391	2026-12-03T13:18:55	0506d7346a9839337af32cf0c5842149c428042eb0ed8989563bff5f7bd0787a	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-code-interpreter.md
+beweglich	datei	644	1142	2026-12-03T13:18:55	43cb7763342d34c841494af248f98fa3fbf01f1f321f3526d00abed8e5ff33c5	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-fabric-iq.md
+beweglich	datei	644	526	2026-12-03T13:18:55	fdbf2dd7d713c91a0e0034110a240405c4cf10b6148918985733b1322fb47a9b	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-file-search.md
+beweglich	datei	644	1206	2026-12-03T13:18:55	ddfb4b1079a3e5b2ea11dd5529074018cb8310634eac06e3c94c1b2f50039892	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-github-copilot-toolset.md
+beweglich	datei	644	1694	2026-12-03T13:18:55	7226ad35db70d0ef3d9d59d6952d580f59b1830b520dc2c5cde477a99f39b9bb	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-mcp.md
+beweglich	datei	644	1190	2026-12-03T13:18:55	12f50550fc57fb7d67ee0b773a99fd63066eab0bbb7fcadb05a424c6fe43b6f0	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-openapi.md
+beweglich	datei	644	2125	2026-12-03T13:18:55	aabb06af7782aacb4b79ee479733657f741b6e6827b847c68e3ebeeefbf83938	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-toolbox.md
+beweglich	datei	644	387	2026-12-03T13:18:55	2863b2ae5a29a87a37ab8f67a0311ffd49641f1b2041e8c4e89234976cfdf8cf	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-web-search.md
+beweglich	datei	644	1329	2026-12-03T13:18:55	57f9e74c16d89cea974d133ab93083421de982163e080acd5741eedca5ae53f1	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-work-iq.md
+beweglich	datei	644	4573	2026-12-03T13:18:55	0c930707c18a0b932a570fd77a266aec296690666ea84b75c6e2e933d81029e0	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/agent-tools.md
+beweglich	datei	644	675	2026-12-03T13:18:55	6f09888ce6eb3bf450ee56e18f8314591e58df0e3d1e2b5a71be951d9083c0e1	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-a2a.md
+beweglich	datei	644	3423	2026-12-03T13:18:55	a45f9fe7d6911fec93c229d16f173191b55ab543ebbe6b1a1b610f2e516d7ec5	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-azure-ai-search.md
+beweglich	datei	644	2869	2026-12-03T13:18:55	999b48eaa0c5ac4803307ae2f230ea82ae932e777d7c1c63cae3a567f2e79e50	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-bing-grounding.md
+beweglich	datei	644	1075	2026-12-03T13:18:55	63c007201e87e53aa7dce5cfcdf4987947dc224e64e5565f9781e9008a2c663d	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-code-interpreter.md
+beweglich	datei	644	1933	2026-12-03T13:18:55	2b3126798bbbc7a1cdaa1ebc4cb8fde9a319233bde35432a757c276b67dcd74c	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-fabric-iq.md
+beweglich	datei	644	2699	2026-12-03T13:18:55	4713704bdd19da45f82d42d8a8944ee89ae14787fd76e27f66d01ddf61fca811	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-file-search.md
+beweglich	datei	644	842	2026-12-03T13:18:55	b19eec74f2fc65f5b8747838afbcfa45fe81f54658a6129e8f336f02785ac546	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-function-calling.md
+beweglich	datei	644	3452	2026-12-03T13:18:55	d8d8e743f28591f40e4e6854216cd65bcc96ecff56f719c3202bef68f52813bd	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-mcp.md
+beweglich	datei	644	4888	2026-12-03T13:18:55	9f1d224c0d9ab1f86b7d3b29d4b94c3821541f9fa46b5a3f34c7a6aa01654a8e	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-memory.md
+beweglich	datei	644	1528	2026-12-03T13:18:55	9350e8a8c21eddb736e67ac3b39017a9073ff445a7098ba1fcd242ceb36b8501	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-openapi.md
+beweglich	datei	644	3703	2026-12-03T13:18:55	84dc761e7e0454c7a1b8732fb43ed7637d6f41bfbfcc14067ac98d8fa2a71acf	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-web-search.md
+beweglich	datei	644	1745	2026-12-03T13:18:55	275dad23cd143a8a71425bd77cdaa47a7cb123ccbbfd82ac9ca28ebf62ea909e	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-work-iq.md
+beweglich	datei	644	12528	2026-12-03T13:18:55	4e52a1481949c89d2983e40eb73be0d81a86682d951ae646ac374e7e3341d84d	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/use-toolbox-in-hosted-agent.md
+beweglich	datei	644	1325	2026-12-03T13:18:55	c9826057638181c62d428f8d486e9a60f9abf4c14d0bdb2b53cda12a3176e02e	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/voice-agent/common.md
+beweglich	datei	644	1664	2026-12-03T13:18:55	0ce7229a16b44a5368286e8d1aa9fa8ca8aa8351cb88e793498163b392e574e8	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/voice-agent/gpt-live-voice-smoke-test.md
+beweglich	datei	644	4424	2026-12-03T13:18:55	27cfd1d0b2556d926bb2b315966be14439d344fa507ba12a35bd8377f7d8a968	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/voice-agent/gpt-live-voice-yaml.md
+beweglich	datei	644	8851	2026-12-03T13:18:55	77423a16dc36c051abacca0fe692efb5d2f66af4fcfd97ebf7bbce487126d6cd	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/voice-agent/hosted-voice-bridge.md
+beweglich	datei	644	2429	2026-12-03T13:18:55	08cceffc8b583cbcf7935540272dd8126e9e4e9772a71204ef241201078047bc	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/voice-agent/hosted-voice-yaml.md
+beweglich	datei	644	7477	2026-12-03T13:18:55	dbafdd8f9d6d52665087aa7f79f3ea5c4ec85046f833a9b95b4d5d48b0d6a261	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/voice-agent/prompt-and-hosted-voice-settings.md
+beweglich	datei	644	8070	2026-12-03T13:18:55	c55a92ae14b154b583b421a3c4159bf77f178e283b965902d59dd51d51c7be27	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/voice-agent/prompt-and-hosted-voice-smoke-test.md
+beweglich	datei	644	3954	2026-12-03T13:18:55	87583c2449f0742bf5cd52010255295a9e98e4f94d7344be1be4f6061d12cf81	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/voice-agent/prompt-voice-yaml.md
+beweglich	datei	644	781	2026-12-03T13:18:55	3827297721c269ff60fbc2486dbd7e81f504ad4e9cd0eab347b2d55baf276a83	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/voice-agent/subtypes.md
+beweglich	datei	644	5586	2026-12-03T13:18:55	2dc98b0ff4bbe8d8f381c7a9953c36fcbd3f6518b24df43ad2c3b8c077e74c37	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/check-copilot-app-entry.ps1
+beweglich	datei	755	4295	2026-12-03T13:18:55	4015822666bad7f03951b862c4b3139a15ece468bbdf6cf529692b0c24b1ac07	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/check-copilot-app-entry.sh
+beweglich	datei	644	5952	2026-12-03T13:18:55	70a48d24f339a165e148fbee21254b9d4aab2c850933c4840ec68e57f9f25744	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/resolve-project-id.ps1
+beweglich	datei	755	9243	2026-12-03T13:18:55	76ddba762f8be58b0151f1f9a178b23c1d5338ab7bd4d8fe4f26ad9518a9c4b6	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/resolve-project-id.sh
+beweglich	datei	644	2093	2026-12-03T13:18:55	2f5d4f06740be274747a7eb93ef9622a5823fa0e0a07e3ca0e75b1b1c586db5f	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/smoke-test-gpt-live.ps1
+beweglich	datei	755	856	2026-12-03T13:18:55	cd63445facebf27dd153b08ee475fb35e9a001c372c65e004e4d7d53bce9c3f5	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/smoke-test-gpt-live.sh
+beweglich	datei	644	2713	2026-12-03T13:18:55	5802125d358b8637b13164fbf97ef180ebd7ecf0893bf861b4d958947b2a8462	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/smoke-test-voice.ps1
+beweglich	datei	755	966	2026-12-03T13:18:55	5ca36e62f74e7dcc47a510e8bb01bb3e16507e46bc95729318d1bf7106a43341	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/smoke-test-voice.sh
+beweglich	datei	644	9092	2026-12-03T13:18:55	a27866c33faba75c52ea9f6a48e9fc7a4b137ec0c335f228d54c7eb2e11beb3a	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/smoke_test_gpt_live.py
+beweglich	datei	644	14876	2026-12-03T13:18:55	d63e14c4198f145bd78a3d1fbd41af6a2a09c0023be30763e01b73e3cd318cac	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/smoke_test_voice.py
+beweglich	datei	644	8421	2026-12-03T13:18:55	50842b3117491dcdf1662e8730f772b13e703a9817d271756a81082e9b6b7cbb	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/verify-environment.ps1
+beweglich	datei	755	6651	2026-12-03T13:18:55	9f5158c7c3e6d98093ae40ac6f0349038874c306aa309e2912d1e96df822eb75	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/verify-environment.sh
+beweglich	datei	644	1345	2026-12-03T13:18:55	e462d2ee8348bfed337bb38393f2533d94c9df48420bf6ba15f89f662c1032ce	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/wait-local-ready.ps1
+beweglich	datei	755	983	2026-12-03T13:18:55	1a2d2787fb88b80e714214ea27acf982c1bd99d3908f1f63c90a248b3a96c9ee	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/wait-local-ready.sh
+beweglich	datei	644	27068	2026-12-03T13:18:55	00afc86a4b1c252f08ab804bce9bce8302afcce8fa6c2e0aad715abb5c151856	~/.agents/skills/microsoft-foundry/foundry-agent/deploy/deploy.md
+beweglich	datei	644	2140	2026-12-03T13:18:55	e08f5ee444107fc12b37048b7b39d5430de032ff69c3405d8c10329574b96910	~/.agents/skills/microsoft-foundry/foundry-agent/deploy/references/container-deploy.md
+beweglich	datei	644	3937	2026-12-03T13:18:55	147f960d9a41dda1a1efad832f7fe319beb07d2ab12999ddd09c10305ddf160a	~/.agents/skills/microsoft-foundry/foundry-agent/deploy/references/voice-deploy.md
+beweglich	datei	644	11462	2026-12-03T13:18:55	02654e7ae740323ce61c94b1425135452ff44e1ca8d73bc89656282bafca0fa9	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/eval-datasets.md
+beweglich	datei	644	4836	2026-12-03T13:18:55	54e8a2be1ae2d41953d044b5cc26f95dce218106f467ed6ba579cf39f09b40ac	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/references/dataset-comparison.md
+beweglich	datei	644	4167	2026-12-03T13:18:55	b4a5f0d82e36bbd05b30b2e8e2a3facd972c4464cb1a5e6bd0e16f27aa068079	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/references/dataset-curation.md
+beweglich	datei	644	4777	2026-12-03T13:18:55	58c8804dfecb186665972fc81d2db42f2a62441d7299fd1792d3e4858701fdb8	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/references/dataset-organization.md
+beweglich	datei	644	7490	2026-12-03T13:18:55	4a2a407a393b24f657da9bea4b9a9aa633474dec8c0218b737ac9528f6579e67	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/references/dataset-versioning.md
+beweglich	datei	644	4090	2026-12-03T13:18:55	d6472660f536804a680ce8eb6e6be7f039447e393a1f885613c4825acbf2d790	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/references/eval-lineage.md
+beweglich	datei	644	7023	2026-12-03T13:18:55	eca663145fb898e0c8e563902897c7058483da7ef0773098640c9c443315fa1d	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/references/eval-regression.md
+beweglich	datei	644	4921	2026-12-03T13:18:55	39493311565321837ba6fca42a0081977cfbc6d7097f40b906082f0c4ab0c7cc	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/references/eval-trending.md
+beweglich	datei	644	8893	2026-12-03T13:18:55	311836bcccdcf7a5685f757ebd0b475abd38857c06ed7089f8897cdcd59e0162	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/references/generate-seed-dataset.md
+beweglich	datei	644	17416	2026-12-03T13:18:55	e153baaee7d360cbddf329d8136b702bef3b77e0c2d8d35910ef818117130576	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/references/trace-to-dataset.md
+beweglich	datei	644	4655	2026-12-03T13:18:55	22de2687e082980d7b4547db4c0f1190ba0c3ff95135028d655ae45fb73bd572	~/.agents/skills/microsoft-foundry/foundry-agent/insights/insights.md
+beweglich	datei	644	3479	2026-12-03T13:18:55	dae20ca08d4eca2a8af474b167c264da9949b1ff2766611682bd7aec131a6b52	~/.agents/skills/microsoft-foundry/foundry-agent/insights/references/tool-contract.md
+beweglich	datei	644	10649	2026-12-03T13:18:55	7dc293f3222dbcfc4ab9d06847f9825814a1e44581a3823d5fa23b6d21c000f1	~/.agents/skills/microsoft-foundry/foundry-agent/invocations-ws/invocations-ws.md
+beweglich	datei	644	7943	2026-12-03T13:18:55	716a9fa3e65c4aa9e8a7bf1fe6fc0af3da895224c3d5114ae0e10bf654c5a104	~/.agents/skills/microsoft-foundry/foundry-agent/invocations-ws/references/invocations-ws-protocol.md
+beweglich	datei	644	12721	2026-12-03T13:18:55	5007bfd658e420c9778962846f92ea82b77b8cee5c0e50c6b18029cca1ae5ccc	~/.agents/skills/microsoft-foundry/foundry-agent/invoke/invoke.md
+beweglich	datei	644	2883	2026-12-03T13:18:55	bb1ea42b80bb4a5b2e2e43c15afd1accfea0167c5e3bce46a46b112f6ef82173	~/.agents/skills/microsoft-foundry/foundry-agent/invoke/references/file-operations.md
+beweglich	datei	644	3516	2026-12-03T13:18:55	b34caa8c3f937ee23ce8c37bd5696ba7b346299d44a7b0d82e8835911e4d1be0	~/.agents/skills/microsoft-foundry/foundry-agent/invoke/references/invocations-protocol.md
+beweglich	datei	644	3660	2026-12-03T13:18:55	b7291502094a6fc2a52fa328b8095f1135683686ef2afc4e404734d6e152f067	~/.agents/skills/microsoft-foundry/foundry-agent/invoke/references/session-management.md
+beweglich	datei	644	15636	2026-12-03T13:18:55	be1c0584b0bc0a5ef33add774cb1b4bb11ff0e5c8fcb0285ecd74241205e25a1	~/.agents/skills/microsoft-foundry/foundry-agent/observe/observe.md
+beweglich	datei	644	6462	2026-12-03T13:18:55	36fc12c353f3138ad2629fc615d60d07c5bcb140e3927a627db7b445f78ab8b8	~/.agents/skills/microsoft-foundry/foundry-agent/observe/references/analyze-results.md
+beweglich	datei	644	3701	2026-12-03T13:18:55	e6933eb8c1201cd410332748fe03b3c8b05334173219528e18ec0e2cd1e66a08	~/.agents/skills/microsoft-foundry/foundry-agent/observe/references/cicd-monitoring.md
+beweglich	datei	644	3351	2026-12-03T13:18:55	6a5e37dbff4bf418cd5d6558750e8334a8e333681011e785ef6c8b2822ba70f7	~/.agents/skills/microsoft-foundry/foundry-agent/observe/references/compare-iterate.md
+beweglich	datei	644	15492	2026-12-03T13:18:55	e11e90c843ac6d2c29f2d13d1daca6e9735923669805f0cf2b24bab840c454aa	~/.agents/skills/microsoft-foundry/foundry-agent/observe/references/continuous-eval.md
+beweglich	datei	644	5662	2026-12-03T13:18:55	428684a36932b8f4cf08b21c667960b8a286c6894e4e456a00a80486466d820e	~/.agents/skills/microsoft-foundry/foundry-agent/observe/references/deploy-and-setup.md
+beweglich	datei	644	8745	2026-12-03T13:18:55	4915507eee85e4a30559da41e60ca7e20cb3658c0804c779f10ab329286357e9	~/.agents/skills/microsoft-foundry/foundry-agent/observe/references/evaluate-step.md
+beweglich	datei	644	12582	2026-12-03T13:18:55	bcdafbc4dbab193005e15c95e92d6a14fbcc40997fa7be002931ade352565bd7	~/.agents/skills/microsoft-foundry/foundry-agent/observe/references/evaluation-suite-generation.md
+beweglich	datei	644	1579	2026-12-03T13:18:55	8c326044bc4291f6a8bb9716310a6d1b9a8c7004581fdf8b3e75aa830ddd347d	~/.agents/skills/microsoft-foundry/foundry-agent/observe/references/optimize-deploy.md
+beweglich	datei	644	2661	2026-12-03T13:18:55	f725422764bddd11c4fe9acfd7915049ae136549af8fa401ed8020831d27a1a1	~/.agents/skills/microsoft-foundry/foundry-agent/routine/references/azure-yaml.md
+beweglich	datei	644	6149	2026-12-03T13:18:55	5817c5a84652b66c3af951aa1f25aec1fd1898c8e8cc31cbb8524652e16a55cc	~/.agents/skills/microsoft-foundry/foundry-agent/routine/references/cli-crud.md
+beweglich	datei	644	8151	2026-12-03T13:18:55	f7fe5adf57792ff1e4380533ef465b8dc601ea6196e9422917fdf7e1f9d0d78f	~/.agents/skills/microsoft-foundry/foundry-agent/routine/routine.md
+beweglich	datei	644	3326	2026-12-03T13:18:55	964fac57870f522771f142d0f398efc7a97f6d3ebfa168c66bd9f550fd9fe2c8	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/mcp-protocol.md
+beweglich	datei	644	6592	2026-12-03T13:18:55	30ce163e2166c0e1549067831f5f71f098b81a67e8ed716e1aa68b3a995862e8	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/test-endpoint.md
+beweglich	datei	644	2263	2026-12-03T13:18:55	7f622d7b4988f88814f265ff7a6fc4a5fcb98dfb2ffcb7a5a96523ed146a8e92	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-a2a.md
+beweglich	datei	644	7147	2026-12-03T13:18:55	53039d5529d4fc12a7c2cca48cb7d0ea175ca10e066c800445554d9b9de699b2	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-azure-ai-search.md
+beweglich	datei	644	3548	2026-12-03T13:18:55	e5999c53a544c4b4b73ef85a2a986ee1b66fe1aa622df8a9b491dd57adb0d07a	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-browser-automation.md
+beweglich	datei	644	3582	2026-12-03T13:18:55	53c5bc6188be8c9bad9ab74c934a8efde819cc92d2ebc2d47a21d93436c7cd60	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-code-interpreter.md
+beweglich	datei	644	4475	2026-12-03T13:18:55	d23e451c45520c658c2bdfbd224b4a57d84638fab161b6811d3beb167d584632	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-fabric-iq.md
+beweglich	datei	644	4176	2026-12-03T13:18:55	edc2cc92fa914587b2c9d52a57015fd65424e9ce16f730be6cbe4affe4cdc5bf	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-file-search.md
+beweglich	datei	644	8030	2026-12-03T13:18:55	b02dd2707219eeab2c9bd82e2b4fa0f79cc62573d3d161c31f0ddfc4d1412237	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-agent-identity.md
+beweglich	datei	644	4126	2026-12-03T13:18:55	07d981d3e12cd1ea7955514e8b369a9a1301f00d654779aefe02ad9fa37b8c95	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-custom-oauth-azure-starter.md
+beweglich	datei	644	8058	2026-12-03T13:18:55	37c3da1bd4338a28653f8eef4f4d867aea1bb98c486c30a10b57079cde1d387b	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-custom-oauth.md
+beweglich	datei	644	4338	2026-12-03T13:18:55	e7250b9b5b6b9384690381511323c4df1e89528cce41d2c47a9fd15f0ba3d1d9	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-key-auth.md
+beweglich	datei	644	6473	2026-12-03T13:18:55	ced9ba2ccc0cf526b7cd38a585b1220a3d9c198e9a0a23e49932994187182d54	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-managed-oauth.md
+beweglich	datei	644	3947	2026-12-03T13:18:55	e5dea83b3da28330e94bd2144960e83f2a88d653d27300901580f4bf5d93a2fd	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-noauth.md
+beweglich	datei	644	5275	2026-12-03T13:18:55	d53140a022575770bcead37ad2631bd3453730233628813819c8d089726a9a27	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-user-entra-token.md
+beweglich	datei	644	6299	2026-12-03T13:18:55	d1bd5419668f9e5a66d7bfc32c382d43c035981293640bcf50640edb180e355e	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-openapi.md
+beweglich	datei	644	6015	2026-12-03T13:18:55	663218423040132bcd2ae5c81d69c8a06b19de69a7caf3a96ee2d8c473113d4b	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-tool-search.md
+beweglich	datei	644	3186	2026-12-03T13:18:55	09a7cc3a6f4dd474334d0578dd7f209c2f683a9dfd99df8fa90412ae9acbf4f3	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-web-search.md
+beweglich	datei	644	7754	2026-12-03T13:18:55	d7b4d47ca67c6fc76ee9df2f5b4949681a22fb3fa7fb73beb082cebd354e7ae1	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-work-iq.md
+beweglich	datei	644	6291	2026-12-03T13:18:55	bf08aeaf424673ad44acc88ad677d16d785931ec9b31e0c7522826569b1a11c4	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/toolbox-azd.md
+beweglich	datei	644	13030	2026-12-03T13:18:55	a52263c264c63044bcf51cb0a79b38c676fb21a22101e630661144bf08a3de05	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/scripts/get-catalog-inputs.ps1
+beweglich	datei	755	13291	2026-12-03T13:18:55	8db4c6b1fa5dd6587ee6780c5d7eb8d9dd00b5383d3387065e1478eb131a6606	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/scripts/get-catalog-inputs.sh
+beweglich	datei	644	7942	2026-12-03T13:18:55	2a40f895eb5975febede4d119c2549b7e6897d63d444cdcca1a27342b0df44c4	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/toolbox.md
+beweglich	datei	644	7249	2026-12-03T13:18:55	f017a3a73fd7179db5ddf037c8362fb1aeede2612c9bd0910f51696dbae4b6fe	~/.agents/skills/microsoft-foundry/foundry-agent/trace/references/agent-tracing-setup.md
+beweglich	datei	644	3493	2026-12-03T13:18:55	9ff57918268fbad25f48d89281dd19f7fd2a838b502e8f867879d7195af7e19a	~/.agents/skills/microsoft-foundry/foundry-agent/trace/references/agent-tracing-verification.md
+beweglich	datei	644	4013	2026-12-03T13:18:55	99a2c26e69c90696d4aa083cddaa07304055ca37bf5b687a25bcec11c5f7eb18	~/.agents/skills/microsoft-foundry/foundry-agent/trace/references/analyze-failures.md
+beweglich	datei	644	3880	2026-12-03T13:18:55	227a54da65e2f40a45145ab7eaf19f5087e3c67830d7a044379f241b0423d422	~/.agents/skills/microsoft-foundry/foundry-agent/trace/references/analyze-latency.md
+beweglich	datei	644	3785	2026-12-03T13:18:55	578a8fba3a3078a71f0d946dd075b90f40fec3ece3b3984e49580308c3cc304b	~/.agents/skills/microsoft-foundry/foundry-agent/trace/references/conversation-detail.md
+beweglich	datei	644	2555	2026-12-03T13:18:55	af34c5be556ff307081a57ecbba2302144948842169b7960b790618bf6842081	~/.agents/skills/microsoft-foundry/foundry-agent/trace/references/eval-correlation.md
+beweglich	datei	644	10839	2026-12-03T13:18:55	bb17ba37bab0bf09868c5715663fbaef71449be2be1517f66a11f061407aa1d1	~/.agents/skills/microsoft-foundry/foundry-agent/trace/references/kql-templates.md
+beweglich	datei	644	6925	2026-12-03T13:18:55	93c47b8cfdd2e30e281576f5b3d446c97c9c1ee81962b87bd988fe355800bbc6	~/.agents/skills/microsoft-foundry/foundry-agent/trace/references/search-traces.md
+beweglich	datei	644	7253	2026-12-03T13:18:55	fa6961aecd245db5a560e0798271c7a01c5850b4117a11934375e6c0b788156e	~/.agents/skills/microsoft-foundry/foundry-agent/trace/trace.md
+beweglich	datei	644	10692	2026-12-03T13:18:55	e77fe4a945c25a5845d7731e3e3c3431bc45949c7a6b08ed58c669a3373f0c4d	~/.agents/skills/microsoft-foundry/foundry-agent/troubleshoot/troubleshoot.md
+beweglich	datei	644	18540	2026-12-03T13:18:55	1b86bda3fe9d3e99835acf97b22dbdbdad6210c1453ec0e87418bb06f53ee86e	~/.agents/skills/microsoft-foundry/foundry-agent/validate/references/default-rules.yaml
+beweglich	datei	644	3406	2026-12-03T13:18:55	97ee59b5db88b66a00014f98812cb9cc43cd4af3d86af992dae0efdfa35b70ed	~/.agents/skills/microsoft-foundry/foundry-agent/validate/references/report-schema.json
+beweglich	datei	644	2876	2026-12-03T13:18:55	cc2dcad9a90fd2842fe3237edd706037ac5bf05dfab8b44ba51fdc85c20f5f5d	~/.agents/skills/microsoft-foundry/foundry-agent/validate/references/report-template.md.tpl
+beweglich	datei	644	2554	2026-12-03T13:18:55	63906ef7916a1998d202681daae57c16b82ab4387eee360a18fa50945474e8c4	~/.agents/skills/microsoft-foundry/foundry-agent/validate/references/rules-schema.json
+beweglich	datei	644	7536	2026-12-03T13:18:55	96344a822d1d151279a9c62842a7d6e179576bdf2c0316d27f3f6092ded8c2ab	~/.agents/skills/microsoft-foundry/foundry-agent/validate/validate.md
+beweglich	datei	644	7301	2026-12-03T13:18:55	ae0de869fdaee1a6b6b04582e723a2363d482d85a5c119f1963a2c36eff5667c	~/.agents/skills/microsoft-foundry/models/deploy-model/SKILL.md
+beweglich	datei	644	3367	2026-12-03T13:18:55	a976fc095bdcfeadb830b73d04937adbc6e59121a7193bbd39f94879b5000ddf	~/.agents/skills/microsoft-foundry/models/deploy-model/TEST_PROMPTS.md
+beweglich	datei	644	7011	2026-12-03T13:18:55	91b3ce958de44f728453572747504e8c9146f119892aa690546fd19f8d96a344	~/.agents/skills/microsoft-foundry/models/deploy-model/capacity/SKILL.md
+beweglich	datei	644	4677	2026-12-03T13:18:55	cc0515af5d6a48d77122dcd451ffb44b6332920a91add8704eec52da129be677	~/.agents/skills/microsoft-foundry/models/deploy-model/capacity/scripts/discover_and_rank.ps1
+beweglich	datei	755	4641	2026-12-03T13:18:55	21b1a3197e2b49c0bdc0af5dafa368c9807df0841a718e344fd09d1849df8939	~/.agents/skills/microsoft-foundry/models/deploy-model/capacity/scripts/discover_and_rank.sh
+beweglich	datei	644	3030	2026-12-03T13:18:55	b8580f46de51cd09dc43f0d30dde95ae64f2b54723b70768cd78ccfe107ce6cc	~/.agents/skills/microsoft-foundry/models/deploy-model/capacity/scripts/query_capacity.ps1
+beweglich	datei	755	2942	2026-12-03T13:18:55	3af156c2cf0b2306f3389a34475ad39a9960ebf8e2384bfa6da6f05b62432ae8	~/.agents/skills/microsoft-foundry/models/deploy-model/capacity/scripts/query_capacity.sh
+beweglich	datei	644	4402	2026-12-03T13:18:55	f1476b98fe34a8a4e414703f674ed497f2182267810218911035fc3a55bb104f	~/.agents/skills/microsoft-foundry/models/deploy-model/customize/EXAMPLES.md
+beweglich	datei	644	8988	2026-12-03T13:18:55	d0a25090ffc3e139ff2eaeca5f814a83aa61d596571d267f6a7ad534c153ba68	~/.agents/skills/microsoft-foundry/models/deploy-model/customize/SKILL.md
+beweglich	datei	644	3487	2026-12-03T13:18:55	28132d05c5db1f40618d74e6cde43bcab241c97d6f6e15d8866f61481b26b2a0	~/.agents/skills/microsoft-foundry/models/deploy-model/customize/references/customize-guides.md
+beweglich	datei	644	13403	2026-12-03T13:18:55	9b7881474c34d46b58678bc6c88e9254248cedd4c177ab83b61d04d8f83b06f6	~/.agents/skills/microsoft-foundry/models/deploy-model/customize/references/customize-workflow.md
+beweglich	datei	644	2989	2026-12-03T13:18:55	a13e5072e0f1f2d1f10fa4b193d9566feea9451fda3e545c4a60cf9ca474778a	~/.agents/skills/microsoft-foundry/models/deploy-model/preset/EXAMPLES.md
+beweglich	datei	644	4960	2026-12-03T13:18:55	a2bab6b973292e2e0833b47257cfdb7354777dbdff5669db67ea6874c453bd09	~/.agents/skills/microsoft-foundry/models/deploy-model/preset/SKILL.md
+beweglich	datei	644	22492	2026-12-03T13:18:55	81af3221959d89f565c2eadd800841817bba373ed79df8f62568a9f9c30bb071	~/.agents/skills/microsoft-foundry/models/deploy-model/preset/references/preset-workflow.md
+beweglich	datei	644	5763	2026-12-03T13:18:55	fd7c06e54cf7f1dc437b6e30683550f2511e9138f7038e67b7c382730a0c83e2	~/.agents/skills/microsoft-foundry/models/deploy-model/preset/references/workflow.md
+beweglich	datei	644	2371	2026-12-03T13:18:55	632a65aa03a3d0b9c73e31cf1dadbfa6299f52f0ba0cc628b2d32922445b26e3	~/.agents/skills/microsoft-foundry/models/deploy-model/scripts/generate_deployment_url.ps1
+beweglich	datei	755	2687	2026-12-03T13:18:55	7fbbab8aa07bf666015628b152fa64c9046c96fde3b207d0c1cba2ac16594654	~/.agents/skills/microsoft-foundry/models/deploy-model/scripts/generate_deployment_url.sh
+beweglich	datei	644	3203	2026-12-03T13:18:55	fc009f41df960263bc89b04bce8f2ee1b8872fc797ff30cf3eef021f575df75a	~/.agents/skills/microsoft-foundry/project/connections.md
+beweglich	datei	644	8586	2026-12-03T13:18:55	5d4048aa766d4a0499f4f39c94e24865a451a061986c7f7d5596d33dffe89d51	~/.agents/skills/microsoft-foundry/project/create/create-foundry-project.md
+beweglich	datei	644	9189	2026-12-03T13:18:55	ae558a2f0a2f17ac424b14a1889a6c38104fc8ca24008fe55ece32933c15d892	~/.agents/skills/microsoft-foundry/quota/quota.md
+beweglich	datei	644	8375	2026-12-03T13:18:55	a6280745b2e08d4f4e67be99fcb7cd846a281acfc9ddbb1d423c246a7055a6c2	~/.agents/skills/microsoft-foundry/quota/references/capacity-planning.md
+beweglich	datei	644	5013	2026-12-03T13:18:55	278887a6cd764ac341de424f6cfcb38060ccf07e2a57be0a9bae9120b5521400	~/.agents/skills/microsoft-foundry/quota/references/error-resolution.md
+beweglich	datei	644	7818	2026-12-03T13:18:55	23c6fee695ea0d3bc2e2e1d0cfed3d3f9f5b35bc59c7feaacda9200041945f88	~/.agents/skills/microsoft-foundry/quota/references/optimization.md
+beweglich	datei	644	6332	2026-12-03T13:18:55	012db2f537dcb7da0a7d1caf773e04e66a96e142b7c3072dd98bfcc183c3d3f4	~/.agents/skills/microsoft-foundry/quota/references/ptu-guide.md
+beweglich	datei	644	7521	2026-12-03T13:18:55	c02131de9b24679f13b5d2cba4ebb4e90b5916bd061ff6c1acc98c494fb800e9	~/.agents/skills/microsoft-foundry/quota/references/troubleshooting.md
+beweglich	datei	644	7036	2026-12-03T13:18:55	fafb7b983c3d13105b8c446e021638d35f6ffa05a9e8f09c0a3721f4d4142bdc	~/.agents/skills/microsoft-foundry/quota/references/workflows.md
+beweglich	datei	644	7269	2026-12-03T13:18:55	1fb39251c178ec8b3bb586bfceba793631faf7ab7de5037f4bdd01df9e6fb647	~/.agents/skills/microsoft-foundry/rbac/rbac.md
+beweglich	datei	644	8866	2026-12-03T13:18:55	4434487f9664be3cc52a6ba31e398d4053efd72b383fff2cbf9e45407f8e2c53	~/.agents/skills/microsoft-foundry/references/agent-metadata-contract.md
+beweglich	datei	644	6669	2026-12-03T13:18:55	278295716912a7d7f42bf5620eefdeb6f6952e168007f3f26c9176d3ecdc2b8d	~/.agents/skills/microsoft-foundry/references/auth-best-practices.md
+beweglich	datei	644	4290	2026-12-03T13:18:55	d279ee9b1bfa1f43ec127cd0890703621ed0866f8eec5eee66960e3bb51b9cd6	~/.agents/skills/microsoft-foundry/references/standard-agent-setup.md
+beweglich	datei	644	6204	2026-12-03T13:18:55	bd41d96849cf503db674ada7d79e4e82224a0f4a4aa5f4a357acc422abd5defc	~/.agents/skills/microsoft-foundry/resource/create/create-foundry-resource.md
+beweglich	datei	644	4007	2026-12-03T13:18:55	b318d57456501d49d2f6aa86db2df11c579c61e2288591a4d9fdcad999b33df0	~/.agents/skills/microsoft-foundry/resource/create/references/patterns.md
+beweglich	datei	644	2470	2026-12-03T13:18:55	5d8a48b6d39819f9439bdbd35ec15bee6eee3471bfd2ef29731e7f27523ee276	~/.agents/skills/microsoft-foundry/resource/create/references/troubleshooting.md
+beweglich	datei	644	6859	2026-12-03T13:18:55	b1d18badb8aa3803d360a7d117af1b6e739f816e8a1ed4ba41c86e8d722d4c37	~/.agents/skills/microsoft-foundry/resource/create/references/workflows.md
+beweglich	datei	644	6448	2026-12-03T13:18:55	a0a2c5b532306008ea89e77e007c03561f623bf54d09ca1b14b7838ba5721518	~/.agents/skills/microsoft-foundry/resource/private-network/private-network.md
+beweglich	datei	644	1630	2026-12-03T13:18:55	8e884ab722f214774163034821e42a424855cfd157d754f72b167ed68b868fec	~/.agents/skills/microsoft-foundry/resource/private-network/references/custom-template-adaptation.md
+beweglich	datei	644	3759	2026-12-03T13:18:55	e57a4fd3db44738b9087902fb3756dc57e969381a8ba6ba327e0cc771f2de3f9	~/.agents/skills/microsoft-foundry/resource/private-network/references/deploy.md
+beweglich	datei	644	4197	2026-12-03T13:18:55	f8919ed4cf7a14f7fa30420bdcdde18716bcbcf1c68e832a9d00443e7576d63a	~/.agents/skills/microsoft-foundry/resource/private-network/references/end-to-end-test.md
+beweglich	datei	644	6700	2026-12-03T13:18:55	fcc87a339f53c720880fa90a422a1ddf0e8725409b5348f9ecc3c0e15fcc0601	~/.agents/skills/microsoft-foundry/resource/private-network/references/intake.md
+beweglich	datei	644	3739	2026-12-03T13:18:55	8e15a5a71b99668edb99505a2255892a37405559a0acd695329c7a143a5ccd9d	~/.agents/skills/microsoft-foundry/resource/private-network/references/post-deployment-validation.md
+beweglich	datei	644	1773	2026-12-03T13:18:55	a2be45b33b3fa5b7728bc23dbfcd2d4dbea01adbf614308faf8601bb25905589	~/.agents/skills/microsoft-foundry/resource/private-network/references/scaffold.md
+beweglich	datei	644	1590	2026-12-03T13:18:55	4a9bd0a20839b1a9cca6a042e894370c733e0339ec0ac0714ea650146e767d4f	~/.agents/skills/microsoft-foundry/resource/private-network/references/template-index.md
+beweglich	datei	644	4564	2026-12-03T13:18:55	20234f67572868bb656ea99ee0d34222d92880cac0a600343599ea63c1efe79e	~/.agents/skills/microsoft-foundry/resource/private-network/references/vpn-dns-setup.bicep
+beweglich	datei	644	6531	2026-12-03T13:18:55	c2cb4e6f9d48ddac7407e501454ca3fed157d5613d5879a89c8974a9f29d5887	~/.agents/skills/microsoft-foundry/resource/private-network/references/vpn-dns-setup.md
+beweglich	datei	644	1297	2026-12-03T13:18:55	e8ca0250b71e1647271bca8880c94f4e5ff4937fd3e69002173886ec39e32b30	~/.agents/skills/microsoft-foundry/scripts/check-and-setup-dependencies.ps1
+beweglich	datei	755	911	2026-12-03T13:18:55	5fc3e98a958fa145f10eeb486b43d3bf1afe0f9b325b3f04abfccf8ea1ddbddc	~/.agents/skills/microsoft-foundry/scripts/check-and-setup-dependencies.sh
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/planhat-zeiterfassung	~/.agents/skills/planhat-zeiterfassung
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/pr-review	~/.agents/skills/pr-review
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/precommit-review	~/.agents/skills/precommit-review
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/prompt-berater	~/.agents/skills/prompt-berater
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/prozessanalyse	~/.agents/skills/prozessanalyse
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/recherche	~/.agents/skills/recherche
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/review-kommentare	~/.agents/skills/review-kommentare
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/skill-builder	~/.agents/skills/skill-builder
+fest	datei	644	4483	2026-09-06T09:18:13	e65dd11f3c772cca9bba5a366c91018dcd9de0638073e8c87748a23544a9510a	~/.agents/skills/source-command-distill/SKILL.md
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/system-retro	~/.agents/skills/system-retro
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/tagesstart	~/.agents/skills/tagesstart
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/terminnachbereitung	~/.agents/skills/terminnachbereitung
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/terminvorbereitung	~/.agents/skills/terminvorbereitung
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/unterlagen	~/.agents/skills/unterlagen
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/use-case-konzept	~/.agents/skills/use-case-konzept
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/wochenplanung	~/.agents/skills/wochenplanung
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/wochenreview	~/.agents/skills/wochenreview
+fest	link	755	-	2026-11-22T14:33:33	-> /Users/alexandergreif/aios-extras/skills/youtube-wissen	~/.agents/skills/youtube-wissen
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/zeiterfassung-vorbereiten	~/.agents/skills/zeiterfassung-vorbereiten
+fest	zugang	644	96	2025-09-02T16:33:51	nicht-gelesen	~/.claude/.claude/settings.local.json
+beweglich	eintrag	-	-	-	datei	~/.claude/.last-cleanup
+beweglich	eintrag	-	-	-	datei	~/.claude/.last-update-result.json
+fest	datei	644	1665	2026-06-14T15:14:13	a2d1db9d178aab57ba0cbd763f308697152cb4c0c32f4ac1b128b390992a14d5	~/.claude/.spartan-forge-manifest.json
+fest	datei	600	10129	2026-10-23T16:13:53	f8512a256cc65c2b94f66c3c65b3d8bd18fa6c874627842ad9ebf703d1df3380	~/.claude/CLAUDE.md
+fest	datei	600	2278	2026-09-23T11:32:40	99f789f8891e59129013c2066c92e3e5e1a9355d6fbcf9de0ed7af5ad6125c16	~/.claude/agents/architect-review.md
+fest	datei	600	2873	2026-09-23T11:32:40	98b5c50f415e88c717b69f7c105067639223bedbddbfd8ca676410b4013c88e4	~/.claude/agents/architect-reviewer.md
+fest	datei	600	6745	2026-09-23T11:32:40	b4c73f58ea9afeec0c803e55a89604d4ec416fd2cfb54de5c0280ed45474502a	~/.claude/agents/archivist.md
+fest	datei	600	2478	2026-09-23T11:32:40	18f6aef1e868b4381e683a2aeb66089f206e8680dd5269494849e9fae7ae9790	~/.claude/agents/backend-architect.md
+fest	datei	600	6610	2026-09-23T11:32:40	cf5397ea8cf8df475a1bbf21feffd5ff607899fb41ae8670c83e12245ae51c79	~/.claude/agents/code-reviewer.md
+fest	datei	600	1715	2026-09-23T11:32:40	be5b37eeb71073bf4fbcfb3b144cd45d38c02e0e3cd527be3e35105f647399de	~/.claude/agents/database-admin.md
+fest	datei	600	3127	2026-09-23T11:32:40	f6bd6c18babeb0b43135772765c2436a7162af94133861b7c27c3c8461b3fc49	~/.claude/agents/expert-troubleshooter.md
+fest	datei	600	1773	2026-09-23T11:32:40	182cb3ead1accf87f9313772eb42d679825d0ce7ccf94f95c10f49e3c1f9267f	~/.claude/agents/frontend-developer.md
+fest	datei	600	5621	2026-09-23T11:32:40	2a36c0f8fdaf4b53e8942373efce42e6a0d1c1859ec908a0b04d2a59781e9625	~/.claude/agents/leonidas.md
+fest	datei	600	1738	2026-09-23T11:32:40	a3488b5ba8573b2463da328ea3f863ad4706048818f84db89447e0da74679ba7	~/.claude/agents/performance-engineer.md
+fest	datei	600	2241	2026-09-23T11:32:40	54f1ad308b8359ea79e5dff25bb9aff8a5c544ccee99bb1e19af6217d3448729	~/.claude/agents/security-auditor.md
+fest	datei	600	2633	2026-09-23T11:32:40	201ef9bb6435f8488a6d9d18c8472841dfea00bf437265ab6baf370c3f487f3c	~/.claude/agents/test-automator.md
+fest	datei	600	2056	2026-09-23T11:32:40	d20fe3d396d8379d0220ad7e617d96bbb3bdb34498077b15b62cfdd6d9f9f7fa	~/.claude/agents/typescript-pro.md
+fest	datei	600	1669	2026-09-23T11:32:40	7fea2c083f55e53ead41f588835905b98030c769ddf1f91dc376923cd9c9056d	~/.claude/agents/ui-ux-designer.md
+beweglich	eintrag	-	-	-	ordner	~/.claude/backups
+beweglich	eintrag	-	-	-	ordner	~/.claude/bridge-spawn
+beweglich	eintrag	-	-	-	ordner	~/.claude/cache
+fest	datei	644	2496	2026-09-21T17:27:29	5a844691c5ac76551627f3da4644cc06cd6f61fd66c8e8c4bdef3dfc244e5b9e	~/.claude/commands/commit.md
+fest	datei	644	4324	2026-09-21T17:27:29	2ece92f12baf865f438aa6880132e60c8754ce22568ec11403f59632e1e7a806	~/.claude/commands/distill.md
+fest	datei	644	1072	2026-09-21T17:27:29	69a7520f31adcf8c34aa7f5d6e087b8d3e3173266fa1850a5769a684d3cfdc41	~/.claude/commands/e2e.md
+fest	datei	644	20208	2026-09-21T17:27:29	edab85bf40f14d13c57520b6ad3abf889c7edde27a7974b4968362ab077c4ed8	~/.claude/commands/fde-workflow.md
+fest	datei	644	555	2026-09-21T17:27:29	b47037ade6ff88ea0439c9d0f631c70412a5e49f525dc4ade62d38c3f3a31c14	~/.claude/commands/leonidas.md
+fest	datei	644	9043	2026-09-21T17:27:29	d1c4641286a4bdf9c40771583f8420e26c65fb49d11e6dde1df936fff07c574d	~/.claude/commands/mcp-builder.md
+fest	datei	644	3674	2026-09-21T17:27:29	a6b64ae69ffe4429c9b47c7a7616f07b9b224e35863fa996c1c81cb4d225610f	~/.claude/commands/repo-recon.md
+fest	datei	644	1533	2026-09-21T17:27:29	27db5f5bfb523530e52226d0a5f1445a5bba61ee91c03b8d79665eea1cdfda0c	~/.claude/commands/review.md
+fest	datei	644	1454	2026-09-21T17:27:29	4d636180141356fc1e2274a2e996967afbf7901712eab609c55dfce199eed29f	~/.claude/commands/wiki.md
+beweglich	eintrag	-	-	-	ordner	~/.claude/config
+beweglich	eintrag	-	-	-	ordner	~/.claude/context-mode
+beweglich	eintrag	-	-	-	ordner	~/.claude/daemon
+beweglich	eintrag	-	-	-	datei	~/.claude/daemon.log
+beweglich	eintrag	-	-	-	ordner	~/.claude/debug
+beweglich	eintrag	-	-	-	ordner	~/.claude/dev-mods
+beweglich	eintrag	-	-	-	ordner	~/.claude/file-history
+beweglich	eintrag	-	-	-	datei	~/.claude/gh-pr-status-cache.json
+beweglich	eintrag	-	-	-	datei	~/.claude/history.jsonl
+beweglich	datei	755	2692	2026-09-06T09:19:17	ec2b0232c9d68e31f33fd70fc37bc59cb8e8f75796940b48c84564096f7f0e53	~/.claude/hooks/context-mode-cache-heal.mjs
+beweglich	eintrag	-	-	-	ordner	~/.claude/ide
+beweglich	eintrag	-	-	-	ordner	~/.claude/jobs
+beweglich	eintrag	-	-	-	ordner	~/.claude/logs
+beweglich	eintrag	-	-	-	datei	~/.claude/mcp-needs-auth-cache.json
+beweglich	eintrag	-	-	-	ordner	~/.claude/paste-cache
+beweglich	eintrag	-	-	-	datei	~/.claude/plugins/.last_inuse_sweep
+beweglich	eintrag	-	-	-	ordner	~/.claude/plugins/.trash
+fest	zugang	600	353390	2026-11-26T16:00:00	nicht-gelesen	~/.claude/plugins/backup-mcp-entfernen-2026-11-26/claude.json.vor-context7
+fest	zugang	644	1007	2026-11-26T15:58:32	nicht-gelesen	~/.claude/plugins/backup-mcp-entfernen-2026-11-26/engineering.mcp.json
+fest	zugang	644	707	2026-11-26T15:58:32	nicht-gelesen	~/.claude/plugins/backup-mcp-entfernen-2026-11-26/enterprise-search.mcp.json
+fest	zugang	644	880	2026-11-26T15:58:32	nicht-gelesen	~/.claude/plugins/backup-mcp-entfernen-2026-11-26/productivity.mcp.json
+fest	zugang	600	3568	2026-11-26T15:58:32	nicht-gelesen	~/.claude/plugins/backup-mcp-entfernen-2026-11-26/settings.json
+beweglich	eintrag	-	-	-	datei	~/.claude/plugins/blocklist.json
+fest	datei	644	187	2026-10-18T10:06:30	6f0d91d5ff4d84feb480787a9409f08515033107ae0743ffdb8ab2a9223e1d30	~/.claude/plugins/cache/aios-local/aios/0.1.0/.claude-plugin/plugin.json
+fest	datei	644	212	2026-10-18T10:06:30	7c225f807a651776787d6cd312e45f5c7b69e1b89574f7b3b7e77e37907cc92f	~/.claude/plugins/cache/aios-local/aios/0.1.0/.codex-plugin/plugin.json
+fest	datei	644	1829	2026-10-18T10:06:30	61652abc84bf9632925aba2970f7fd36a22426bdc4f7c8297d2bdb470aa0dad1	~/.claude/plugins/cache/aios-local/aios/0.1.0/README.md
+fest	datei	644	3467	2026-10-18T10:06:30	7e544ffefc33ace6a0fcf94997bb455d4c08cfc9004821c55e7a9415f8b457b9	~/.claude/plugins/cache/aios-local/aios/0.1.0/references/betrieb.md
+fest	datei	644	2508	2026-10-18T10:06:30	699d328886ba7092aac328ad1068661a7f54436594f5b6daf9245315f7f504a8	~/.claude/plugins/cache/aios-local/aios/0.1.0/skills/auftrag/SKILL.md
+fest	datei	644	788	2026-10-18T10:06:30	7deb2feea760977792cfa10a39bfff768621022b989a20f104bec3409277455f	~/.claude/plugins/cache/aios-local/aios/0.1.0/skills/auftrag/references/prueffaelle.md
+fest	datei	644	4543	2026-10-18T10:06:30	0baab4b98996c60f8c2b868b599e9e811553dd34713d1f95790689f1f524ddcd	~/.claude/plugins/cache/aios-local/aios/0.1.0/skills/tagesstart/SKILL.md
+fest	datei	644	1247	2026-10-18T10:06:30	560878d6f81a38502f558cbf525fb9cd360c3b5d09a14521e0de422bc5becc4d	~/.claude/plugins/cache/aios-local/aios/0.1.0/skills/tagesstart/references/prueffaelle.md
+fest	datei	644	4877	2026-10-18T10:06:30	13bfe38fb8f3c887e6cc3e704cf4cf052f76261f3f0c649423599a57ebeabb1a	~/.claude/plugins/cache/aios-local/aios/0.1.0/skills/terminvorbereitung/SKILL.md
+fest	datei	644	1322	2026-10-18T10:06:30	d68258ef158795ffeb31a9a9235907b3e02708db856304ccc7b5d1feb1c2c779	~/.claude/plugins/cache/aios-local/aios/0.1.0/skills/terminvorbereitung/references/prueffaelle.md
+beweglich	eintrag	-	-	-	datei	~/.claude/plugins/config.json
+beweglich	eintrag	-	-	-	ordner	~/.claude/plugins/data
+beweglich	datei	644	8036	2026-12-06T13:10:19	0e5e62771f05241aba3cf9a617d3facedd7c6049d24cc58764b4a0c6d3e1b0e1	~/.claude/plugins/installed_plugins.json
+fest	datei	644	8432	2026-10-26T09:37:07	a22b2bede5c824cfe895ada8a5be06d4889940bd98ebad05c0b846852b0ee7e2	~/.claude/plugins/installed_plugins.json.bak-vor-claude-mem-entfernen
+fest	datei	644	8055	2026-10-26T09:44:37	ca53a08b531b5d6422dead7ce6dda7b261439a2781698c7e2b3a5b1bb9b84829	~/.claude/plugins/installed_plugins.json.bak-vor-datadog-entfernen
+beweglich	datei	644	1291	2026-12-07T14:41:14	5dc05820387c2618450fcf3c0ec2d83eca8112ec6eaef02c6dcd5210e2cc8bf6	~/.claude/plugins/known_marketplaces.json
+beweglich	eintrag	-	-	-	ordner	~/.claude/plugins/marketplaces
+beweglich	eintrag	-	-	-	datei	~/.claude/plugins/plugin-catalog-cache.json
+beweglich	eintrag	-	-	-	datei	~/.claude/plugins/plugin-directory-cache-v2.json
+beweglich	eintrag	-	-	-	ordner	~/.claude/plugins/repos
+beweglich	eintrag	-	-	-	ordner	~/.claude/plugins/store
+beweglich	eintrag	-	-	-	ordner	~/.claude/plugins/synced
+beweglich	eintrag	-	-	-	datei	~/.claude/plugins/up-to-date-pins.json
+beweglich	eintrag	-	-	-	datei	~/.claude/policy-limits.json
+beweglich	eintrag	-	-	-	datei	~/.claude/policy-limits.json.signature-iat.json
+beweglich	eintrag	-	-	-	datei	~/.claude/policy-limits.json.signature.json
+beweglich	eintrag	-	-	-	datei	~/.claude/policy-limits.json.stamp.json
+beweglich	eintrag	-	-	-	ordner	~/.claude/projects
+beweglich	eintrag	-	-	-	datei	~/.claude/remote-settings.json
+beweglich	eintrag	-	-	-	datei	~/.claude/remote-settings.json.signature-iat.json
+beweglich	eintrag	-	-	-	datei	~/.claude/remote-settings.json.signature.json
+beweglich	eintrag	-	-	-	datei	~/.claude/remote-settings.json.synced-at
+fest	datei	755	7371	2026-07-11T11:07:30	e3aadd6bd45ca5b0e85c8339a0236beca14c2e86246cc79131d9df1668323f02	~/.claude/scripts/work-hours-report.mjs
+fest	datei	755	7115	2026-08-14T11:11:40	b22a7f916c08d235485b357fa0b81afa590124efdd2a43ba8734bbe36f61c412	~/.claude/scripts/zeit-hook.py
+fest	datei	755	25265	2026-08-14T11:13:25	831d52beb31c0d75a9eda59b4ba05cd0aad00f6632fcd2a60a414930aeb062de	~/.claude/scripts/zeit_aggregat.py
+fest	datei	755	15018	2026-08-14T11:15:54	780e79ce18f73564e073b98fca4a4207209e9a8de18de3170b32a966fc6c10a0	~/.claude/scripts/zeit_selftest.py
+beweglich	eintrag	-	-	-	ordner	~/.claude/session-env
+beweglich	eintrag	-	-	-	ordner	~/.claude/sessions
+beweglich	datei	600	3569	2026-11-26T15:58:34	1bf15ed77becbb3cfc39f248a2e2ee3f9cc43ea1c55ec1944b095cae438d6295	~/.claude/settings.json
+fest	datei	600	3653	2026-10-29T09:48:45	e4067b2f86b2a2097f0f22bfe15fd44c8843f59acfa41381869cd6258fe3d602	~/.claude/settings.json.bak-modelliste
+fest	datei	600	3916	2026-10-26T09:37:07	cf3c3bd911e0d5cb4d4ed217493dce0d7ae8c384ccba679355098b3b4d9d11e0	~/.claude/settings.json.bak-vor-claude-mem-entfernen
+fest	datei	600	3880	2026-10-26T09:44:37	1a13ac9f070ee7cf452074888267b1e2de473172ccac5e7a8ccfb9d31babfbb9	~/.claude/settings.json.bak-vor-datadog-entfernen
+fest	datei	600	3835	2026-10-26T09:44:37	d3b9ac17c3785a233108bfe719af73dae9335d337fc2f98e79d7fc2ddf8af7d1	~/.claude/settings.json.bak-vor-modell-aliase
+fest	datei	644	2429	2026-08-14T11:10:29	20390a1fc69c6ec013cbf08ef68190ff70a00d8675f6cd27a2879c288dcaaa2c	~/.claude/settings.json.bak-vor-zeittracker
+beweglich	eintrag	-	-	-	ordner	~/.claude/shell-snapshots
+beweglich	datei	644	10689	2026-09-17T08:36:39	5179b0780b7025c93271c181636a23acc8d05cad3b20584639cbaf1cf9c3b07a	~/.claude/skills/.trash/1789627300852-27950-KgLM7z/import-memory/SKILL.md
+beweglich	datei	644	11357	2026-09-17T08:36:39	58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd	~/.claude/skills/.trash/1789627300873-27950-Mi3gmH/brand-guidelines/LICENSE.txt
+beweglich	datei	644	2235	2026-09-17T08:36:39	1120b3769e2985cefb3d25be981b1f914abeba57ae079b83c20c666c164fa9fe	~/.claude/skills/.trash/1789627300873-27950-Mi3gmH/brand-guidelines/SKILL.md
+beweglich	datei	644	15815	2026-09-17T08:36:39	2e47d78846faeea4a56e9809c52700087a15a2155a3f293a3efbaded81398ef4	~/.claude/skills/.trash/1789627300905-27950-82yWS0/doc-coauthoring/SKILL.md
+beweglich	datei	644	11357	2026-09-17T08:36:39	58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/LICENSE.txt
+beweglich	datei	644	9092	2026-09-17T08:36:39	0f4592dcb53cf2b5d6b7febee6b4152018b565551a1c29e3c612f57b218ab295	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/SKILL.md
+beweglich	datei	644	21663	2026-09-17T08:36:39	8c99479f8a2d22a636c38e274537aac3610879e26f34e0709825077c4576f427	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/reference/evaluation.md
+beweglich	datei	644	7330	2026-09-17T08:36:39	80fb4369a349447cf18ecdd7494fe7938b6065377e9f08c077cec411093a3007	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/reference/mcp_best_practices.md
+beweglich	datei	644	28550	2026-09-17T08:36:39	c3ba35a4f599dd53be9c6555ae72c19a7bf412cd5426576c2c08d42755482c66	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/reference/node_mcp_server.md
+beweglich	datei	644	25099	2026-09-17T08:36:39	2da52f77e675191014ca2e146a4b95aa04d0ca7dd7e2b100322df15ade685e80	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/reference/python_mcp_server.md
+beweglich	datei	644	4875	2026-09-17T08:36:39	9403668a2041568772082a8b334122c1f88daf0541fb393af4522d0094a47a6e	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/scripts/connections.py
+beweglich	datei	644	12579	2026-09-17T08:36:39	49ed1d17cdce5da101b210197740713f49b935c29d4f339542a14b132658e6f7	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/scripts/evaluation.py
+beweglich	datei	644	1194	2026-09-17T08:36:39	9272b348ddcc4b06ba562367ccd0770e018158c0068ac5116d5e34aaeff8777a	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/scripts/example_evaluation.xml
+beweglich	datei	644	29	2026-09-17T08:36:39	d5d7558b2368ecea9dfeed7d1fbc71ee9e0750bebd1282faa527d528a344c3c7	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/scripts/requirements.txt
+beweglich	datei	644	11854	2026-09-17T08:36:39	9530b3f57034792e0242a3abfe8b3c296466329551916f2ff6c5a70db78f7e44	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/FORMS.md
+beweglich	datei	644	1467	2026-09-17T08:36:39	79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/LICENSE.txt
+beweglich	datei	644	16692	2026-09-17T08:36:39	03a5f964f8abecbbe156f363356e927e864d7ee964f1012c84ee1bfc8acbeb95	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/REFERENCE.md
+beweglich	datei	644	8072	2026-09-17T08:36:39	9f78b8359fbd4943ad260a7a1e436e5a96503406d6c34e99f69223d647d85b9c	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/SKILL.md
+beweglich	datei	644	2774	2026-09-17T08:36:39	0ced522402dd7b3c82a0be9518cf4e485fa9cc0467d7beab6ddb04cb36fcc3e1	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/check_bounding_boxes.py
+beweglich	datei	644	268	2026-09-17T08:36:39	1fe10b9980a5493c9bbec8c20630c603eaa475b45403751c08f26738736647b8	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/check_fillable_fields.py
+beweglich	datei	644	1008	2026-09-17T08:36:39	7f58e292a67e18a8ff000d30bad2469389546731f7e8a698cc1d0aed001ea15d	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/convert_pdf_to_images.py
+beweglich	datei	644	1258	2026-09-17T08:36:39	8fa9fd7962c9f940045b81cf6b991e7c1057c1838e3f9cc6d305007a222ffebf	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/create_validation_image.py
+beweglich	datei	644	4300	2026-09-17T08:36:39	bb235b36f497bbb1c7c6821cecf527bbba7213520de11219da99f7b13a38c109	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/extract_form_field_info.py
+beweglich	datei	755	3945	2026-09-17T08:36:39	6814e3fe8f78c2b16d766c132b5a727ff7a31b71d76a7d46bd6e40fe50bc97c5	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/extract_form_structure.py
+beweglich	datei	644	3819	2026-09-17T08:36:39	d140872c2e92e41b1e05370ae8d270c5b7f5ebdf55d9905f03bc974a9c708ff5	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/fill_fillable_fields.py
+beweglich	datei	644	3235	2026-09-17T08:36:39	8a56e063a49ed53c0b0e1d312ecf8023af76816ed139486ec3b539873de202fd	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/fill_pdf_form_with_annotations.py
+beweglich	datei	644	34017	2026-09-17T08:36:39	243aecdafecb5e11c2d45e2e088b7876e3f6eee34aa50c53f624d8468039afa8	~/.claude/skills/.trash/1789627301026-27950-8Ix7ru/humanizer/SKILL.md
+beweglich	datei	644	18163	2026-09-17T08:36:39	a7c4dbcb745799736991b027cceae39aae4880cc00ff43871ae5e87b38023bdd	~/.claude/skills/.trash/1789627301041-27950-6bhEcn/morning/SKILL.md
+beweglich	datei	644	4483	2026-09-17T08:36:39	0bc0daaa78b715774d4ad27d7f4ee8b436f48cef8e2f773531a8f22e27c06248	~/.claude/skills/.trash/1789627301041-27950-6bhEcn/morning/assets/fonts/Fraunces-OFL.txt
+beweglich	datei	644	18096	2026-09-17T08:36:39	3a1de7711d147bad4422825045f87597fd77cca72e7c96d3b0a81735d00dda82	~/.claude/skills/.trash/1789627301041-27950-6bhEcn/morning/assets/fonts/fraunces-latin-600-normal.woff2
+beweglich	datei	644	11357	2026-09-17T08:36:39	58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/LICENSE.txt
+beweglich	datei	644	33351	2026-09-17T08:36:39	42765c880e446a83c85f7852fc77b43ecd46c76ca219d68051799ac7425e6943	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/SKILL.md
+beweglich	datei	644	10376	2026-09-17T08:36:39	bf68f4cac5a56c673a928c2e6d619586c5b93ea364026ab37547772cb45a663a	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/agents/analyzer.md
+beweglich	datei	644	7287	2026-09-17T08:36:39	fe1fc9787c495d864c5d6eada47396478572325fde1b33a96d78bf4b849b7a3e	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/agents/comparator.md
+beweglich	datei	644	9049	2026-09-17T08:36:39	57134da0c1a4eea33fbd74a1c9c44aa814f07d6bc64de303edb586f941e5d21a	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/agents/grader.md
+beweglich	datei	644	7058	2026-09-17T08:36:39	ce477dcc74dc1c0d1d3352646a79167b5a63634e936b1019160025065974e452	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/assets/eval_review.html
+beweglich	datei	644	16365	2026-09-17T08:36:39	fc9d1b9243fe5ab6012ebd579bd76d0035de1b79fd3b969de114defab26478fb	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/eval-viewer/generate_review.py
+beweglich	datei	644	44998	2026-09-17T08:36:39	a53213426ee1100441d701a3a0d49cda7a842f992d2c36463f4d3cc0258575fa	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/eval-viewer/viewer.html
+beweglich	datei	644	12061	2026-09-17T08:36:39	8e8876180a8989b406a4d3edddf875b04cdfd5805cc8616686d552b11ce4455f	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/references/schemas.md
+beweglich	datei	644	0	2026-09-17T08:36:39	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/__init__.py
+beweglich	datei	755	14386	2026-09-17T08:36:39	123ef128ea5ccc01a4b1ac212ef5567f21e9c13d3d240609780beeb3200c49aa	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/aggregate_benchmark.py
+beweglich	datei	755	12847	2026-09-17T08:36:39	13df7118a3c50c83c4c3250a606d5f2b20b25a3d44cbc392b3d669ec75281453	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/generate_report.py
+beweglich	datei	755	11116	2026-09-17T08:36:39	87d864570220b699fac52da309d2d6efdb060647bfebc74f768128e646accf80	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/improve_description.py
+beweglich	datei	755	4234	2026-09-17T08:36:39	1a33059b0db1ef73375d46d513e5ea81369d2e8838c970597b0d52ddef8d1c0f	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/package_skill.py
+beweglich	datei	755	6021	2026-09-17T08:36:39	f65315971b2a723349234947062de2ffae76cad98884b7f441e453e6dbe01892	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/quick_validate.py
+beweglich	datei	755	11464	2026-09-17T08:36:39	43e3b8f80dbf69c343967ba77e268fae991d9fa3ed68b32a0ff02532cd48657f	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/run_eval.py
+beweglich	datei	755	13605	2026-09-17T08:36:39	7bd6f674203168520517eec94c55f493c0d154339b061b4d7c0f0dad187d0f21	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/run_loop.py
+beweglich	datei	644	1661	2026-09-17T08:36:39	3af8ae62c40c73ab712207436a0d9a981e845f25c5a7040229eb189cc8e45bb1	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/utils.py
+beweglich	datei	644	1227	2026-09-17T08:36:39	a8ada0a3a3978536d2177fbc2bea71aa06f28818d2adb3980dd6e434488835be	~/.claude/skills/.trash/1789627301135-27950-no6yii/docs/SKILL.md
+beweglich	datei	644	5702	2026-09-17T08:36:39	794ec0fa6e24531879cc410418cda2f0fe897e5874a8e06a5340445dbeff4e2e	~/.claude/skills/.trash/1789627301143-27950-gtzdzW/deepresearch/SKILL.md
+beweglich	datei	644	1467	2026-10-07T08:05:39	79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa	~/.claude/skills/.trash/1791476966624-68776-LbhYR9/computer-use/LICENSE.txt
+beweglich	datei	644	9267	2026-10-07T08:05:39	bc4b958fd640143d2738ffdf31b7af149cfb85165f6952224dc9e0e42118edb9	~/.claude/skills/.trash/1791476966624-68776-LbhYR9/computer-use/SKILL.md
+beweglich	datei	644	13132	2026-10-07T08:05:39	46ae8d5a0b95efad0329ac287ea5248c19fbbe195d8270231c4a78ba6217c024	~/.claude/skills/.trash/1791476966624-68776-bvQwJE/deep-research/SKILL.md
+beweglich	datei	644	6168	2026-10-07T08:05:39	832f4f7867e550cd211cdbeb05a58d2f590a9f626fa92fd0e66ea23544461731	~/.claude/skills/.trash/1791476966624-68776-bvQwJE/deep-research/references/report-writer.md
+beweglich	datei	644	4222	2026-10-07T08:05:39	29a8c709c7714f89687495c0ff572ac686be2eb43df3c2a704abae2294686a11	~/.claude/skills/.trash/1791476966624-68776-bvQwJE/deep-research/references/researcher.md
+beweglich	datei	644	1467	2026-10-07T08:05:39	79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa	~/.claude/skills/.trash/1791476966624-68776-ohlA3e/built-in-browser/LICENSE.txt
+beweglich	datei	644	6529	2026-10-07T08:05:39	b5a720afbcde0d6a77c1bc1d34ab56f3d4b09d071b92129783b4faf7f2a3fe62	~/.claude/skills/.trash/1791476966624-68776-ohlA3e/built-in-browser/SKILL.md
+beweglich	datei	644	1467	2026-10-07T08:05:39	79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa	~/.claude/skills/.trash/1791476966624-68776-spUrWn/chrome-browser/LICENSE.txt
+beweglich	datei	644	5881	2026-10-07T08:05:39	c8b0afeee246f333529be3c73c49efaf7d9d10a46d8948b4b736cc758cb4e885	~/.claude/skills/.trash/1791476966624-68776-spUrWn/chrome-browser/SKILL.md
+beweglich	datei	644	37641	2026-08-31T13:22:31	e510cf4ef7c61830064005c1e0502278e2adca8dfc80eae2ed2eb30460dfb2e7	~/.claude/skills/.trash/planhat-timetracking.vor-aios-20260927-planhat/SKILL.md
+beweglich	datei	644	6177	2026-08-31T14:18:19	253b77f7192a61c63ffdfa8c7e564e4b44472c6bf7f589befbd188129918347a	~/.claude/skills/.trash/planhat-wochenabschluss.vor-aios-20260927-planhat/SKILL.md
+fest	link	755	-	2026-10-23T16:24:21	-> /Users/alexandergreif/aios-extras/skills/agentic-workflow-bauen	~/.claude/skills/agentic-workflow-bauen
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/aios-audit	~/.claude/skills/aios-audit
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/aufgabenassistenz	~/.claude/skills/aufgabenassistenz
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/auftrag-vorbereiten	~/.claude/skills/auftrag-vorbereiten
+fest	link	755	-	2026-10-23T16:24:21	-> /Users/alexandergreif/aios-extras/skills/blockbrain-slides	~/.claude/skills/blockbrain-slides
+fest	datei	644	19157	2026-03-28T17:15:09	0a782ab9bc6e2ea84abe0732ec03aba5775a9e17acfa543fd261d61646d37886	~/.claude/skills/brauerei-bild.md
+fest	datei	644	24444	2026-03-28T17:18:15	b101563a751ef206b22d8cf31902bd153a4149f4a84139c165588906376ecdc3	~/.claude/skills/brauerei-video.md
+fest	link	755	-	2026-10-23T16:26:14	-> /Users/alexandergreif/aios-extras/skills/excalidraw-diagram	~/.claude/skills/excalidraw-diagram
+fest	datei	644	5598	2026-09-07T09:25:56	0c4e917069d25778f383a725bd843e529d9d5f65a4f1319a386e487be6176885	~/.claude/skills/external-pr-review/SKILL.md
+fest	datei	644	9187	2026-09-03T08:54:58	1a82688e68181feb03127701aee37fef28cddcf7073f613edcc20e6a1a0dc108	~/.claude/skills/fable-mode/SKILL.md
+fest	datei	644	18320	2026-09-28T00:28:52	4da7cfc99c102af3b61d18cf23cfb63208a9843a31e8096b8432da3c936cf627	~/.claude/skills/fable-prompting/SKILL.md
+fest	link	755	-	2026-10-23T16:26:24	-> /Users/alexandergreif/aios-extras/skills/faceless-explainer	~/.claude/skills/faceless-explainer
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/frontend-gestaltung	~/.claude/skills/frontend-gestaltung
+fest	link	755	-	2026-10-23T16:26:24	-> /Users/alexandergreif/aios-extras/skills/general-video	~/.claude/skills/general-video
+fest	datei	644	34017	2026-07-06T19:40:57	243aecdafecb5e11c2d45e2e088b7876e3f6eee34aa50c53f624d8468039afa8	~/.claude/skills/humanizer/SKILL.md
+fest	link	755	-	2026-10-23T16:26:23	-> /Users/alexandergreif/aios-extras/skills/hyperframes	~/.claude/skills/hyperframes
+fest	link	755	-	2026-10-23T16:26:23	-> /Users/alexandergreif/aios-extras/skills/hyperframes-animation	~/.claude/skills/hyperframes-animation
+fest	link	755	-	2026-10-23T16:26:23	-> /Users/alexandergreif/aios-extras/skills/hyperframes-audio	~/.claude/skills/hyperframes-audio
+fest	link	755	-	2026-10-23T16:26:23	-> /Users/alexandergreif/aios-extras/skills/hyperframes-cli	~/.claude/skills/hyperframes-cli
+fest	link	755	-	2026-10-23T16:26:24	-> /Users/alexandergreif/aios-extras/skills/hyperframes-core	~/.claude/skills/hyperframes-core
+fest	link	755	-	2026-10-23T16:26:24	-> /Users/alexandergreif/aios-extras/skills/hyperframes-creative	~/.claude/skills/hyperframes-creative
+fest	link	755	-	2026-10-23T16:26:24	-> /Users/alexandergreif/aios-extras/skills/hyperframes-keyframes	~/.claude/skills/hyperframes-keyframes
+fest	link	755	-	2026-10-23T16:26:24	-> /Users/alexandergreif/aios-extras/skills/hyperframes-registry	~/.claude/skills/hyperframes-registry
+fest	link	755	-	2026-10-23T16:26:24	-> /Users/alexandergreif/aios-extras/skills/hyperframes-studio	~/.claude/skills/hyperframes-studio
+fest	link	755	-	2026-10-23T16:24:21	-> /Users/alexandergreif/aios-extras/skills/lernvideo	~/.claude/skills/lernvideo
+fest	datei	644	7738	2026-03-13T11:15:42	0fc81f005d3af5ec56d5a9a8c9b9bcbe912463c02b308166f50bb4617150d852	~/.claude/skills/mcp-builder.md
+fest	link	755	-	2026-10-23T16:26:24	-> /Users/alexandergreif/aios-extras/skills/media-use	~/.claude/skills/media-use
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/planhat-zeiterfassung	~/.claude/skills/planhat-zeiterfassung
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/pr-review	~/.claude/skills/pr-review
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/precommit-review	~/.claude/skills/precommit-review
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/prompt-berater	~/.claude/skills/prompt-berater
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/prozessanalyse	~/.claude/skills/prozessanalyse
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/recherche	~/.claude/skills/recherche
+fest	datei	644	2416	2026-03-13T11:15:42	517a49575a989f06c453ff86992dba546ee4eaa1fcaa00ab46745d8d4e2eb60b	~/.claude/skills/repo-recon.md
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/review-kommentare	~/.claude/skills/review-kommentare
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/skill-builder	~/.claude/skills/skill-builder
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/system-retro	~/.claude/skills/system-retro
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/tagesstart	~/.claude/skills/tagesstart
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/terminnachbereitung	~/.claude/skills/terminnachbereitung
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/terminvorbereitung	~/.claude/skills/terminvorbereitung
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/unterlagen	~/.claude/skills/unterlagen
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/use-case-konzept	~/.claude/skills/use-case-konzept
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/wochenplanung	~/.claude/skills/wochenplanung
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/wochenreview	~/.claude/skills/wochenreview
+fest	link	755	-	2026-11-22T14:32:27	-> /Users/alexandergreif/aios-extras/skills/youtube-wissen	~/.claude/skills/youtube-wissen
+fest	link	755	-	2026-10-23T16:13:53	-> /Users/alexandergreif/aios-runtime/allgemein/skills/zeiterfassung-vorbereiten	~/.claude/skills/zeiterfassung-vorbereiten
+beweglich	eintrag	-	-	-	ordner	~/.claude/state
+beweglich	eintrag	-	-	-	datei	~/.claude/stats-cache.json
+beweglich	eintrag	-	-	-	ordner	~/.claude/statsig
+fest	datei	755	1212	2026-03-18T12:06:48	6c195c8e2e63df816fe7958e04e3be1a9e767fb3877b9cdc6a099bdbd9df1c2d	~/.claude/statusline-command.sh
+fest	datei	644	2685	2025-09-04T09:46:46	c10c6d1e019fe14c3c0ac0b53883276df0f70b23b8cd68691c3e71e52d983014	~/.claude/statusline-enhanced.sh
+beweglich	eintrag	-	-	-	ordner	~/.claude/tasks
+beweglich	eintrag	-	-	-	ordner	~/.claude/teams
+beweglich	eintrag	-	-	-	ordner	~/.claude/telemetry
+beweglich	eintrag	-	-	-	ordner	~/.claude/todos
+beweglich	eintrag	-	-	-	ordner	~/.claude/usage-data
+beweglich	eintrag	-	-	-	datei	~/.claude/x.tsv
+beweglich	datei	644	1386	2026-08-14T11:16:00	602e9ce73f1a1e7104970b2b83aa1c3015eccead1b293dd9bf67d43b714a42e1	~/.claude/zeiten/kunden.json
+beweglich	datei	644	809	2026-08-14T20:35:32	aa99fc85a2affdc74e2a7cb3d6bd15fa1e7ea07a875058999fe635c12955cc4b	~/.claude/zeiten/zeit-bericht-2026-08-14.md
+beweglich	datei	644	6312	2026-08-14T20:35:32	28b0945fe947af68a6053ee9736987a1b7458b4185bbc162a8e03aca7380bb2b	~/.claude/zeiten/zeit-bericht-2026-08-14.xlsx
+beweglich	eintrag	-	-	-	datei	~/.codex/.codex-global-state.json
+beweglich	eintrag	-	-	-	datei	~/.codex/.codex-global-state.json.bak
+beweglich	eintrag	-	-	-	datei	~/.codex/.codex-global-state.sqlite
+beweglich	eintrag	-	-	-	ordner	~/.codex/.hook-trust
+beweglich	eintrag	-	-	-	datei	~/.codex/.personality_migration
+beweglich	eintrag	-	-	-	datei	~/.codex/.sandbox_migration
+beweglich	eintrag	-	-	-	datei	~/.codex/.sqlite-maintenance.lock
+beweglich	eintrag	-	-	-	ordner	~/.codex/.tmp
+fest	datei	600	10129	2026-10-23T16:13:53	f8512a256cc65c2b94f66c3c65b3d8bd18fa6c874627842ad9ebf703d1df3380	~/.codex/AGENTS.md
+fest	datei	600	2295	2026-09-23T11:32:40	f875d3e02b3700beaf1ef433998bb82e684b8425e2d970929a847de13d6919cc	~/.codex/agents/architect-review.toml
+fest	datei	600	2890	2026-09-23T11:32:40	1093416ce89a67a86fa0a955ce5ad3bb54a90a666c117f907cd1a1c2d1671cf1	~/.codex/agents/architect-reviewer.toml
+fest	datei	600	6685	2026-09-23T11:32:40	1d0ea510b3da30e6c4821b532eba236f5a6f152abbce36a8129ac31a8b091c62	~/.codex/agents/archivist.toml
+fest	datei	600	2482	2026-09-23T11:32:40	e888306cbb52680fffef905fceebcb4181ea626f0622bb69a7b60c6be83bff1c	~/.codex/agents/backend-architect.toml
+fest	datei	600	6627	2026-09-23T11:32:40	c5ab6b7e888113628a03d568e4dd49a37aee21beb379d345df382b0961daaf71	~/.codex/agents/code-reviewer.toml
+fest	datei	600	1719	2026-09-23T11:32:40	6ec77636809d5db89ecaeae0b66b7427efffe35fc96d26710af458b9be9dd448	~/.codex/agents/database-admin.toml
+fest	datei	600	3138	2026-09-23T11:32:40	38a0a72fd3534d8c680967b332f2ef036483489e5b8c0db9a67b576c2e72fcb7	~/.codex/agents/expert-troubleshooter.toml
+fest	datei	600	1777	2026-09-23T11:32:40	bafcc66a7fc9a39b39ba5f18261b58e783e0ce13df306df19114b08001bf08c0	~/.codex/agents/frontend-developer.toml
+fest	datei	600	5663	2026-09-23T11:32:40	29911819fb516688364d047d12bcb2bc457d04d82f7b3e77c2a58aa5a200c53e	~/.codex/agents/leonidas.toml
+fest	datei	600	1755	2026-09-23T11:32:40	09a6d3daf75eb25cf391c8b0d4e7cc1c9a1175b009c8fe3f29eb040e54af39cc	~/.codex/agents/performance-engineer.toml
+fest	datei	600	2258	2026-09-23T11:32:40	f9f3f54c9a218c0405ad801c8995a39eae825cd713c009872f66e9e44c51a226	~/.codex/agents/security-auditor.toml
+fest	datei	600	2637	2026-09-23T11:32:40	27a8786a9c3616c70ec02a383f506374c58860918f17f879657f06be6e7a3070	~/.codex/agents/test-automator.toml
+fest	datei	600	2060	2026-09-23T11:32:40	21ca08dc569f5e0c185e02d73424e2aca95ccda881fd84a982a052744a064ffc	~/.codex/agents/typescript-pro.toml
+fest	datei	600	1680	2026-09-23T11:32:40	a95c183d8e01f321051cc55777c7adbb6d0e411fa5c15eb88b152d4896307360	~/.codex/agents/ui-ux-designer.toml
+beweglich	eintrag	-	-	-	ordner	~/.codex/app-server-control
+beweglich	eintrag	-	-	-	ordner	~/.codex/app-server-daemon
+beweglich	eintrag	-	-	-	ordner	~/.codex/archived_sessions
+beweglich	eintrag	-	-	-	ordner	~/.codex/attachments
+beweglich	zugang	600	4615	2026-12-05T13:42:47	nicht-gelesen	~/.codex/auth.json
+beweglich	eintrag	-	-	-	datei	~/.codex/auth.json.lock
+beweglich	eintrag	-	-	-	datei	~/.codex/auth.lock
+fest	datei	644	37	2026-09-06T11:07:27	f312258cd6cb2e8c100e7cd05c3460f310db995e5173bbeeaa8352424d491911	~/.codex/automations/.run-jitter-salt
+beweglich	eintrag	-	-	-	ordner	~/.codex/browser
+beweglich	eintrag	-	-	-	ordner	~/.codex/cache
+beweglich	eintrag	-	-	-	ordner	~/.codex/code-review-plugin
+beweglich	eintrag	-	-	-	ordner	~/.codex/computer-use
+beweglich	zugang	600	13183	2026-12-06T12:32:37	nicht-gelesen	~/.codex/config.toml
+beweglich	eintrag	-	-	-	ordner	~/.codex/context-mode
+beweglich	eintrag	-	-	-	ordner	~/.codex/dictation-history
+beweglich	eintrag	-	-	-	datei	~/.codex/external_agent_session_imports.json
+beweglich	eintrag	-	-	-	datei	~/.codex/goals_1.sqlite
+beweglich	eintrag	-	-	-	datei	~/.codex/goals_1.sqlite-shm
+beweglich	eintrag	-	-	-	datei	~/.codex/goals_1.sqlite-wal
+beweglich	eintrag	-	-	-	datei	~/.codex/history.jsonl
+fest	datei	644	696	2026-09-06T09:18:13	071f2a2649f37b99294bba153f4348ab801dacdcd3c3d8efa27a2e8c104de21c	~/.codex/hooks.json
+beweglich	datei	755	1764	2026-05-31T13:21:10	49b5dc8755429bbacc51a4cfd50d6d44347f8704cfb452a2ca031aa58c35ccaf	~/.codex/hooks/context-mode-cache-heal.mjs
+beweglich	eintrag	-	-	-	datei	~/.codex/installation_id
+beweglich	eintrag	-	-	-	datei	~/.codex/internal_storage.json
+beweglich	eintrag	-	-	-	ordner	~/.codex/ipc
+beweglich	eintrag	-	-	-	ordner	~/.codex/log
+beweglich	eintrag	-	-	-	datei	~/.codex/logs_2.sqlite
+beweglich	eintrag	-	-	-	datei	~/.codex/logs_2.sqlite-shm
+beweglich	eintrag	-	-	-	datei	~/.codex/logs_2.sqlite-wal
+beweglich	eintrag	-	-	-	ordner	~/.codex/mcp-oauth-locks
+beweglich	eintrag	-	-	-	ordner	~/.codex/memories
+beweglich	eintrag	-	-	-	datei	~/.codex/memories_1.sqlite
+beweglich	eintrag	-	-	-	datei	~/.codex/memories_1.sqlite-shm
+beweglich	eintrag	-	-	-	datei	~/.codex/memories_1.sqlite-wal
+beweglich	eintrag	-	-	-	datei	~/.codex/models_cache.codex_work_desktop.json
+beweglich	eintrag	-	-	-	datei	~/.codex/models_cache.json
+beweglich	eintrag	-	-	-	ordner	~/.codex/node_repl
+beweglich	eintrag	-	-	-	ordner	~/.codex/packages
+beweglich	eintrag	-	-	-	ordner	~/.codex/pets
+fest	datei	644	187	2026-10-18T10:00:13	6f0d91d5ff4d84feb480787a9409f08515033107ae0743ffdb8ab2a9223e1d30	~/.codex/plugins/cache/aios-local/aios/0.1.0/.claude-plugin/plugin.json
+fest	datei	644	212	2026-10-18T10:00:13	7c225f807a651776787d6cd312e45f5c7b69e1b89574f7b3b7e77e37907cc92f	~/.codex/plugins/cache/aios-local/aios/0.1.0/.codex-plugin/plugin.json
+fest	datei	644	1829	2026-10-18T10:02:25	61652abc84bf9632925aba2970f7fd36a22426bdc4f7c8297d2bdb470aa0dad1	~/.codex/plugins/cache/aios-local/aios/0.1.0/README.md
+fest	datei	644	3467	2026-10-18T10:00:13	7e544ffefc33ace6a0fcf94997bb455d4c08cfc9004821c55e7a9415f8b457b9	~/.codex/plugins/cache/aios-local/aios/0.1.0/references/betrieb.md
+fest	datei	644	2508	2026-10-18T09:59:33	699d328886ba7092aac328ad1068661a7f54436594f5b6daf9245315f7f504a8	~/.codex/plugins/cache/aios-local/aios/0.1.0/skills/auftrag/SKILL.md
+fest	datei	644	788	2026-10-18T09:59:33	7deb2feea760977792cfa10a39bfff768621022b989a20f104bec3409277455f	~/.codex/plugins/cache/aios-local/aios/0.1.0/skills/auftrag/references/prueffaelle.md
+fest	datei	644	4543	2026-10-18T09:59:56	0baab4b98996c60f8c2b868b599e9e811553dd34713d1f95790689f1f524ddcd	~/.codex/plugins/cache/aios-local/aios/0.1.0/skills/tagesstart/SKILL.md
+fest	datei	644	1247	2026-10-18T09:59:56	560878d6f81a38502f558cbf525fb9cd360c3b5d09a14521e0de422bc5becc4d	~/.codex/plugins/cache/aios-local/aios/0.1.0/skills/tagesstart/references/prueffaelle.md
+fest	datei	644	4877	2026-10-18T10:03:29	13bfe38fb8f3c887e6cc3e704cf4cf052f76261f3f0c649423599a57ebeabb1a	~/.codex/plugins/cache/aios-local/aios/0.1.0/skills/terminvorbereitung/SKILL.md
+fest	datei	644	1322	2026-10-18T10:00:18	d68258ef158795ffeb31a9a9235907b3e02708db856304ccc7b5d1feb1c2c779	~/.codex/plugins/cache/aios-local/aios/0.1.0/skills/terminvorbereitung/references/prueffaelle.md
+beweglich	eintrag	-	-	-	ordner	~/.codex/project-chatgpt-pairing
+beweglich	eintrag	-	-	-	ordner	~/.codex/project-chatgpt-provisioning
+beweglich	eintrag	-	-	-	ordner	~/.codex/project-metadata-locks
+beweglich	eintrag	-	-	-	datei	~/.codex/queue_1.sqlite
+beweglich	eintrag	-	-	-	datei	~/.codex/queue_1.sqlite-shm
+beweglich	eintrag	-	-	-	datei	~/.codex/queue_1.sqlite-wal
+beweglich	eintrag	-	-	-	datei	~/.codex/realtime-voice-continuity.json
+beweglich	eintrag	-	-	-	ordner	~/.codex/rollout-migrations
+beweglich	eintrag	-	-	-	datei	~/.codex/session_index.jsonl
+beweglich	eintrag	-	-	-	datei	~/.codex/session_index.jsonl.lock
+beweglich	eintrag	-	-	-	ordner	~/.codex/sessions
+beweglich	eintrag	-	-	-	ordner	~/.codex/shell_snapshots
+beweglich	eintrag	-	-	-	ordner	~/.codex/sqlite
+beweglich	eintrag	-	-	-	datei	~/.codex/state_5.sqlite
+beweglich	eintrag	-	-	-	datei	~/.codex/state_5.sqlite-shm
+beweglich	eintrag	-	-	-	datei	~/.codex/state_5.sqlite-wal
+beweglich	eintrag	-	-	-	ordner	~/.codex/thread-writer-locks
+beweglich	eintrag	-	-	-	datei	~/.codex/thread_history_1.sqlite
+beweglich	eintrag	-	-	-	ordner	~/.codex/tmp
+beweglich	eintrag	-	-	-	datei	~/.codex/transcription-history.jsonl
+beweglich	eintrag	-	-	-	ordner	~/.codex/tui-thread-reference-capabilities
+beweglich	eintrag	-	-	-	ordner	~/.codex/vendor_imports
+beweglich	eintrag	-	-	-	datei	~/.codex/version.json
+beweglich	eintrag	-	-	-	ordner	~/.codex/visualizations
+fest	zugang	600	0	2026-09-18T08:32:51	nicht-gelesen	~/.config/agentic-os/.env
+fest	zugang	600	2174	2026-11-18T17:57:14	nicht-gelesen	~/.config/aios/secrets.env
+fest	zugang	755	623	2026-11-08T00:59:08	nicht-gelesen	~/.local/bin/mcp-grafana-aios
+fest	datei	644	10122	2026-11-06T19:21:23	73afb65430da7fbc8d5bd386d6f59ba8ca5158445eb6af4d537f74582219a90e	~/AGENTS.md
+beweglich	datei	644	402	2026-07-14T10:29:26	1b4ef17b0791f59d36c45cb14d02cb74f91d5bee859b1032bcf9cc7bae728d00	~/Library/LaunchAgents/Jamie.plist
+fest	datei	644	830	2026-07-11T11:08:00	9559f725963ec5e7665a5e7bd805b111e14d2b4efba9885c2c16dc25e06263e7	~/Library/LaunchAgents/com.alexandergreif.workhours-snapshot.plist
+beweglich	datei	644	827	2026-08-25T15:08:34	43cf661b13fad1ce532da3a358f387d8e7dccd5dec82389e2dd9edcd756a17c0	~/Library/LaunchAgents/com.barco.clickshare.agent.plist
+beweglich	datei	644	533	2026-08-25T15:08:34	9e94f41f640ac78f90d3e8ba937c3f6e793d844af65e23b1a65a922964aa2486	~/Library/LaunchAgents/com.barco.clickshare.autorun.plist
+beweglich	datei	644	881	2025-05-27T09:38:31	63092575a2829b73c52b30c22f11ff732499492f5d67cf4d267f818e8a870013	~/Library/LaunchAgents/com.google.GoogleUpdater.wake.plist
+beweglich	datei	644	181	2024-11-10T00:02:22	97704a8960b4facceef54397a08fb5d0a456247c3627359215aa2a27df22656c	~/Library/LaunchAgents/com.google.keystone.agent.plist
+beweglich	datei	644	181	2024-11-10T00:02:22	97704a8960b4facceef54397a08fb5d0a456247c3627359215aa2a27df22656c	~/Library/LaunchAgents/com.google.keystone.xpcservice.plist
+beweglich	datei	644	727	2026-10-30T14:04:36	2922d817fa00b2b2cdfc4922bd6a2a8cc19db5dc13de44e1f1cce98f3779ea6c	~/Library/LaunchAgents/com.jetbrains.toolbox.plist
+fest	datei	644	1284	2026-05-23T14:07:09	bcb12a4b6eafc46dd8c6477e7405ae968697c588f13833a7df889f643d8079f6	~/Library/LaunchAgents/com.spartanforge.daemon.plist
+fest	datei	644	1207	2026-11-06T19:53:50	2f7ebcf531cda5c12332be88bb13485aed5d899455f5c6632130e6f80129a77a	~/Library/LaunchAgents/de.aios.arbeitszeit-morgenlauf.plist
+fest	datei	644	1393	2026-09-23T11:41:20	74fb992dc34b4ca12f63d25c788c6b5688fdd7ab18ed2b69576aeaf0aeec1d92	~/Library/LaunchAgents/de.aios.modellreview.plist
+fest	datei	644	1306	2026-09-27T23:49:28	52ead2ee8873ea95e2edd4da3b263d0fc019b6f28fcdaba4035aae193c575f85	~/Library/LaunchAgents/de.aios.retro.plist
+beweglich	repo	-	-	-	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	~/PycharmProjects/CodingChallanges/spartan-forge#diff
+beweglich	repo	-	-	-	df6e1511b795b0ac6d25ffda2ee9e64328ad10c9	~/PycharmProjects/CodingChallanges/spartan-forge#kopf
+beweglich	repo	-	-	-	1053155d518b7dd947604e45ca5b46437ffe234e10a08255cbc416621f88336c	~/PycharmProjects/CodingChallanges/spartan-forge#status
+beweglich	repo	-	-	-	b98b5b56b083a0dc0c4b944f5e933d2f5f34d7af3367c7427aab352bcc689680	~/aios-extras#diff
+beweglich	repo	-	-	-	d19eb9b4d4efec3a45a18d21d46c5befb569b7ef	~/aios-extras#kopf
+beweglich	repo	-	-	-	2e3cdc909ea6b20a6a2472a8f5166ad036dbd43a3641f6e1a19b2b491acf28cd	~/aios-extras#status
+beweglich	datei	644	16571	2026-10-03T10:46:11	559c90d17f101c1a59841cf530dd093c54aed4529b86a6e3cff863c936d91a07	~/aios-extras/mcp/knowledge/dist/blockbrain.js
+beweglich	datei	644	7124	2026-10-03T10:46:11	b0634914633eb4c7d90be55eeab3b973ebd99700770df8b2a722e9a89f52f36a	~/aios-extras/mcp/knowledge/dist/cli.js
+beweglich	datei	644	2203	2026-10-03T10:46:11	12ff4f61d801fd1a077cd82177505c43d06c696dcb35a30215b730c5c74eb621	~/aios-extras/mcp/knowledge/dist/config.js
+beweglich	datei	644	1061	2026-10-03T10:46:11	2cbbabdd0ed365965608aa84d0c22ecf07f7b98a41538ed33390e40a6d884970	~/aios-extras/mcp/knowledge/dist/errors.js
+beweglich	datei	644	4666	2026-10-03T10:46:11	969d699901f8452796dff196aff945fd0e30164486c089159902f68983a6335a	~/aios-extras/mcp/knowledge/dist/guide.js
+beweglich	datei	644	12836	2026-10-03T10:46:11	7addf973c0e705cbe23e9c1b97991dd536d389296d11bc6abe9ffcef9c88ef18	~/aios-extras/mcp/knowledge/dist/maintenance.js
+beweglich	datei	644	111	2026-10-03T10:46:11	8d9890f6cfdb36cfa213bbaf7109e6d39a5114e122e90b4b8d8f08f99dced992	~/aios-extras/mcp/knowledge/dist/phrase-groups.js
+beweglich	datei	644	11945	2026-10-03T10:46:11	867c16883bd130cea9cfc940e14d6f05aa95c5b8f0dc57927d175801a72e1e36	~/aios-extras/mcp/knowledge/dist/retrieval.js
+beweglich	datei	644	2864	2026-10-03T10:46:11	35c873c74c8a7dad6e58a7f1d3f886c579a4b60451503f63f8ef40533971d158	~/aios-extras/mcp/knowledge/dist/schemas.js
+beweglich	datei	644	4210	2026-10-03T10:46:11	455f93026e80dd04291fc423f65895394c049ed6d8f4672f674654a9bf127a19	~/aios-extras/mcp/knowledge/dist/server.js
+beweglich	datei	644	14976	2026-10-03T10:46:11	80af3d2b8f3a4d07b2c63d53b9a377e1cf5c895c5f062dbe3b2c33b6f3dd0aa5	~/aios-extras/mcp/knowledge/dist/service.js
+beweglich	datei	644	10005	2026-10-03T10:46:11	932f4cef79d047956c854db6a6a33cff1bfe91e2d22ea8a9753e4844d0103af4	~/aios-extras/mcp/knowledge/dist/setup.js
+beweglich	datei	644	20360	2026-10-03T10:46:11	ef3572856ee8dca065b87ad87e0c0cb9fdce189b30ffc61bbb18f23c5006f1df	~/aios-extras/mcp/knowledge/dist/store.js
+beweglich	datei	644	11	2026-10-03T10:46:11	8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881	~/aios-extras/mcp/knowledge/dist/types.js
+beweglich	datei	644	42409	2026-11-24T10:34:06	f8fb94df83889eab828471c094dbf84fb7de73dc95463b7f061c72df8834b5d2	~/aios-extras/mcp/steuerweg/dist/actions.js
+beweglich	datei	644	4771	2026-11-24T10:34:06	7a0b473b67b1469ab9e4a0a74da28836f9e319b6f6b5faa943b52eab416f6a2d	~/aios-extras/mcp/steuerweg/dist/cli.js
+beweglich	datei	644	2588	2026-11-24T10:34:06	884cd656756b67f89f17cc14b9bba9fc3ee6957937fd12ce2ca01613dc626e3f	~/aios-extras/mcp/steuerweg/dist/config.js
+beweglich	datei	644	867	2026-11-24T10:34:06	6b108f703051122355f086745c6ebcd618d7fc65cd272b24d623178816f3515d	~/aios-extras/mcp/steuerweg/dist/errors.js
+beweglich	datei	644	1116	2026-11-24T10:34:06	5a5fd4ae6472581b6b503eb8ad68ed671c8a29b7cd31f706c522e1b32d618894	~/aios-extras/mcp/steuerweg/dist/evidence.js
+beweglich	datei	644	8223	2026-11-24T10:34:06	2b7a9161339955c2965ffeea1c803eb8459eb79070cf75ba0b2dd73b4d535a57	~/aios-extras/mcp/steuerweg/dist/gateway.js
+beweglich	datei	644	9177	2026-11-24T10:34:06	8505e3fa4beeceb4c9c1b31b6cc88cba45681cfe26cb6e6c2a87f298ab96e6e4	~/aios-extras/mcp/steuerweg/dist/journal.js
+beweglich	datei	644	2591	2026-11-24T10:34:06	a7200bb149150acb8bb50af3ea01237f67aacf8e468232f5d5e94500f415187b	~/aios-extras/mcp/steuerweg/dist/naming.js
+beweglich	datei	644	36562	2026-11-24T10:34:06	8d6f496d1eda704144fad47fe795570049149ed49c0d7634e4de255c4d9be9b0	~/aios-extras/mcp/steuerweg/dist/runner.js
+beweglich	datei	644	14942	2026-11-24T10:34:06	f57f3d34c0022c6418b2d61d6dd001c846d010d33e4fe403f2a46a0e0dd74b5b	~/aios-extras/mcp/steuerweg/dist/server.js
+beweglich	datei	644	14165	2026-11-24T10:34:06	05e64d0236847edb644a63b0aa4fe6b70c9819ccaeeee236ff3c5fa8e8366db9	~/aios-extras/mcp/steuerweg/dist/stream.js
+beweglich	datei	644	7591	2026-11-22T14:54:58	1f71eebe3b0197a5c90ffa96a1973a3686215233c2cebe3b5a2f63fa51a5e214	~/aios-extras/skills/youtube-wissen/SKILL.md
+beweglich	datei	644	2628	2026-11-22T14:55:09	0799e5c497acda3546f2dee3964b11230baf02b2fe48e2f7f97855af7ec29800	~/aios-extras/skills/youtube-wissen/references/prueffaelle.md
+beweglich	datei	644	3552	2026-11-22T14:47:35	2e0719ee7174a490b279d0a44ffedfb834ca7f51ab26acd8cc3990e37faa92c7	~/aios-extras/skills/youtube-wissen/references/vorlagen.md
+beweglich	datei	755	1065	2026-11-22T14:54:47	bad95c3d2ecaaaf876f9126477c5204760bb01e1a6f867edb1d8e76a023be898	~/aios-extras/skills/youtube-wissen/scripts/einrichten.sh
+beweglich	datei	755	16984	2026-11-22T14:57:28	06d41de2d8b203c781ddb39d45b04397766334f6bc22f8b11f0c14d0aa9b5658	~/aios-extras/skills/youtube-wissen/scripts/hole_videos.py
+beweglich	datei	644	14475	2026-11-06T20:25:41	1e02e0ea6138b08e769d9c0a68db25d33894e60b25b0c8e52c6069687243f237	~/aios-extras/tools/arbeitszeit-morgenlauf/README.md
+beweglich	datei	644	14025	2026-11-06T20:25:41	35e43219d357a6e4e963f35399de241fdbdaf9b1127c8c928ae7549e93ade005	~/aios-extras/tools/arbeitszeit-morgenlauf/az_common.py
+beweglich	datei	644	1207	2026-11-06T19:53:50	2f7ebcf531cda5c12332be88bb13485aed5d899455f5c6632130e6f80129a77a	~/aios-extras/tools/arbeitszeit-morgenlauf/de.aios.arbeitszeit-morgenlauf.plist
+beweglich	datei	644	14661	2026-11-06T20:25:41	77619a2265bbe7d1ee5dec637d2e05748608544159db961806570d160a835a41	~/aios-extras/tools/arbeitszeit-morgenlauf/lauf.py
+beweglich	datei	644	6920	2026-11-06T20:13:17	bace7174daa3b1d89723d136e1de5ff2ad12f41d11ab02bdd3e5bf679ee11b15	~/aios-extras/tools/arbeitszeit-morgenlauf/morgenlauf-prompt.md
+beweglich	datei	644	26325	2026-11-06T20:26:24	11cb56b1cb81aa24d04f478b7bd4a47afabeb226d26326f95b1f61e612df45d2	~/aios-extras/tools/arbeitszeit-morgenlauf/tag_bilden.py
+beweglich	datei	644	5358	2026-11-06T20:25:41	c4b906319e6b25a9f1169ba34fb8d083f1600fdad53493924c38e0d45e045e2a	~/aios-extras/tools/arbeitszeit-morgenlauf/tests/datenschutzpruefung.py
+beweglich	datei	644	26571	2026-11-06T20:26:09	4a1eb2e85fa7cac67519b6f10de38cf0b489eafd6d41381da1a03878057ea4e9	~/aios-extras/tools/arbeitszeit-morgenlauf/tests/run_tests.py
+beweglich	datei	644	23047	2026-11-06T20:25:41	a0baaeb054afd11329ab55a76ce24a27341c4222fc2b374ad85b05807a909a32	~/aios-extras/tools/arbeitszeit-morgenlauf/zaehle_lokal.py
+fest	zugang	600	92	2026-10-23T09:31:52	nicht-gelesen	~/aios-profile/.env
+beweglich	datei	600	90	2026-11-06T20:19:07	e6d03f444095174f6ad3d354ad5f48df31ca6559fc318c01c170ce6ce6f5486d	~/aios-profile/arbeitszeit/.arbeitszeit-daten
+beweglich	datei	600	286	2026-11-06T20:27:13	fb16d7f1c78bfe79031afa0e7878a3d5cab5e0e175af65f43bca6b5c22c57737	~/aios-profile/arbeitszeit/_test/datenschutz-ergebnis.txt
+beweglich	datei	600	90	2026-11-06T20:17:29	e6d03f444095174f6ad3d354ad5f48df31ca6559fc318c01c170ce6ce6f5486d	~/aios-profile/arbeitszeit/_test/f-launchd/.arbeitszeit-daten
+beweglich	datei	600	0	2026-11-06T20:17:29	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	~/aios-profile/arbeitszeit/_test/f-launchd/.lauf.lock
+beweglich	datei	600	4335	2026-11-06T20:18:13	f0028a5be325ae1d37fe0c5051c74d9dcfed416c6d57a7f3569c2bb53f09a5c7	~/aios-profile/arbeitszeit/_test/f-launchd/extern/2026-11-05.json
+beweglich	datei	600	463	2026-11-06T20:18:29	0257db22d3b107418ff8713bc405ac81fac97ba05c30bfe1043948013be7253f	~/aios-profile/arbeitszeit/_test/f-launchd/jahrestabelle.csv
+beweglich	datei	600	648	2026-11-06T20:18:29	49dd3a88b169c2ddca96e36cd571b5f1193f9070b90b8713ac01630a9e5c3e03	~/aios-profile/arbeitszeit/_test/f-launchd/korrekturen.csv
+beweglich	datei	600	0	2026-11-06T20:17:29	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	~/aios-profile/arbeitszeit/_test/f-launchd/lauf-stderr.log
+beweglich	datei	600	407	2026-11-06T20:18:29	a07f3c8f517403f55164925a437e16c9f878dcb14d44540d72a049f858c582c0	~/aios-profile/arbeitszeit/_test/f-launchd/lauf-stdout.log
+beweglich	datei	600	407	2026-11-06T20:18:29	a07f3c8f517403f55164925a437e16c9f878dcb14d44540d72a049f858c582c0	~/aios-profile/arbeitszeit/_test/f-launchd/lauf.log
+beweglich	datei	600	190	2026-11-06T20:18:29	a2d697b8d2aa637690da30bec1652773b2899e8f766b1698d7f97d6f4f495dd0	~/aios-profile/arbeitszeit/_test/f-launchd/quellenstatus.log
+beweglich	datei	600	8395	2026-11-06T20:18:29	ee6f209200295d5302840a02ccd89d6c943e50fb5dc1d2ead2ca861eb1285d1f	~/aios-profile/arbeitszeit/_test/f-launchd/tage/2026-11-05.json
+beweglich	datei	600	1234	2026-11-06T20:18:29	fc0971843b092e9f3efc1cf89eabcee93fa922f561f44e0e635fd0b48e3bfcb0	~/aios-profile/arbeitszeit/_test/f-launchd/tage/2026-11-05.md
+beweglich	datei	600	1264	2026-11-06T20:18:29	8a876ae7e69826e104b47a18faa439931af6db24fe3df7a174eeaf4db1bfeb1d	~/aios-profile/arbeitszeit/_test/f-launchd/wochen/2026-KW45.md
+beweglich	datei	600	90	2026-11-06T20:14:41	e6d03f444095174f6ad3d354ad5f48df31ca6559fc318c01c170ce6ce6f5486d	~/aios-profile/arbeitszeit/_test/final/.arbeitszeit-daten
+beweglich	datei	600	0	2026-11-06T20:14:41	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	~/aios-profile/arbeitszeit/_test/final/.lauf.lock
+beweglich	datei	600	4188	2026-11-06T20:15:25	78e34a5a0ee5181b8a3664d3fdbe7434d8c714536c07e8706a0078291a695550	~/aios-profile/arbeitszeit/_test/final/extern/2026-10-08.json
+beweglich	datei	600	1166	2026-11-06T20:15:57	694630eb0cb3cda76b50cf60ecf12271ea30620e4c52b02eb9accbfa6e7fa129	~/aios-profile/arbeitszeit/_test/final/extern/2026-10-18.json
+beweglich	datei	600	9175	2026-11-06T20:17:04	2ab6298794ec31a534ea60d4c12b34c75868a8745c5b6eea5ff24166073250f3	~/aios-profile/arbeitszeit/_test/final/extern/2026-11-06.json
+beweglich	datei	600	688	2026-11-06T20:17:09	2296b898be6907c1036a2d6a93c5469637d314ff9715b32cb60c6dfd4962bc00	~/aios-profile/arbeitszeit/_test/final/jahrestabelle.csv
+beweglich	datei	600	648	2026-11-06T20:15:35	49dd3a88b169c2ddca96e36cd571b5f1193f9070b90b8713ac01630a9e5c3e03	~/aios-profile/arbeitszeit/_test/final/korrekturen.csv
+beweglich	datei	600	1634	2026-11-06T20:17:09	27d3e6d54b2a25c8d79f8b75a6ab3251146e8401e811efb612ca8aecb4301783	~/aios-profile/arbeitszeit/_test/final/lauf.log
+beweglich	datei	600	545	2026-11-06T20:17:09	f8ec509a1a65f406f7e08e9fb16e9abc1dcb0ae148ec05470a83170f9190c518	~/aios-profile/arbeitszeit/_test/final/quellenstatus.log
+beweglich	datei	600	7718	2026-11-06T20:15:35	1ec5ddb70f125db9143aec500c424c6328e1c865c945bc8e99cd4107029b6fc1	~/aios-profile/arbeitszeit/_test/final/tage/2026-10-08.json
+beweglich	datei	600	952	2026-11-06T20:15:35	0abf0fee55a0b9af5d55a61cfb133ec8b3acd29a86a54d301338a4a0c0a2953c	~/aios-profile/arbeitszeit/_test/final/tage/2026-10-08.md
+beweglich	datei	600	4323	2026-11-06T20:16:05	07d29e41d860d622572565baaae42782170329644f7aafd0dad53b32b2b4bcc6	~/aios-profile/arbeitszeit/_test/final/tage/2026-10-18.json
+beweglich	datei	600	1074	2026-11-06T20:16:05	3900ef20863b53a91316d9c62dfb2813ed7b3f10cf1930c761c890ba5819326b	~/aios-profile/arbeitszeit/_test/final/tage/2026-10-18.md
+beweglich	datei	600	9913	2026-11-06T20:17:09	10c0fc2dbf8ca89880755e6bf195c16f14bf28458cd4254725d8093bda5cb982	~/aios-profile/arbeitszeit/_test/final/tage/2026-11-06.json
+beweglich	datei	600	1006	2026-11-06T20:17:09	f0ffcb4541bc6d5aa969c4865ee3d8290365eac7118b7449fb2ce7263d2345ff	~/aios-profile/arbeitszeit/_test/final/tage/2026-11-06.md
+beweglich	datei	600	1211	2026-11-06T20:15:35	ae5bfd52c2fe9d9f5536527451866adfda85896b5e2979bccf03b8353af6da1b	~/aios-profile/arbeitszeit/_test/final/wochen/2026-KW41.md
+beweglich	datei	600	1275	2026-11-06T20:16:05	71a3346ec308ec763110267562a975af6a2fb79d4c02e419c3c326acdb760ddd	~/aios-profile/arbeitszeit/_test/final/wochen/2026-KW42.md
+beweglich	datei	600	1233	2026-11-06T20:17:09	fcd06f74985de899acfb111c62164a8a102047330bc9c445b4482ffe284f2425	~/aios-profile/arbeitszeit/_test/final/wochen/2026-KW45.md
+beweglich	datei	600	648	2026-11-06T20:19:07	49dd3a88b169c2ddca96e36cd571b5f1193f9070b90b8713ac01630a9e5c3e03	~/aios-profile/arbeitszeit/korrekturen.csv
+beweglich	datei	600	465	2026-11-29T10:48:28	b66991a8c2d11195f305126fb604cab9486dd1fbdc524fc03d05def2fbb1cff1	~/aios-profile/pfade.json
+beweglich	datei	600	979	2026-10-23T09:31:52	277cbae4f4514f8853319f001d35419a6028d7371b41107f6358c991c3141388	~/aios-profile/profil.md
+beweglich	datei	600	3068	2026-11-29T10:48:37	424f0982d60eab981d6bee9aef92bd4be80758d4d08fa815a0dbc8f42551f432	~/aios-profile/projekte.md
+beweglich	datei	600	525	2026-11-05T22:37:16	a0dfba60f04f3eb41e2ce1eaebf48010c85b9ddf6ff446ac7b0a7d563d31a075	~/aios-profile/wissen/INDEX.md
+beweglich	datei	644	1687	2026-11-05T22:37:14	2738d1bcdc6913bfff6cd44ff6568ffa60be313e8f7944fba4799cc1b3631a98	~/aios-profile/wissen/schulungen-uebungsdesign.md
+beweglich	sammel	-	152	-	a4f6f2951a8c75cac207adfdca8bad2d9ecc602915ac9b0d9ed9dca784ce0c04	~/aios-profile/zustand/aktionen
+fest	datei	600	37425	2026-10-23T16:13:53	5fe969e44ccd388c993e7fdc5bee50ae48a22211cbe7cbb7c944d6fb519af611	~/aios-profile/zustand/bestand.json
+fest	datei	600	0	2026-10-23T09:32:03	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	~/aios-profile/zustand/betrieb.lock
+fest	datei	600	24482	2026-10-23T16:13:53	263372fcdf737f0f0d199248aead5bcf3f2cb58ae8bc20e646d616afc37add8b	~/aios-profile/zustand/installation.json
+fest	datei	600	9480	2026-10-23T10:52:22	8c509390375e9b004176fcb4652c369803970f5bcc0e9e78fe9e3cd905dd5441	~/aios-profile/zustand/sicherungen/d09acebc-9ef6-42e7-bec7-fd624b2a5da5/claude-code.md
+fest	datei	600	9480	2026-10-23T10:52:22	8c509390375e9b004176fcb4652c369803970f5bcc0e9e78fe9e3cd905dd5441	~/aios-profile/zustand/sicherungen/d09acebc-9ef6-42e7-bec7-fd624b2a5da5/codex.md
+fest	datei	600	9864	2026-10-23T16:13:53	0471862f9c29fc4a58af540cc3e478d00b12d9c8b3440fbe77e1123716db81bc	~/aios-runtime/AGENTS.md
+fest	datei	600	9864	2026-10-23T16:13:53	0471862f9c29fc4a58af540cc3e478d00b12d9c8b3440fbe77e1123716db81bc	~/aios-runtime/CLAUDE.md
+fest	datei	600	311	2026-10-23T16:13:53	fd18f6df9b28920ace0cc299814aafb0eb5e90dce62a9bc2cf52ce3526e5d299	~/aios-runtime/allgemein/konfiguration/.env.example
+fest	datei	600	269	2026-10-23T16:13:53	22001a5f3c856dd5a553fed74ebe491ecfb13a2d0603da0ede174cf376d55283	~/aios-runtime/allgemein/konfiguration/pfade.vorlage.json
+fest	datei	600	3631	2026-10-23T16:13:53	83cf4f6af9622a4267da5bca11a7f685a806fc7f62698530e59225d42262287b	~/aios-runtime/allgemein/referenzen/ablage.md
+fest	datei	600	2904	2026-10-23T16:13:53	ef857b0fe62f41a58734c33cb6238f97dbe6c30893c8af846c1405fec2f06a07	~/aios-runtime/allgemein/referenzen/externes-schreiben.md
+fest	datei	600	3776	2026-10-23T16:13:53	93442941ce139653502b2240b85a66ba76d7d7caf1c0bea9e32dd673519689ce	~/aios-runtime/allgemein/referenzen/profil-und-wissen.md
+fest	datei	600	3391	2026-10-23T16:13:53	0a4a074046ab9fb50962cdaf05dac30135f28c3ad64a8764046a8d108fee0269	~/aios-runtime/allgemein/referenzen/verbindungen.md
+fest	datei	600	9720	2026-10-23T16:13:53	34d40a36f5062dd206bf0f86bcd2915e7c61f7b191c1bb1054c53c69d895b887	~/aios-runtime/allgemein/regeln/kern.md
+fest	datei	600	2885	2026-10-23T16:13:53	5eb70f307f97c3725bce2b2676a653862af8767c63c0179b77e6f01716c302e3	~/aios-runtime/allgemein/skills/aios-audit/SKILL.md
+fest	datei	600	1551	2026-10-23T16:13:53	662d26e453309fcd6035ab32191ac8d1b3113b00cd09f455b0a8657a2536c165	~/aios-runtime/allgemein/skills/aios-audit/references/prueffaelle.md
+fest	datei	600	2003	2026-10-23T16:13:53	f6a7d702546138a528242223d2587135c48c534fa0b87aca3f660c5f9fce02aa	~/aios-runtime/allgemein/skills/aufgabenassistenz/SKILL.md
+fest	datei	600	1824	2026-10-23T16:13:53	bd26b127bd3733374c514ac17194146644a8f22c99198f3853d8f5c0ec031481	~/aios-runtime/allgemein/skills/aufgabenassistenz/references/prueffaelle.md
+fest	datei	600	2859	2026-10-23T16:13:53	f3f863f41ff66478dfc1ec3fd7456b838f8d5c04a79d260444f1ab9d97a89471	~/aios-runtime/allgemein/skills/auftrag-vorbereiten/SKILL.md
+fest	datei	600	43	2026-10-23T16:13:53	a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94	~/aios-runtime/allgemein/skills/auftrag-vorbereiten/agents/openai.yaml
+fest	datei	600	2364	2026-10-23T16:13:53	124144e1b7fd1024a3dace77e0550f28e223798c03e711c53ec2661479f261f7	~/aios-runtime/allgemein/skills/auftrag-vorbereiten/references/prueffaelle.md
+fest	datei	600	1896	2026-10-23T16:13:53	6bcf69906680afa4a60d42c3ce7b421f0e51fd8e9992440bb5abe19bbff15216	~/aios-runtime/allgemein/skills/frontend-gestaltung/SKILL.md
+fest	datei	600	1558	2026-10-23T16:13:53	8a032ce2d4a3e6e75d179c1bd03a1d61653f767bd48a6bd8600c01ae2ff300e2	~/aios-runtime/allgemein/skills/frontend-gestaltung/references/prueffaelle.md
+fest	datei	600	2268	2026-10-23T16:13:53	b275a56c35cf5258241ad8324e6a5246cd8db36f900c6ad6440302025870bde4	~/aios-runtime/allgemein/skills/planhat-zeiterfassung/SKILL.md
+fest	datei	600	1720	2026-10-23T16:13:53	496a50ba1b70d19409abdbdd4dd7d9f11f6b208fa97c8f41fc4b060c87acfc1d	~/aios-runtime/allgemein/skills/planhat-zeiterfassung/references/prueffaelle.md
+fest	datei	600	2721	2026-10-23T16:13:53	49547c02bb8fb1f7414e93844e31c090c32994d3e8ee0326dd3a79796f6318af	~/aios-runtime/allgemein/skills/pr-review/SKILL.md
+fest	datei	600	1726	2026-10-23T16:13:53	23394b34c2fb8d058df2bb09926624b01e86ff09ab75f7540f75a5b20e07323b	~/aios-runtime/allgemein/skills/pr-review/references/allgemeiner-pr-review.md
+fest	datei	600	2217	2026-10-23T16:13:53	3d4e1e981f232f1c1d3806905af508f4581bd8dc366fe8bb48df88eb68425978	~/aios-runtime/allgemein/skills/pr-review/references/prueffaelle.md
+fest	datei	600	1794	2026-10-23T16:13:53	978feb8f30cb97ce8d038e42a8cd7ac479b52ea56d54637bd98a0f2eb674ff58	~/aios-runtime/allgemein/skills/precommit-review/SKILL.md
+fest	datei	600	1378	2026-10-23T16:13:53	e8468cbe6e78d0b4d22690ee32dff5aa0d973e98e5d1705c5a4b32c301750e02	~/aios-runtime/allgemein/skills/precommit-review/references/prueffaelle.md
+fest	datei	600	2162	2026-10-23T16:13:53	efc4f084d5fa92fcdda9726db458f27bd856c99869affc7ed22e7e462086afee	~/aios-runtime/allgemein/skills/prompt-berater/SKILL.md
+fest	datei	600	2709	2026-10-23T16:13:53	6dafadf5dbf81751bfc865f0c376a5c5c9f4c228a80d0d0ab35597ebc88c9532	~/aios-runtime/allgemein/skills/prompt-berater/references/prueffaelle.md
+fest	datei	600	2238	2026-10-23T16:13:53	db0cd4bc84a962194dad42aa33c90ec5da4c1894b740b72cdcc05f18f098b251	~/aios-runtime/allgemein/skills/prozessanalyse/SKILL.md
+fest	datei	600	1699	2026-10-23T16:13:53	4b468f7c520811eaca373ec0535159df155243fbf524d264fa8cf73ce0d4f670	~/aios-runtime/allgemein/skills/prozessanalyse/references/prueffaelle.md
+fest	datei	600	1859	2026-10-23T16:13:53	ffca387d0d583f2bbd4f1a621fc8d19b3350c4f6d5599508be8f4c27e46fd2a8	~/aios-runtime/allgemein/skills/recherche/SKILL.md
+fest	datei	600	1905	2026-10-23T16:13:53	c10071c7e29c974331de9fb3ea14666fbf22bddbb6338dabc2b578f7e1c40978	~/aios-runtime/allgemein/skills/recherche/references/prueffaelle.md
+fest	datei	600	1743	2026-10-23T16:13:53	6cd4052f82c74fabff456e977e079bc5cd45e9d3791cfbbf7cbebc6a99ba0842	~/aios-runtime/allgemein/skills/review-kommentare/SKILL.md
+fest	datei	600	1509	2026-10-23T16:13:53	b578aa0945e8b934355d54f66ba3baedc3d06bee0391888dd7cc82923e205012	~/aios-runtime/allgemein/skills/review-kommentare/references/prueffaelle.md
+fest	datei	600	2717	2026-10-23T16:13:53	860a339f2d99205bc36cd57d0a8f5e16d6864753c623965cd86844ece9cc4aa4	~/aios-runtime/allgemein/skills/skill-builder/SKILL.md
+fest	datei	600	1781	2026-10-23T16:13:53	99b2f7b8d84ec21dccd580c9a238204327ec123ecc5eeaef8a829ed5478892a2	~/aios-runtime/allgemein/skills/skill-builder/references/prueffaelle.md
+fest	datei	600	1647	2026-10-23T16:13:53	d5deaea3b383cc8534124f773a64fe5bfcbfac9d79b5a03b170b08b7d6f42e6f	~/aios-runtime/allgemein/skills/system-retro/SKILL.md
+fest	datei	600	1773	2026-10-23T16:13:53	cd041ae89757f19fb88df33c45d46094c2a21f5d95ca0ef7fd495e1529c503d0	~/aios-runtime/allgemein/skills/system-retro/references/prueffaelle.md
+fest	datei	600	2230	2026-10-23T16:13:53	e3265e48ae2112eeba035f55546c8b625a9d5e2ea00335fc98187f25537cef24	~/aios-runtime/allgemein/skills/tagesstart/SKILL.md
+fest	datei	600	1842	2026-10-23T16:13:53	c9018aa43d03ea09e3555bce2f24ecd0d7a58de7ee3ac5ed19485b0da6a9bab2	~/aios-runtime/allgemein/skills/tagesstart/references/prueffaelle.md
+fest	datei	600	1747	2026-10-23T16:13:53	0e389bf240d29a65dc117b345c33144273139abad44999cf0c06fd2a303b9861	~/aios-runtime/allgemein/skills/terminnachbereitung/SKILL.md
+fest	datei	600	1856	2026-10-23T16:13:53	465b2f5adf815067d86ffe6970a1513895509ee6ca1853125872eaffeed580f9	~/aios-runtime/allgemein/skills/terminnachbereitung/references/prueffaelle.md
+fest	datei	600	1804	2026-10-23T16:13:53	face46ddda6f6971bed45cb550a725d73de230ee864dc5ea6ba8feb4afe7aeb7	~/aios-runtime/allgemein/skills/terminvorbereitung/SKILL.md
+fest	datei	600	1766	2026-10-23T16:13:53	9c271fe93167f8d61faa42ffe7009f12cc95b9f16040e4e7a5e609e248bafb77	~/aios-runtime/allgemein/skills/terminvorbereitung/references/prueffaelle.md
+fest	datei	600	1785	2026-10-23T16:13:53	8848e6fbe8b2f192a68fe2ca71aab0a828e98b63f3416e8ea622923aeb7815da	~/aios-runtime/allgemein/skills/unterlagen/SKILL.md
+fest	datei	600	1512	2026-10-23T16:13:53	1442c5e73ca8bb8bd762101818422135301998cbe71646219004b3e3f9a3558a	~/aios-runtime/allgemein/skills/unterlagen/references/prueffaelle.md
+fest	datei	600	2147	2026-10-23T16:13:53	d66ed3a79fa6c022dbe7a7a3616cdcf7c6650c070ff7be2522649fb655135805	~/aios-runtime/allgemein/skills/use-case-konzept/SKILL.md
+fest	datei	600	1915	2026-10-23T16:13:53	b8853cb3af4019033808d94da97dff4ad44e13fc545573ae7fdbcbe49ec55779	~/aios-runtime/allgemein/skills/use-case-konzept/references/prueffaelle.md
+fest	datei	600	1879	2026-10-23T16:13:53	6fc4a763af582e0609f168cf00477c59137a0f4be00f57b32426209278a7784c	~/aios-runtime/allgemein/skills/wochenplanung/SKILL.md
+fest	datei	600	1806	2026-10-23T16:13:53	75a2ca3483d0290fd7cc86ece39baf692db63782c2f7e3a727571929406ec4be	~/aios-runtime/allgemein/skills/wochenplanung/references/prueffaelle.md
+fest	datei	600	1744	2026-10-23T16:13:53	45d9f01a07b40977e045e74cd6eddc6b213fdb5fb4ef6e5d59606ab29261ef9e	~/aios-runtime/allgemein/skills/wochenreview/SKILL.md
+fest	datei	600	1688	2026-10-23T16:13:53	c0c690eb7979b6cf54e54f07a03a2ea387a93cb3c2631bfe49db3776c7248a8b	~/aios-runtime/allgemein/skills/wochenreview/references/prueffaelle.md
+fest	datei	600	1850	2026-10-23T16:13:53	babb42142b2a624dcf57beabfde4b22d0f0b10a10366d3c7d4c2f96fbc326f26	~/aios-runtime/allgemein/skills/zeiterfassung-vorbereiten/SKILL.md
+fest	datei	600	1451	2026-10-23T16:13:53	47edd5e58be85f71c734e45c66ac8526892fad67209b9a9dc386deb396a6dfc0	~/aios-runtime/allgemein/skills/zeiterfassung-vorbereiten/references/prueffaelle.md
+fest	datei	600	907	2026-10-23T16:13:53	f1617ef62a80e02d89258543a21df561d4c7415f1248c81d16144cbee4984f47	~/aios-runtime/allgemein/vorlagen/profil.md
+fest	datei	600	266	2026-10-23T16:13:53	a529fc7611803259be7808f6e24f5997dcae69e522818fedac91491c727bf102	~/aios-runtime/allgemein/vorlagen/projekt/NOTIZEN.md
+fest	datei	600	284	2026-10-23T16:13:53	e294e680f4a00a294c8496c01cef90ca903fca700cd0f243f7be3b9148c504de	~/aios-runtime/allgemein/vorlagen/projekt/PLAN.md
+fest	datei	600	926	2026-10-23T16:13:53	4e1985d843cb8b5a464d838003c4c30a8399d2a85c7f5d7b1062b833719f3267	~/aios-runtime/allgemein/vorlagen/projekte.md
+fest	datei	600	364	2026-10-23T16:13:53	9d301ca7f9b2c07a18eb42e86ac833ea777b7e339a2c5fe6f86bfce95d26dcb7	~/aios-runtime/allgemein/vorlagen/wissen/INDEX.md
+fest	datei	600	457	2026-10-23T16:13:53	e6d9fe5946914cb824f47a14c9480ab5696d54db24bb44ce4a6f6cc01f493369	~/aios-runtime/allgemein/vorlagen/wissen/notiz.md
+fest	datei	600	2995	2026-10-23T16:13:53	563471e97f5647a231f6ad3f9245d5b146d6e860134c7426d30fc42a52e77daa	~/aios-runtime/allgemein/werkzeuge/praesentationen/check_html.py
+fest	datei	600	5124	2026-10-23T16:13:53	66060d7ac515e89f6ed48c2eb721fb27810d4feeedf9d09529208ca162203714	~/aios-runtime/allgemein/werkzeuge/unterlagen/assets/interaction.js
+fest	datei	600	420	2026-10-23T16:13:53	9514c22a4cb4b0c321641facf80e8bf94938ea5ad409fd8b816014f51fb95616	~/aios-runtime/allgemein/werkzeuge/unterlagen/assets/layout.html
+fest	datei	600	9821	2026-10-23T16:13:53	9d3a87dc1d17825bde228c4701364f60224780539218ab910e8304fa8222d081	~/aios-runtime/allgemein/werkzeuge/unterlagen/assets/profiles/hausformat.css
+fest	datei	600	15952	2026-10-23T16:13:53	742fd4d7995393bfdcff782e8f7ec095a4198971bd6f417fdf29782ef6e09f02	~/aios-runtime/allgemein/werkzeuge/unterlagen/render.py
+fest	datei	600	11535	2026-10-23T16:13:53	abaf90f575346d173446bb13f2457602c6acd4c651d1f2433d00bd02bbb1e449	~/aios-runtime/paket.json
+fest	datei	600	7427	2026-10-23T16:13:53	e798bd18bf8a2b9fcebe547defc48d9c01e62d6de24ac59b5f0c40fc9ee8d3d0	~/aios-runtime/scripts/check_config.py
+fest	datei	600	6017	2026-10-23T16:13:53	ec736e9504258a1c4fc5ac3c6f9b47cba46fa716b397332d603f8daeb5790178	~/aios-runtime/scripts/check_register.py
+fest	datei	600	8636	2026-10-23T16:13:53	d0b331b0f19cae3b4311a5ee25df47224724b8f681968cd3679c9aa658f7b910	~/aios-runtime/scripts/languages.py
+fest	datei	600	15197	2026-10-23T16:13:53	0ed4916b11c2e04a05a327475255e822b303f44fb2b532bfe1c13a18ff7c2b46	~/aios-runtime/scripts/package_inventory.py
+fest	datei	600	3413	2026-10-23T16:13:53	e8bf3d2cea571a76da4c238898e23253e018b95cad5b404b39a91fb0b7d8cb7a	~/aios-runtime/scripts/package_rules.py
+fest	datei	600	13732	2026-10-23T16:13:53	1e13e153fc9afb12d23d439b2033375e195e53e868331141bd11fd5c16d1eb5d	~/aios-runtime/scripts/profile_transfer.py
+fest	datei	600	8265	2026-10-23T16:13:53	97650cd76865da81f7480988dc6ead88b17d78c1909d285b3ebfc377b7517cc7	~/aios-runtime/scripts/safe_files.py
+fest	datei	600	9308	2026-10-23T16:13:53	f4abbe0848b63b6f18054853f73a6d261c423c69667792d6c9bff53492508757	~/aios-runtime/scripts/setup_profile.py
+fest	datei	600	18064	2026-10-23T16:13:53	a699a073b3038c9497e756cee2342904186e1147fe025455cc6786dbc2f0e955	~/aios-runtime/scripts/setup_status.py

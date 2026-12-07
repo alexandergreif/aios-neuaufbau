@@ -8,7 +8,7 @@ Das AIOS wird zu einem modularen KI-Betriebssystem für Claude Code und Codex. S
 
 ## Aktueller Stand
 
-Schritt 1 (Bestand vergleichen) läuft seit dem 07.12.2026 auf dem Branch `umbau/aios-coding`. Ergebnisse entstehen unter `pruefungen/umbau-aios-coding/`.
+Schritt 1 (Bestand vergleichen) ist seit dem 07.12.2026 auf dem Branch `umbau/aios-coding` bearbeitet und wartet auf Axels Durchsicht. Die Ergebnisse liegen unter `pruefungen/umbau-aios-coding/`: [Inventar](../pruefungen/umbau-aios-coding/inventur.md), Dateiliste, Hash-Basis und [Übergabe](../pruefungen/umbau-aios-coding/schritt-1-uebergabe.md). Alles ist nur lokal committet, nichts ist gepusht.
 
 ## Schritte
 
@@ -16,7 +16,7 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 
 | Schritt | Inhalt | Status |
 | --- | --- | --- |
-| 1 | Bestand vergleichen | in Arbeit |
+| 1 | Bestand vergleichen | bearbeitet, Durchsicht durch Axel offen |
 | 2 | Allgemeinen Bestand auswählen | offen |
 | 2b | Zielstruktur und Modulvertrag | offen |
 | 3 | Installer in Testprofilen | offen |
@@ -36,7 +36,7 @@ Hier trägt Axel die Freigabezeilen ab Schritt 2 ein:
 
 ## Nächster Schritt
 
-Schritt 1 abschließen: Inventar, Hash-Basis, unabhängige Prüfung und Übergabe. Danach stoppen und auf Axels Durchsicht warten.
+Axel sieht Inventar und Übergabe durch und beantwortet die offenen Fragen. Sie stehen im Inventar in Abschnitt 14 und in der Übergabe in Abschnitt 4. Schritt 2 beginnt erst mit seiner Freigabezeile. Die nächste Session prüft zuerst die produktive Ablage gegen die Hash-Basis, der Aufruf steht in der Übergabe in Abschnitt 6.
 
 ## Grenzen
 

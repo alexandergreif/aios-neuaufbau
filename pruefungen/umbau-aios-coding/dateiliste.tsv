@@ -1,0 +1,760 @@
+# Dateiliste zur Hash-Basis: Herkunft und Status je Datei der produktiven Ablage
+# Spalten: herkunft, status, art, pfad, beleg
+Drittanbieter	fremd	zugang	~/.codex/auth.json	Anmeldedaten des Clients, nicht gelesen
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/.gitignore	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/SKILL.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/SKILL.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/references/agentic-rft.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/references/dataset-formats.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/references/deployment.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/references/evaluation.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/references/grader-design.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/references/hyperparameters.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/references/large-file-uploads.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/references/platform-gotchas.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/references/reward-hacking.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/references/training-curves.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/references/training-types.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/references/vision-fine-tuning.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/scripts/calibrate_grader.py	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/scripts/check_training.py	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/scripts/cleanup.py	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/scripts/common.py	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/scripts/convert_dataset.py	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/scripts/deploy_model.py	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/scripts/evaluate_model.py	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/scripts/generate_distillation_data.py	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/scripts/monitor_training.py	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/scripts/score_dataset.py	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/scripts/submit_training.py	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/scripts/validate/data_stats.py	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/scripts/validate/validate_dpo.py	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/scripts/validate/validate_rft.py	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/scripts/validate/validate_sft.py	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/workflows/dataset-creation.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/workflows/diagnose-poor-results.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/workflows/full-pipeline.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/workflows/iterative-training.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/finetuning/workflows/quickstart.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/agent-optimizer/agent-optimizer.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/agent-optimizer/references/azd-setup.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/agent-optimizer/references/eval-yaml.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/agent-optimizer/references/optimize-workflow.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/agent-optimizer/references/python-patterns.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/agent-optimizer/references/scaffold.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/azd-guidance/azd-guidance.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/azd-guidance/references/azd-ai-cli.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/cicd/cicd.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/create-hosted.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/create-managed-harness.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/create-prompt.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/create-voice.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/quick-start-hosted.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/detect-existing-python-framework.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/enable-incoming-a2a.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/foundry-model.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/foundry-tool-catalog.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/guardrails/guardrail-api-create.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/guardrails/guardrail-attach.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/guardrails/guardrail-manage.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/langchain-langgraph-hosting.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/local-run.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/managed-harness-agent.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/re-host.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/sdk-operations.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/skills/managed-harness-agent-skill-attach.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/skills/skill-attach.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/skills/skill-manage.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/skills/skill-toolbox-attach.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/agent-tools.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-a2a.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-azure-ai-search.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-code-interpreter.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-fabric-iq.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-file-search.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-github-copilot-toolset.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-mcp.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-openapi.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-toolbox.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-web-search.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/managed-harness-agent/tool-work-iq.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/agent-tools.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-a2a.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-azure-ai-search.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-bing-grounding.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-code-interpreter.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-fabric-iq.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-file-search.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-function-calling.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-mcp.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-memory.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-openapi.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-web-search.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/tools/prompt-agent/tool-work-iq.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/use-toolbox-in-hosted-agent.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/voice-agent/common.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/voice-agent/gpt-live-voice-smoke-test.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/voice-agent/gpt-live-voice-yaml.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/voice-agent/hosted-voice-bridge.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/voice-agent/hosted-voice-yaml.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/voice-agent/prompt-and-hosted-voice-settings.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/voice-agent/prompt-and-hosted-voice-smoke-test.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/voice-agent/prompt-voice-yaml.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/references/voice-agent/subtypes.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/check-copilot-app-entry.ps1	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/check-copilot-app-entry.sh	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/resolve-project-id.ps1	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/resolve-project-id.sh	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/smoke-test-gpt-live.ps1	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/smoke-test-gpt-live.sh	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/smoke-test-voice.ps1	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/smoke-test-voice.sh	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/smoke_test_gpt_live.py	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/smoke_test_voice.py	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/verify-environment.ps1	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/verify-environment.sh	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/wait-local-ready.ps1	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/create/scripts/wait-local-ready.sh	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/deploy/deploy.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/deploy/references/container-deploy.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/deploy/references/voice-deploy.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/eval-datasets.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/references/dataset-comparison.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/references/dataset-curation.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/references/dataset-organization.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/references/dataset-versioning.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/references/eval-lineage.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/references/eval-regression.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/references/eval-trending.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/references/generate-seed-dataset.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/eval-datasets/references/trace-to-dataset.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/insights/insights.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/insights/references/tool-contract.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/invocations-ws/invocations-ws.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/invocations-ws/references/invocations-ws-protocol.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/invoke/invoke.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/invoke/references/file-operations.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/invoke/references/invocations-protocol.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/invoke/references/session-management.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/observe/observe.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/observe/references/analyze-results.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/observe/references/cicd-monitoring.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/observe/references/compare-iterate.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/observe/references/continuous-eval.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/observe/references/deploy-and-setup.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/observe/references/evaluate-step.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/observe/references/evaluation-suite-generation.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/observe/references/optimize-deploy.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/routine/references/azure-yaml.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/routine/references/cli-crud.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/routine/routine.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/mcp-protocol.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/test-endpoint.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-a2a.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-azure-ai-search.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-browser-automation.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-code-interpreter.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-fabric-iq.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-file-search.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-agent-identity.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-custom-oauth-azure-starter.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-custom-oauth.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-key-auth.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-managed-oauth.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-noauth.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-mcp-user-entra-token.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-openapi.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-tool-search.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-web-search.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/tool-work-iq.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/references/toolbox-azd.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/scripts/get-catalog-inputs.ps1	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/scripts/get-catalog-inputs.sh	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/toolbox/toolbox.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/trace/references/agent-tracing-setup.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/trace/references/agent-tracing-verification.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/trace/references/analyze-failures.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/trace/references/analyze-latency.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/trace/references/conversation-detail.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/trace/references/eval-correlation.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/trace/references/kql-templates.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/trace/references/search-traces.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/trace/trace.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/troubleshoot/troubleshoot.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/validate/references/default-rules.yaml	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/validate/references/report-schema.json	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/validate/references/report-template.md.tpl	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/validate/references/rules-schema.json	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/foundry-agent/validate/validate.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/models/deploy-model/SKILL.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/models/deploy-model/TEST_PROMPTS.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/models/deploy-model/capacity/SKILL.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/models/deploy-model/capacity/scripts/discover_and_rank.ps1	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/models/deploy-model/capacity/scripts/discover_and_rank.sh	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/models/deploy-model/capacity/scripts/query_capacity.ps1	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/models/deploy-model/capacity/scripts/query_capacity.sh	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/models/deploy-model/customize/EXAMPLES.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/models/deploy-model/customize/SKILL.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/models/deploy-model/customize/references/customize-guides.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/models/deploy-model/customize/references/customize-workflow.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/models/deploy-model/preset/EXAMPLES.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/models/deploy-model/preset/SKILL.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/models/deploy-model/preset/references/preset-workflow.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/models/deploy-model/preset/references/workflow.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/models/deploy-model/scripts/generate_deployment_url.ps1	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/models/deploy-model/scripts/generate_deployment_url.sh	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/project/connections.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/project/create/create-foundry-project.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/quota/quota.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/quota/references/capacity-planning.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/quota/references/error-resolution.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/quota/references/optimization.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/quota/references/ptu-guide.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/quota/references/troubleshooting.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/quota/references/workflows.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/rbac/rbac.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/references/agent-metadata-contract.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/references/auth-best-practices.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/references/standard-agent-setup.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/resource/create/create-foundry-resource.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/resource/create/references/patterns.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/resource/create/references/troubleshooting.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/resource/create/references/workflows.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/resource/private-network/private-network.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/resource/private-network/references/custom-template-adaptation.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/resource/private-network/references/deploy.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/resource/private-network/references/end-to-end-test.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/resource/private-network/references/intake.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/resource/private-network/references/post-deployment-validation.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/resource/private-network/references/scaffold.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/resource/private-network/references/template-index.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/resource/private-network/references/vpn-dns-setup.bicep	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/resource/private-network/references/vpn-dns-setup.md	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/scripts/check-and-setup-dependencies.ps1	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.agents/skills/microsoft-foundry/scripts/check-and-setup-dependencies.sh	Drittskill laut .skill-lock.json (microsoft/azure-skills)
+Drittanbieter	fremd	datei	~/.claude/hooks/context-mode-cache-heal.mjs	Hilfsskript des Plugins context-mode
+Drittanbieter	fremd	datei	~/.codex/hooks/context-mode-cache-heal.mjs	Hilfsskript des Plugins context-mode
+Drittanbieter	fremd	datei	~/Library/LaunchAgents/Jamie.plist	Job eines Drittprogramms
+Drittanbieter	fremd	datei	~/Library/LaunchAgents/com.barco.clickshare.agent.plist	Job eines Drittprogramms
+Drittanbieter	fremd	datei	~/Library/LaunchAgents/com.barco.clickshare.autorun.plist	Job eines Drittprogramms
+Drittanbieter	fremd	datei	~/Library/LaunchAgents/com.google.GoogleUpdater.wake.plist	Job eines Drittprogramms
+Drittanbieter	fremd	datei	~/Library/LaunchAgents/com.google.keystone.agent.plist	Job eines Drittprogramms
+Drittanbieter	fremd	datei	~/Library/LaunchAgents/com.google.keystone.xpcservice.plist	Job eines Drittprogramms
+Drittanbieter	fremd	datei	~/Library/LaunchAgents/com.jetbrains.toolbox.plist	Job eines Drittprogramms
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300852-27950-KgLM7z/import-memory/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300873-27950-Mi3gmH/brand-guidelines/LICENSE.txt	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300873-27950-Mi3gmH/brand-guidelines/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300905-27950-82yWS0/doc-coauthoring/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/LICENSE.txt	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/reference/evaluation.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/reference/mcp_best_practices.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/reference/node_mcp_server.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/reference/python_mcp_server.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/scripts/connections.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/scripts/evaluation.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/scripts/example_evaluation.xml	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/scripts/requirements.txt	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/FORMS.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/LICENSE.txt	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/REFERENCE.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/check_bounding_boxes.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/check_fillable_fields.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/convert_pdf_to_images.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/create_validation_image.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/extract_form_field_info.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/extract_form_structure.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/fill_fillable_fields.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/fill_pdf_form_with_annotations.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301026-27950-8Ix7ru/humanizer/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301041-27950-6bhEcn/morning/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301041-27950-6bhEcn/morning/assets/fonts/Fraunces-OFL.txt	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301041-27950-6bhEcn/morning/assets/fonts/fraunces-latin-600-normal.woff2	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/LICENSE.txt	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/agents/analyzer.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/agents/comparator.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/agents/grader.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/assets/eval_review.html	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/eval-viewer/generate_review.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/eval-viewer/viewer.html	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/references/schemas.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/__init__.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/aggregate_benchmark.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/generate_report.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/improve_description.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/package_skill.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/quick_validate.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/run_eval.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/run_loop.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/utils.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301135-27950-no6yii/docs/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/skills/.trash/1789627301143-27950-gtzdzW/deepresearch/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300852-27950-KgLM7z/import-memory/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300873-27950-Mi3gmH/brand-guidelines/LICENSE.txt	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300873-27950-Mi3gmH/brand-guidelines/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300905-27950-82yWS0/doc-coauthoring/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/LICENSE.txt	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/reference/evaluation.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/reference/mcp_best_practices.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/reference/node_mcp_server.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/reference/python_mcp_server.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/scripts/connections.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/scripts/evaluation.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/scripts/example_evaluation.xml	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300910-27950-36hFXA/mcp-builder/scripts/requirements.txt	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/FORMS.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/LICENSE.txt	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/REFERENCE.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/check_bounding_boxes.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/check_fillable_fields.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/convert_pdf_to_images.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/create_validation_image.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/extract_form_field_info.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/extract_form_structure.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/fill_fillable_fields.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627300955-27950-fziZm0/pdf/scripts/fill_pdf_form_with_annotations.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301026-27950-8Ix7ru/humanizer/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301041-27950-6bhEcn/morning/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301041-27950-6bhEcn/morning/assets/fonts/Fraunces-OFL.txt	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301041-27950-6bhEcn/morning/assets/fonts/fraunces-latin-600-normal.woff2	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/LICENSE.txt	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/agents/analyzer.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/agents/comparator.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/agents/grader.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/assets/eval_review.html	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/eval-viewer/generate_review.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/eval-viewer/viewer.html	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/references/schemas.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/__init__.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/aggregate_benchmark.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/generate_report.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/improve_description.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/package_skill.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/quick_validate.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/run_eval.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/run_loop.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301084-27950-csW5uX/skill-creator/scripts/utils.py	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301135-27950-no6yii/docs/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1789627301143-27950-gtzdzW/deepresearch/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1791476966624-68776-LbhYR9/computer-use/LICENSE.txt	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1791476966624-68776-LbhYR9/computer-use/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1791476966624-68776-bvQwJE/deep-research/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1791476966624-68776-bvQwJE/deep-research/references/report-writer.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1791476966624-68776-bvQwJE/deep-research/references/researcher.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1791476966624-68776-ohlA3e/built-in-browser/LICENSE.txt	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1791476966624-68776-ohlA3e/built-in-browser/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1791476966624-68776-spUrWn/chrome-browser/LICENSE.txt	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.claude/skills/.trash/1791476966624-68776-spUrWn/chrome-browser/SKILL.md	Papierkorb des Skill-Installers
+Drittanbieter	fremd	datei	~/.agents/.skill-lock.json	Plugin- und Skillverwaltung des Clients
+Drittanbieter	fremd	datei	~/.claude/plugins/installed_plugins.json	Plugin- und Skillverwaltung des Clients
+Drittanbieter	fremd	datei	~/.claude/plugins/known_marketplaces.json	Plugin- und Skillverwaltung des Clients
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/.arbeitszeit-daten	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/datenschutz-ergebnis.txt	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/f-launchd/.arbeitszeit-daten	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/f-launchd/.lauf.lock	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/f-launchd/extern/2026-11-05.json	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/f-launchd/jahrestabelle.csv	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/f-launchd/korrekturen.csv	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/f-launchd/lauf-stderr.log	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/f-launchd/lauf-stdout.log	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/f-launchd/lauf.log	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/f-launchd/quellenstatus.log	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/f-launchd/tage/2026-11-05.json	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/f-launchd/tage/2026-11-05.md	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/f-launchd/wochen/2026-KW45.md	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/final/.arbeitszeit-daten	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/final/.lauf.lock	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/final/extern/2026-10-08.json	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/final/extern/2026-10-18.json	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/final/extern/2026-11-06.json	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/final/jahrestabelle.csv	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/final/korrekturen.csv	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/final/lauf.log	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/final/quellenstatus.log	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/final/tage/2026-10-08.json	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/final/tage/2026-10-08.md	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/final/tage/2026-10-18.json	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/final/tage/2026-10-18.md	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/final/tage/2026-11-06.json	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/final/tage/2026-11-06.md	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/final/wochen/2026-KW41.md	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/final/wochen/2026-KW42.md	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/_test/final/wochen/2026-KW45.md	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-profile/arbeitszeit/korrekturen.csv	Ausgabe und Testdaten des Arbeitszeit-Morgenlaufs
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/knowledge/dist/blockbrain.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/knowledge/dist/cli.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/knowledge/dist/config.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/knowledge/dist/errors.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/knowledge/dist/guide.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/knowledge/dist/maintenance.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/knowledge/dist/phrase-groups.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/knowledge/dist/retrieval.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/knowledge/dist/schemas.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/knowledge/dist/server.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/knowledge/dist/service.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/knowledge/dist/setup.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/knowledge/dist/store.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/knowledge/dist/types.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/steuerweg/dist/actions.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/steuerweg/dist/cli.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/steuerweg/dist/config.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/steuerweg/dist/errors.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/steuerweg/dist/evidence.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/steuerweg/dist/gateway.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/steuerweg/dist/journal.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/steuerweg/dist/naming.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/steuerweg/dist/runner.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/steuerweg/dist/server.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	datei	~/aios-extras/mcp/steuerweg/dist/stream.js	Build-Ausgabe des MCP-Servers, lokal erzeugt, nicht gegen einen Neubau verglichen
+Erweiterungsrepo	fremd	zugang	~/.config/aios/secrets.env	Zugangsdaten für die MCP-Server aus aios-extras, nicht gelesen, außerhalb jedes Repos
+Erweiterungsrepo	identisch	link	~/.agents/skills/blockbrain-slides	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.agents/skills/excalidraw-diagram	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.agents/skills/faceless-explainer	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.agents/skills/general-video	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.agents/skills/hyperframes	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.agents/skills/hyperframes-animation	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.agents/skills/hyperframes-audio	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.agents/skills/hyperframes-cli	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.agents/skills/hyperframes-core	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.agents/skills/hyperframes-creative	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.agents/skills/hyperframes-keyframes	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.agents/skills/hyperframes-registry	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.agents/skills/hyperframes-studio	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.agents/skills/lernvideo	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.agents/skills/media-use	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.claude/skills/blockbrain-slides	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.claude/skills/excalidraw-diagram	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.claude/skills/faceless-explainer	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.claude/skills/general-video	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.claude/skills/hyperframes	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.claude/skills/hyperframes-animation	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.claude/skills/hyperframes-audio	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.claude/skills/hyperframes-cli	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.claude/skills/hyperframes-core	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.claude/skills/hyperframes-creative	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.claude/skills/hyperframes-keyframes	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.claude/skills/hyperframes-registry	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.claude/skills/hyperframes-studio	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.claude/skills/lernvideo	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	link	~/.claude/skills/media-use	Link auf aios-extras, Ziel versioniert und unverändert
+Erweiterungsrepo	identisch	datei	~/Library/LaunchAgents/de.aios.arbeitszeit-morgenlauf.plist	Vorlage in tools/arbeitszeit-morgenlauf, dort nicht versioniert
+Erweiterungsrepo	ungeklärt	link	~/.agents/skills/youtube-wissen	Link auf aios-extras, Ziel dort nicht versioniert
+Erweiterungsrepo	ungeklärt	link	~/.claude/skills/youtube-wissen	Link auf aios-extras, Ziel dort nicht versioniert
+Erweiterungsrepo	ungeklärt	datei	~/aios-extras/skills/youtube-wissen/SKILL.md	Quelldatei im Erweiterungsrepo, nicht versioniert, daher ohne Vergleichsstand
+Erweiterungsrepo	ungeklärt	datei	~/aios-extras/skills/youtube-wissen/references/prueffaelle.md	Quelldatei im Erweiterungsrepo, nicht versioniert, daher ohne Vergleichsstand
+Erweiterungsrepo	ungeklärt	datei	~/aios-extras/skills/youtube-wissen/references/vorlagen.md	Quelldatei im Erweiterungsrepo, nicht versioniert, daher ohne Vergleichsstand
+Erweiterungsrepo	ungeklärt	datei	~/aios-extras/skills/youtube-wissen/scripts/einrichten.sh	Quelldatei im Erweiterungsrepo, nicht versioniert, daher ohne Vergleichsstand
+Erweiterungsrepo	ungeklärt	datei	~/aios-extras/skills/youtube-wissen/scripts/hole_videos.py	Quelldatei im Erweiterungsrepo, nicht versioniert, daher ohne Vergleichsstand
+Erweiterungsrepo	ungeklärt	datei	~/aios-extras/tools/arbeitszeit-morgenlauf/README.md	Quelldatei im Erweiterungsrepo, nicht versioniert, daher ohne Vergleichsstand
+Erweiterungsrepo	ungeklärt	datei	~/aios-extras/tools/arbeitszeit-morgenlauf/az_common.py	Quelldatei im Erweiterungsrepo, nicht versioniert, daher ohne Vergleichsstand
+Erweiterungsrepo	ungeklärt	datei	~/aios-extras/tools/arbeitszeit-morgenlauf/de.aios.arbeitszeit-morgenlauf.plist	Quelldatei im Erweiterungsrepo, nicht versioniert, daher ohne Vergleichsstand
+Erweiterungsrepo	ungeklärt	datei	~/aios-extras/tools/arbeitszeit-morgenlauf/lauf.py	Quelldatei im Erweiterungsrepo, nicht versioniert, daher ohne Vergleichsstand
+Erweiterungsrepo	ungeklärt	datei	~/aios-extras/tools/arbeitszeit-morgenlauf/morgenlauf-prompt.md	Quelldatei im Erweiterungsrepo, nicht versioniert, daher ohne Vergleichsstand
+Erweiterungsrepo	ungeklärt	datei	~/aios-extras/tools/arbeitszeit-morgenlauf/tag_bilden.py	Quelldatei im Erweiterungsrepo, nicht versioniert, daher ohne Vergleichsstand
+Erweiterungsrepo	ungeklärt	datei	~/aios-extras/tools/arbeitszeit-morgenlauf/tests/datenschutzpruefung.py	Quelldatei im Erweiterungsrepo, nicht versioniert, daher ohne Vergleichsstand
+Erweiterungsrepo	ungeklärt	datei	~/aios-extras/tools/arbeitszeit-morgenlauf/tests/run_tests.py	Quelldatei im Erweiterungsrepo, nicht versioniert, daher ohne Vergleichsstand
+Erweiterungsrepo	ungeklärt	datei	~/aios-extras/tools/arbeitszeit-morgenlauf/zaehle_lokal.py	Quelldatei im Erweiterungsrepo, nicht versioniert, daher ohne Vergleichsstand
+Erweiterungsrepo	verändert	link	~/.agents/skills/agentic-workflow-bauen	Link auf aios-extras, Ziel hat uncommittete Änderungen
+Erweiterungsrepo	verändert	link	~/.claude/skills/agentic-workflow-bauen	Link auf aios-extras, Ziel hat uncommittete Änderungen
+Spartan Forge	identisch	datei	~/.claude/commands/commit.md	Forge df6e151, commands/commit.md
+Spartan Forge	identisch	datei	~/.claude/commands/distill.md	Forge df6e151, commands/distill.md
+Spartan Forge	identisch	datei	~/.claude/commands/e2e.md	Forge df6e151, commands/e2e.md
+Spartan Forge	identisch	datei	~/.claude/commands/fde-workflow.md	Forge df6e151, commands/fde-workflow.md
+Spartan Forge	identisch	datei	~/.claude/commands/leonidas.md	Forge df6e151, commands/leonidas.md
+Spartan Forge	identisch	datei	~/.claude/commands/mcp-builder.md	Forge df6e151, commands/mcp-builder.md
+Spartan Forge	identisch	datei	~/.claude/commands/repo-recon.md	Forge df6e151, commands/repo-recon.md
+Spartan Forge	identisch	datei	~/.claude/commands/review.md	Forge df6e151, commands/review.md
+Spartan Forge	identisch	datei	~/.claude/commands/wiki.md	Forge df6e151, commands/wiki.md
+Spartan Forge	ungeklärt	datei	~/.claude/agents/architect-review.md	kein Gegenstück in df6e151 und in keinem Forge-Commit, nicht im Manifest
+Spartan Forge	ungeklärt	datei	~/.codex/agents/architect-review.toml	lokale Codex-Fassung der Datei architect-review.md ohne Quelle
+Spartan Forge	ungeklärt	datei	~/.claude/.spartan-forge-manifest.json	veraltetes Manifest, kein Forge-Commit enthält den schreibenden Code
+Spartan Forge	verändert	datei	~/.claude/agents/leonidas.md	Forge df6e151, .claude/agents/leonidas.md, Modell und Aufwand am 23.09.2026 durch die Modellwahl des alten AIOS geändert
+Spartan Forge	verändert	datei	~/.claude/agents/architect-reviewer.md	Forge df6e151, global-agents/architect-reviewer.md, Modell und Aufwand am 23.09.2026 durch die Modellwahl des alten AIOS geändert
+Spartan Forge	verändert	datei	~/.claude/agents/archivist.md	Forge df6e151, global-agents/archivist.md, Modell und Aufwand am 23.09.2026 durch die Modellwahl des alten AIOS geändert
+Spartan Forge	verändert	datei	~/.claude/agents/backend-architect.md	Forge df6e151, global-agents/backend-architect.md, Modell und Aufwand am 23.09.2026 durch die Modellwahl des alten AIOS geändert
+Spartan Forge	verändert	datei	~/.claude/agents/code-reviewer.md	Forge df6e151, global-agents/code-reviewer.md, Modell und Aufwand am 23.09.2026 durch die Modellwahl des alten AIOS geändert
+Spartan Forge	verändert	datei	~/.claude/agents/database-admin.md	Forge df6e151, global-agents/database-admin.md, Modell und Aufwand am 23.09.2026 durch die Modellwahl des alten AIOS geändert
+Spartan Forge	verändert	datei	~/.claude/agents/expert-troubleshooter.md	Forge df6e151, global-agents/expert-troubleshooter.md, Modell und Aufwand am 23.09.2026 durch die Modellwahl des alten AIOS geändert
+Spartan Forge	verändert	datei	~/.claude/agents/frontend-developer.md	Forge df6e151, global-agents/frontend-developer.md, Modell und Aufwand am 23.09.2026 durch die Modellwahl des alten AIOS geändert
+Spartan Forge	verändert	datei	~/.claude/agents/performance-engineer.md	Forge df6e151, global-agents/performance-engineer.md, Modell und Aufwand am 23.09.2026 durch die Modellwahl des alten AIOS geändert
+Spartan Forge	verändert	datei	~/.claude/agents/security-auditor.md	Forge df6e151, global-agents/security-auditor.md, Modell und Aufwand am 23.09.2026 durch die Modellwahl des alten AIOS geändert
+Spartan Forge	verändert	datei	~/.claude/agents/test-automator.md	Forge df6e151, global-agents/test-automator.md, Modell und Aufwand am 23.09.2026 durch die Modellwahl des alten AIOS geändert
+Spartan Forge	verändert	datei	~/.claude/agents/typescript-pro.md	Forge df6e151, global-agents/typescript-pro.md, Modell und Aufwand am 23.09.2026 durch die Modellwahl des alten AIOS geändert
+Spartan Forge	verändert	datei	~/.claude/agents/ui-ux-designer.md	Forge df6e151, global-agents/ui-ux-designer.md, Modell und Aufwand am 23.09.2026 durch die Modellwahl des alten AIOS geändert
+Spartan Forge	verändert	datei	~/.agents/skills/source-command-distill/SKILL.md	Hülle um commands/distill.md, lokal erzeugt
+Spartan Forge	verändert	datei	~/Library/LaunchAgents/com.spartanforge.daemon.plist	aus templates/launchd erzeugt, Pfade eingesetzt
+Spartan Forge	verändert	datei	~/.codex/agents/architect-reviewer.toml	lokale Codex-Fassung ohne Generator im Repo, Ursprung vor dem 23.09.2026 offen, Modellfelder am 23.09.2026 durch die Modellwahl des alten AIOS gesetzt
+Spartan Forge	verändert	datei	~/.codex/agents/archivist.toml	lokale Codex-Fassung ohne Generator im Repo, Ursprung vor dem 23.09.2026 offen, Modellfelder am 23.09.2026 durch die Modellwahl des alten AIOS gesetzt
+Spartan Forge	verändert	datei	~/.codex/agents/backend-architect.toml	lokale Codex-Fassung ohne Generator im Repo, Ursprung vor dem 23.09.2026 offen, Modellfelder am 23.09.2026 durch die Modellwahl des alten AIOS gesetzt
+Spartan Forge	verändert	datei	~/.codex/agents/code-reviewer.toml	lokale Codex-Fassung ohne Generator im Repo, Ursprung vor dem 23.09.2026 offen, Modellfelder am 23.09.2026 durch die Modellwahl des alten AIOS gesetzt
+Spartan Forge	verändert	datei	~/.codex/agents/database-admin.toml	lokale Codex-Fassung ohne Generator im Repo, Ursprung vor dem 23.09.2026 offen, Modellfelder am 23.09.2026 durch die Modellwahl des alten AIOS gesetzt
+Spartan Forge	verändert	datei	~/.codex/agents/expert-troubleshooter.toml	lokale Codex-Fassung ohne Generator im Repo, Ursprung vor dem 23.09.2026 offen, Modellfelder am 23.09.2026 durch die Modellwahl des alten AIOS gesetzt
+Spartan Forge	verändert	datei	~/.codex/agents/frontend-developer.toml	lokale Codex-Fassung ohne Generator im Repo, Ursprung vor dem 23.09.2026 offen, Modellfelder am 23.09.2026 durch die Modellwahl des alten AIOS gesetzt
+Spartan Forge	verändert	datei	~/.codex/agents/leonidas.toml	lokale Codex-Fassung ohne Generator im Repo, Ursprung vor dem 23.09.2026 offen, Modellfelder am 23.09.2026 durch die Modellwahl des alten AIOS gesetzt
+Spartan Forge	verändert	datei	~/.codex/agents/performance-engineer.toml	lokale Codex-Fassung ohne Generator im Repo, Ursprung vor dem 23.09.2026 offen, Modellfelder am 23.09.2026 durch die Modellwahl des alten AIOS gesetzt
+Spartan Forge	verändert	datei	~/.codex/agents/security-auditor.toml	lokale Codex-Fassung ohne Generator im Repo, Ursprung vor dem 23.09.2026 offen, Modellfelder am 23.09.2026 durch die Modellwahl des alten AIOS gesetzt
+Spartan Forge	verändert	datei	~/.codex/agents/test-automator.toml	lokale Codex-Fassung ohne Generator im Repo, Ursprung vor dem 23.09.2026 offen, Modellfelder am 23.09.2026 durch die Modellwahl des alten AIOS gesetzt
+Spartan Forge	verändert	datei	~/.codex/agents/typescript-pro.toml	lokale Codex-Fassung ohne Generator im Repo, Ursprung vor dem 23.09.2026 offen, Modellfelder am 23.09.2026 durch die Modellwahl des alten AIOS gesetzt
+Spartan Forge	verändert	datei	~/.codex/agents/ui-ux-designer.toml	lokale Codex-Fassung ohne Generator im Repo, Ursprung vor dem 23.09.2026 offen, Modellfelder am 23.09.2026 durch die Modellwahl des alten AIOS gesetzt
+Spartan Forge	verändert	datei	~/.claude/skills/mcp-builder.md	lose Kopie eines Forge-Befehls, entspricht einer älteren Fassung von commands/mcp-builder.md
+Spartan Forge	verändert	datei	~/.claude/skills/repo-recon.md	lose Kopie eines Forge-Befehls, entspricht einer älteren Fassung von commands/repo-recon.md
+altes AIOS	fremd	zugang	~/.config/agentic-os/.env	leere Zugangsdatei des alten AIOS, nicht gelesen, außerhalb jedes Repos
+altes AIOS	identisch	datei	~/.claude/plugins/cache/aios-local/aios/0.1.0/.claude-plugin/plugin.json	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.claude/plugins/cache/aios-local/aios/0.1.0/.codex-plugin/plugin.json	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.claude/plugins/cache/aios-local/aios/0.1.0/README.md	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.claude/plugins/cache/aios-local/aios/0.1.0/references/betrieb.md	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.claude/plugins/cache/aios-local/aios/0.1.0/skills/auftrag/SKILL.md	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.claude/plugins/cache/aios-local/aios/0.1.0/skills/auftrag/references/prueffaelle.md	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.claude/plugins/cache/aios-local/aios/0.1.0/skills/tagesstart/SKILL.md	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.claude/plugins/cache/aios-local/aios/0.1.0/skills/tagesstart/references/prueffaelle.md	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.claude/plugins/cache/aios-local/aios/0.1.0/skills/terminvorbereitung/SKILL.md	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.claude/plugins/cache/aios-local/aios/0.1.0/skills/terminvorbereitung/references/prueffaelle.md	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.codex/plugins/cache/aios-local/aios/0.1.0/.claude-plugin/plugin.json	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.codex/plugins/cache/aios-local/aios/0.1.0/.codex-plugin/plugin.json	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.codex/plugins/cache/aios-local/aios/0.1.0/README.md	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.codex/plugins/cache/aios-local/aios/0.1.0/references/betrieb.md	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.codex/plugins/cache/aios-local/aios/0.1.0/skills/auftrag/SKILL.md	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.codex/plugins/cache/aios-local/aios/0.1.0/skills/auftrag/references/prueffaelle.md	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.codex/plugins/cache/aios-local/aios/0.1.0/skills/tagesstart/SKILL.md	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.codex/plugins/cache/aios-local/aios/0.1.0/skills/tagesstart/references/prueffaelle.md	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.codex/plugins/cache/aios-local/aios/0.1.0/skills/terminvorbereitung/SKILL.md	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.codex/plugins/cache/aios-local/aios/0.1.0/skills/terminvorbereitung/references/prueffaelle.md	Cache des alten Plugins aios 0.1.0, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agents/skills/.trash/planhat-timetracking.vor-aios-20260927-planhat/SKILL.md	Planhat-Sicherung aus früherer Umstellung, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agents/skills/.trash/planhat-wochenabschluss.vor-aios-20260927-planhat/SKILL.md	Planhat-Sicherung aus früherer Umstellung, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.claude/skills/.trash/planhat-timetracking.vor-aios-20260927-planhat/SKILL.md	Planhat-Sicherung aus früherer Umstellung, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.claude/skills/.trash/planhat-wochenabschluss.vor-aios-20260927-planhat/SKILL.md	Planhat-Sicherung aus früherer Umstellung, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/Library/LaunchAgents/de.aios.modellreview.plist	Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/Library/LaunchAgents/de.aios.retro.plist	Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/.sync.lock	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/README.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/aios.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/20260919T191242.853786Z/claude.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/20260919T191242.853786Z/codex.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/20260919T193520.340952Z/claude.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/20260919T193520.340952Z/codex.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/20260920T123902.150165Z/claude.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/20260920T123902.150165Z/codex.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/20260923T093241.129825Z/claude.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/20260923T093241.129825Z/codex.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/20260927T110203.567025Z/claude.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/20260927T110203.567025Z/codex.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/20260929T060305.307256Z/claude.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/20260929T060305.307256Z/codex.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/20261004T205037.835634Z/claude.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/20261004T205037.835634Z/codex.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/0	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/10	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/11	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/12	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/13	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/14	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/15	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/16	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/17	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/18	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/19	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/2	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/20	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/21	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/22	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/23	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/24	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/25	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/26	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/27	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/28	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/29	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/30	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/31	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/32	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/4	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/5	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/6	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/7	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/8	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/9	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/backups/modellwahl-20260923T093240Z/manifest.json	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/claude.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/codex.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/common.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/modellwahl.md	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/sources.json	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/state.json	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/sync.py	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	datei	~/.agent-rules/test_sync.py	alter Regelkern, Sicherung vom 22.10.2026
+altes AIOS	identisch	zugang	~/.agent-rules/backups/codex-cli-compat-20260923T094435Z.toml	alter Regelkern, Sicherung vom 22.10.2026, nur Größe verglichen
+altes AIOS	identisch	zugang	~/.agent-rules/backups/modellwahl-20260923T093240Z/3	alter Regelkern, Sicherung vom 22.10.2026, nur Größe verglichen
+fremd	fremd	datei	~/.claude/settings.json	Client-Konfiguration, Einträge mehrerer Herkünfte siehe Inventar
+fremd	fremd	datei	~/.claude/settings.json.bak-modelliste	Client-Konfiguration, Einträge mehrerer Herkünfte siehe Inventar
+fremd	fremd	datei	~/.claude/settings.json.bak-vor-claude-mem-entfernen	Client-Konfiguration, Einträge mehrerer Herkünfte siehe Inventar
+fremd	fremd	datei	~/.claude/settings.json.bak-vor-datadog-entfernen	Client-Konfiguration, Einträge mehrerer Herkünfte siehe Inventar
+fremd	fremd	datei	~/.claude/settings.json.bak-vor-modell-aliase	Client-Konfiguration, Einträge mehrerer Herkünfte siehe Inventar
+fremd	fremd	datei	~/.claude/settings.json.bak-vor-zeittracker	Client-Konfiguration, Einträge mehrerer Herkünfte siehe Inventar
+fremd	fremd	datei	~/.claude/statusline-command.sh	Client-Konfiguration, Einträge mehrerer Herkünfte siehe Inventar
+fremd	fremd	datei	~/.claude/statusline-enhanced.sh	Client-Konfiguration, Einträge mehrerer Herkünfte siehe Inventar
+fremd	fremd	datei	~/.codex/automations/.run-jitter-salt	Client-Konfiguration, Einträge mehrerer Herkünfte siehe Inventar
+fremd	fremd	datei	~/.codex/hooks.json	Client-Konfiguration, Einträge mehrerer Herkünfte siehe Inventar
+fremd	fremd	zugang	~/.claude/.claude/settings.local.json	Client-Konfiguration, Einträge mehrerer Herkünfte siehe Inventar
+fremd	fremd	zugang	~/.codex/config.toml	Client-Konfiguration, Einträge mehrerer Herkünfte siehe Inventar
+fremd	fremd	datei	~/.claude/plugins/installed_plugins.json.bak-vor-claude-mem-entfernen	eigene Sicherung vor dem Entfernen von Plugins und MCP-Einträgen
+fremd	fremd	datei	~/.claude/plugins/installed_plugins.json.bak-vor-datadog-entfernen	eigene Sicherung vor dem Entfernen von Plugins und MCP-Einträgen
+fremd	fremd	zugang	~/.claude/plugins/backup-mcp-entfernen-2026-11-26/claude.json.vor-context7	eigene Sicherung vor dem Entfernen von Plugins und MCP-Einträgen
+fremd	fremd	zugang	~/.claude/plugins/backup-mcp-entfernen-2026-11-26/engineering.mcp.json	eigene Sicherung vor dem Entfernen von Plugins und MCP-Einträgen
+fremd	fremd	zugang	~/.claude/plugins/backup-mcp-entfernen-2026-11-26/enterprise-search.mcp.json	eigene Sicherung vor dem Entfernen von Plugins und MCP-Einträgen
+fremd	fremd	zugang	~/.claude/plugins/backup-mcp-entfernen-2026-11-26/productivity.mcp.json	eigene Sicherung vor dem Entfernen von Plugins und MCP-Einträgen
+fremd	fremd	zugang	~/.claude/plugins/backup-mcp-entfernen-2026-11-26/settings.json	eigene Sicherung vor dem Entfernen von Plugins und MCP-Einträgen
+fremd	fremd	zugang	~/.local/bin/mcp-grafana-aios	eigenes Startskript des MCP-Servers grafana, verweist auf ~/.config/aios/secrets.env
+fremd	fremd	datei	~/.claude/skills/brauerei-bild.md	lose persönliche Datei, wird nicht als Skill geladen
+fremd	fremd	datei	~/.claude/skills/brauerei-video.md	lose persönliche Datei, wird nicht als Skill geladen
+fremd	fremd	datei	~/.agents/skills/fable-prompting/SKILL.md	persönlicher Skill außerhalb der Installation, in beiden Clients gleich
+fremd	fremd	datei	~/.agents/skills/humanizer/SKILL.md	persönlicher Skill außerhalb der Installation, in beiden Clients gleich
+fremd	fremd	datei	~/.claude/skills/fable-prompting/SKILL.md	persönlicher Skill außerhalb der Installation, in beiden Clients gleich
+fremd	fremd	datei	~/.claude/skills/humanizer/SKILL.md	persönlicher Skill außerhalb der Installation, in beiden Clients gleich
+fremd	fremd	datei	~/.agents/skills/external-pr-review/SKILL.md	persönlicher Skill außerhalb der Installation, weicht zwischen den Clients ab
+fremd	fremd	datei	~/.agents/skills/fable-mode/SKILL.md	persönlicher Skill außerhalb der Installation, weicht zwischen den Clients ab
+fremd	fremd	datei	~/.claude/skills/external-pr-review/SKILL.md	persönlicher Skill außerhalb der Installation, weicht zwischen den Clients ab
+fremd	fremd	datei	~/.claude/skills/fable-mode/SKILL.md	persönlicher Skill außerhalb der Installation, weicht zwischen den Clients ab
+fremd	fremd	datei	~/Library/LaunchAgents/com.alexandergreif.workhours-snapshot.plist	persönlicher Workhours-Snapshot, älter als das AIOS
+fremd	fremd	datei	~/.claude/scripts/work-hours-report.mjs	persönlicher Zeittracker, älter als das AIOS
+fremd	fremd	datei	~/.claude/scripts/zeit-hook.py	persönlicher Zeittracker, älter als das AIOS
+fremd	fremd	datei	~/.claude/scripts/zeit_aggregat.py	persönlicher Zeittracker, älter als das AIOS
+fremd	fremd	datei	~/.claude/scripts/zeit_selftest.py	persönlicher Zeittracker, älter als das AIOS
+fremd	fremd	datei	~/.claude/zeiten/kunden.json	persönlicher Zeittracker, älter als das AIOS
+fremd	fremd	datei	~/.claude/zeiten/zeit-bericht-2026-08-14.md	persönlicher Zeittracker, älter als das AIOS
+fremd	fremd	datei	~/.claude/zeiten/zeit-bericht-2026-08-14.xlsx	persönlicher Zeittracker, älter als das AIOS
+neue AIOS-Installation	fremd	sammel	~/aios-profile/zustand/aktionen	Betriebsdaten als Sammelzeile über 152 Dateien: Ausführungsspur externer Schreibaktionen und Journal des Steuerweg-MCP aus aios-extras, Dateinamen bewusst nicht aufgeführt
+neue AIOS-Installation	fremd	datei	~/aios-profile/zustand/bestand.json	Installer-Akte, lokal erzeugt
+neue AIOS-Installation	fremd	datei	~/aios-profile/zustand/betrieb.lock	Installer-Akte, lokal erzeugt
+neue AIOS-Installation	fremd	datei	~/aios-profile/zustand/installation.json	Installer-Akte, lokal erzeugt
+neue AIOS-Installation	fremd	datei	~/aios-profile/pfade.json	Nutzerdaten, kein Eigentumseintrag
+neue AIOS-Installation	fremd	datei	~/aios-profile/profil.md	Nutzerdaten, kein Eigentumseintrag
+neue AIOS-Installation	fremd	datei	~/aios-profile/projekte.md	Nutzerdaten, kein Eigentumseintrag
+neue AIOS-Installation	fremd	datei	~/aios-profile/wissen/INDEX.md	Nutzerdaten, kein Eigentumseintrag
+neue AIOS-Installation	fremd	datei	~/aios-profile/wissen/schulungen-uebungsdesign.md	Nutzerdaten, kein Eigentumseintrag
+neue AIOS-Installation	fremd	zugang	~/aios-profile/.env	Nutzerdaten, kein Eigentumseintrag
+neue AIOS-Installation	identisch	datei	~/aios-runtime/paket.json	Eigentumsstand
+neue AIOS-Installation	identisch	datei	~/aios-runtime/AGENTS.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/CLAUDE.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/konfiguration/.env.example	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/konfiguration/pfade.vorlage.json	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/referenzen/ablage.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/referenzen/externes-schreiben.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/referenzen/profil-und-wissen.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/referenzen/verbindungen.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/regeln/kern.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/aios-audit/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/aios-audit/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/aufgabenassistenz/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/aufgabenassistenz/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/auftrag-vorbereiten/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/auftrag-vorbereiten/agents/openai.yaml	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/auftrag-vorbereiten/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/frontend-gestaltung/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/frontend-gestaltung/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/planhat-zeiterfassung/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/planhat-zeiterfassung/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/pr-review/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/pr-review/references/allgemeiner-pr-review.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/pr-review/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/precommit-review/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/precommit-review/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/prompt-berater/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/prompt-berater/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/prozessanalyse/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/prozessanalyse/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/recherche/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/recherche/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/review-kommentare/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/review-kommentare/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/skill-builder/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/skill-builder/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/system-retro/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/system-retro/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/tagesstart/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/tagesstart/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/terminnachbereitung/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/terminnachbereitung/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/terminvorbereitung/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/terminvorbereitung/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/unterlagen/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/unterlagen/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/use-case-konzept/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/use-case-konzept/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/wochenplanung/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/wochenplanung/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/wochenreview/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/wochenreview/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/zeiterfassung-vorbereiten/SKILL.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/skills/zeiterfassung-vorbereiten/references/prueffaelle.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/vorlagen/profil.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/vorlagen/projekt/NOTIZEN.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/vorlagen/projekt/PLAN.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/vorlagen/projekte.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/vorlagen/wissen/INDEX.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/vorlagen/wissen/notiz.md	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/werkzeuge/praesentationen/check_html.py	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/werkzeuge/unterlagen/assets/interaction.js	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/werkzeuge/unterlagen/assets/layout.html	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/werkzeuge/unterlagen/assets/profiles/hausformat.css	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/allgemein/werkzeuge/unterlagen/render.py	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/scripts/check_config.py	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/scripts/check_register.py	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/scripts/languages.py	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/scripts/package_inventory.py	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/scripts/package_rules.py	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/scripts/profile_transfer.py	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/scripts/safe_files.py	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/scripts/setup_profile.py	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/aios-runtime/scripts/setup_status.py	Eigentumsstand und Probebau aus 1f1a898
+neue AIOS-Installation	identisch	datei	~/.claude/CLAUDE.md	Eigentumsstand, vom Installer erzeugte Regeldatei
+neue AIOS-Installation	identisch	datei	~/.codex/AGENTS.md	Eigentumsstand, vom Installer erzeugte Regeldatei
+neue AIOS-Installation	identisch	link	~/.agents/skills/aios-audit	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/aufgabenassistenz	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/auftrag-vorbereiten	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/frontend-gestaltung	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/planhat-zeiterfassung	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/pr-review	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/precommit-review	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/prompt-berater	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/prozessanalyse	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/recherche	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/review-kommentare	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/skill-builder	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/system-retro	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/tagesstart	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/terminnachbereitung	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/terminvorbereitung	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/unterlagen	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/use-case-konzept	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/wochenplanung	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/wochenreview	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.agents/skills/zeiterfassung-vorbereiten	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/aios-audit	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/aufgabenassistenz	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/auftrag-vorbereiten	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/frontend-gestaltung	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/planhat-zeiterfassung	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/pr-review	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/precommit-review	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/prompt-berater	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/prozessanalyse	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/recherche	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/review-kommentare	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/skill-builder	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/system-retro	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/tagesstart	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/terminnachbereitung	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/terminvorbereitung	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/unterlagen	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/use-case-konzept	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/wochenplanung	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/wochenreview	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	link	~/.claude/skills/zeiterfassung-vorbereiten	Link laut Eigentumsstand, Ziel in der Runtime
+neue AIOS-Installation	identisch	datei	~/aios-profile/zustand/sicherungen/d09acebc-9ef6-42e7-bec7-fd624b2a5da5/claude-code.md	vom Installer am 23.10.2026 gesicherte frühere Regeldatei, Profilsicherung vor der Neuinstallation vom 23.10.2026
+neue AIOS-Installation	identisch	datei	~/aios-profile/zustand/sicherungen/d09acebc-9ef6-42e7-bec7-fd624b2a5da5/codex.md	vom Installer am 23.10.2026 gesicherte frühere Regeldatei, Profilsicherung vor der Neuinstallation vom 23.10.2026
+neue AIOS-Installation	verändert	datei	~/AGENTS.md	Kopie von ~/.codex/AGENTS.md mit Textersetzung, nicht im Eigentumsstand

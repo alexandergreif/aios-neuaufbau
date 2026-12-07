@@ -1,0 +1,89 @@
+# Übergabe Schritt 1: Bestand vergleichen
+
+Stand 07.12.2026, Branch `umbau/aios-coding`. Schritt 1 aus `docs/PRD.md`, Abschnitt 12, ist inhaltlich abgeschlossen und wartet auf Axels Durchsicht. Nichts ist gepusht. Schritt 2 beginnt erst mit Axels Freigabezeile in `.aios/PLAN.md`.
+
+**Prüfhinweis.** Vier unbeteiligte Prüfagenten haben nacheinander geprüft, jeder neu gestartet und mit Modell Opus und hohem Denkaufwand beauftragt. Der erste hat die erste Fassung des Inventars geprüft, der zweite die überarbeitete Fassung des Inventars und diese Übergabe vollständig. Der dritte hat die danach geänderten Stellen und die beiden Skripte nachgeprüft, der vierte die zuletzt geänderten Stellen.
+
+## 1. Was erledigt ist
+
+| Aufgabe | Ergebnis | Beleg |
+| --- | --- | --- |
+| Branch-Prüfung | Arbeitsbaum war nicht sauber. Auf Axels Entscheidung zuerst Commit auf `main`, dann Branch | Commit `05efdea`, `.aios/NOTIZEN.md` |
+| Branch, PRD, Plan und Notizen | `umbau/aios-coding` angelegt, PRD committet, Umbau-Plan und Notizen angelegt | Commits `94517c2`, `b529f91` |
+| `docs/` aufräumen (Zusatzauftrag) | 6 erledigte Dokumente gelöscht, 17 Beschreibungen nach `docs/bestand/` gebündelt | Commit `1f1a898` |
+| Bestandsabgleich | Inventar nach Herkunft gegliedert, als Delta zur Inventur vom 22.10.2026 | `inventur.md` |
+| Status je Datei | 758 Zeilen mit Herkunft, Status und Beleg | `dateiliste.tsv`, erzeugt mit `dateiliste.py` |
+| Hash-Basis | 883 Zeilen, Vergleichslauf ohne Abweichung | `hash-basis.tsv`, erzeugt mit `hash_basis.py` |
+| Bewertung der 13 Forge-Dateien | durch Opus-Subagenten, Form der Änderung per Diff nachgeprüft | `inventur.md`, Abschnitt 6 |
+| Drei Suchaufträge | alle drei beantwortet, einer braucht Axels Bestätigung | `inventur.md`, Abschnitt 11 |
+| Unabhängige Prüfung | vier Durchgänge mit je einem frischen Opus-Prüfagenten | Prüfhinweis oben |
+
+Alle Dateien dieses Schritts liegen unter `pruefungen/umbau-aios-coding/`.
+
+## 2. Ergebnisse mit Belegen
+
+1. Die neue AIOS-Installation 0.2.0-dev ist unverändert. Alle 118 Einträge des Eigentumsstands sind vorhanden und hashgleich, alle 73 Manifest-Dateien der Runtime sind bytegleich mit einem Probebau. Beleg: Inventar Abschnitt 5.
+2. Spartan Forge ist vollständig installiert und wird geladen: 14 Agenten, 9 Befehle, 14 TOML-Fassungen. Beleg: Inventar Abschnitt 6.
+3. Der Forge-Daemon läuft samstags um 08:00 und schreibt in 13 registrierte Projekt-Repos. Beleg: `sync.ts` Zeile 934 bis 941, Zeitstempel der 13 Dateien `foundry-memory.md`, Inventar Abschnitt 6.
+4. Die 13 lokal geänderten Forge-Dateien unterscheiden sich nur in Modell-ID und `effort`. Urheber ist die Modellwahl des alten AIOS vom 23.09.2026. Beleg: Manifest der Modellwahl-Sicherung, Inventar Abschnitt 4 und 6.
+5. Der Agent mit zwei Schreibweisen ist `architect-review` gegen `architect-reviewer`. Beleg: Inventar Abschnitt 6.
+6. `~/aios-extras` hat kein Remote, 9 Commits nur auf einem lokalen Branch, 6 geänderte Dateien, 2 ungetrackte Ordner. Vorläufige Zuordnung: 110 Dateien Klasse C, 434 Klasse B, 19 offen. Beleg: Inventar Abschnitt 7.
+7. Das alte Repo `theblockbrain/agentic-os` liegt nur noch im Backup, mit 7 ungepushten Commits und 9 offenen Einträgen. Beleg: Inventar Abschnitt 4.
+8. `~/AGENTS.md` ist eine fehlerhafte Regelkopie und wird von Claude Code geladen. Beleg: Inventar Abschnitt 5.
+9. `cleanupPeriodDays` steht auf 365. `~/.codex/sessions` enthält 977 Dateien älter als 30 Tage, 1285 von 1405 Dateien sind komprimiert. Beleg: Inventar Abschnitt 10.
+10. Keine Keys in den geprüften Repos und Historien. Eine kontoähnliche claude.ai-Kennung steht in `inventar/uebersicht.md` und liegt auf `origin/main`. Beleg: Inventar Abschnitt 13.
+
+## 3. Abweichungen
+
+### Vom PRD
+
+- **Branch-Prüfung und Commit auf `main`.** Der Arbeitsbaum war beim Start nicht sauber, das war ein Stoppfall. Axel hat am 07.12.2026 entschieden, die zwei uncommitteten Verlaufseinträge zuerst auf `main` zu committen (`05efdea`). Das weicht von der Regel in PRD Abschnitt 14 ab, nach der Änderungen nur per Pull Request nach `main` gelangen. Der lokale `main` steht seitdem einen Commit vor `origin/main`.
+- **`docs/` aufräumen.** Dieser Auftrag kam zusätzlich zu Schritt 1. `docs/profiltransfer.md` blieb an seinem Ort, weil zwei ausgelieferte Referenzen den Pfad nennen und Paketquellen in Schritt 1 nicht geändert werden.
+- **Mehr Sammler als im Startprompt genannt.** Die Datensammlung lief mit 6 statt 4 Sonnet-Subagenten. Die Zahl 4 stammt aus dem Startprompt, nicht aus dem PRD.
+
+### Von den harten Grenzen
+
+- **Schreibvorgang in der produktiven Ablage.** Beim Testen der Schreibsperre von `hash_basis.py` hat die Hauptsession am 07.12.2026 um 15:18 die Datei `~/.claude/x.tsv` angelegt (133589 B, eine Kopie der Hash-Basis ohne Zugangsdaten). Die Datei liegt noch dort, weil Löschen Axels Freigabe braucht. Die Sperre im Skript ist behoben und ohne Schreibversuch getestet.
+- **Konfigurationsdateien zum Hashen ganz gelesen.** Bis zur ersten Prüfung hat `hash_basis.py` auch `~/.codex/config.toml` und seine zwei Kopien mit SHA256 erfasst und dafür ganz gelesen. Gespeichert wurde nur der Hash. Seither gehen sie nur mit Metadaten ein. Ein Probelauf hatte die 152 Dateinamen unter `zustand/aktionen` in eine Datei im Scratchpad geschrieben. Sie ist gelöscht.
+- **Schlüsselnamen mit Werkzeugen gelesen.** Hauptsession und Sammler haben Schlüsselnamen aus `~/.claude.json`, `settings.json` und `config.toml` mit `jq` und kurzen Skripten gelesen. Diese lesen die Datei technisch ganz ein. Ausgegeben wurden nur Namen und Zählungen.
+- **Zugriff auf die Secrets-Datei.** Der erste Prüfagent hat `grep -rl` mit einer Kennung auf `~/.config/aios` ausgeführt. `grep` hat dabei `secrets.env` durchsucht. Kein Treffer, keine Ausgabe, kein Wert gesehen.
+- **Konfigurationsdateien ganz eingelesen.** Der erste Prüfagent hat `config.toml`, seine Kopien, `~/.claude.json` und Sicherungen ganz eingelesen und nur Schlüsselnamen ausgegeben. Erlaubt war nur gezieltes Lesen einzelner Schlüssel. Er hat außerdem `kunden.json` und die Dateinamen unter `zustand/aktionen` im Speicher verarbeitet, ohne sie auszugeben.
+- **Git-Befehle außerhalb der Liste.** Im Forge-Checkout liefen `git remote -v` und `git status -sb` ohne Schutz vor Lock-Dateien. Beide lesen nur. Später liefen alle Git-Befehle in fremden Repos mit `GIT_OPTIONAL_LOCKS=0`.
+- **Temporäre Datei eines Subagenten.** Ein Sammler hat in einem temporären Ordner eine Datei `placeholder` mit 1 Byte angelegt und wieder gelöscht. Die produktive Ablage war nicht betroffen.
+- **Befehl nach Zeitlimit.** Ein Befehl eines Sammlers lief nach Ablauf des Zeitlimits weiter. Er war rein lesend.
+- **Ignorierte Dateien gelesen.** Für Zahlen zum Daemon und zur Modellwahl hat die Hauptsession `.repos.conf` im Forge-Checkout und das Manifest der Modellwahl-Sicherung gelesen. Ausgegeben wurden nur Zahlen und Pfade ohne Kundennamen.
+- **Zweiter Prüfagent.** Er hat nach eigener Meldung das Startskript von `grafana` unter `~/.local/bin` mit `grep -c` gezählt, lesende Git-Befehle außerhalb der Liste benutzt (`remote -v`, `branch -vv`, `rev-list`, `rev-parse`, `check-ignore`), Zeilen in zwei Protokollen gezählt, `.repos.conf` gelesen und `config.toml` mit `awk` auf Abschnittsköpfe und zwei Schalter gelesen. Beim Auflisten der synchronisierten Plugins hat er die kontoähnliche Kennung gesehen. Ausgegeben hat er nur Zahlen, Köpfe und anonyme Angaben.
+- **Eigenes Sitzungsprotokoll.** Die Hauptsession hat einmal versucht, im Protokoll der laufenden Sitzung nach einem früheren Aufruf zu suchen. Der Befehl brach mit einem Musterfehler ab und gab nichts aus.
+
+## 4. Offene Fragen an Axel
+
+Die vollständige Liste mit 19 Punkten und je einer Empfehlung steht in `inventur.md`, Abschnitt 14. Vor Schritt 2 sind diese Punkte nötig:
+
+1. **Welches Repo ist das private Erweiterungsrepo?** Empfehlung: `~/aios-extras`.
+2. **Sicherung von `~/aios-extras`.** Das Repo hat kein Remote und uncommittete Arbeit. Empfehlung: Axel sichert den Stand selbst, bevor Schritt 2 beginnt.
+3. **Offene Zuordnungen B oder C.** `lernvideo`, `youtube-wissen`, `tools/arbeitszeit-morgenlauf`, `blockbrain-slides`, Plan, Notizen und README. Empfehlungen in Abschnitt 7 des Inventars.
+4. **Zwei Verlaufseinträge.** Sind die Einträge vom 23.10.2026 die gemeinten? Empfehlung: ja.
+5. **Kennung in `inventar/uebersicht.md`.** Empfehlung: in Schritt 2 per normalem Commit maskieren, Historie unverändert lassen.
+6. **Verirrte Datei `~/.claude/x.tsv`.** Empfehlung: löschen, durch Axel selbst oder nach seiner Freigabe.
+7. **Forge-Daemon.** Empfehlung: Axel entlädt den Job vor Schritt 4 selbst. Das wäre eine Änderung am PRD, das den Stopp erst in Schritt 7 vorsieht.
+8. **Lokale Codex-Fassungen.** Empfehlung: verwerfen, nur die Feldabbildung als Notiz für Schritt 3 behalten.
+
+## 5. Risiken
+
+- **Daemon schreibt weiter.** Bis zum Entladen überschreibt der Forge-Daemon jeden Samstag `.claude/agents/` und `foundry-memory.md` in 13 Projekt-Repos. Der nächste Lauf ist am 12.12.2026 um 08:00.
+- **Einzige Kopie.** `~/aios-extras` existiert nur auf diesem Mac. Ein Verlust träfe 9 Commits, 6 geänderte Dateien und 2 ungetrackte Ordner.
+- **Forge-Reste sind aktiv.** Die Spezialagenten werben in ihrer Beschreibung mit proaktiver Nutzung. Jede Sitzung kann sie ungefragt aufrufen. In dieser Sitzung wurden sie nicht verwendet.
+- **Regelkopie.** `~/AGENTS.md` wird als Projektregel geladen und enthält fehlerhafte Ersetzungen.
+- **Kennung auf `origin/main`.** Die claude.ai-Kennung ist bereits gepusht. Maskieren entfernt sie nicht aus der Historie.
+- **Grenzen der Hash-Basis.** Für 14 Dateien gibt es nur Metadaten. Ignorierte Ordner in `~/aios-extras` und im Forge-Checkout, die 13 Projekt-Repos und die MCP-Einträge beider Clients sind nicht abgesichert. Neue Dateien fallen nur auf der obersten Ebene der Client-Ordner auf.
+- **Checkpoint-Refs.** Die Arbeitsumgebung legt unter `refs/t3/` Schnappschüsse des Arbeitsbaums an, auch von unversionierten Dateien. Ein normaler Push überträgt sie nicht. Ein Push mit `--mirror` oder ausdrücklicher Angabe dieser Refs täte es.
+- **Vergleichsquellen sind temporär.** Der Forge-Klon, der Probebau und die sieben Rohbefunde der Sammler liegen im Scratchpad der Sitzung und können verschwinden. Die Rohbefunde sind nicht im Repo, weil sie Kundennamen enthalten können. Für eine neue Dateiliste müssen der Klon von df6e151 und ein Probebau mit `scripts/build_package.py` neu in ein temporäres Verzeichnis gelegt werden.
+- **Lokaler `main`.** Er steht einen Commit vor `origin/main`. Ein späterer Pull Request von `umbau/aios-coding` enthält diesen Commit mit.
+
+## 6. Erster Schritt der nächsten Session
+
+1. `.aios/PLAN.md`, `.aios/NOTIZEN.md` und diese Übergabe lesen.
+2. Prüfen, ob Axel eine Freigabezeile für Schritt 2 eingetragen hat. Ohne sie beginnt nichts.
+3. Axels Antworten auf die offenen Fragen mit Datum in `.aios/NOTIZEN.md` festhalten.
+4. Die produktive Ablage gegen die Hash-Basis prüfen: `python3 -B pruefungen/umbau-aios-coding/hash_basis.py --vergleich pruefungen/umbau-aios-coding/hash-basis.tsv`. Abweichungen in Klasse `fest` zuerst klären. Hat Axel `~/.claude/x.tsv` gelöscht, meldet der Vergleich diesen Eintrag als entfallen. Das ist erwartet.
+5. Erst danach mit Schritt 2 (Allgemeinen Bestand auswählen) nach PRD Abschnitt 12 beginnen.
