@@ -56,3 +56,18 @@
 - 19.10.2026: Einrichtung, Profiltransfer, Registervalidierung und Clientvorbereiter umgesetzt, unabhängig nachgeprüft. 50 Tests grün. Behobene Befunde betrafen Eigentum temporärer Dateien, Profil-Roundtrip und Größenbegrenzung, leere Schlüsselfelder und Symlinkschutz. Native Regelladung vollständig in Codex 0.162.1 und Claude Code 2.1.300 belegt, beide Negativkontrollen erfolgreich. Kein Modellaufruf. Lokaler synthetischer HTTP-400-Fehler in Claude sichtbar. Aktive Skill-Links unverändert. `--restricted` unterdrückt in diesem Claude-Stand die Regelladung. Zusätzlich existiert ein älterer Codex 0.38.0 auf anderem Pfad, kein Upgrade. [Review](../pruefungen/einrichtung-review.md), [Loader](../docs/client-loader.md).
 - 19.10.2026: Lokale Grundlage gebaut. Regelkern mit Altvergleich, leere Vorlagen, Pflege-/Journalreferenzen und read-only Pfadprüfer. 19 synthetische Tests grün. Separater Prüfer hat Mac-Pfadaliase, Symlink- und Root-/Home-Grenzen sowie Dokumentfassungen geprüft. Vier Fehler und zwei Empfehlungen korrigiert und nachgeprüft, keine offenen Reviewbefunde. Keine Installation oder native Client-Verhaltenstests. [Grundlagenbericht](../docs/grundlage.md).
 - 19.10.2026: Konsolidierung ausdrücklich beauftragt. Hauptagent aktualisiert Planungsdokumente. Separater Astra-Prüfagent mit high prüft Vollständigkeit und Widersprüche. Quellenbefunde eingearbeitet, vier abschließende Befunde behoben und unabhängig nachgeprüft. Keine offenen Befunde im Dokumentvergleich. [Prüfbericht](../pruefungen/konsolidierung.md). Keine technische Funktionsabnahme.
+
+## Umbau zum AIOS mit Modul AIOS Coding (ab 07.12.2026)
+
+Verbindliche Grundlage ist `docs/PRD.md`, der Plan steht in `.aios/PLAN.md`. Die Abschnitte oben beschreiben den Neuaufbau bis zum 23.10.2026 und bleiben als Verlauf erhalten. Wo sie dem PRD widersprechen, gilt für den Umbau das PRD.
+
+### Entscheidungen von Axel
+
+- 07.12.2026: Schritt 1 (Bestand vergleichen) per Startprompt beauftragt. Gepusht wird erst nach Axels Durchsicht. Schritt 2 beginnt erst mit seiner Freigabezeile in `.aios/PLAN.md`.
+- 07.12.2026: Der Arbeitsbaum war beim Start nicht sauber. `.aios/NOTIZEN.md` enthielt zwei uncommittete Verlaufseinträge vom 23.10.2026 (`~/aios-extras`, frische Neuinstallation). Axel hat entschieden, sie zuerst lokal auf `main` zu committen (`05efdea`) und erst danach `umbau/aios-coding` abzuzweigen. `main` steht damit lokal einen Commit vor `origin/main`, nichts gepusht. Das weicht von der PRD-Regel ab, dass nach `main` nur per Pull Request etwas kommt, und ist Axels ausdrückliche Wahl.
+- 07.12.2026: `docs/` aufräumen, zusätzlich zu Schritt 1 beauftragt. Sechs erledigte Pläne, Abnahmen und Abgleiche gelöscht (`abnahme-zweiter-mac`, `modelltests-zweiter-mac`, `installation-kurz`, `umstieg-haupt-macbook`, `regelabgleich`, `grundlage`), sie bleiben auf `main` und in der Historie. 17 Beschreibungen des heutigen Installers nach `docs/bestand/` verschoben, Links angepasst.
+
+### Befunde und bekannte Fehler
+
+- 07.12.2026: `docs/profiltransfer.md` bleibt an seinem Ort, weil die ausgelieferten Referenzen `de/referenzen/profil-und-wissen.md` und `en/references/profile-and-knowledge.md` diesen Pfad nennen. Paketquellen werden in Schritt 1 nicht geändert. Verschieben ist erst sinnvoll, wenn die Referenzen ohnehin angefasst werden.
+- 07.12.2026: Prüfberichte unter `pruefungen/` verweisen weiter auf die alten Pfade unter `docs/`. Sie sind Belege ihres damaligen Stands und wurden nicht angepasst. Angepasst wurden nur die zwei Übergabeordner `englische-pilotuebergabe-0-2-0` und `englische-testuebergabe-0-2-0`.

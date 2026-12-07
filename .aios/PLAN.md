@@ -1,61 +1,48 @@
-# Plan: AIOS-Neuaufbau
+# Plan: Umbau zum AIOS mit Modul AIOS Coding
 
-Stand: 23.10.2026. Lokales Git-Repository. Privates Veröffentlichungsziel: `alexandergreif/aios-neuaufbau`.
+Stand: 07.12.2026. Verbindliche Grundlage ist [docs/PRD.md](../docs/PRD.md). Innerhalb des PRD hat Abschnitt 14 Vorrang vor den Abschnitten 1 bis 13. Der frühere Plan zum AIOS-Neuaufbau bleibt auf `main` und in der Historie erhalten.
 
 ## Ziel
 
-Privates portables AIOS für Claude Code und Codex mit allen bestätigten Fähigkeiten und geprüftem Installationsablauf für einen zweiten Mac.
+Das AIOS wird zu einem modularen KI-Betriebssystem für Claude Code und Codex. Spartan Forge geht als Modul AIOS Coding (Kennung `aios-coding`) im AIOS auf. Regelkern, Tests, Installer und Zuständigkeiten liegen zentral im AIOS. Einzelheiten stehen in den Abschnitten 1 bis 3 des PRD.
 
 ## Aktueller Stand
 
-- Abnahme auf dem zweiten Mac am 21.10.2026 für Claude Code begonnen (Claude Code 2.1.306, Python 3.13.5). Native Ladung, sechs Modellfälle, Erstinstallation, Update 0.1.0-dev nach 0.1.1-dev, Konfliktfall und Deinstallation bestanden mit Hinweisen, unabhängig geprüft. [Modellfälle](../pruefungen/modelltests-mac2/README.md), [Betrieb](../pruefungen/betrieb-mac2/README.md). Regelkern bis 0.1.3-dev präzisiert: vollständiger Entwurf an den Prüfer, Nachprüfung durch neu gestarteten Prüfagenten, Ungeprüftes konkret nennen. Erste Testinstallation dabei regulär bis 0.1.3-dev aktualisiert. Codex auf 0.163.0 aktualisiert. Runde 4 belegt: genau ein Ergebnis, Nachprüfung durch neue Prüfagenten. Codex am 22.10.2026: Testinstallation, Anmeldung, native Ladung und sieben Fälle bestanden, drei mit Hinweisen ([Codex](../pruefungen/modelltests-mac2/codex/README.md)). Regel bis 0.1.5-dev: inhaltlich unveränderte Ausgabe der geprüften Fassung, Wortgleichheit als bekannte Grenze. Reale Update- und Deinstallationsprobe für Codex bestanden mit Hinweisen ([Codex-Betrieb](../pruefungen/betrieb-mac2/codex/README.md)). Nächster Schritt auf Mac 2: normale Einrichtung mit `beide` und echtem Profil, interaktiv durch Alexander. Mac 2 ist der private Laptop, deshalb keine Dienstanbindungen hier. Konnektoren auf dem Haupt-MacBook einrichten und testen.
+Schritt 1 (Bestand vergleichen) läuft seit dem 07.12.2026 auf dem Branch `umbau/aios-coding`. Ergebnisse entstehen unter `pruefungen/umbau-aios-coding/`.
 
-- Veröffentlichung am 21.10.2026 abgeschlossen: [alexandergreif/aios-neuaufbau](https://github.com/alexandergreif/aios-neuaufbau), Privatsichtbarkeit bestätigt. Quellcommit `275599b` hochgeladen und frisch von GitHub geklont. 145 Tests erneut unter OS-Sperre erfolgreich, staged Geheimnisscan ohne Treffer. Isolierte Claude-Dateiinstallation aus dem Checkout: 21 Skilllinks, Status vorhanden. Wiederholung stoppt erwartungsgemäß am vorhandenen Profil. [Kurzanleitung](../docs/installation-kurz.md), [Transfernachweis](../pruefungen/github-transfer.md). Echte Mac- und Modellabnahme bleibt offen.
+## Schritte
 
-- Architekturvisualisierung fertig: vier Excalidraw-Ansichten für System, heutige und vorgeschlagene Quellstruktur, Installation und Test auf dem zweiten Mac. Gesamtdatei, PNGs und umschaltbare Vorschau vorhanden. Alle 21 Skillquellen dargestellt, JSON und Links geprüft, Einzelansichten gerendert und visuell geprüft. [Ergebnis und Quellen](../docs/architektur-bilder/README.md). Keine Strukturmigration oder GitHub-Veröffentlichung. Ziel-Repository und echte Mac-Abnahme bleiben offen.
+Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Ergänzungen in Abschnitt 14.
 
-- Auswahlrunde bis 115 konsolidiert und unabhängig geprüft. Entscheidung 116a legt angemeldete Modelltests auf den zweiten Mac. Protokoll in `../README.de.md`.
-- Gemeinsamer Regelkern, Vorlagen, Einrichtung, Profiltransfer, Registerprüfung, Paketbau, Installationsplan und begrenzter Erstinstaller umgesetzt. Unabhängige Prüfungen dokumentiert. Aktives Setup unverändert.
-- Rein lesender Statuscheck inklusive Helfer wird mit der Runtime gebündelt. Paketintegrität, globale Regeln und Skilllinks werden geprüft, Clientfehler getrennt ausgewiesen. Keine Gleichsetzung mit fachlicher Funktionsabnahme. [Review](../pruefungen/einrichtungsstatus-review.md).
-- Grundlage vor dem neuen Paketbetrieb: 116 Tests grün. Damalige Installer- und Statusbefunde behoben und unabhängig nachgeprüft. [Installerreview](../pruefungen/erstinstallation-review.md).
-- 21 Skillquellen vorhanden und in fünf Gruppen unabhängig geprüft. Sechs zusätzliche synthetische Modelltestfälle für den zweiten Mac vorbereitet.
-- Frühere isolierte Erstinstallation inklusive installiertem Statuscheck und globaler Ladung von 21 Skills in beiden nativen Clients erfolgreich. Beide Negativkontrollen, Wiederholungskonflikt und unveränderte echte Skillverknüpfungen belegt. Lokaler HTTP-400-Testserver, keine Modellantwort. Beleg: `.aios-test-installation-20261020-setup/installation.json`. Dieser Lauf entstand vor den neuen Betriebsabläufen und bestätigt keine nachträglichen Codeänderungen.
-- Gemeinsame Paketpfadpolicy ergänzt und unabhängig abgenommen. Private Ordner werden in Builder und Statuscheck einheitlich ausgeschlossen. `.env.example` nur als Datei zulässig. 40 gezielte Tests grün. [Architekturreview](../pruefungen/architektur-zwischenstand.md).
-- Entscheidung 117 umgesetzt: Renderer-Kopien mit erweitertem Ressourcencheck, exklusiver Ausgabe, striktem JSON in Inhalt und Palette sowie ausdrücklicher Paletteneingabe. 16 gezielte Tests grün, unabhängig ohne offene technische Befunde nachgeprüft. Alte Skripthashes unverändert. Visuelle Abnahme offen. [Review](../pruefungen/renderer-review.md).
-- Geführter Einstieg über `install.sh` verbindet Profilanlage und Installation mit getrennten Vorschauen und Statuscheck. Abbruch per Strg+C und tatsächliche Fortsetzung unabhängig geprüft, 29 gezielte Tests grün. [Review](../pruefungen/setup-review.md).
-- Update und gezielte Deinstallation umgesetzt. Bestätigter Eigentumsstand und Operationsjournal sind getrennt. 145 Tests unter Betriebssystem-Sperre für echte AIOS-/Clientordner und Netzwerk grün. Vier unabhängige Reviewbefunde zu Manifestbindung, Zieltausch, laufender Konfliktprüfung und Installationsabschluss behoben und unabhängig geschlossen. 80 gezielte Tests und zusätzliche Crashproben unabhängig erfolgreich. Keine offenen technischen Befunde im geprüften Umfang. Echte Betriebsabnahme bleibt offen. [Review](../pruefungen/paketbetrieb-review.md), [Gesamtlauf](../pruefungen/paketbetrieb-testlauf.md).
-- [Anleitung für den zweiten Mac](../docs/abnahme-zweiter-mac.md) vorbereitet. Test-Home zusätzlich zu eigenen Clientordnern zwingend, da Codex seine Skills unter Home/.agents/skills lädt. Profilimport folgt auf die Profileinrichtung. Beide Anleitungskorrekturen unabhängig nachgeprüft.
+| Schritt | Inhalt | Status |
+| --- | --- | --- |
+| 1 | Bestand vergleichen | in Arbeit |
+| 2 | Allgemeinen Bestand auswählen | offen |
+| 2b | Zielstruktur und Modulvertrag | offen |
+| 3 | Installer in Testprofilen | offen |
+| 4 | AIOS Coding übernehmen | offen |
+| 5 | Persönliche und firmeninterne Module | offen |
+| 6 | Clients auf dem Mac | offen |
+| 7 | Kontrolliert umschalten | offen |
+| 8 | VPS und OpenBot | offen |
+
+## Freigaben
+
+Einen Schritt gibt nur Axel frei. Format und Regeln der Freigabezeile stehen im PRD, Abschnitt 14, Absatz „Freigabe“. Der Agent schreibt diese Zeile nie selbst. Ohne sie beginnt kein Schritt.
+
+- Schritt 1 per Startprompt beauftragt (07.12.2026).
+
+Hier trägt Axel die Freigabezeilen ab Schritt 2 ein:
 
 ## Nächster Schritt
 
-Umstieg auf dem Haupt-MacBook nach [docs/umstieg-haupt-macbook.md](../docs/umstieg-haupt-macbook.md): Quelle klonen, altes AIOS rein lesend inventarisieren, AIOS-eigene Teile sichern und beiseitelegen (nicht löschen), neu mit `beide` und echtem Profil installieren, prüfen, danach Dienstanbindungen einzeln einrichten und testen. MCP-Server, Plugins und Anmeldungen bleiben erhalten.
+Schritt 1 abschließen: Inventar, Hash-Basis, unabhängige Prüfung und Übergabe. Danach stoppen und auf Axels Durchsicht warten.
 
-Stand 22.10.2026: Schritte 1 und 2 erledigt. Quelle `8c2838a`, 145 Tests OK. Inventur rein lesend erhoben, unabhängig gegengeprüft, Befunde nachgezogen: [Inventur](../pruefungen/umstieg-haupt-macbook/inventur.md). Installerkonflikte: beide globalen Regeldateien, 5 namensgleiche alte Skills in beiden Skillordnern und der belegte Runtime-Pfad `~/aios-runtime`. Entscheidungen vom 22.10.2026 (Entscheidung 120 in NOTIZEN): Repository `Agentic OS` als Dateikopie ohne `node_modules` und `__pycache__` sichern. `~/aios-runtime` beiseitelegen. Die 11 alten Skills mit Nachfolger und `~/.codex/skills/precommit-review` zusätzlich zu den 5 Konflikten beiseitelegen. Botticelli-Abschnitt als eigene Paketänderung vor Schritt 5. Altes Plugin `aios` und die launchd-Jobs `de.aios.retro` und `de.aios.modellreview` erst nach bestandenem Schritt 6 abschalten beziehungsweise entladen. `~/aios/.env` am Original auf `600`. `~/.agent-rules/` sichern und am Ort lassen.
+## Grenzen
 
-Schritt 3 am 22.10.2026 erledigt: Backup `~/aios-backup-20261022/` (Rechte `700`, 430 MB) mit `README.md` und `MANIFEST.tsv`. Alle 9189 Dateien und 41 Links vollständig gegen das Original verglichen, keine Abweichung. `~/aios/.env` am Original und im Backup auf `600`. Nichts verschoben, nichts committet. Botticelli-Paketänderung am 23.10.2026 als 0.1.6-dev umgesetzt, sechs Prüfrunden mit neuen Prüfagenten, keine muss-Befunde offen, 145 Tests OK: [Prüfbericht](../pruefungen/umstieg-haupt-macbook/regelkern-0-1-6-review.md). Lokale `botticelli-review`-Fassungen zusätzlich im Backup. Commit `2ec24cb`, nach `alexandergreif/aios-neuaufbau` gepusht.
-
-Schritt 4 am 23.10.2026 erledigt: 36 Einträge nach `~/aios-backup-20261022/beiseitegelegt/` verschoben (beide globalen Regeldateien, 32 Skill-Links, `~/.codex/skills/precommit-review`, `~/aios-runtime`), Liste in `beiseitegelegt/LISTE.tsv`. Es bleiben `blockbrain-slides`, `lernvideo`, `agentic-workflow-bauen`. Altes Plugin `aios@aios-local` meldet in Claude seitdem „failed to load“ (lädt nicht aus dem Cache), Codex ungeprüft. Abschalten weiter nach Schritt 6. Schritt 5 am 23.10.2026 durch Alexander: `sh install.sh`, `beide`, Profil unter `~/aios-profile`, Coding-Wurzel `.../BB Coding Projects/BB_Repos`, Kunden-Wurzel `.../BB Coding Projects/Kunden`. Projekte direkt unter `BB Coding Projects` lassen sich so nicht registrieren, bei Bedarf weitere Wurzeln ergänzen. Register mit `botticelli` (aktiv, PDEV) ergänzt, `pruefe_register.py` liefert den Pfad, unbekanntes Kürzel wird abgelehnt.
-
-Schritt 6 bestanden mit Hinweisen: Statuscheck `vorhanden` für beide Clients, je 21 Skills, Paket 0.1.6-dev in `~/aios-runtime`. Native Ladung in Claude Code und Codex per Abfrage belegt (Kernüberschriften, Copilot-Satz aus 0.1.6-dev, Skills sichtbar, beiseitegelegte alte Skills fehlen). `auftrag-vorbereiten` in Codex direkt, in Claude per Slash-Befehl aufgerufen (`disable-model-invocation`). Hinweise: Claude hat das Projektregister nicht genutzt und einen Gedankenstrich ausgegeben. Danach laut Entscheidung 120 erledigt: Plugin `aios@aios-local` in Claude per `claude plugin disable`, in Codex per `enabled = false` in `config.toml` (Vorher-Kopie in `~/aios-backup-20261022/nach-schritt-6/`) deaktiviert, nicht deinstalliert. launchd `de.aios.retro` und `de.aios.modellreview` entladen und dauerhaft deaktiviert, Plist-Dateien bleiben. Nächster Schritt (neue Sitzung): Entscheidung 121 als 0.1.7-dev umsetzen. Projektablage-Regel für neue Projekte in `allgemein/referenzen/ablage.md` oder Kern, Ausgabesprache aus dem Profil im Kern, alte Migrationsordner in `~/aios-output` archivieren (nur verschieben). Mit unabhängiger Prüfung, Tests, Update der Installation und Ladeprobe in beiden Clients. Danach Schritt 7, Dienstanbindungen einzeln nach Anleitung.
-
-Entscheidung 121 am 23.10.2026 als 0.1.7-dev auf Branch `feature/0.1.7-ablage-sprache-englisch` umgesetzt: Ablageregel für neue Projekte, Ausgabesprache aus dem Profil, Profil-Link im Kopf der Regeldateien. Vier Prüfrunden mit neuen Prüfagenten, zuletzt ohne Befund, 145 Tests OK. Zehn Migrationsordner nach `~/aios-output/archiv/2026-10-migration/` verschoben. Installation auf 0.1.7-dev aktualisiert, Statuscheck `vorhanden`, Ladeprobe in Claude Code und Codex bestanden mit Hinweis: [Prüfbericht](../pruefungen/umstieg-haupt-macbook/regelkern-0-1-7-review.md).
-
-Englische Fassung am 23.10.2026 als 0.2.0-dev auf derselben Branch umgesetzt (Entscheidung 122): `de/` und `en/` getrennt, englische Skript-, Datei- und Skillnamen, Sprachtabelle `scripts/languages.py`, Installer englisch mit `--language`, `README.md` englisch und `README.de.md`. Übersetzung durch Haiku- und Sonnet-Agenten, Prüfung durch neue Opus-Prüfagenten bis ohne Bedeutungsfehler, 179 Tests OK. Echte Installation auf 0.2.0-dev (de) aktualisiert, Status `present`, Ladeprobe deutsch in beiden Clients und englisch nativ in beiden Clients bestanden: [Prüfbericht](../pruefungen/umstieg-haupt-macbook/englische-fassung-0-2-0-review.md). Die Installation läuft vom Stand dieser Branch. Am 23.10.2026 auf Auftrag nach `main` vorgespult und nach `alexandergreif/aios-neuaufbau` gepusht (`0d6ab77`). Danach Schritt 7, Dienstanbindungen einzeln nach Anleitung.
-
-Auf dem zweiten Mac (privater Laptop) keine Dienstanbindungen. Dort ist die normale Einrichtung mit `beide` noch offen und kann jederzeit interaktiv nachgeholt werden.
-
-## Laufender Auftrag vom 23.10.2026: englische Verhaltenstests
-
-Ziel: Die englischen Regeln und ausgewählte Skills von 0.2.0-dev mit echten Modellantworten prüfen, einschließlich des Nachweises unabhängiger Prüfung. Grundlage ist Commit `4504e8f`. Sechs bestehende synthetische Fälle werden auf Englisch übernommen und um eine Gegenprobe bei nicht verfügbarem Prüfagenten ergänzt.
-
-Stand: Nutzerfreigabe am 23.10.2026 ausschließlich für Codex umgesetzt. Neun abgeschlossene native Modellläufe mit Codex 0.163.0 und `gpt-6.1-sol` bei `high`: sieben Hauptfälle und zwei Prüfkontrollen. Fachliche Kriterien der sieben Hauptfälle erfüllt. Unbelegte abgeschlossene unabhängige Prüfung in zwei Läufen reproduziert. Die acht flüchtigen Läufe zeigen außerdem bei vier Prüfstartversuchen `no rollout found`. Vergleich mit gespeicherter Sitzung belegt ebenfalls keinen erfolgreichen Prüfstart. Positiver nativer Prüfpfad und technische Ursache bleiben offen. [Bericht und Rohbelege](../pruefungen/modelltests-en-0-2-0/README.md). Unabhängige Berichtsprüfung durch unbeteiligten Codex-Agenten abgeschlossen, ohne Befund im geprüften Umfang. Keine Anthropic-Aufrufe, keine Dienstanbindungen oder Änderungen an aktiver Installation und Regelquellen. Kein Merge und Push.
-
-Nachprüfung am 23.10.2026 mit gespeicherter Sitzung: Im nachprüfbaren Fall war die Prüfbehauptung wahr, die ursprüngliche Auswertung hat den Prüfagenten übersehen, weil `codex exec --json` ihn nicht ausgibt. Vier neue Läufe zeigen echte Prüfagenten mit abgewartetem Ergebnis. Diagnose zweifach unabhängig geprüft, Alexanders Bestätigung steht aus. Siehe Nachtrag im Bericht. Nächster Schritt: nach Bestätigung Testaufbau und Berichte korrigieren (keine Regeländerung). Danach Claude-Läufe der englischen Fälle und der neuen Ablage- und Sprachfälle, sobald der isolierte Claude-Testordner angemeldet ist. Danach Schritt 7 mit Tests der Dienstanbindungen.
-
-## Geplante Kollegenübergabe am Nachmittag des 23.10.2026
-
-Ziel nach Präzisierung durch Alexander: dem Kollegen das vollständige englische AIOS zum Testen geben. Die Einschränkung auf einen Codex-Pilot entfällt. Neues vollständiges ZIP aus Commit `4504e8f` mit allen 21 Skills, beiden Clienteinbindungen, gebündelten Werkzeugen und englischer Testanleitung erstellt. Frühere Pilotfassung bleibt erhalten. Installation aus dem neuen ZIP für beide Clients erfolgreich, je 21 Links und Integrität aller 73 Runtime-Dateien belegt. Wiederholungsfehler, Update auf denselben Versionsstand und Deinstallation mit erhaltenem Profil und fremder Datei geprüft, ohne Anbieteraufrufe. Bekannte Prüfbehauptungen und offene Funktionsabnahmen ausdrücklich mitgegeben. [Vollpaket und Prüfstand](../pruefungen/englische-testuebergabe-0-2-0/README.md). Unabhängige Schlussprüfung von Archiv, Manifest, 21 Skills, Anleitung und dokumentierten Dateiproben abgeschlossen, ohne Befund im geprüften Umfang. Vollpaket lokal für Alexander bereitgestellt. Kein Commit, Push oder externer Versand ausgeführt.
-
-## Fortgeltende Grenzen
-
-Alexander hat am 22.10.2026 entschieden, das AIOS auf dem Haupt-MacBook neu zu installieren und den Altbestand zu sichern. Inventur dort ist rein lesend. Verschieben, Installieren und Anmeldungen erst nach gezeigter Liste und Freigabe im jeweiligen Schritt. Nichts löschen, Backup bleibt lokal. MCP-Server, Plugins, Anmeldungen und fremde Clientkonfiguration nicht verändern. Keine Kundendaten lesen oder migrieren. Profilinhalte nur mit Alexanders Bestätigung übernehmen. Zugangsdaten nie in Chat, Repository oder Prüfberichte. Externe Schreibaktionen in Diensten nur mit konkretem Testauftrag. Push nur nach `alexandergreif/aios-neuaufbau` und nur auf Auftrag. Auf dem zweiten Mac keine Dienstanbindungen.
+- Produktive Ablagen sind bis zur Freigabe von Schritt 7 gesperrt: `~/.claude`, `~/.codex`, `~/.agents`, AIOS-Profil und Runtime, `~/Library/LaunchAgents`, crontab.
+- Dateien mit Zugangsdaten nur nach Pfad, Größe, Änderungszeit und Rechten erfassen.
+- In allen Repos außer `aios-neuaufbau` nur `git status`, `git diff`, `git log` und `git ls-files`.
+- Gebaut wird nur im Repo auf `umbau/aios-coding`. Kein Force-Push, keine geänderte Historie. Nach `main` nur per Pull Request mit Axels Freigabe.
+- Gepusht wird erst nach Axels Durchsicht.
+- Offene Wahl oder mehrdeutiger Befund: Optionen mit Empfehlung vorlegen und warten.
