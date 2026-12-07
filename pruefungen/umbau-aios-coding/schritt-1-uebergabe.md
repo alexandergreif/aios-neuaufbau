@@ -87,3 +87,27 @@ Die vollständige Liste mit 19 Punkten und je einer Empfehlung steht in `inventu
 3. Axels Antworten auf die offenen Fragen mit Datum in `.aios/NOTIZEN.md` festhalten.
 4. Die produktive Ablage gegen die Hash-Basis prüfen: `python3 -B pruefungen/umbau-aios-coding/hash_basis.py --vergleich pruefungen/umbau-aios-coding/hash-basis.tsv`. Abweichungen in Klasse `fest` zuerst klären. Hat Axel `~/.claude/x.tsv` gelöscht, meldet der Vergleich diesen Eintrag als entfallen. Das ist erwartet.
 5. Erst danach mit Schritt 2 (Allgemeinen Bestand auswählen) nach PRD Abschnitt 12 beginnen.
+
+## 7. Nachtrag vom 07.12.2026: Antworten von Axel
+
+Axel hat die Fragen aus Abschnitt 4 teilweise beantwortet. Die Abschnitte 1 bis 6 bleiben unverändert und zeigen den Stand vor seinen Antworten. Die Entscheidungen stehen mit Datum in `.aios/NOTIZEN.md`.
+
+| Frage aus Abschnitt 4 | Stand |
+| --- | --- |
+| 1 Erweiterungsrepo | entschieden: `~/aios-extras` |
+| 2 Sicherung von `~/aios-extras` | Axel erlaubt ein neues privates GitHub-Repo. Vorbereitet, nicht ausgeführt. Der Scan fand keinen Key, aber Kundenbezüge. Der Push wartet auf Axels Entscheidung |
+| 3 Zuordnungen B oder C | offen. Axel hat eine nummerierte Liste erhalten und entscheidet daran |
+| 4 Zwei Verlaufseinträge | offen. Axel hat nachgefragt, welche Einträge gemeint sind, und eine Erklärung erhalten |
+| 5 Kennung in `inventar/uebersicht.md` | offen. Neu ist, dass das Kern-Repo auf GitHub öffentlich ist und die Kennung damit öffentlich einsehbar |
+| 6 `~/.claude/x.tsv` | offen |
+| 7 Forge-Daemon | entschieden: Entladen und Deaktivieren vor Schritt 4. Das PRD ist geändert, siehe Abschnitt 14, „Änderungen nach Schritt 1“ |
+| 8 Lokale Codex-Fassungen | entschieden: verwerfen. Nur die Feldabbildung bleibt als Notiz für Schritt 3 |
+
+Neue Befunde seit der Übergabe:
+
+- **Kern-Repo ist öffentlich.** Die Notizen vom 21.10.2026 nennen `alexandergreif/aios-neuaufbau` privat. GitHub meldet am 07.12.2026 die Sichtbarkeit `PUBLIC`. Ein Push von `umbau/aios-coding` würde Inventar, Dateiliste und Hash-Basis veröffentlichen. Bis zu Axels Entscheidung wird nicht gepusht.
+- **Kundenbezüge in `~/aios-extras`.** Eine Evaluationsdatei des Knowledge-MCP nennt Kunden und eine Ansprechperson. In Tests und Entwurfsdokumenten des Steuerwegs stehen echt wirkende Kennungen. Einzelheiten ohne Namen stehen in `.aios/NOTIZEN.md`.
+- **Scan ohne Key.** gitleaks 8.30.1 meldet über die 12 Commits und die 20 uncommitteten Dateien einen Treffer, der ein künstlicher Testwert ist.
+- **Sicherung ist vorbereitet.** Ein temporärer Klon mit beiden Branches und einem zusätzlichen Branch für den uncommitteten Stand liegt im Scratchpad. Die 20 uncommitteten Dateien sind dort vorgemerkt, der Commit fehlt noch. Der Klon kann verschwinden und lässt sich neu erzeugen. `~/aios-extras` selbst ist unverändert.
+
+Zusätzlich für spätere Sessions: Schritt 4 beginnt erst, wenn belegt ist, dass der Forge-Daemon entladen und deaktiviert ist. Die von Git ignorierten Datenordner in `~/aios-extras` sind nicht Teil der vorbereiteten Sicherung.

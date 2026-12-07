@@ -220,7 +220,7 @@ Zwei unabhängige Prüfläufe haben dieses PRD gegen das Entscheidungsprotokoll 
 
 ### Schutzgrenzen für den umsetzenden Agenten
 
-- **Produktive Ablagen sind gesperrt.** Bis zur Freigabe von Schritt 7 schreibt der Agent nie in `~/.claude`, `~/.codex`, `~/.agents`, das echte AIOS-Profil oder eine laufende Installation. Alle Installationen und Tests laufen ausschließlich in isolierten Testzielen. Gesperrt sind auch \~/Library/LaunchAgents und die crontab; Jobs werden erst in Schritt 7 nach Axels Freigabe aktiviert. Als produktive Ablage gelten die vom alten AIOS und von Spartan Forge installierten Dateien: Regeln, Skills, Agenten, Hooks, settings und config, Runtime, Profil und Jobs. Sitzungslogs, Caches und Verlauf, die Claude Code und Codex selbst schreiben, sind ausgenommen.
+- **Produktive Ablagen sind gesperrt.** Bis zur Freigabe von Schritt 7 schreibt der Agent nie in `~/.claude`, `~/.codex`, `~/.agents`, das echte AIOS-Profil oder eine laufende Installation. Alle Installationen und Tests laufen ausschließlich in isolierten Testzielen. Gesperrt sind auch \~/Library/LaunchAgents und die crontab. Einzige Ausnahme ist das Entladen und Deaktivieren des alten Forge-Daemons vor Schritt 4 samt Rückweg, durch Axel selbst oder auf seinen ausdrücklichen Auftrag, siehe „Änderungen nach Schritt 1“. Jobs werden erst in Schritt 7 nach Axels Freigabe aktiviert. Als produktive Ablage gelten die vom alten AIOS und von Spartan Forge installierten Dateien: Regeln, Skills, Agenten, Hooks, settings und config, Runtime, Profil und Jobs. Sitzungslogs, Caches und Verlauf, die Claude Code und Codex selbst schreiben, sind ausgenommen.
 - **Secrets.** Die Secrets-Datei wird nur nach Pfad und Dateirechten erfasst. Ihr Inhalt wird nie gelesen, ausgegeben, kopiert oder protokolliert. Auf den VPS überträgt Axel sie selbst.
 - **Entscheidungen bleiben bei Axel.** Wo dieses PRD eine Wahl offenlässt oder ein Befund mehrdeutig ist, legt der Agent die Optionen mit Empfehlung vor und wartet. Er entscheidet nicht selbst. Jeder Migrationsschritt beginnt erst nach Axels ausdrücklicher Freigabe.
 - **Kein Löschen ohne Freigabe.** Dateien, Jobs, Regelkopien und Installationen werden nur nach Zuordnung im Bestandsabgleich und ausdrücklicher Freigabe entfernt.
@@ -296,7 +296,8 @@ In Schritt 2b werden zusätzlich festgelegt und von Axel abgenommen:
 - **Schritt 3 und 4:** Kern installieren, ein Testmodul (Schritt 3) bzw. AIOS Coding (Schritt 4) hinzufügen und wieder entfernen; danach sind Profil, Projekte und Kern unversehrt. Ein Update trifft auf eine lokal veränderte Datei und meldet den Konflikt. Relevante Testfehler blockieren den Merge.
 - **Schritt 4:** Der Wiederaufnahmetest ist Teil der Abnahme. Die frische Sitzung antwortet in einem festen, maschinenlesbaren Format, das ein Skript mit dem Sollwert vergleicht.
 - **Schritt 4, Ersatz für Leonidas:** Der Skill-Builder erzeugt einen Phasen-Skill und die Quelle des Reviewer-Agenten. Beide bestehen die Mapping- und Ladetests in Claude Code und Codex.
-- **Schritt 7:** Vor dem Umschalten einer Umgebung werden der alte Forge-Daemon gestoppt und Leonidas-Reste entfernt, beides erst nach Axels Freigabe.
+- **Schritt 4, Voraussetzung:** Der alte Forge-Daemon auf dem Arbeits-Mac ist vor Beginn von Schritt 4 entladen und gegen erneutes Laden deaktiviert, siehe „Änderungen nach Schritt 1“.
+- **Schritt 7:** Vor dem Umschalten einer Umgebung werden ein dort noch laufender Forge-Daemon gestoppt und Leonidas-Reste entfernt, beides erst nach Axels Freigabe. Auf dem Arbeits-Mac wurde der Daemon bereits vor Schritt 4 entladen.
 
 ### Angaben, die von Axel kommen
 
@@ -372,6 +373,16 @@ B und C liegen in zwei getrennten Repos, weil sie verschiedene Eigentümer haben
 - **Prototyp-Ordner.** `prototyp/` liegt in der Projektwurzel.
 - **Abnahme von Schritt 2 ergänzt.** Voraussetzung: Axel hat `aios-privat` und `aios-blockbrain` angelegt, uncommittete Änderungen im Erweiterungsrepo sind gesichert. Abnahme: Inhalt des Erweiterungsrepos ist auf B und C verteilt; `zeiterfassung-vorbereiten` und `planhat-zeiterfassung` sowie die englischen Fassungen `prepare-time-entries` und `planhat-time-tracking` sind aus `aios-neuaufbau` entfernt; Tests und Dokumente, die bisher 21 Skills zählen, sind angepasst. Rückfallweg: die Verteilung zurücknehmen.
 - **Abnahme von Schritt 8 ergänzt.** Für Claude Code und für Codex wird auf dem VPS je ein eigener Nachweis erbracht.
+
+### Änderungen nach Schritt 1
+
+- **Forge-Daemon wird vor Schritt 4 entladen (Entscheidung Axel, 07.12.2026).** Bisher sollte der alte Forge-Daemon erst in Schritt 7 gestoppt werden. Schritt 1 hat gezeigt, dass der Job `com.spartanforge.daemon` jeden Samstag um 08:00 in 13 registrierte Projekt-Repos schreibt und dort `.claude/agents/` überschreibt. Das würde die Erprobung von AIOS Coding in Projekt-Repos stören. Deshalb gilt:
+  - Der Daemon auf dem Arbeits-Mac wird vor Beginn von Schritt 4 entladen und so deaktiviert, dass er beim nächsten Anmelden nicht wieder geladen wird. Schritt 4 beginnt erst, wenn das belegt ist. Als Beleg gilt, dass der Job nicht mehr unter den geladenen Jobs erscheint und als deaktiviert geführt wird.
+  - Axel entlädt den Job selbst oder beauftragt den Agenten ausdrücklich damit. Ohne diesen Auftrag bleibt \~/Library/LaunchAgents für den Agenten gesperrt.
+  - Es wird nur entladen und deaktiviert. Die plist-Datei, der Forge-Checkout, die bereits geschriebenen Dateien in den Projekt-Repos und die Leonidas-Reste bleiben liegen. Entfernt wird weiterhin erst in Schritt 7 nach Axels Freigabe.
+  - Bis zum Entladen läuft der Job weiter wie bisher.
+  - Rückweg: den Job wieder aktivieren und laden, ebenfalls nur durch Axel selbst oder auf seinen ausdrücklichen Auftrag.
+  - Geändert wurden dafür die Schutzgrenze zu \~/Library/LaunchAgents und der Absatz „Abnahmen ergänzt“ (neue Voraussetzung für Schritt 4, angepasster Punkt zu Schritt 7).
 
 ### Modelle und Sessions während des Umbaus
 
