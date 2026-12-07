@@ -69,11 +69,11 @@ python3 -B -m unittest discover -s tests
 
 Evidenced: 179 automated tests, setup, update and uninstall on a real Mac with 0.1.x, the English 0.2.0-dev in an isolated test home, the update of a real installation to 0.2.0-dev, native loading of the core rules and all 21 skills in Claude Code and Codex, and the content of seven English model cases in Codex.
 
-Open: acceptance of the independent review agent in Codex, English model cases in Claude Code, connected services such as calendar, Microsoft To Do and Jira, and a visual acceptance of the presentation renderer. For a full test of the English version, follow the [English test guide](docs/english-full-test.md).
+Open: acceptance of the independent review agent in Codex, English model cases in Claude Code, connected services such as calendar, Microsoft To Do and Jira, and a visual acceptance of the presentation renderer. For a full test of the English version, follow the [English test guide](docs/bestand/english-full-test.md).
 
 ## Further Reading
 
-- [English test guide](docs/english-full-test.md)
-- [Name tables and glossary for the English version](docs/englische-fassung.md) (German)
+- [English test guide](docs/bestand/english-full-test.md)
+- [Name tables and glossary for the English version](docs/bestand/englische-fassung.md) (German)
 - [Decision log and history](README.de.md) (German)
 - [Current project state](.aios/PLAN.md) (German)

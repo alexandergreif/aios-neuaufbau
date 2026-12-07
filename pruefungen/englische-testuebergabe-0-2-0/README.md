@@ -6,7 +6,7 @@ Stand: 23.10.2026. Alexander möchte dem Kollegen das komplette AIOS zum Testen 
 
 [Vollständiges englisches Testpaket](aios-0.2.0-dev-en-full-test.zip), Quellcommit `4504e8f4954f77cbcaa8eec30e177f738433cdf6`. Das Archiv enthält alle versionierten Quelldateien dieses Stands und zusätzlich die neue vollständige englische Testanleitung als `START-HERE.md` sowie `TEST-MANIFEST.json`. Alle 21 englischen Skills, beide Clienteinbindungen, Profil- und Registervorlagen, gebündelte Werkzeuge sowie Einrichtung, Status, Update und Deinstallation sind enthalten. Der Nutzer wählt Claude Code, Codex oder beide. Es wurden keine Funktionen für diesen Testumfang deaktiviert oder entfernt.
 
-Die [englische Testanleitung](../../docs/english-full-test.md) enthält die vollständige Skillliste, Einrichtung, einen vorgeschlagenen Testablauf über die Fähigkeiten und den Betrieb, Rückmeldekriterien sowie bekannte Fehler. Sie ist ausdrücklich keine Aussage, dass alle Funktionen bereits abgenommen seien.
+Die [englische Testanleitung](../../docs/bestand/english-full-test.md) enthält die vollständige Skillliste, Einrichtung, einen vorgeschlagenen Testablauf über die Fähigkeiten und den Betrieb, Rückmeldekriterien sowie bekannte Fehler. Sie ist ausdrücklich keine Aussage, dass alle Funktionen bereits abgenommen seien.
 
 Vollständige Paketlieferung umfasst keine persönlichen Konten, Zugänge, Connectorrechte oder Lizenzen des Kollegen. Diese müssen für verbundene Fähigkeiten in dessen Client passend eingerichtet sein. Ein fehlender Zugang ist im Testbericht als fehlende Voraussetzung zu erfassen.
 

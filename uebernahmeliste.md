@@ -31,7 +31,7 @@ Stand: 19.10.2026. Die bestätigten Fähigkeiten aus `README.de.md` bleiben gese
 
 ## Ergänzende Zuordnung bereits bestätigter Bestandteile
 
-Diese Einträge sind keine neuen Entscheidungen. „Neu“ bedeutet, dass für den Neuaufbau ein Bestandteil zu erstellen ist. Es behauptet nicht, dass im Altbestand kein ähnlicher Ansatz existiert. Die Tabelle beschreibt Herkunft und notwendige Arbeit. Den inzwischen erreichten Teilstand dokumentiert [Grundlage](docs/grundlage.md). Vorlagen und Regelquellen sind noch kein Nachweis einer eingerichteten Fähigkeit.
+Diese Einträge sind keine neuen Entscheidungen. „Neu“ bedeutet, dass für den Neuaufbau ein Bestandteil zu erstellen ist. Es behauptet nicht, dass im Altbestand kein ähnlicher Ansatz existiert. Die Tabelle beschreibt Herkunft und notwendige Arbeit. Den inzwischen erreichten Teilstand dokumentiert [Grundlage](https://github.com/alexandergreif/aios-neuaufbau/blob/18ad2e84820c4d55d62f8a99562ba044f7eeb31c/docs/grundlage.md). Vorlagen und Regelquellen sind noch kein Nachweis einer eingerichteten Fähigkeit.
 
 | Bestandteil | Entscheidung | Quelle oder Ausgangspunkt | Umsetzung und offene Prüfung |
 | --- | --- | --- | --- |

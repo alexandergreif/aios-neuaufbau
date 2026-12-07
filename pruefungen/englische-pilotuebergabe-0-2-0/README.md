@@ -7,7 +7,7 @@ Der lokale Kandidat ist für einen begleiteten Codex-Pilot vorbereitet. Die Ents
 - Englischer Quellstand `0.2.0-dev`, Commit `4504e8f`.
 - Sieben fachliche englische Codex-Fälle mit erfüllten Erwartungen. Zwei unbelegte Prüfungserfolgsmeldungen bleiben ein dokumentierter Befund. [Modelltestbericht](../modelltests-en-0-2-0/README.md).
 - Alle fünf bisher offenen Dokumentpräzisierungen durch einen neuen unbeteiligten Codex-Prüfagenten anhand vollständiger Fassungen und des Codes nachgeprüft. Ohne Befund im geprüften Umfang. Das schließt diese Doku-Restprüfung, keine weitere Funktionsabnahme.
-- [Englische Startanleitung](../../docs/english-pilot.md) mit Voraussetzungen, Codex-Auswahl im Installer, zwei synthetischen Ersttests, Rückmeldedaten und bekanntem Prüfungsfehler.
+- [Englische Startanleitung](../../docs/bestand/english-pilot.md) mit Voraussetzungen, Codex-Auswahl im Installer, zwei synthetischen Ersttests, Rückmeldedaten und bekanntem Prüfungsfehler.
 - [Lokaler ZIP-Kandidat](aios-0.2.0-dev-english-pilot-candidate.zip) aus den versionierten Dateien des genannten Commits. Zusätzlich enthalten sind `START-HERE.md` und ein Manifest mit Quellcommit und SHA256 je Datei. Keine unversionierten Modelltestdaten oder lokalen Profile aus dem Arbeitsstand wurden übernommen.
 - Installation aus genau diesem ZIP in einem erfundenen Benutzerordner erfolgreich. Der Dateistatus ist `present`, 21 englische Skillverknüpfungen und alle 73 Runtime-Dateien stimmen. Die zweite Installation wird abgewiesen, das erfundene Profil bleibt unverändert. [Nachweise](checks.json).
 

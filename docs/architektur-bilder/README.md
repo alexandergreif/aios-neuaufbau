@@ -2,7 +2,7 @@
 
 Stand: 21.10.2026. Die aktuelle Übersicht für 0.2.0-dev mit `de/` und `en/` steht unter [docs/praesentation](../praesentation/README.md). Die Zeichnungen hier beschreiben den lokalen Neuaufbau und trennt vorhandene Quellen, vorgeschlagene Struktur und offene Abnahme.
 
-Die Zeichnungen halten den Stand vor dem Veröffentlichungsauftrag fest. Anschließend wurde das private GitHub-Ziel `alexandergreif/aios-neuaufbau` bestätigt. Für die Übertragung gilt jetzt die [kurze Installationsanleitung](../installation-kurz.md). Die gezeichnete neue Quellstruktur bleibt ein Vorschlag.
+Die Zeichnungen halten den Stand vor dem Veröffentlichungsauftrag fest. Anschließend wurde das private GitHub-Ziel `alexandergreif/aios-neuaufbau` bestätigt. Für die Übertragung gilt jetzt die [kurze Installationsanleitung](https://github.com/alexandergreif/aios-neuaufbau/blob/18ad2e84820c4d55d62f8a99562ba044f7eeb31c/docs/installation-kurz.md). Die gezeichnete neue Quellstruktur bleibt ein Vorschlag.
 
 - [Gesamte editierbare Zeichenfläche](AIOS-gesamt.excalidraw): vier zusammenhängende Ansichten.
 - [System und Fähigkeiten](01-system.excalidraw): Auftrag, Clients, gemeinsame Regeln, alle 21 vorhandenen Skillquellen, Kontext, Dienste und Ergebnisse.
@@ -43,7 +43,7 @@ Das bestätigte private Ziel ist `alexandergreif/aios-neuaufbau`. Der Veröffent
 
 `git pull` aktualisiert den Quellcode. Eine bereits installierte Runtime wird dadurch nicht automatisch aktualisiert. Dafür ist der AIOS-Updateablauf zuständig. Ein Profiltransfer erfolgt separat und überträgt keine Zugangsdaten oder Mac-spezifischen Pfade.
 
-Die vorhandene [Abnahmeanleitung](../abnahme-zweiter-mac.md) enthält die konkreten Installeraufrufe und das offene Testprotokoll. Diese Visualisierung hat keine Installation oder GitHub-Veröffentlichung ausgeführt.
+Die vorhandene [Abnahmeanleitung](https://github.com/alexandergreif/aios-neuaufbau/blob/18ad2e84820c4d55d62f8a99562ba044f7eeb31c/docs/abnahme-zweiter-mac.md) enthält die konkreten Installeraufrufe und das offene Testprotokoll. Diese Visualisierung hat keine Installation oder GitHub-Veröffentlichung ausgeführt.
 
 ## Quellen
 
@@ -51,12 +51,12 @@ Die vorhandene [Abnahmeanleitung](../abnahme-zweiter-mac.md) enthält die konkre
 | --- | --- |
 | Maßgeblicher Umsetzungs- und Prüfstand | [Projektplan](../../.aios/PLAN.md), [Paketbetrieb-Testlauf](../../pruefungen/paketbetrieb-testlauf.md) |
 | Gewählte Fähigkeiten und offene Abhängigkeiten | [Paketumfang](../../paketumfang-und-umsetzung.md), [Skillquellen](../../de/skills/) |
-| Zielpfade und getrenntes Profil | [Entscheidungsprotokoll, insbesondere 90](../../README.de.md), [Pfadkonfiguration](../pfadkonfiguration.md) |
-| Paketinhalt und erzeugte Dateien | [Paketbau](../paketbau.md), [Builder](../../scripts/build_package.py), [Paketregeln](../../scripts/package_rules.py) |
-| Globale Regeln und Skilllinks | [Erstinstallation](../erstinstallation.md), [Installationsplan](../../scripts/install_plan.py) |
-| Update, Eigentum und Deinstallation | [Paketbetrieb](../paketbetrieb.md) |
+| Zielpfade und getrenntes Profil | [Entscheidungsprotokoll, insbesondere 90](../../README.de.md), [Pfadkonfiguration](../bestand/pfadkonfiguration.md) |
+| Paketinhalt und erzeugte Dateien | [Paketbau](../bestand/paketbau.md), [Builder](../../scripts/build_package.py), [Paketregeln](../../scripts/package_rules.py) |
+| Globale Regeln und Skilllinks | [Erstinstallation](../bestand/erstinstallation.md), [Installationsplan](../../scripts/install_plan.py) |
+| Update, Eigentum und Deinstallation | [Paketbetrieb](../bestand/paketbetrieb.md) |
 | Profil, Wissen und Transfergrenzen | [Profilreferenz](../../de/referenzen/profil-und-wissen.md) |
-| Testfolge auf Mac 2 | [Abnahmeanleitung](../abnahme-zweiter-mac.md), [Modellfälle](../../tests/verhalten/faelle.json) |
+| Testfolge auf Mac 2 | [Abnahmeanleitung](https://github.com/alexandergreif/aios-neuaufbau/blob/18ad2e84820c4d55d62f8a99562ba044f7eeb31c/docs/abnahme-zweiter-mac.md), [Modellfälle](../../tests/verhalten/faelle.json) |
 | Neue Quellstruktur | Vorschlag aus dem Gespräch, noch keine umgesetzte Migration |
 
 Keine Kundenordner, privaten Profile, Zugangsdaten oder inhaltlichen Archive wurden für diese Darstellung gelesen. Die Bestandsansicht des ursprünglichen AIOS basiert auf Projektmetadaten, Arbeitsdateien und Verzeichnisnamen.

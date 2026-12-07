@@ -2,11 +2,11 @@
 
 Ein gemeinsames persönliches Assistenzsystem für Claude Code und Codex. Enthalten sind 21 Skillquellen, gemeinsame Regeln, Profilvorlagen sowie Einrichtung, Update und gezielte Deinstallation.
 
-**Start auf Mac 2: [Kurze Installationsanleitung](docs/installation-kurz.md).** Für den ersten Durchlauf nur Claude Code wählen und die isolierte Testinstallation nutzen.
+**Start auf Mac 2: [Kurze Installationsanleitung](https://github.com/alexandergreif/aios-neuaufbau/blob/18ad2e84820c4d55d62f8a99562ba044f7eeb31c/docs/installation-kurz.md).** Für den ersten Durchlauf nur Claude Code wählen und die isolierte Testinstallation nutzen.
 
 - [Übersicht als Excalidraw und Bild](docs/praesentation/README.md), Stand 0.2.0-dev auf Deutsch und Englisch
 - [Frühere Architekturbilder](docs/architektur-bilder/README.md), Stand 21.10.2026
-- [Vollständige Abnahme](docs/abnahme-zweiter-mac.md)
+- [Vollständige Abnahme](https://github.com/alexandergreif/aios-neuaufbau/blob/18ad2e84820c4d55d62f8a99562ba044f7eeb31c/docs/abnahme-zweiter-mac.md)
 - [Aktueller Arbeitsstand](.aios/PLAN.md)
 
 Der Quellstand ist für den Test auf dem zweiten Mac vorbereitet. Vorhandene Dateien, synthetische Tests und native Ladeproben ersetzen keine echte Betriebs- oder Modellabnahme. Dienstanbindungen und weitere technische Abhängigkeiten sind teilweise offen. Persönliche Daten und Zugangsdaten bleiben außerhalb des Repositorys.
@@ -19,13 +19,13 @@ Die Auswahlrunde ist mit Entscheidung 115 abgeschlossen. Umsetzungsentscheidunge
 
 ## Vereinbarter Ablauf
 
-Die vorhandenen Features und Bestandteile wurden gemeinsam ausgewählt. Alexander hat je Bestandteil entschieden, ob er übernommen, vereinfacht, später ergänzt oder weggelassen wird. Die bestätigten Entscheidungen sind konsolidiert und unabhängig geprüft. Mit dem Folgeauftrag zur selbstständigen Weiterarbeit wurde die lokale gemeinsame Grundlage begonnen. [Umsetzungsstand und Prüfungen](docs/grundlage.md). Das neue GitHub-Repository entsteht erst nach der gemeinsamen Zusammenstellung und mit konkretem Veröffentlichungsauftrag.
+Die vorhandenen Features und Bestandteile wurden gemeinsam ausgewählt. Alexander hat je Bestandteil entschieden, ob er übernommen, vereinfacht, später ergänzt oder weggelassen wird. Die bestätigten Entscheidungen sind konsolidiert und unabhängig geprüft. Mit dem Folgeauftrag zur selbstständigen Weiterarbeit wurde die lokale gemeinsame Grundlage begonnen. [Umsetzungsstand und Prüfungen](https://github.com/alexandergreif/aios-neuaufbau/blob/18ad2e84820c4d55d62f8a99562ba044f7eeb31c/docs/grundlage.md). Das neue GitHub-Repository entsteht erst nach der gemeinsamen Zusammenstellung und mit konkretem Veröffentlichungsauftrag.
 
 Die vorhandene private AIOS-Installation bleibt Arbeitsgrundlage. Die beiden bisherigen Paket-Repositories wurden lokal in den Papierkorb verschoben. Alexander übernimmt ihre Löschung auf GitHub selbst. Alte Installer und Paketstrukturen werden nicht automatisch übernommen.
 
 ## Bisher umgesetzte Fähigkeiten
 
-Die folgenden 21 Skills sind als lokale Paketquellen vorhanden und unabhängig mit synthetischen Fällen geprüft. Im damaligen isolierten Prüfstand erkannten beide Clients die Skills und luden ihren Inhalt bei explizitem Aufruf über die globale Installation. Dieser [Ladebeleg](docs/installationsprobe.md) entstand vor den neuen Betriebsabläufen. Echte Modellantworten in den Zielclients und Dienstzugänge sind noch nicht abgenommen. Die aktive Installation bleibt unverändert.
+Die folgenden 21 Skills sind als lokale Paketquellen vorhanden und unabhängig mit synthetischen Fällen geprüft. Im damaligen isolierten Prüfstand erkannten beide Clients die Skills und luden ihren Inhalt bei explizitem Aufruf über die globale Installation. Dieser [Ladebeleg](docs/bestand/installationsprobe.md) entstand vor den neuen Betriebsabläufen. Echte Modellantworten in den Zielclients und Dienstzugänge sind noch nicht abgenommen. Die aktive Installation bleibt unverändert.
 
 | Fähigkeit | Beispielauftrag | Benötigte Grundlage | Claude Code | Codex |
 | --- | --- | --- | --- | --- |
@@ -51,13 +51,13 @@ Die folgenden 21 Skills sind als lokale Paketquellen vorhanden und unabhängig m
 | Zeiterfassung vorbereiten | „Bereite einen Zeitvorschlag für diese Woche vor.“ | Ausgewählte Projektordner und freigegebene Arbeitsspuren | `/zeiterfassung-vorbereiten` | `$zeiterfassung-vorbereiten` |
 | Planhat-Zeiterfassung | „Bereite den Wochenabschluss in Planhat vor.“ | Bestätigter Zeitraum, Zuordnung und geprüfter Planhat-MCP-Zugang | `/planhat-zeiterfassung` | `$planhat-zeiterfassung` |
 
-Die Aufrufe wurden bis zur nativen Verarbeitung des Skilltexts geprüft, ohne einen Anbieter aufzurufen. Der Auftragshelfer wird nur auf bewussten Aufruf geladen. [Erste Skillprüfung](pruefungen/erste-skills-review.md), [Arbeitsassistenzprüfung](pruefungen/arbeitsassistenz-review.md), [Fachmethodenprüfung](pruefungen/fachmethoden-review.md), [globaler Prüfweg](docs/installationsprobe.md). Diese Übersicht wächst mit der tatsächlichen Umsetzung der weiteren bestätigten Fähigkeiten.
+Die Aufrufe wurden bis zur nativen Verarbeitung des Skilltexts geprüft, ohne einen Anbieter aufzurufen. Der Auftragshelfer wird nur auf bewussten Aufruf geladen. [Erste Skillprüfung](pruefungen/erste-skills-review.md), [Arbeitsassistenzprüfung](pruefungen/arbeitsassistenz-review.md), [Fachmethodenprüfung](pruefungen/fachmethoden-review.md), [globaler Prüfweg](docs/bestand/installationsprobe.md). Diese Übersicht wächst mit der tatsächlichen Umsetzung der weiteren bestätigten Fähigkeiten.
 
-Der Installer ist ein lokaler Entwicklungsstand für die gemeinsame Abnahme auf dem zweiten Mac. Update und gezielte Deinstallation sind implementiert und synthetisch getestet, ihre echte Betriebsabnahme bleibt offen. Weitere ausgewählte Fähigkeiten und tatsächliche Dienstanbindungen fehlen noch. Der wiederholbare [Einrichtungsstatus](docs/einrichtungsstatus.md) prüft die lokalen Dateien und Einbindungen. Die weiteren Skillprüfungen stehen im [Coding-Review](pruefungen/coding-skills-review.md) und [Unterlagen-/Zeiterfassungsreview](pruefungen/unterlagen-und-zeiten-review.md).
+Der Installer ist ein lokaler Entwicklungsstand für die gemeinsame Abnahme auf dem zweiten Mac. Update und gezielte Deinstallation sind implementiert und synthetisch getestet, ihre echte Betriebsabnahme bleibt offen. Weitere ausgewählte Fähigkeiten und tatsächliche Dienstanbindungen fehlen noch. Der wiederholbare [Einrichtungsstatus](docs/bestand/einrichtungsstatus.md) prüft die lokalen Dateien und Einbindungen. Die weiteren Skillprüfungen stehen im [Coding-Review](pruefungen/coding-skills-review.md) und [Unterlagen-/Zeiterfassungsreview](pruefungen/unterlagen-und-zeiten-review.md).
 
-Der [geführte Einstieg](docs/setup.md) verbindet Profilanlage, Installationsvorschau und Statuscheck über `sh install.sh`. Die beiden Bestätigungen bleiben getrennt. Abbruch nach der Profilanlage erhält das Profil und zeigt einen Fortsetzungsaufruf. Die isolierte technische Prüfung einschließlich Strg+C und Fortsetzung ist [unabhängig abgeschlossen](pruefungen/setup-review.md). Die technischen [Renderer-Kopien](docs/renderer.md) sind ebenfalls übernommen und unabhängig geprüft. Ihre visuelle Abnahme bleibt offen.
+Der [geführte Einstieg](docs/bestand/setup.md) verbindet Profilanlage, Installationsvorschau und Statuscheck über `sh install.sh`. Die beiden Bestätigungen bleiben getrennt. Abbruch nach der Profilanlage erhält das Profil und zeigt einen Fortsetzungsaufruf. Die isolierte technische Prüfung einschließlich Strg+C und Fortsetzung ist [unabhängig abgeschlossen](pruefungen/setup-review.md). Die technischen [Renderer-Kopien](docs/bestand/renderer.md) sind ebenfalls übernommen und unabhängig geprüft. Ihre visuelle Abnahme bleibt offen.
 
-Die [gemeinsame Abnahme auf dem zweiten Mac](docs/abnahme-zweiter-mac.md) ist vorbereitet. Sie trennt die normale Einrichtung von Update- und Deinstallationsproben mit eigenem Test-Home und eigenen Clientordnern. Die neuen Betriebsabläufe wurden hier ausschließlich mit synthetischen Dateien geprüft. [145 Tests sind grün](pruefungen/paketbetrieb-testlauf.md), die [unabhängige Nachprüfung](pruefungen/paketbetrieb-review.md) hat keine offenen technischen Befunde im geprüften Umfang. Die frühere native Ladeprobe belegt den damaligen Installerstand, keine nachträglichen Änderungen am Paketbetrieb.
+Die [gemeinsame Abnahme auf dem zweiten Mac](https://github.com/alexandergreif/aios-neuaufbau/blob/18ad2e84820c4d55d62f8a99562ba044f7eeb31c/docs/abnahme-zweiter-mac.md) ist vorbereitet. Sie trennt die normale Einrichtung von Update- und Deinstallationsproben mit eigenem Test-Home und eigenen Clientordnern. Die neuen Betriebsabläufe wurden hier ausschließlich mit synthetischen Dateien geprüft. [145 Tests sind grün](pruefungen/paketbetrieb-testlauf.md), die [unabhängige Nachprüfung](pruefungen/paketbetrieb-review.md) hat keine offenen technischen Befunde im geprüften Umfang. Die frühere native Ladeprobe belegt den damaligen Installerstand, keine nachträglichen Änderungen am Paketbetrieb.
 
 ## Ursprüngliche Gesprächsagenda
 
@@ -347,7 +347,7 @@ Die erste lesende Inventur zu Entscheidung 53 liegt in [inventar/uebersicht.md](
 | Context7 | Aufnahmeentscheidung vertagt, Entscheidung 68 | Quellenqualität, Versionsbezug, Zusatznutzen und Funktion in beiden Clients prüfen. |
 | Übrige Sammelplugins | Nur bei konkreter Lücke prüfen, Entscheidung 73 | Einzelne Bestandteile von productivity, engineering, enterprise-search und cowork-plugin-management bei nachgewiesenem Bedarf bewerten. |
 
-Konsolidierung am 19.10.2026 abgeschlossen: Auswahl und Übernahmeentscheidungen 1 bis 115 sind in Umfang, Quellenzuordnung und Umsetzungsreihenfolge zusammengeführt. Unabhängige Endprüfung und gezielte Nachprüfung der Korrekturen abgeschlossen, keine offenen Befunde im Dokumentvergleich. [Prüfbericht](pruefungen/konsolidierung.md). Inzwischen ist die erste lokale Grundlage mit Regelkern, leeren Vorlagen und Pfadprüfer umgesetzt. Stand und offene Abnahmen in [docs/grundlage.md](docs/grundlage.md), nächster Schritt in `.aios/PLAN.md`. Keine Änderung der aktiven Installation. Ausdrückliche aktuelle Nutzerfreigaben gelten unabhängig davon im Gespräch.
+Konsolidierung am 19.10.2026 abgeschlossen: Auswahl und Übernahmeentscheidungen 1 bis 115 sind in Umfang, Quellenzuordnung und Umsetzungsreihenfolge zusammengeführt. Unabhängige Endprüfung und gezielte Nachprüfung der Korrekturen abgeschlossen, keine offenen Befunde im Dokumentvergleich. [Prüfbericht](pruefungen/konsolidierung.md). Inzwischen ist die erste lokale Grundlage mit Regelkern, leeren Vorlagen und Pfadprüfer umgesetzt. Stand und offene Abnahmen in [docs/grundlage.md](https://github.com/alexandergreif/aios-neuaufbau/blob/18ad2e84820c4d55d62f8a99562ba044f7eeb31c/docs/grundlage.md), nächster Schritt in `.aios/PLAN.md`. Keine Änderung der aktiven Installation. Ausdrückliche aktuelle Nutzerfreigaben gelten unabhängig davon im Gespräch.
 
 ## Grenzen
 

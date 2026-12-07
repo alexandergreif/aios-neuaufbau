@@ -6,7 +6,7 @@ Stand: 19.10.2026. Grundlage sind die bestätigten Entscheidungen 1 bis 115 in [
 
 Ein privates AIOS für eine frische Installation auf einem zweiten Mac. Claude Code, Codex oder beide sind auswählbar. Alle bestätigten Fähigkeiten gehören zum Paket. Nur die Einrichtung von Diensten und Zugängen ist auswählbar oder überspringbar. Zurückgestellte Bestandteile gehören nicht zur ersten Version.
 
-Die Auswahlrunde ist beendet. Quellen und Anpassungen stehen in [uebernahmeliste.md](uebernahmeliste.md). Die erste lokale Grundlage mit Regelkern, Vorlagen und Pfadprüfer ist umgesetzt, siehe [Grundlage](docs/grundlage.md). Native Regelwirkung, Skills und Installer des neuen Gesamtpakets sind noch nicht abgenommen. Frühere Installationen, Testberichte und die verworfenen Paket-Repositories belegen nicht die Funktion des Neuaufbaus.
+Die Auswahlrunde ist beendet. Quellen und Anpassungen stehen in [uebernahmeliste.md](uebernahmeliste.md). Die erste lokale Grundlage mit Regelkern, Vorlagen und Pfadprüfer ist umgesetzt, siehe [Grundlage](https://github.com/alexandergreif/aios-neuaufbau/blob/18ad2e84820c4d55d62f8a99562ba044f7eeb31c/docs/grundlage.md). Native Regelwirkung, Skills und Installer des neuen Gesamtpakets sind noch nicht abgenommen. Frühere Installationen, Testberichte und die verworfenen Paket-Repositories belegen nicht die Funktion des Neuaufbaus.
 
 ## Zuständigkeit der Dokumente
 

@@ -24,4 +24,4 @@ Claude benötigt für die Anzeige regulärer Skills das eingebaute Skill-Werkzeu
 
 Der mitgelieferte Codex-Formatvalidator kennt das Claude-Feld noch nicht. Er wurde für den Auftragshelfer auf einer temporären Kopie ohne dieses eine Feld ausgeführt. Das tatsächliche gemeinsame Frontmatter wurde in beiden Clients geladen. Die übrigen vier Skills bestehen den Formatvalidator unverändert.
 
-Die unabhängige [Skillprüfung](../pruefungen/erste-skills-review.md) ergänzt diesen technischen Nachweis mit 17 synthetischen Anwendungsfällen. Sie ersetzt ebenfalls keine native Modell-Verhaltensprüfung oder Prüfung einer Dienstverbindung.
+Die unabhängige [Skillprüfung](../../pruefungen/erste-skills-review.md) ergänzt diesen technischen Nachweis mit 17 synthetischen Anwendungsfällen. Sie ersetzt ebenfalls keine native Modell-Verhaltensprüfung oder Prüfung einer Dienstverbindung.

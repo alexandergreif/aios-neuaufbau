@@ -30,7 +30,7 @@ def main(*, guide=None, clients=None, destination=None, archive_name=None,
          exercise_lifecycle=False):
     destination = destination or HERE
     archive_path = destination / archive_name if archive_name else ARCHIVE
-    guide = guide or PACKAGE / "docs/english-pilot.md"
+    guide = guide or PACKAGE / "docs/bestand/english-pilot.md"
     clients = clients or ["codex"]
     if archive_path.exists() or (destination / "checks.json").exists():
         raise SystemExit("Candidate already exists. Inspect it before preparing another one.")
