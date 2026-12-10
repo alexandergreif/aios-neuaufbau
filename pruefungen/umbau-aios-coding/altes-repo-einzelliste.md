@@ -8,6 +8,20 @@ Zwei Subagenten (Opus) haben die Dateien rein lesend gesichtet. Ihre Tabellen st
 
 Klassen: A ist der allgemeine Bestand im öffentlichen Kern-Repo, B geht nach `aios-privat`, C nach `aios-blockbrain`. „Backup“ heißt: Die Datei bleibt, wo sie ist, und wird nicht übernommen.
 
+## Entscheidung von Axel am 10.12.2026
+
+Axel hat den Vorschlag aus Abschnitt 1 am 10.12.2026 mittags entschieden. Die Abschnitte 1 bis 4 bleiben als Grundlage dieser Entscheidung unverändert stehen.
+
+| Gruppe | Dateien | Entscheidung |
+| --- | --- | --- |
+| 1 | 11 | bestätigt, geht nach C |
+| 2 | 6 | bleibt im Backup. Der „AIOS Blockbrain Pilot“ wird nicht weiter gepflegt. Axel löscht ihn später und baut im nächsten Jahr mit dem neuen AIOS etwas Neues |
+| 3 | 3 | Abgleich erlaubt und erledigt, siehe `profil-abgleich.md`. Kopiert wird nichts |
+| 4 | 2 | bestätigt, wird in Schritt 2 geprüft |
+| 5 | 50 | bestätigt, bleibt im Backup |
+
+Damit bleiben 56 der 72 Dateien im Backup. Lesart der Hauptsession: Auch das Pilotpaket `runtimes/blockbrain/` bleibt im Backup. Die ganze beiseitegelegte Kopie ist seit dem 10.12.2026 zusätzlich im privaten Repo `alexandergreif/agentic-os-archiv` gesichert.
+
 ## 1. Vorschlag der Hauptsession
 
 | Gruppe | Dateien | Vorschlag |

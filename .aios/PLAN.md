@@ -8,9 +8,9 @@ Das AIOS wird zu einem modularen KI-Betriebssystem für Claude Code und Codex. S
 
 ## Aktueller Stand
 
-Schritt 1 (Bestand vergleichen) ist seit dem 07.12.2026 auf dem Branch `umbau/aios-coding` bearbeitet und wartet auf Axels Durchsicht. Die Ergebnisse liegen unter `pruefungen/umbau-aios-coding/`: [Inventar](../pruefungen/umbau-aios-coding/inventur.md), Dateiliste, Hash-Basis und [Übergabe](../pruefungen/umbau-aios-coding/schritt-1-uebergabe.md). Alles ist nur lokal committet, nichts ist gepusht.
+Schritt 1 (Bestand vergleichen) ist auf dem Branch `umbau/aios-coding` bearbeitet. Axel hat ihn am 10.12.2026 im Gespräch abgenommen. Die Ergebnisse liegen unter `pruefungen/umbau-aios-coding/`: [Inventar](../pruefungen/umbau-aios-coding/inventur.md), Dateiliste, Hash-Basis und [Übergabe](../pruefungen/umbau-aios-coding/schritt-1-uebergabe.md). Der Umbau-Branch ist nur lokal committet und nicht gepusht.
 
-Am 07.12.2026 hat Axel drei Fragen entschieden: `~/aios-extras` ist das private Erweiterungsrepo, die lokalen Codex-Fassungen werden verworfen, der Forge-Daemon wird vor Schritt 4 entladen. Für den Daemon ist das PRD geändert (Abschnitt 14, „Änderungen nach Schritt 1“). Am 10.12.2026 hat Axel die Zuordnungen entschieden, die zwei Verlaufseinträge bestätigt und die Sicherung von `~/aios-extras` freigegeben. Sie liegt seitdem im privaten Repo `alexandergreif/aios-extras`. Das Kern-Repo bleibt mit Absicht öffentlich. Ebenfalls am 10.12.2026 entschieden: `~/.claude/x.tsv` ist gelöscht, die Kennung in `inventar/uebersicht.md` bleibt stehen. Die [Einzelliste](../pruefungen/umbau-aios-coding/altes-repo-einzelliste.md) für 72 Dateien des alten Repos liegt mit Vorschlägen vor. Offen sind Axels Entscheidung zu dieser Liste, die Variante bei `lernvideo`, der Push von Commit `05efdea`, die Sicherung des alten `agentic-os`, das Anlegen von `aios-privat` und `aios-blockbrain` und die Frage, ob eine Organisations-Domain und zwei Organisationskennungen im privaten Sicherungsrepo `alexandergreif/aios-extras` bleiben. Der Stand je Frage steht in den Nachträgen der Übergabe (Abschnitte 7 bis 9).
+Am 07.12.2026 hat Axel drei Fragen entschieden: `~/aios-extras` ist das private Erweiterungsrepo, die lokalen Codex-Fassungen werden verworfen, der Forge-Daemon wird vor Schritt 4 entladen. Für den Daemon ist das PRD geändert (Abschnitt 14, „Änderungen nach Schritt 1“). Am 10.12.2026 hat Axel die Zuordnungen entschieden, die zwei Verlaufseinträge bestätigt und die Sicherung von `~/aios-extras` freigegeben. Sie liegt seitdem im privaten Repo `alexandergreif/aios-extras`. Das Kern-Repo bleibt mit Absicht öffentlich. Ebenfalls am 10.12.2026 entschieden: `~/.claude/x.tsv` ist gelöscht, die Kennung in `inventar/uebersicht.md` bleibt stehen. Die [Einzelliste](../pruefungen/umbau-aios-coding/altes-repo-einzelliste.md) für 72 Dateien des alten Repos liegt mit Vorschlägen vor. Am 10.12.2026 mittags hat Axel auch diese Punkte entschieden. Die Liste ist bestätigt, der Pilot wird nicht weiter gepflegt, der Blockbrain-Stil von `lernvideo` geht nach C. Commit `05efdea` ist auf `main` gepusht, `aios-privat` und `aios-blockbrain` sind angelegt, das alte `agentic-os` liegt im privaten Repo `alexandergreif/agentic-os-archiv`. Die Organisations-Domain und die Kennungen bleiben im privaten Sicherungsrepo. Ein [Abgleich](../pruefungen/umbau-aios-coding/profil-abgleich.md) alter Kontextdateien mit dem Profil liegt vor. Der Stand je Frage steht in den Nachträgen der Übergabe (Abschnitte 7 bis 10), die Repos stehen in den Notizen unter „Repos im Überblick“.
 
 ## Schritte
 
@@ -18,8 +18,8 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 
 | Schritt | Inhalt | Status |
 | --- | --- | --- |
-| 1 | Bestand vergleichen | bearbeitet, Durchsicht durch Axel offen |
-| 2 | Allgemeinen Bestand auswählen | offen |
+| 1 | Bestand vergleichen | abgenommen von Axel am 10.12.2026 |
+| 2 | Allgemeinen Bestand auswählen | offen, Voraussetzungen erfüllt, Freigabezeile fehlt |
 | 2b | Zielstruktur und Modulvertrag | offen |
 | 3 | Installer in Testprofilen | offen |
 | 4 | AIOS Coding übernehmen | offen, vorher Forge-Daemon entladen und deaktivieren |
@@ -32,13 +32,13 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 
 Einen Schritt gibt nur Axel frei. Format und Regeln der Freigabezeile stehen im PRD, Abschnitt 14, Absatz „Freigabe“. Der Agent schreibt diese Zeile nie selbst. Ohne sie beginnt kein Schritt.
 
-- Schritt 1 per Startprompt beauftragt (07.12.2026).
+- Schritt 1 per Startprompt beauftragt (07.12.2026), von Axel am 10.12.2026 im Gespräch abgenommen.
 
 Hier trägt Axel die Freigabezeilen ab Schritt 2 ein:
 
 ## Nächster Schritt
 
-Axel sieht Inventar und Übergabe durch und beantwortet die noch offenen Fragen. Sie stehen im Inventar in Abschnitt 14 und in der Übergabe in Abschnitt 4, der Stand je Frage in den Nachträgen in Abschnitt 7 bis 9. Schritt 2 setzt laut PRD voraus, dass `aios-privat` und `aios-blockbrain` angelegt sind. Das tut Axel, oder er gibt das Anlegen ausdrücklich frei. Schritt 2 beginnt erst mit seiner Freigabezeile. Die nächste Session prüft zuerst die produktive Ablage gegen die Hash-Basis, der Aufruf steht in der Übergabe in Abschnitt 6.
+Axel trägt oben unter „Freigaben“ die Zeile `Freigabe Schritt 2: Axel, <Datum>` ein. Der Agent schreibt sie nie selbst, und ohne sie beginnt Schritt 2 nicht. Die zwei Voraussetzungen aus dem PRD sind erfüllt: `aios-privat` und `aios-blockbrain` sind mit Axels Freigabe angelegt, der Stand des Erweiterungsrepos ist gesichert. Axel will Schritt 2 in derselben Hauptsession nach einer Kontextverdichtung fortsetzen. Das weicht von der PRD-Regel „Pro Migrationsschritt eine neue Hauptsession“ ab und ist seine ausdrückliche Wahl. Schritt 2 beginnt mit dem Vergleich der produktiven Ablage gegen die Hash-Basis, der Aufruf steht in der Übergabe in Abschnitt 6. Die noch nicht entschiedenen Punkte stehen in der Übergabe in Abschnitt 10.
 
 ## Grenzen
 
@@ -46,6 +46,6 @@ Axel sieht Inventar und Übergabe durch und beantwortet die noch offenen Fragen.
 - Dateien mit Zugangsdaten nur nach Pfad, Größe, Änderungszeit und Rechten erfassen.
 - In allen Repos außer `aios-neuaufbau` nur `git status`, `git diff`, `git log` und `git ls-files`.
 - Gebaut wird nur im Repo auf `umbau/aios-coding`. Kein Force-Push, keine geänderte Historie. Nach `main` nur per Pull Request mit Axels Freigabe.
-- Gepusht wird erst nach Axels Durchsicht. Das Kern-Repo ist auf GitHub öffentlich (Stand 07.12.2026).
+- Das Kern-Repo ist auf GitHub öffentlich. Vor dem ersten Push von `umbau/aios-coding` entscheidet Axel ausdrücklich, ob die Prüfunterlagen öffentlich werden dürfen. Der Push von `05efdea` auf `main` am 10.12.2026 war eine einmalige Ausnahme auf Axels Auftrag.
 - Der Forge-Daemon wird vor Schritt 4 entladen und deaktiviert, durch Axel selbst oder auf seinen ausdrücklichen Auftrag. Ohne diesen Auftrag bleibt `~/Library/LaunchAgents` gesperrt.
 - Offene Wahl oder mehrdeutiger Befund: Optionen mit Empfehlung vorlegen und warten.

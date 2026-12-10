@@ -143,3 +143,35 @@ Der Vergleich gegen die Hash-Basis meldet nach dem Löschen in Klasse `fest` 0 A
 Neuer Befund aus der Sichtung des alten Repos: Drei Dateien enthalten eine Organisations-Domain im Klartext, darunter `scripts/update-blockbrain-pilot.mjs` Zeile 13. Es ist kein Key. Die Dateien liegen bereits auf dem Remote-Stand des alten Repos. Dieselbe Domain steht auch im Erweiterungsrepo, auf `main` in einer Datei und auf `persoenlich/steuerweg` in fünf Dateien, dazu zwei Organisationskennungen im Skill `agentic-workflow-bauen`. Das liegt seit dem 10.12.2026 im privaten Sicherungsrepo. Der Scan vom 07.12.2026 hatte es nicht erfasst. Im Kern-Repo kommt der Wert nicht vor. Einzelheiten stehen in `.aios/NOTIZEN.md` und in Abschnitt 2 der Einzelliste.
 
 Weiter offen sind der Push von Commit `05efdea`, die Sicherung des alten `agentic-os`, das Anlegen von `aios-privat` und `aios-blockbrain` und die Frage, ob Domain und Kennungen im privaten Sicherungsrepo bleiben. Aus Abschnitt 14 des Inventars sind die Punkte 3, 6, 8, 9, 11, 12, 16 und 19 nicht entschieden, Punkt 5 nur noch bei `lernvideo`.
+
+## 10. Nachtrag vom 10.12.2026, mittags: Abnahme von Schritt 1
+
+Axel hat Schritt 1 am 10.12.2026 im Gespräch abgenommen und die offenen Punkte aus Abschnitt 9 entschieden. Die Entscheidungen stehen mit Datum in `.aios/NOTIZEN.md`.
+
+| Punkt | Stand |
+| --- | --- |
+| `aios-privat` und `aios-blockbrain` | mit Axels Freigabe angelegt, beide privat und leer |
+| Variante bei `lernvideo` | Der Blockbrain-Stil geht nach C. Lesart der Hauptsession: Der Skill selbst bleibt B |
+| Einzelliste zum alten Repo | bestätigt. 11 Dateien nach C, 2 Kandidaten für den Kern, 56 bleiben im Backup. Der Pilot wird nicht weiter gepflegt |
+| Abgleich mit dem Profil | erlaubt und erledigt, siehe `profil-abgleich.md`. Am Profil ist nichts geändert |
+| Humanizer | Herkunft und Lizenz sind laut Axel geklärt, die Übernahme in den Kern ist freigegeben |
+| Push von Commit `05efdea` | ausgeführt als direkter Push auf `main`, auf Axels ausdrückliche Ausnahme |
+| Sicherung des alten `agentic-os` | ausgeführt nach Option B, privates Repo `alexandergreif/agentic-os-archiv` |
+| Domain und Kennungen im privaten Sicherungsrepo | bleiben |
+| Forge-Daemon | Zeitpunkt und Ausführender werden später entschieden. Die Voraussetzung vor Schritt 4 bleibt |
+
+Die zwei Voraussetzungen für Schritt 2 aus dem PRD sind erfüllt. Es fehlt Axels Freigabezeile in `.aios/PLAN.md`. Axel will Schritt 2 in derselben Hauptsession nach einer Kontextverdichtung fortsetzen. Das weicht von der PRD-Regel zur neuen Hauptsession je Schritt ab und ist seine ausdrückliche Wahl. Abschnitt 6 gilt sinngemäß weiter: zuerst die Dateien lesen, die Freigabezeile prüfen und die produktive Ablage gegen die Hash-Basis vergleichen.
+
+Noch nicht entschieden und nicht dringend:
+
+- Aus Abschnitt 14 des Inventars die Punkte 6, 8, 9, 11, 12, 16 und 19. Punkt 3 ist mit dem Archiv-Repo entschieden und erledigt.
+- Die PRD-Zeile zu den lokalen Codex-Fassungen ist noch nicht auf die Entscheidung „verworfen“ nachgezogen.
+- Die PRD-Änderung für den gemeinsamen PR-Review-Skill folgt nach dem Abgleich.
+- Vor dem ersten Push von `umbau/aios-coding` entscheidet Axel, ob die Prüfunterlagen öffentlich werden dürfen.
+- Ob `~/aios-extras` das neue Repo als `origin` bekommt.
+- Ob die Aktion für Antwort-Entwürfe im Steuerweg nachgebaut wird.
+- Die Rechenregeln des Freitagslaufs, vor der Abnahme in Schritt 5.
+- Ob `aios-blockbrain` in die Blockbrain-Organisation umzieht.
+- Was aus dem Abgleich mit dem Profil nachgetragen wird.
+- Was aus dem Steuerweg wird, wenn der Pilot gelöscht ist.
+
