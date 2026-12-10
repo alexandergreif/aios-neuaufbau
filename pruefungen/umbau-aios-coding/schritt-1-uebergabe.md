@@ -111,3 +111,19 @@ Neue Befunde seit der Übergabe:
 - **Sicherung ist vorbereitet.** Ein temporärer Klon mit beiden Branches und einem zusätzlichen Branch für den uncommitteten Stand liegt im Scratchpad. Die 20 uncommitteten Dateien sind dort vorgemerkt, der Commit fehlt noch. Der Klon kann verschwinden und lässt sich neu erzeugen. `~/aios-extras` selbst ist unverändert.
 
 Zusätzlich für spätere Sessions: Schritt 4 beginnt erst, wenn belegt ist, dass der Forge-Daemon entladen und deaktiviert ist. Die von Git ignorierten Datenordner in `~/aios-extras` sind nicht Teil der vorbereiteten Sicherung.
+
+## 8. Nachtrag vom 10.12.2026: weitere Antworten von Axel
+
+Abschnitt 7 zeigt den Stand vom 07.12.2026. Dieser Abschnitt ergänzt ihn. Die Entscheidungen stehen mit Datum in `.aios/NOTIZEN.md`.
+
+| Frage aus Abschnitt 4 | Stand am 10.12.2026 |
+| --- | --- |
+| 2 Sicherung von `~/aios-extras` | erledigt. Axel hat Option A gewählt. Der Stand liegt im privaten Repo `alexandergreif/aios-extras` mit den Branches `main`, `persoenlich/steuerweg` und `sicherung/arbeitsstand-20261207`. Auf GitHub nachgelesen |
+| 3 Zuordnungen B oder C | entschieden bis auf zwei Reste: die Variante bei `lernvideo` und die Einzelliste für `scripts/`, `tests/` und `aios/` des alten Repos |
+| 4 Zwei Verlaufseinträge | bestätigt. Offen ist nur, ob Commit `05efdea` gepusht wird |
+| 5 Kennung in `inventar/uebersicht.md` | offen, Axel hat um eine Erklärung gebeten |
+| 6 `~/.claude/x.tsv` | offen, Axel hat um eine Erklärung gebeten |
+
+Zum Befund „Kern-Repo ist öffentlich“ aus Abschnitt 7: Das ist Absicht und bleibt vorerst so. Vor dem ersten Push von `umbau/aios-coding` entscheidet Axel ausdrücklich, ob Inventar, Dateiliste und Hash-Basis öffentlich werden dürfen.
+
+Die Voraussetzung „uncommittete Änderungen im Erweiterungsrepo sind gesichert“ für Schritt 2 ist damit erfüllt. Die Repos `aios-privat` und `aios-blockbrain` gibt es noch nicht.
