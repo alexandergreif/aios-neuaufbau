@@ -146,7 +146,7 @@ Spartan Forge liefert nur noch Rohmaterial, kein System. Quelle ist der Snapshot
 | Inhalte von Bug-Scanner und Reviewer | Übernehmen und kürzen | Phasen-Skills Bug-Scan und Code-Review, Reviewer-Agent |
 | Allgemein nutzbare Entwicklungsbefehle | Übernehmen, als Skill neu fassen | Skills |
 | 13 lokal geänderte Forge-Dateien | Auf Verbesserungen prüfen, Nützliches einarbeiten | Je nach Inhalt |
-| Lokale Codex-Fassungen | Nach Bestandsabgleich entscheiden | Einquellen-Struktur aus Abschnitt 5 |
+| Lokale Codex-Fassungen | Verwerfen (Entscheidung Axel, 07.12.2026). Nur die beobachtete Feldabbildung bleibt als Notiz für Schritt 3 | Künftige Fassungen erzeugt der Installer aus der Einquellen-Struktur aus Abschnitt 5 |
 | Zehn Testdateien | Als Anregung | Neue Tests für AIOS Coding |
 | Leonidas | Streichen | Seine Aufgabe übernimmt der AIOS-Skill-Builder |
 | Zwölf Spezialagenten, sechs FDE-Rollen als feste Agenten | Streichen | Subagenten mit direktem Auftrag, nur der Reviewer bleibt fest |
@@ -383,6 +383,7 @@ B und C liegen in zwei getrennten Repos, weil sie verschiedene Eigentümer haben
   - Bis zum Entladen läuft der Job weiter wie bisher.
   - Rückweg: den Job wieder aktivieren und laden, ebenfalls nur durch Axel selbst oder auf seinen ausdrücklichen Auftrag.
   - Geändert wurden dafür die Schutzgrenze zu \~/Library/LaunchAgents und der Absatz „Abnahmen ergänzt“ (neue Voraussetzung für Schritt 4, angepasster Punkt zu Schritt 7).
+- **Lokale Codex-Fassungen werden verworfen (Entscheidung Axel, 07.12.2026, im PRD nachgezogen am 10.12.2026).** Die 14 lokalen Fassungen unter `~/.codex/agents/` gehen nicht als Material in den Umbau ein. Sie enthalten keinen eigenen Inhalt und haben keine Quelle. Nur die beobachtete Feldabbildung (`model`, `model_reasoning_effort`, `name`, `description`, `developer_instructions`) bleibt als Notiz für die Mapping-Arbeit in Schritt 3 und wird dort gegen die offizielle Dokumentation geprüft. Die installierten Dateien bleiben bis Schritt 7 liegen. Geändert wurde dafür die Tabellenzeile „Lokale Codex-Fassungen“ in Abschnitt 10.
 
 ### Modelle und Sessions während des Umbaus
 

@@ -19,7 +19,7 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 | Schritt | Inhalt | Status |
 | --- | --- | --- |
 | 1 | Bestand vergleichen | abgenommen von Axel am 10.12.2026 |
-| 2 | Allgemeinen Bestand auswählen | offen, Voraussetzungen erfüllt, Freigabezeile fehlt |
+| 2 | Allgemeinen Bestand auswählen | freigegeben von Axel am 10.12.2026, in Arbeit |
 | 2b | Zielstruktur und Modulvertrag | offen |
 | 3 | Installer in Testprofilen | offen |
 | 4 | AIOS Coding übernehmen | offen, vorher Forge-Daemon entladen und deaktivieren |
@@ -35,16 +35,19 @@ Einen Schritt gibt nur Axel frei. Format und Regeln der Freigabezeile stehen im 
 - Schritt 1 per Startprompt beauftragt (07.12.2026), von Axel am 10.12.2026 im Gespräch abgenommen.
 
 Hier trägt Axel die Freigabezeilen ab Schritt 2 ein:
+Freigabe Schritt 2: Axel, 10.12.2026 wurde von Axel persönlich freigegeben.
 
 ## Nächster Schritt
 
-Axel trägt oben unter „Freigaben“ die Zeile `Freigabe Schritt 2: Axel, <Datum>` ein. Der Agent schreibt sie nie selbst, und ohne sie beginnt Schritt 2 nicht. Die zwei Voraussetzungen aus dem PRD sind erfüllt: `aios-privat` und `aios-blockbrain` sind mit Axels Freigabe angelegt, der Stand des Erweiterungsrepos ist gesichert. Axel will Schritt 2 in derselben Hauptsession nach einer Kontextverdichtung fortsetzen. Das weicht von der PRD-Regel „Pro Migrationsschritt eine neue Hauptsession“ ab und ist seine ausdrückliche Wahl. Schritt 2 beginnt mit dem Vergleich der produktiven Ablage gegen die Hash-Basis, der Aufruf steht in der Übergabe in Abschnitt 6. Die noch nicht entschiedenen Punkte stehen in der Übergabe in Abschnitt 10.
+Schritt 2 läuft seit dem 10.12.2026. Axel hat die Freigabezeile eingetragen und den Start nach der Startmeldung der Hauptsession bestätigt. Die Session läuft nach einer Kontextverdichtung weiter, das ist Axels ausdrückliche Wahl und weicht von der PRD-Regel „Pro Migrationsschritt eine neue Hauptsession“ ab. Der Vergleich gegen die Hash-Basis meldete beim Start 0 Abweichungen in Klasse `fest` und 244 in Klasse `beweglich`.
+
+Umfang von Schritt 2: jede Datei des Kerns als Klasse A prüfen, die vier Zeiterfassungs-Skills aus dem Kern nach `aios-blockbrain` legen und Tests und Dokumente anpassen, den Inhalt von `~/aios-extras` auf `aios-privat` und `aios-blockbrain` verteilen, die zwei Kandidaten für den Kern prüfen, `humanizer` als ausgewählt führen und `external-pr-review` mit `pr-review` abgleichen. Inhalte werden in Schritt 2 nicht umgeschrieben. Die zwei neuen Repos liegen lokal unter `~/aios-privat` und `~/aios-blockbrain`. Dort wird nur lokal committet, gepusht wird erst nach Axels Durchsicht der Verteilungsliste. Am Ende stehen eine unabhängige Prüfung, `schritt-2-uebergabe.md`, ein lokaler Commit und der Stopp.
 
 ## Grenzen
 
 - Produktive Ablagen sind bis zur Freigabe von Schritt 7 gesperrt: `~/.claude`, `~/.codex`, `~/.agents`, AIOS-Profil und Runtime, `~/Library/LaunchAgents`, crontab.
 - Dateien mit Zugangsdaten nur nach Pfad, Größe, Änderungszeit und Rechten erfassen.
-- In allen Repos außer `aios-neuaufbau` nur `git status`, `git diff`, `git log` und `git ls-files`.
+- In allen Repos außer `aios-neuaufbau` nur `git status`, `git diff`, `git log` und `git ls-files`. Ausgenommen sind seit dem 10.12.2026 die zwei neuen Repos `aios-privat` und `aios-blockbrain`. Für sie gelten laut PRD dieselben Git-Regeln wie für `aios-neuaufbau`.
 - Gebaut wird nur im Repo auf `umbau/aios-coding`. Kein Force-Push, keine geänderte Historie. Nach `main` nur per Pull Request mit Axels Freigabe.
 - Das Kern-Repo ist auf GitHub öffentlich. Vor dem ersten Push von `umbau/aios-coding` entscheidet Axel ausdrücklich, ob die Prüfunterlagen öffentlich werden dürfen. Der Push von `05efdea` auf `main` am 10.12.2026 war eine einmalige Ausnahme auf Axels Auftrag.
 - Der Forge-Daemon wird vor Schritt 4 entladen und deaktiviert, durch Axel selbst oder auf seinen ausdrücklichen Auftrag. Ohne diesen Auftrag bleibt `~/Library/LaunchAgents` gesperrt.
