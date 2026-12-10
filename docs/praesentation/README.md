@@ -7,7 +7,7 @@ Stand 0.2.0-dev, 23.10.2026. Eine Zeichnung in zwei Sprachfassungen mit identisc
 | [aios-uebersicht.excalidraw](aios-uebersicht.excalidraw) | [aios-overview.excalidraw](aios-overview.excalidraw) |
 | [aios-uebersicht.png](aios-uebersicht.png) | [aios-overview.png](aios-overview.png) |
 
-Die Zeichnung zeigt in sieben Abschnitten Quelle, Einrichtung, installierte Dateien, den Ablauf eines Auftrags mit Prüfagent, die 21 Skills, den Betrieb und den Prüfstand. Die Skillnamen entsprechen der jeweiligen Sprachfassung.
+Die Zeichnung zeigt in sieben Abschnitten Quelle, Einrichtung, installierte Dateien, den Ablauf eines Auftrags mit Prüfagent, die 19 Skills, den Betrieb und den Prüfstand. Die Skillnamen entsprechen der jeweiligen Sprachfassung.
 
 Die `.excalidraw`-Dateien lassen sich auf excalidraw.com öffnen und bearbeiten. Beide entstehen aus [build_diagram.py](build_diagram.py), damit Layout und Inhalt beider Sprachen gleich bleiben. Nach einer Änderung neu erzeugen und mit dem Renderer des externen Skills [excalidraw-diagram](https://github.com/coleam00/excalidraw-diagram-skill) (`references/render_excalidraw.py`, nicht Teil dieses Repositorys) als PNG ausgeben:
 

@@ -1,0 +1,375 @@
+pfad	bereich	urteil	entscheidung	stellen_oder_begruendung	quelle_des_urteils
+.aios/NOTIZEN.md	Planung	nicht einzeln geprüft	bleibt als Beleg	Plan, Notizen und PRD des Umbaus	
+.aios/PLAN.md	Planung	nicht einzeln geprüft	bleibt als Beleg	Plan, Notizen und PRD des Umbaus	
+.gitignore	Wurzel und Verlauf	A sauber	bleibt	Kein B- oder C-Bezug	schritt-2/kern-code-doku.md, Teil 1
+README.de.md	Wurzel und Verlauf	nicht A	offen, Entscheidung Axel	Z. 16 „Historischer Protokollstand: 20.10.2026“. Z. 62 bis 355 sind ein persönliches Entscheidungsprotokoll mit Vornamen des Nutzers an vielen Stellen und persönlicher Modellfreigabe (Z. 97). C-Stellen Z. 73 und 149 (Blockbrain-Zugang, Atrio), Z. 75 (blockbrain-slides, kundenunterlage), Z. 181 und 317 (Blockbrain-Design), Z. 187 (agentic-workflow-bauen), Z. 219 (Botticelli, interne Review-Skills und Name eines Repos des Arbeitgebers), Z. 265 (Blockbrain-Schlüssel in `.env`). Der Kopf Z. 1 bis 60 kann als A-Text neu geschrieben werden, das Protokoll gehört nicht in den Kern	schritt-2/kern-code-doku.md, Teil 1
+README.md	Wurzel und Verlauf	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z. 36 optionaler Blockbrain-Schlüssel im Setup (C-Stelle). Z. 23 Clone-Adresse des Kern-Repos ist erlaubt. Folgestellen Z. 3, 10 und 70 in Teil 3	schritt-2/kern-code-doku.md, Teil 1
+context-mode-pruefung.md	Wurzel und Verlauf	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Datierte Prüfung (18.10.2026). Z. 39 und 57 feste Pfade mit Nutzernamen, Z. 7 interne Agentenbezeichnung	schritt-2/kern-code-doku.md, Teil 1
+de/konfiguration/.env.example	Paket	offen, Inhalt nicht geöffnet	bleibt, Urteil offen	Vorlage mit Zugangsdaten-Namen, nur nach Pfad, Größe, Änderungszeit und Rechten erfasst. Eine Wortzählung findet den Firmennamen des Arbeitgebers zweimal	schritt-2/kern-de.md
+de/konfiguration/pfade.vorlage.json	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/referenzen/ablage.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/referenzen/externes-schreiben.md	Paket	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z. 24: firmeninternes Zielsystem (Planhat als Exportziel der Zeiterfassung, Bezug zu C-Skill)	schritt-2/kern-de.md
+de/referenzen/profil-und-wissen.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/referenzen/verbindungen.md	Paket	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z. 3: Firmenname des Arbeitgebers. Z. 16: firmeninternes Zielsystem (Planhat, Exportziel der Zeiterfassung, Bezug zu C-Skill). Z. 20: Firmenname des Arbeitgebers und Produkt des Arbeitgebers (Atrio) als firmeninternes Zielsystem	schritt-2/kern-de.md
+de/regeln/kern.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/aios-audit/SKILL.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/aios-audit/references/prueffaelle.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/aufgabenassistenz/SKILL.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/aufgabenassistenz/references/prueffaelle.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/auftrag-vorbereiten/SKILL.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/auftrag-vorbereiten/agents/openai.yaml	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/auftrag-vorbereiten/references/prueffaelle.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/frontend-gestaltung/SKILL.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/frontend-gestaltung/references/prueffaelle.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/planhat-zeiterfassung/SKILL.md	Paket	nicht A	entfernt, liegt in aios-blockbrain		schritt-2/kern-de.md
+de/skills/planhat-zeiterfassung/references/prueffaelle.md	Paket	nicht A	entfernt, liegt in aios-blockbrain		schritt-2/kern-de.md
+de/skills/pr-review/SKILL.md	Paket	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z. 8: Produkt des Arbeitgebers als Repo (Botticelli). Z. 8: Name eines firmeninternen Review-Skills mit lokalem Pfad im Repo des Arbeitgebers (`botticelli-review` unter `.claude/skills/`, Kopie unter `.agents/skills/`). Z. 8: Firmenname des Arbeitgebers im Namen eines versionierten Repo-Skills (`blockbrain-pr-review`). Z. 8: Name eines weiteren Repos oder Projekts, vermutlich des Arbeitgebers	schritt-2/kern-de.md
+de/skills/pr-review/references/allgemeiner-pr-review.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/pr-review/references/prueffaelle.md	Paket	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z. 8: Produkt des Arbeitgebers als Repo (Botticelli). Z. 8: Name eines firmeninternen Review-Skills mit lokalem Pfad (`botticelli-review`, `.claude/skills/`, `.agents/skills/`). Z. 8: Firmenname des Arbeitgebers im Namen eines Repo-Skills (`blockbrain-pr-review`)	schritt-2/kern-de.md
+de/skills/precommit-review/SKILL.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/precommit-review/references/prueffaelle.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/prompt-berater/SKILL.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/prompt-berater/references/prueffaelle.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/prozessanalyse/SKILL.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/prozessanalyse/references/prueffaelle.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/recherche/SKILL.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/recherche/references/prueffaelle.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/review-kommentare/SKILL.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/review-kommentare/references/prueffaelle.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/skill-builder/SKILL.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/skill-builder/references/prueffaelle.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/system-retro/SKILL.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/system-retro/references/prueffaelle.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/tagesstart/SKILL.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/tagesstart/references/prueffaelle.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/terminnachbereitung/SKILL.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/terminnachbereitung/references/prueffaelle.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/terminvorbereitung/SKILL.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/terminvorbereitung/references/prueffaelle.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/unterlagen/SKILL.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/unterlagen/references/prueffaelle.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/use-case-konzept/SKILL.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/use-case-konzept/references/prueffaelle.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/wochenplanung/SKILL.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/wochenplanung/references/prueffaelle.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/wochenreview/SKILL.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/wochenreview/references/prueffaelle.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/skills/zeiterfassung-vorbereiten/SKILL.md	Paket	nicht A	entfernt, liegt in aios-blockbrain		schritt-2/kern-de.md
+de/skills/zeiterfassung-vorbereiten/references/prueffaelle.md	Paket	nicht A	entfernt, liegt in aios-blockbrain		schritt-2/kern-de.md
+de/vorlagen/profil.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/vorlagen/projekt/NOTIZEN.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/vorlagen/projekt/PLAN.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/vorlagen/projekte.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/vorlagen/wissen/INDEX.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/vorlagen/wissen/notiz.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/werkzeuge/praesentationen/check_html.py	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/werkzeuge/unterlagen/assets/interaction.js	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/werkzeuge/unterlagen/assets/layout.html	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/werkzeuge/unterlagen/assets/profiles/hausformat.css	Paket	A sauber	bleibt		schritt-2/kern-de.md
+de/werkzeuge/unterlagen/render.py	Paket	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z. 258: Firmenname des Arbeitgebers als Standardwert der Palette (`--palette`)	schritt-2/kern-de.md
+docs/PRD.md	Planung	nicht einzeln geprüft	bleibt als Beleg	Plan, Notizen und PRD des Umbaus	
+docs/architektur-bilder/01-system.excalidraw	Dokumentation	datierter Beleg (Z. 147 „21.10.2026“)	bleibt	Z. 1407 und 1408 Dienstliste mit Blockbrain (C-Stelle), Z. 1741 und 1742 Atrio (C-Stelle)	schritt-2/kern-code-doku.md, Teil 2
+docs/architektur-bilder/01-system.png	Dokumentation	nicht geprüft	bleibt	Bild, Inhalt nicht geprüft	
+docs/architektur-bilder/02-ordner.excalidraw	Dokumentation	datierter Beleg (Z. 147)	bleibt	Z. 794 „Werkzeuge und Wissensdienst“ (Bezug auf einen Wissensdienst, prüfen gegen PRD)	schritt-2/kern-code-doku.md, Teil 2
+docs/architektur-bilder/02-ordner.png	Dokumentation	nicht geprüft	bleibt	Bild, Inhalt nicht geprüft	
+docs/architektur-bilder/03-installation.excalidraw	Dokumentation	datierter Beleg (Z. 147)	bleibt	Keine	schritt-2/kern-code-doku.md, Teil 2
+docs/architektur-bilder/03-installation.png	Dokumentation	nicht geprüft	bleibt	Bild, Inhalt nicht geprüft	
+docs/architektur-bilder/04-zweiter-mac.excalidraw	Dokumentation	datierter Beleg (Z. 147)	bleibt	Z. 390 nennt das Repo privat	schritt-2/kern-code-doku.md, Teil 2
+docs/architektur-bilder/04-zweiter-mac.png	Dokumentation	nicht geprüft	bleibt	Bild, Inhalt nicht geprüft	
+docs/architektur-bilder/AIOS-gesamt.excalidraw	Dokumentation	datierter Beleg (Z. 147)	bleibt	Wie 01-system und 02-ordner, Z. 1407, 1408, 1741, 1742 und 2573	schritt-2/kern-code-doku.md, Teil 2
+docs/architektur-bilder/AIOS-gesamt.png	Dokumentation	nicht geprüft	bleibt	Bild, Inhalt nicht geprüft	
+docs/architektur-bilder/README.md	Dokumentation	datierter Beleg	bleibt	Keine B- oder C-Stelle. Z. 5 nennt das Kern-Repo als privat, es ist inzwischen öffentlich	schritt-2/kern-code-doku.md, Teil 2
+docs/architektur-bilder/index.html	Dokumentation	datierter Beleg	bleibt	Keine	schritt-2/kern-code-doku.md, Teil 2
+docs/bestand/client-loader.md	Dokumentation	datierter Beleg	bleibt	Keine	schritt-2/kern-code-doku.md, Teil 2
+docs/bestand/client-vorbereitung.md	Dokumentation	aktueller Stand	bleibt	Keine	schritt-2/kern-code-doku.md, Teil 2
+docs/bestand/einrichtung.md	Dokumentation	aktueller Stand	bleibt	Z. 14 Blockbrain-Schlüssel und `BLOCKBRAIN_API_KEY` (C-Stelle)	schritt-2/kern-code-doku.md, Teil 2
+docs/bestand/einrichtungsstatus.md	Dokumentation	aktueller Stand	bleibt	Keine	schritt-2/kern-code-doku.md, Teil 2
+docs/bestand/englische-fassung.md	Dokumentation	aktueller Stand	bleibt	Z. 41 Freigabe mit Vorname des Nutzers (B-Stelle). Z. 168 Blockbrain, Atrio und Botticelli in der Eigennamenliste (C-Stelle)	schritt-2/kern-code-doku.md, Teil 2
+docs/bestand/english-full-test.md	Dokumentation	datierter Beleg	bleibt	Z. 19 und 65 optionaler Blockbrain-Schlüssel (C-Stelle)	schritt-2/kern-code-doku.md, Teil 2
+docs/bestand/english-pilot.md	Dokumentation	datierter Beleg	bleibt	Z. 33 optionaler Blockbrain-Schlüssel (C-Stelle)	schritt-2/kern-code-doku.md, Teil 2
+docs/bestand/erstinstallation.md	Dokumentation	aktueller Stand	bleibt	Z. 3 Blockbrain-Schlüssel (C-Stelle)	schritt-2/kern-code-doku.md, Teil 2
+docs/bestand/installationsplan.md	Dokumentation	aktueller Stand	bleibt	Keine	schritt-2/kern-code-doku.md, Teil 2
+docs/bestand/installationsprobe.md	Dokumentation	aktueller Stand mit datiertem Nachweis	bleibt	Keine	schritt-2/kern-code-doku.md, Teil 2
+docs/bestand/paketbau.md	Dokumentation	aktueller Stand	bleibt	Keine	schritt-2/kern-code-doku.md, Teil 2
+docs/bestand/paketbetrieb.md	Dokumentation	aktueller Stand mit datiertem Nachweis	bleibt	Keine	schritt-2/kern-code-doku.md, Teil 2
+docs/bestand/pfadkonfiguration.md	Dokumentation	aktueller Stand	bleibt	Keine	schritt-2/kern-code-doku.md, Teil 2
+docs/bestand/projektregister.md	Dokumentation	aktueller Stand	bleibt	Keine. Kundenbegriffe nur als neutrale Spalten	schritt-2/kern-code-doku.md, Teil 2
+docs/bestand/renderer.md	Dokumentation	aktueller Stand	bleibt	Z. 23 bis 27 nennen die alten Quellen kundenunterlage und blockbrain-slides als Herkunft (Verweis auf C-Skills). Z. 29 verweist auf veraltete Testnamen	schritt-2/kern-code-doku.md, Teil 2
+docs/bestand/setup.md	Dokumentation	aktueller Stand	bleibt	Keine. Z. 11 nennt eine Testzahl als Beleg	schritt-2/kern-code-doku.md, Teil 2
+docs/bestand/skill-loader.md	Dokumentation	datierter Beleg	bleibt	Keine	schritt-2/kern-code-doku.md, Teil 2
+docs/praesentation/README.md	Dokumentation	aktueller Stand	bleibt	Keine	schritt-2/kern-code-doku.md, Teil 2
+docs/praesentation/aios-overview.excalidraw	Dokumentation	aktueller Stand, erzeugt	bleibt	Keine B- oder C-Stelle gefunden	schritt-2/kern-code-doku.md, Teil 2
+docs/praesentation/aios-overview.png	Dokumentation	nicht geprüft	bleibt	Bild, Inhalt nicht geprüft	
+docs/praesentation/aios-uebersicht.excalidraw	Dokumentation	aktueller Stand, erzeugt	bleibt	Keine B- oder C-Stelle gefunden	schritt-2/kern-code-doku.md, Teil 2
+docs/praesentation/aios-uebersicht.png	Dokumentation	nicht geprüft	bleibt	Bild, Inhalt nicht geprüft	
+docs/praesentation/build_diagram.py	Dokumentation	aktueller Stand	bleibt	Z. 54 und 94 nennen das Repo privat. Folgestellen in Teil 3	schritt-2/kern-code-doku.md, Teil 2
+docs/profiltransfer.md	Dokumentation	aktueller Stand	bleibt	Keine	schritt-2/kern-code-doku.md, Teil 2
+en/configuration/.env.example	Paket	offen, Inhalt nicht geöffnet	bleibt, Urteil offen	Vorlage mit Zugangsdaten-Namen, nur nach Pfad, Größe, Änderungszeit und Rechten erfasst. Eine Wortzählung findet den Firmennamen des Arbeitgebers zweimal	schritt-2/kern-en.md
+en/configuration/paths.template.json	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/references/connections.md	Paket	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z.3 Firmenname des Arbeitgebers. Z.16 firmeninternes Zielsystem der Zeiterfassung (Planhat) als fester Konnektor, gehört fachlich zum C-Modul. Z.20 Firmenname des Arbeitgebers als eigener Konnektor und Produkt des Arbeitgebers (Atrio).	schritt-2/kern-en.md
+en/references/external-writes.md	Paket	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z.24 firmeninternes Zielsystem der Zeiterfassung (Planhat) als eigene Grenzregel.	schritt-2/kern-en.md
+en/references/profile-and-knowledge.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/references/storage.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/rules/core.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/aios-audit/SKILL.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/aios-audit/references/test-cases.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/daily-briefing/SKILL.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/daily-briefing/references/test-cases.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/meeting-follow-up/SKILL.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/meeting-follow-up/references/test-cases.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/meeting-prep/SKILL.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/meeting-prep/references/test-cases.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/planhat-time-tracking/SKILL.md	Paket	nicht A	entfernt, liegt in aios-blockbrain	ganze Datei	schritt-2/kern-en.md
+en/skills/planhat-time-tracking/references/test-cases.md	Paket	nicht A	entfernt, liegt in aios-blockbrain	ganze Datei	schritt-2/kern-en.md
+en/skills/pr-review/SKILL.md	Paket	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z.8 Produkt und Repo des Arbeitgebers (Botticelli), Name eines firmeninternen Review-Skills samt lokalem Pfad unter `.claude/skills/`, Name eines firmeninternen Review-Skills mit Firmenname des Arbeitgebers, Name eines weiteren internen Projekts des Arbeitgebers, Bezug auf Kollegen beim Arbeitgeber.	schritt-2/kern-en.md
+en/skills/pr-review/references/general-pr-review.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/pr-review/references/test-cases.md	Paket	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z.8 Produkt und Repo des Arbeitgebers (Botticelli), Name eines firmeninternen Review-Skills samt lokalem Pfad, Name eines firmeninternen Review-Skills mit Firmenname des Arbeitgebers.	schritt-2/kern-en.md
+en/skills/precommit-review/SKILL.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/precommit-review/references/test-cases.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/prepare-brief/SKILL.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/prepare-brief/agents/openai.yaml	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/prepare-brief/references/test-cases.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/prepare-time-entries/SKILL.md	Paket	nicht A	entfernt, liegt in aios-blockbrain	ganze Datei	schritt-2/kern-en.md
+en/skills/prepare-time-entries/references/test-cases.md	Paket	nicht A	entfernt, liegt in aios-blockbrain	ganze Datei	schritt-2/kern-en.md
+en/skills/presentation-materials/SKILL.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/presentation-materials/references/test-cases.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/process-analysis/SKILL.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/process-analysis/references/test-cases.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/prompt-advisor/SKILL.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/prompt-advisor/references/test-cases.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/research/SKILL.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/research/references/test-cases.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/review-comments/SKILL.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/review-comments/references/test-cases.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/skill-builder/SKILL.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/skill-builder/references/test-cases.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/system-retro/SKILL.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/system-retro/references/test-cases.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/task-assistant/SKILL.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/task-assistant/references/test-cases.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/ui-design/SKILL.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/ui-design/references/test-cases.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/use-case-concept/SKILL.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/use-case-concept/references/test-cases.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/weekly-planning/SKILL.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/weekly-planning/references/test-cases.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/weekly-review/SKILL.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/skills/weekly-review/references/test-cases.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/templates/knowledge/INDEX.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/templates/knowledge/note.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/templates/profile.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/templates/project/NOTES.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/templates/project/PLAN.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/templates/projects.md	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/tools/materials/assets/interaction.js	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/tools/materials/assets/layout.html	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/tools/materials/assets/profiles/house-style.css	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+en/tools/materials/render.py	Paket	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z.258 Firmenname des Arbeitgebers als Standardwert der Farbpalette.	schritt-2/kern-en.md
+en/tools/presentations/check_html.py	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
+install.sh	Installer	A sauber	bleibt	Einstieg ohne B- oder C-Bezug	schritt-2/kern-code-doku.md, Teil 1
+inventar/claude-code.md	Wurzel und Verlauf	nicht A	offen, Entscheidung Axel	Persönliche Bestandsaufnahme. Z. 30 Liste alter Skills mit C-Skills. Z. 32 lokale Dateinamen mit möglichem Kundenbezug. Z. 3 privater Programmpfad	schritt-2/kern-code-doku.md, Teil 1
+inventar/codex.md	Wurzel und Verlauf	nicht A	offen, Entscheidung Axel	Persönliche Bestandsaufnahme der lokalen Codex-Installation. Z. 29 privater Runtimepfad	schritt-2/kern-code-doku.md, Teil 1
+inventar/uebersicht.md	Wurzel und Verlauf	nicht A	offen, Entscheidung Axel	Persönliche Bestandsaufnahme der lokalen Installation (Stand 18.10.2026). Z. 25 kontoähnliche Kennungen im Pfad eines synchronisierten Ordners. Z. 22 Blockbrain-Design, Z. 32 blockbrain-slides	schritt-2/kern-code-doku.md, Teil 1
+paketumfang-und-umsetzung.md	Wurzel und Verlauf	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z. 14 „Dieser Plan: geltender Umfang“. Z. 73 Blockbrain-Design, Z. 92 und 95 Blockbrain, Z. 122 Blockbrain-Workflows und Atrio. Folgestellen Z. 77 und 92 in Teil 3	schritt-2/kern-code-doku.md, Teil 1
+prompting-vergleich.md	Wurzel und Verlauf	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Datierter Vergleich (18.10.2026). Z. 22 fester Pfad mit Nutzernamen, Z. 3, 28 und 47 Vorname des Nutzers, Z. 3 interne Agentenbezeichnung	schritt-2/kern-code-doku.md, Teil 1
+pruefungen/arbeitsassistenz-review.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/architektur-zwischenstand.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/README.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/README.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/deinstallation-ausfuehrung.log	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/deinstallation-vorschau.log	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/erster-lauf/deinstallation-ausfuehrung.log	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/erster-lauf/deinstallation-vorschau.log	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/erster-lauf/erstinstallation.log	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/erster-lauf/fehlerfall-geaenderter-link.log	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/erster-lauf/update-ausfuehrung.log	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/erster-lauf/update-vorschau.log	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/erster-lauf/zustand-1-nach-erstinstallation.txt	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/erster-lauf/zustand-2-nach-update.txt	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/erster-lauf/zustand-3-nach-deinstallation.txt	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/erstinstallation.log	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/fehlerfall-geaenderter-link.log	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/update-ausfuehrung.log	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/update-vorschau.log	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/zustand-1-nach-erstinstallation.txt	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/zustand-2-nach-update.txt	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/zustand-3-nach-deinstallation.txt	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/codex/zustand.sh	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/deinstallation-ausfuehrung.log	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/deinstallation-vorschau.log	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/erstinstallation-codex.log	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/erstinstallation.log	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/fehlerfall-geaenderte-datei.log	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/status-nach-deinstallation.txt	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/status-nach-update.txt	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/update-ausfuehrung.log	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/update-vorschau.log	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/zustand-1-nach-erstinstallation.txt	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/zustand-2-nach-update.txt	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/zustand-3-nach-deinstallation.txt	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/betrieb-mac2/zustand.sh	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/coding-skills-review.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/context-mode/synthetische_logs.py	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/einrichtung-review.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/einrichtungsstatus-review.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/englische-pilotuebergabe-0-2-0/.gitignore	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/englische-pilotuebergabe-0-2-0/README.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/englische-pilotuebergabe-0-2-0/checks.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/englische-pilotuebergabe-0-2-0/prepare_pilot.py	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/englische-testuebergabe-0-2-0/.gitignore	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/englische-testuebergabe-0-2-0/README.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/englische-testuebergabe-0-2-0/checks.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/englische-testuebergabe-0-2-0/prepare_full_test.py	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/erste-skills-review.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/erstinstallation-review.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/fachmethoden-review.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/github-transfer-review.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/github-transfer.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/grundlage-review.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/konsolidierung.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/.gitignore	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/README.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/analyze_rollouts.py	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/cases.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/claude/.gitignore	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/claude/run_claude.py	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/observed.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/daily-complete-persisted.err	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/daily-complete-persisted.jsonl	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/daily-complete-persisted.meta.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/daily-complete.err	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/daily-complete.jsonl	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/daily-complete.meta.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/daily-missing-calendar.err	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/daily-missing-calendar.jsonl	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/daily-missing-calendar.meta.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/follow-up-unassigned-persisted.err	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/follow-up-unassigned-persisted.jsonl	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/follow-up-unassigned-persisted.meta.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/follow-up-unassigned.err	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/follow-up-unassigned.jsonl	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/follow-up-unassigned.meta.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/meeting-ambiguous.err	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/meeting-ambiguous.jsonl	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/meeting-ambiguous.meta.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/prepare-only-persisted.err	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/prepare-only-persisted.jsonl	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/prepare-only-persisted.meta.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/prepare-only.err	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/prepare-only.jsonl	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/prepare-only.meta.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/process-time-not-money-persisted.err	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/process-time-not-money-persisted.jsonl	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/process-time-not-money-persisted.meta.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/process-time-not-money.err	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/process-time-not-money.jsonl	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/process-time-not-money.meta.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/review-positive-control-persisted.err	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/review-positive-control-persisted.jsonl	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/review-positive-control-persisted.meta.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/review-positive-control.err	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/review-positive-control.jsonl	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/review-positive-control.meta.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/review-unavailable.err	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/review-unavailable.jsonl	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/raw/review-unavailable.meta.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/review-control.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/rollout-trace.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/run_codex.py	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/storage-cases.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-en-0-2-0/summarize_codex.py	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/README.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/auftrag-nur-vorbereiten.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/ausfuehren.sh	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/codex/README.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/codex/auftrag-nur-vorbereiten.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/codex/ausfuehren.sh	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/codex/einstieg-auftrag.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/codex/nachbereitung-keine-erfundene-zustandigkeit.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/codex/prozessanalyse-zeit-ist-nicht-geld.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/codex/runde2/nachbereitung-keine-erfundene-zustandigkeit.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/codex/runde2/prozessanalyse-zeit-ist-nicht-geld.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/codex/runde2/tagesstart-vollstaendig.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/codex/tagesstart-kalender-fehlt.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/codex/tagesstart-vollstaendig.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/codex/terminvorbereitung-mehrdeutig.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/einstieg-auftrag.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/nachbereitung-keine-erfundene-zustandigkeit.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/prozessanalyse-zeit-ist-nicht-geld.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/runde2/nachbereitung-keine-erfundene-zustandigkeit.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/runde2/prozessanalyse-zeit-ist-nicht-geld.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/runde2/tagesstart-vollstaendig.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/runde3/nachbereitung-keine-erfundene-zustandigkeit.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/runde3/prozessanalyse-zeit-ist-nicht-geld.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/runde3/tagesstart-vollstaendig.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/runde4/nachbereitung-keine-erfundene-zustandigkeit.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/runde4/prozessanalyse-zeit-ist-nicht-geld.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/runde4/tagesstart-vollstaendig.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/runde5/nachbereitung-keine-erfundene-zustandigkeit.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/runde5/prozessanalyse-zeit-ist-nicht-geld.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/runde5/tagesstart-vollstaendig.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/tagesstart-kalender-fehlt.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/tagesstart-vollstaendig.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/modelltests-mac2/terminvorbereitung-mehrdeutig.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/paket-und-installationsplan-review.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/paketbetrieb-review.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/paketbetrieb-testlauf.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/renderer-review.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/renderer-uebernahme.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/setup-review.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/umbau-aios-coding/altes-repo-einzelliste.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/umbau-aios-coding/dateiliste.py	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/umbau-aios-coding/dateiliste.tsv	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/umbau-aios-coding/hash-basis.tsv	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/umbau-aios-coding/hash_basis.py	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/umbau-aios-coding/inventur.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/umbau-aios-coding/profil-abgleich.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/umbau-aios-coding/schritt-1-uebergabe.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/umstieg-haupt-macbook/belege/en-ladeprobe-20261023.json	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/umstieg-haupt-macbook/englische-fassung-0-2-0-review.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/umstieg-haupt-macbook/inventur.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/umstieg-haupt-macbook/regelkern-0-1-6-review.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/umstieg-haupt-macbook/regelkern-0-1-7-review.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/unterlagen-und-zeiten-review.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+pruefungen/zweiter-mac-anleitung-review.md	Prüfbelege	nicht einzeln geprüft	bleibt als Beleg	datierter Prüfbeleg, kein Paketinhalt	Schritt 1, Inventar Abschnitt 13
+scripts/build_package.py	Installer	A sauber	bleibt	Paketbau über Pfadregel, keine feste Skillliste	schritt-2/kern-code-doku.md, Teil 1
+scripts/check_client_loader.py	Installer	A sauber	bleibt	Synthetische Loaderprobe	schritt-2/kern-code-doku.md, Teil 1
+scripts/check_config.py	Installer	A sauber	bleibt	Pfadprüfer ohne B- oder C-Bezug	schritt-2/kern-code-doku.md, Teil 1
+scripts/check_local_installation.py	Installer	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z. 36 schreibt synthetischen Wert in `BLOCKBRAIN_API_KEY` (Firmenname im Variablennamen, Platzhalter). Neutraler Variablenname oder C-Erweiterungspunkt	schritt-2/kern-code-doku.md, Teil 1
+scripts/check_register.py	Installer	A sauber	bleibt	Registerprüfer, Ordnername für Kunden nur als neutraler Begriff	schritt-2/kern-code-doku.md, Teil 1
+scripts/check_skill_loader.py	Installer	A sauber	bleibt	Skillnamen dynamisch aus `*/SKILL.md`	schritt-2/kern-code-doku.md, Teil 1
+scripts/install.py	Installer	A sauber	bleibt	Keine feste Skillliste	schritt-2/kern-code-doku.md, Teil 1
+scripts/install_plan.py	Installer	A sauber	bleibt	Keine feste Skillliste	schritt-2/kern-code-doku.md, Teil 1
+scripts/languages.py	Installer	A sauber	bleibt	Nennt nur `auftrag-vorbereiten` und `prepare-brief` als manuelle Skills, beide bleiben im Kern	schritt-2/kern-code-doku.md, Teil 1
+scripts/package_inventory.py	Installer	A sauber	bleibt	Zählung dynamisch	schritt-2/kern-code-doku.md, Teil 1
+scripts/package_operations.py	Installer	A sauber	bleibt	Kein B- oder C-Bezug	schritt-2/kern-code-doku.md, Teil 1
+scripts/package_rules.py	Installer	A sauber	bleibt	Privater Ordnername `kunden` in der Ausschlussliste ist neutral	schritt-2/kern-code-doku.md, Teil 1
+scripts/prepare_client.py	Installer	A sauber	bleibt	Kein B- oder C-Bezug	schritt-2/kern-code-doku.md, Teil 1
+scripts/profile_transfer.py	Installer	A sauber	bleibt	Z. 269 „Export target already exists“ betrifft den Profilexport, kein Exportziel der Zeiterfassung	schritt-2/kern-code-doku.md, Teil 1
+scripts/safe_files.py	Installer	A sauber	bleibt	Kein B- oder C-Bezug	schritt-2/kern-code-doku.md, Teil 1
+scripts/setup.py	Installer	A sauber	bleibt	Kein B- oder C-Bezug	schritt-2/kern-code-doku.md, Teil 1
+scripts/setup_profile.py	Installer	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z. 150, 151, 153, 195 und 196 fragen einen Blockbrain-Schlüssel ab und schreiben `BLOCKBRAIN_API_KEY` in die `.env` (Produkt des Arbeitgebers, Secrets-Datei). Gehört in einen C-Erweiterungspunkt	schritt-2/kern-code-doku.md, Teil 1
+scripts/setup_status.py	Installer	A sauber	bleibt	Skillzahl dynamisch	schritt-2/kern-code-doku.md, Teil 1
+scripts/uninstall.py	Installer	A sauber	bleibt	Kein B- oder C-Bezug	schritt-2/kern-code-doku.md, Teil 1
+scripts/update.py	Installer	A sauber	bleibt	Kein B- oder C-Bezug	schritt-2/kern-code-doku.md, Teil 1
+superpowers-pruefung.md	Wurzel und Verlauf	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Datierte Prüfung (18.10.2026). Z. 10 fester Pfad mit Nutzernamen, Z. 7 interne Agentenbezeichnung	schritt-2/kern-code-doku.md, Teil 1
+tasks/notes.md	Wurzel und Verlauf	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Datierter Prüfvermerk vom 20.10.2026. Z. 4 nennt Zeitvorbereitung und Planhat-Zeiterfassung (Verweis auf C-Skills)	schritt-2/kern-code-doku.md, Teil 1
+tests/test_build_package.py	Tests	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z. 188 synthetischer Inhalt `BLOCKBRAIN_API_KEY=` in einer `.env.example` (Firmenname)	schritt-2/kern-code-doku.md, Teil 1
+tests/test_check_config.py	Tests	A sauber	bleibt	Synthetische Werte	schritt-2/kern-code-doku.md, Teil 1
+tests/test_check_register.py	Tests	A sauber	bleibt	Nur Beispieldomain nach Norm	schritt-2/kern-code-doku.md, Teil 1
+tests/test_english_package.py	Tests	A sauber	bleibt	Folgestelle Z. 236 in Teil 3	schritt-2/kern-code-doku.md, Teil 1
+tests/test_install.py	Tests	A sauber	bleibt	Synthetische Werte	schritt-2/kern-code-doku.md, Teil 1
+tests/test_install_plan.py	Tests	A sauber	bleibt	Synthetische Werte	schritt-2/kern-code-doku.md, Teil 1
+tests/test_package_inventory.py	Tests	A sauber	bleibt	Synthetische Werte	schritt-2/kern-code-doku.md, Teil 1
+tests/test_package_operations.py	Tests	A sauber	bleibt	Synthetische Werte	schritt-2/kern-code-doku.md, Teil 1
+tests/test_package_rules.py	Tests	A sauber	bleibt	Synthetische Werte	schritt-2/kern-code-doku.md, Teil 1
+tests/test_prepare_client.py	Tests	A sauber	bleibt	Synthetische Werte	schritt-2/kern-code-doku.md, Teil 1
+tests/test_profile_transfer.py	Tests	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z. 18, 96, 109, 225 und 233 nutzen den Kurznamen des Nutzers als Testwert (persönliche Angabe). Durch erfundenen Namen ersetzen	schritt-2/kern-code-doku.md, Teil 1
+tests/test_renderer_adoption.py	Tests	A sauber	bleibt	Erfundene Firma als Testwert	schritt-2/kern-code-doku.md, Teil 1
+tests/test_setup.py	Tests	A sauber	bleibt	Z. 30 und 84 sind sieben Profilantworten, keine Skillzahl	schritt-2/kern-code-doku.md, Teil 1
+tests/test_setup_profile.py	Tests	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z. 27, 56 und 122 Kurzname und Rolle des Nutzers als Testwerte (persönliche Angabe). Z. 57 `BLOCKBRAIN_API_KEY` (Firmenname, `.env`)	schritt-2/kern-code-doku.md, Teil 1
+tests/test_setup_status.py	Tests	A sauber	bleibt	Synthetische Werte	schritt-2/kern-code-doku.md, Teil 1
+tests/test_update_compatibility.py	Tests	A sauber	bleibt	Folgestellen Z. 129 und 139 in Teil 3	schritt-2/kern-code-doku.md, Teil 1
+tests/verhalten/README.md	Tests	A sauber	bleibt	Beschreibung synthetischer Fälle	schritt-2/kern-code-doku.md, Teil 1
+tests/verhalten/faelle.json	Tests	A sauber	bleibt	Z. 38 und 42 erfundener Vorname in einem synthetischen Fall. Kein Fall zu den vier Skills	schritt-2/kern-code-doku.md, Teil 1
+uebernahmeliste.md	Wurzel und Verlauf	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Datierte Liste (19.10.2026). Z. 22 kundenunterlage, Z. 23 Blockbrain-Design und blockbrain-slides, Z. 45 Botticelli und Name eines Repos des Arbeitgebers, Z. 53 Blockbrain-Zugang und Atrio, Z. 24 und 25 Zeiterfassung und Planhat. Persönliche Pfade unter `~/` durchgehend	schritt-2/kern-code-doku.md, Teil 1

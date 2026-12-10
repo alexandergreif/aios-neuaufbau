@@ -233,7 +233,7 @@ class EnglishGuidedSetupTests(unittest.TestCase):
         self.assertEqual(status.returncode, 0, status.stderr)
         value = json.loads(status.stdout)
         self.assertEqual(value["status"], "present")
-        self.assertTrue(all(item["skills"] == 21 for item in value["clients"]))
+        self.assertTrue(all(item["skills"] == 19 for item in value["clients"]))
 
 
 if __name__ == "__main__":

@@ -1,13 +1,13 @@
 # AIOS
 
-A personal assistant setup for Claude Code and Codex: shared core rules, 21 skills, profile templates and a guarded installer with update and targeted uninstall. The package exists in two languages. An installation uses exactly one of them.
+A personal assistant setup for Claude Code and Codex: shared core rules, 19 skills, profile templates and a guarded installer with update and targeted uninstall. The package exists in two languages. An installation uses exactly one of them.
 
 | Folder | Language | Installed under |
 | --- | --- | --- |
 | `en/` | English | `<runtime>/general/` |
 | `de/` | German, the authoritative source | `<runtime>/allgemein/` |
 
-![AIOS overview: source, setup, installed files, how a task runs, the 21 skills, operation and test status](docs/praesentation/aios-overview.png)
+![AIOS overview: source, setup, installed files, how a task runs, the 19 skills, operation and test status](docs/praesentation/aios-overview.png)
 
 The editable diagram is [docs/praesentation/aios-overview.excalidraw](docs/praesentation/aios-overview.excalidraw), the German version is [aios-uebersicht.excalidraw](docs/praesentation/aios-uebersicht.excalidraw).
 
@@ -67,7 +67,7 @@ python3 -B -m unittest discover -s tests
 
 ### Test Status
 
-Evidenced: 179 automated tests, setup, update and uninstall on a real Mac with 0.1.x, the English 0.2.0-dev in an isolated test home, the update of a real installation to 0.2.0-dev, native loading of the core rules and all 21 skills in Claude Code and Codex, and the content of seven English model cases in Codex.
+Evidenced: 179 automated tests, setup, update and uninstall on a real Mac with 0.1.x, the English 0.2.0-dev in an isolated test home, the update of a real installation to 0.2.0-dev, native loading of the core rules and the skills in Claude Code and Codex (shown for the 21 skills of that state, 19 of them remain in the core), and the content of seven English model cases in Codex.
 
 Open: acceptance of the independent review agent in Codex, English model cases in Claude Code, connected services such as calendar, Microsoft To Do and Jira, and a visual acceptance of the presentation renderer. For a full test of the English version, follow the [English test guide](docs/bestand/english-full-test.md).
 

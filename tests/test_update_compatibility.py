@@ -17,6 +17,8 @@ PACKAGE = Path(__file__).resolve().parents[1]
 OLD_COMMIT = "e9c9133"
 OLD_SCRIPTS = {"einrichten.py", "profil_transfer.py", "pruefe_konfiguration.py", "pruefe_register.py",
                "einrichtungsstatus.py", "sichere_dateien.py", "paketregeln.py", "paketbestand.py"}
+# The old package still shipped the two time tracking skills. They left the core, so the update removes them.
+REMOVED_SKILLS = ("zeiterfassung-vorbereiten", "planhat-zeiterfassung")
 
 
 def git(*args, **kwargs):
@@ -75,6 +77,11 @@ class UpdateFrom017Tests(unittest.TestCase):
         self.assertEqual(old_manifest["version"], "0.1.7-dev")
         self.assertNotIn("language", old_manifest)
         self.assertEqual({path.name for path in (self.runtime / "scripts").iterdir()}, OLD_SCRIPTS)
+        # Precondition for the removal check after the update: the old package installs these skills and links them.
+        for name in REMOVED_SKILLS:
+            self.assertTrue((self.runtime / "allgemein/skills" / name / "SKILL.md").is_file())
+            for link in (self.home / ".claude/skills" / name, self.home / ".agents/skills" / name):
+                self.assertTrue(os.path.islink(link))
         return (self.home / ".claude/CLAUDE.md").read_bytes()
 
     def update_with_old_code(self):
@@ -126,17 +133,21 @@ class UpdateFrom017Tests(unittest.TestCase):
             if unchanged_core:
                 self.assertEqual(rule.encode("utf-8"), old_rule)
         skill_names = sorted(path.parent.name for path in (self.runtime / "allgemein/skills").glob("*/SKILL.md"))
-        self.assertEqual(len(skill_names), 21)
+        self.assertEqual(len(skill_names), 19)
         for name in skill_names:
             for link in (self.home / ".claude/skills" / name, self.home / ".agents/skills" / name):
                 self.assertEqual(os.readlink(link), str(self.runtime / "allgemein/skills" / name))
+        for name in REMOVED_SKILLS:
+            self.assertFalse((self.runtime / "allgemein/skills" / name).exists())
+            for link in (self.home / ".claude/skills" / name, self.home / ".agents/skills" / name):
+                self.assertFalse(os.path.lexists(link))
 
         status = subprocess.run([sys.executable, "-B", str(self.runtime / "scripts/setup_status.py"),
                                  *self.args, "--json"], capture_output=True, text=True, env=self.env, timeout=30)
         self.assertEqual(status.returncode, 0, status.stderr)
         value = json.loads(status.stdout)
         self.assertEqual(value["status"], "present")
-        self.assertTrue(all(item["skills"] == 21 for item in value["clients"]))
+        self.assertTrue(all(item["skills"] == 19 for item in value["clients"]))
         self.assertEqual((self.profile / "profil.md").read_bytes(), b"SYNTHETIC_PRIVATE_MARKER")
 
     def test_update_replaces_old_runtime_scripts_and_keeps_german_layout(self):

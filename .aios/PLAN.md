@@ -12,6 +12,8 @@ Schritt 1 (Bestand vergleichen) ist auf dem Branch `umbau/aios-coding` bearbeite
 
 Am 07.12.2026 hat Axel drei Fragen entschieden: `~/aios-extras` ist das private Erweiterungsrepo, die lokalen Codex-Fassungen werden verworfen, der Forge-Daemon wird vor Schritt 4 entladen. Für den Daemon ist das PRD geändert (Abschnitt 14, „Änderungen nach Schritt 1“). Am 10.12.2026 hat Axel die Zuordnungen entschieden, die zwei Verlaufseinträge bestätigt und die Sicherung von `~/aios-extras` freigegeben. Sie liegt seitdem im privaten Repo `alexandergreif/aios-extras`. Das Kern-Repo bleibt mit Absicht öffentlich. Ebenfalls am 10.12.2026 entschieden: `~/.claude/x.tsv` ist gelöscht, die Kennung in `inventar/uebersicht.md` bleibt stehen. Die [Einzelliste](../pruefungen/umbau-aios-coding/altes-repo-einzelliste.md) für 72 Dateien des alten Repos liegt mit Vorschlägen vor. Am 10.12.2026 mittags hat Axel auch diese Punkte entschieden. Die Liste ist bestätigt, der Pilot wird nicht weiter gepflegt, der Blockbrain-Stil von `lernvideo` geht nach C. Commit `05efdea` ist auf `main` gepusht, `aios-privat` und `aios-blockbrain` sind angelegt, das alte `agentic-os` liegt im privaten Repo `alexandergreif/agentic-os-archiv`. Die Organisations-Domain und die Kennungen bleiben im privaten Sicherungsrepo. Ein [Abgleich](../pruefungen/umbau-aios-coding/profil-abgleich.md) alter Kontextdateien mit dem Profil liegt vor. Der Stand je Frage steht in den Nachträgen der Übergabe (Abschnitte 7 bis 10), die Repos stehen in den Notizen unter „Repos im Überblick“.
 
+Schritt 2 (Allgemeinen Bestand auswählen) ist am 10.12.2026 bearbeitet. Der Kern ist Datei für Datei auf Klasse A geprüft, Deutsch und Englisch haben denselben Umfang. Die vier Zeiterfassungs-Skills sind aus dem Kern entfernt, jede Sprache hat jetzt 19 Skills, die 179 Tests laufen fehlerfrei. Der Inhalt von `~/aios-extras` ist auf `~/aios-privat` (Klasse B) und `~/aios-blockbrain` (Klasse C) verteilt und dort lokal auf dem Branch `umbau/verteilung` committet. Gepusht ist nichts. Im Kern bleiben Stellen mit Firmenbezug, die ab Schritt 3 neutralisiert werden.
+
 ## Schritte
 
 Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Ergänzungen in Abschnitt 14.
@@ -19,7 +21,7 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 | Schritt | Inhalt | Status |
 | --- | --- | --- |
 | 1 | Bestand vergleichen | abgenommen von Axel am 10.12.2026 |
-| 2 | Allgemeinen Bestand auswählen | freigegeben von Axel am 10.12.2026, in Arbeit |
+| 2 | Allgemeinen Bestand auswählen | bearbeitet am 10.12.2026, wartet auf Axels Abnahme |
 | 2b | Zielstruktur und Modulvertrag | offen |
 | 3 | Installer in Testprofilen | offen |
 | 4 | AIOS Coding übernehmen | offen, vorher Forge-Daemon entladen und deaktivieren |
@@ -39,9 +41,9 @@ Freigabe Schritt 2: Axel, 10.12.2026 wurde von Axel persönlich freigegeben.
 
 ## Nächster Schritt
 
-Schritt 2 läuft seit dem 10.12.2026. Axel hat die Freigabezeile eingetragen und den Start nach der Startmeldung der Hauptsession bestätigt. Die Session läuft nach einer Kontextverdichtung weiter, das ist Axels ausdrückliche Wahl und weicht von der PRD-Regel „Pro Migrationsschritt eine neue Hauptsession“ ab. Der Vergleich gegen die Hash-Basis meldete beim Start 0 Abweichungen in Klasse `fest` und 244 in Klasse `beweglich`.
+Schritt 2 ist am 10.12.2026 bearbeitet und wartet auf Axels Abnahme. Die Ergebnisse stehen in [schritt-2-auswahl.md](../pruefungen/umbau-aios-coding/schritt-2-auswahl.md), die Übergabe mit Abweichungen, offenen Fragen und Risiken in [schritt-2-uebergabe.md](../pruefungen/umbau-aios-coding/schritt-2-uebergabe.md).
 
-Umfang von Schritt 2: jede Datei des Kerns als Klasse A prüfen, die vier Zeiterfassungs-Skills aus dem Kern nach `aios-blockbrain` legen und Tests und Dokumente anpassen, den Inhalt von `~/aios-extras` auf `aios-privat` und `aios-blockbrain` verteilen, die zwei Kandidaten für den Kern prüfen, `humanizer` als ausgewählt führen und `external-pr-review` mit `pr-review` abgleichen. Inhalte werden in Schritt 2 nicht umgeschrieben. Die zwei neuen Repos liegen lokal unter `~/aios-privat` und `~/aios-blockbrain`. Dort wird nur lokal committet, gepusht wird erst nach Axels Durchsicht der Verteilungsliste. Am Ende stehen eine unabhängige Prüfung, `schritt-2-uebergabe.md`, ein lokaler Commit und der Stopp.
+Axel sieht die Verteilungsliste durch, beantwortet die offenen Fragen aus Abschnitt 4 der Übergabe und entscheidet über den ersten Push von `aios-privat` und `aios-blockbrain`. Nimmt er Schritt 2 ab, trägt er oben unter „Freigaben“ die Freigabezeile für Schritt 2b ein, im Format aus dem PRD (Abschnitt 14, Absatz „Freigabe“). Der Agent schreibt sie nie selbst. Schritt 2b (Zielstruktur und Modulvertrag) beginnt laut PRD in einer neuen Hauptsession, zuerst mit dem Vergleich gegen die Hash-Basis.
 
 ## Grenzen
 

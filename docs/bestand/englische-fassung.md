@@ -46,7 +46,6 @@ Von Alexander am 23.10.2026 freigegeben.
 | aufgabenassistenz | task-assistant |
 | auftrag-vorbereiten | prepare-brief |
 | frontend-gestaltung | ui-design |
-| planhat-zeiterfassung | planhat-time-tracking |
 | pr-review | pr-review |
 | precommit-review | precommit-review |
 | prompt-berater | prompt-advisor |
@@ -62,7 +61,8 @@ Von Alexander am 23.10.2026 freigegeben.
 | use-case-konzept | use-case-concept |
 | wochenplanung | weekly-planning |
 | wochenreview | weekly-review |
-| zeiterfassung-vorbereiten | prepare-time-entries |
+
+Zur Freigabe vom 23.10.2026 gehörten auch die Paare `planhat-zeiterfassung` und `planhat-time-tracking` sowie `zeiterfassung-vorbereiten` und `prepare-time-entries`. Diese Skills gehören seit dem 10.12.2026 nicht mehr zum Kern und stehen deshalb nicht mehr in der Tabelle.
 
 ## Skriptnamen
 

@@ -1,6 +1,6 @@
 # AIOS
 
-Ein gemeinsames persönliches Assistenzsystem für Claude Code und Codex. Enthalten sind 21 Skillquellen, gemeinsame Regeln, Profilvorlagen sowie Einrichtung, Update und gezielte Deinstallation.
+Ein gemeinsames persönliches Assistenzsystem für Claude Code und Codex. Enthalten sind 19 Skillquellen, gemeinsame Regeln, Profilvorlagen sowie Einrichtung, Update und gezielte Deinstallation.
 
 **Start auf Mac 2: [Kurze Installationsanleitung](https://github.com/alexandergreif/aios-neuaufbau/blob/18ad2e84820c4d55d62f8a99562ba044f7eeb31c/docs/installation-kurz.md).** Für den ersten Durchlauf nur Claude Code wählen und die isolierte Testinstallation nutzen.
 
@@ -25,7 +25,7 @@ Die vorhandene private AIOS-Installation bleibt Arbeitsgrundlage. Die beiden bis
 
 ## Bisher umgesetzte Fähigkeiten
 
-Die folgenden 21 Skills sind als lokale Paketquellen vorhanden und unabhängig mit synthetischen Fällen geprüft. Im damaligen isolierten Prüfstand erkannten beide Clients die Skills und luden ihren Inhalt bei explizitem Aufruf über die globale Installation. Dieser [Ladebeleg](docs/bestand/installationsprobe.md) entstand vor den neuen Betriebsabläufen. Echte Modellantworten in den Zielclients und Dienstzugänge sind noch nicht abgenommen. Die aktive Installation bleibt unverändert.
+Die folgenden 19 Skills sind als lokale Paketquellen vorhanden und unabhängig mit synthetischen Fällen geprüft. Im damaligen isolierten Prüfstand erkannten beide Clients die Skills und luden ihren Inhalt bei explizitem Aufruf über die globale Installation. Dieser [Ladebeleg](docs/bestand/installationsprobe.md) entstand vor den neuen Betriebsabläufen. Echte Modellantworten in den Zielclients und Dienstzugänge sind noch nicht abgenommen. Die aktive Installation bleibt unverändert.
 
 | Fähigkeit | Beispielauftrag | Benötigte Grundlage | Claude Code | Codex |
 | --- | --- | --- | --- | --- |
@@ -48,8 +48,8 @@ Die folgenden 21 Skills sind als lokale Paketquellen vorhanden und unabhängig m
 | Review-Kommentare | „Ordne diese Review-Kommentare ein.“ | Ausgewählte Threads und aktueller Code | `/review-kommentare` | `$review-kommentare` |
 | Frontend-Gestaltung | „Gestalte diese Oberfläche nach unserem Designsystem.“ | Zielgruppe, Repository-Regeln und freigegebener Browserzugang für die Abnahme | `/frontend-gestaltung` | `$frontend-gestaltung` |
 | Unterlagen | „Erstelle ein Handout für diese Zielgruppe.“ | Freigegebene Inhalte, Lernziel und gewünschtes Format | `/unterlagen` | `$unterlagen` |
-| Zeiterfassung vorbereiten | „Bereite einen Zeitvorschlag für diese Woche vor.“ | Ausgewählte Projektordner und freigegebene Arbeitsspuren | `/zeiterfassung-vorbereiten` | `$zeiterfassung-vorbereiten` |
-| Planhat-Zeiterfassung | „Bereite den Wochenabschluss in Planhat vor.“ | Bestätigter Zeitraum, Zuordnung und geprüfter Planhat-MCP-Zugang | `/planhat-zeiterfassung` | `$planhat-zeiterfassung` |
+
+Die zwei Skills zur Zeiterfassung gehören seit dem 10.12.2026 nicht mehr zum Kern. Sie sind eine firmeninterne Erweiterung und liegen außerhalb dieses Repositorys. Die Prüfberichte dazu bleiben als Belege ihres damaligen Stands erhalten.
 
 Die Aufrufe wurden bis zur nativen Verarbeitung des Skilltexts geprüft, ohne einen Anbieter aufzurufen. Der Auftragshelfer wird nur auf bewussten Aufruf geladen. [Erste Skillprüfung](pruefungen/erste-skills-review.md), [Arbeitsassistenzprüfung](pruefungen/arbeitsassistenz-review.md), [Fachmethodenprüfung](pruefungen/fachmethoden-review.md), [globaler Prüfweg](docs/bestand/installationsprobe.md). Diese Übersicht wächst mit der tatsächlichen Umsetzung der weiteren bestätigten Fähigkeiten.
 

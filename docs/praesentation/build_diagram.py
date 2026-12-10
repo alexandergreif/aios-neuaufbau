@@ -26,8 +26,7 @@ LINE = "#1e3a5f"
 SKILLS = {
     "de": [
         ("Alltag und Planung", ["tagesstart", "wochenplanung", "wochenreview", "aufgabenassistenz",
-                                "terminvorbereitung", "terminnachbereitung", "zeiterfassung-vorbereiten",
-                                "planhat-zeiterfassung"]),
+                                "terminvorbereitung", "terminnachbereitung"]),
         ("Inhalte und Analyse", ["recherche", "prozessanalyse", "use-case-konzept", "unterlagen",
                                  "frontend-gestaltung"]),
         ("Code", ["pr-review", "precommit-review", "review-kommentare"]),
@@ -36,8 +35,7 @@ SKILLS = {
     ],
     "en": [
         ("Daily work and planning", ["daily-briefing", "weekly-planning", "weekly-review", "task-assistant",
-                                     "meeting-prep", "meeting-follow-up", "prepare-time-entries",
-                                     "planhat-time-tracking"]),
+                                     "meeting-prep", "meeting-follow-up"]),
         ("Content and analysis", ["research", "process-analysis", "use-case-concept",
                                   "presentation-materials", "ui-design"]),
         ("Code", ["pr-review", "precommit-review", "review-comments"]),
@@ -49,7 +47,7 @@ SKILLS = {
 T = {
     "de": {
         "file": "aios-uebersicht",
-        "title": "AIOS: ein Regelkern, zwei Clients, 21 Skills",
+        "title": "AIOS: ein Regelkern, zwei Clients, 19 Skills",
         "subtitle": "Persönlicher Assistent für Claude Code und Codex. Stand 0.2.0-dev, Oktober 2026",
         "s1": "1  Quelle", "s1d": "Privates GitHub-Repository",
         "tree": [("de/", "Deutsch, führende Quelle", "Regeln, Referenzen, Vorlagen, Skills"),
@@ -61,8 +59,8 @@ T = {
         "s3": "3  Auf deinem Mac", "s3d": "Eine Sprache je Installation",
         "targets": [("Runtime", PRIMARY, ON_DARK, "~/aios-runtime/allgemein/", "Regeln, Skills, Werkzeuge"),
                     ("Profil", DECISION, ON_LIGHT, "~/aios-profile/", "pfade.json, profil.md, projekte.md"),
-                    ("Claude Code", AI, ON_LIGHT, "~/.claude/CLAUDE.md", "~/.claude/skills/  21 Links"),
-                    ("Codex", AI, ON_LIGHT, "~/.codex/AGENTS.md", "~/.agents/skills/  21 Links"),
+                    ("Claude Code", AI, ON_LIGHT, "~/.claude/CLAUDE.md", "~/.claude/skills/  19 Links"),
+                    ("Codex", AI, ON_LIGHT, "~/.codex/AGENTS.md", "~/.agents/skills/  19 Links"),
                     ("Ergebnisse", END, ON_LIGHT, "~/aios-output/", "oder Projektordner laut Register")],
         "s4": "4  So läuft ein Auftrag",
         "request": "Auftrag", "core": "Regelkern", "core_d": "CLAUDE.md, AGENTS.md",
@@ -74,7 +72,7 @@ T = {
         "review_note": ["Der Prüfer ist an der Erstellung", "unbeteiligt und sieht den",
                         "vollständigen Entwurf."],
         "result_note": ["Ungeprüftes wird", "offen benannt."],
-        "s5": "5  Die 21 Skills", "s5d": "Aufruf mit /name in Claude Code, $name in Codex",
+        "s5": "5  Die 19 Skills", "s5d": "Aufruf mit /name in Claude Code, $name in Codex",
         "s6": "6  Betrieb",
         "steps": [("Einrichten", "install.sh"), ("Status", "setup_status.py"),
                   ("Update", "update.py"), ("Deinstallieren", "uninstall.py")],
@@ -89,7 +87,7 @@ T = {
     },
     "en": {
         "file": "aios-overview",
-        "title": "AIOS: one rule core, two clients, 21 skills",
+        "title": "AIOS: one rule core, two clients, 19 skills",
         "subtitle": "Personal assistant for Claude Code and Codex. Version 0.2.0-dev, October 2026",
         "s1": "1  Source", "s1d": "Private GitHub repository",
         "tree": [("de/", "German, authoritative source", "rules, references, templates, skills"),
@@ -101,8 +99,8 @@ T = {
         "s3": "3  On your Mac", "s3d": "One language per installation",
         "targets": [("Runtime", PRIMARY, ON_DARK, "~/aios-runtime/general/", "rules, skills, tools"),
                     ("Profile", DECISION, ON_LIGHT, "~/aios-profile/", "paths.json, profile.md, projects.md"),
-                    ("Claude Code", AI, ON_LIGHT, "~/.claude/CLAUDE.md", "~/.claude/skills/  21 links"),
-                    ("Codex", AI, ON_LIGHT, "~/.codex/AGENTS.md", "~/.agents/skills/  21 links"),
+                    ("Claude Code", AI, ON_LIGHT, "~/.claude/CLAUDE.md", "~/.claude/skills/  19 links"),
+                    ("Codex", AI, ON_LIGHT, "~/.codex/AGENTS.md", "~/.agents/skills/  19 links"),
                     ("Output", END, ON_LIGHT, "~/aios-output/", "or project folder from the register")],
         "s4": "4  How a task runs",
         "request": "Task", "core": "Core rules", "core_d": "CLAUDE.md, AGENTS.md",
@@ -113,7 +111,7 @@ T = {
                   "Send and write only when tasked", "Answer language from the profile"],
         "review_note": ["The reviewer took no part", "in creating the draft and", "sees it in full."],
         "result_note": ["Anything unreviewed", "is named openly."],
-        "s5": "5  The 21 skills", "s5d": "Invoke with /name in Claude Code, $name in Codex",
+        "s5": "5  The 19 skills", "s5d": "Invoke with /name in Claude Code, $name in Codex",
         "s6": "6  Operation",
         "steps": [("Set up", "install.sh"), ("Status", "setup_status.py"),
                   ("Update", "update.py"), ("Uninstall", "uninstall.py")],
@@ -210,8 +208,8 @@ def build(lang):
     c.shape("rectangle", "code", 640, 222, 470, 304, (CODE_BG, CODE_BG), 1)
     code = ["$ sh install.sh", "", f"Language for rules and skills (de, en) [en]: {lang}",
             "Clients (claude, codex, both) [both]: both", "Profile preview ... type yes",
-            "Install preview ... type yes", "", "File integration: present.", "claude-code: present, 21 skill links ...",
-            "codex: present, 21 skill links ...", "Models and services unchecked."]
+            "Install preview ... type yes", "", "File integration: present.", "claude-code: present, 19 skill links ...",
+            "codex: present, 19 skill links ...", "Models and services unchecked."]
     for i, line in enumerate(code):
         if line:
             color = "#f8fafc" if i == 0 else CODE_TEXT
