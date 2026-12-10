@@ -127,3 +127,19 @@ Abschnitt 7 zeigt den Stand vom 07.12.2026. Dieser Abschnitt ergänzt ihn. Die E
 Zum Befund „Kern-Repo ist öffentlich“ aus Abschnitt 7: Das ist Absicht und bleibt vorerst so. Vor dem ersten Push von `umbau/aios-coding` entscheidet Axel ausdrücklich, ob Inventar, Dateiliste und Hash-Basis öffentlich werden dürfen.
 
 Die Voraussetzung „uncommittete Änderungen im Erweiterungsrepo sind gesichert“ für Schritt 2 ist damit erfüllt. Die Repos `aios-privat` und `aios-blockbrain` gibt es noch nicht.
+
+## 9. Nachtrag vom 10.12.2026, später am Tag
+
+Dieser Abschnitt ergänzt Abschnitt 8. Die Entscheidungen stehen mit Datum in `.aios/NOTIZEN.md`.
+
+| Frage aus Abschnitt 4 | Stand |
+| --- | --- |
+| 3 Zuordnungen B oder C | Die Einzelliste für `scripts/`, `tests/` und `aios/` des alten Repos liegt vor: `altes-repo-einzelliste.md`, 72 Dateien mit Vorschlag je Datei. Axels Entscheidung dazu und die Variante bei `lernvideo` stehen aus |
+| 5 Kennung in `inventar/uebersicht.md` | entschieden: Sie bleibt stehen |
+| 6 `~/.claude/x.tsv` | erledigt. Axel hat das Löschen freigegeben, die Hauptsession hat die Datei am 10.12.2026 gelöscht |
+
+Der Vergleich gegen die Hash-Basis meldet nach dem Löschen in Klasse `fest` 0 Abweichungen und in Klasse `beweglich` 244. Der entfallene Eintrag `~/.claude/x.tsv` gehört dazu. Die Hash-Basis selbst ist unverändert.
+
+Neuer Befund aus der Sichtung des alten Repos: Drei Dateien enthalten eine Organisations-Domain im Klartext, darunter `scripts/update-blockbrain-pilot.mjs` Zeile 13. Es ist kein Key. Die Dateien liegen bereits auf dem Remote-Stand des alten Repos. Dieselbe Domain steht auch im Erweiterungsrepo, auf `main` in einer Datei und auf `persoenlich/steuerweg` in fünf Dateien, dazu zwei Organisationskennungen im Skill `agentic-workflow-bauen`. Das liegt seit dem 10.12.2026 im privaten Sicherungsrepo. Der Scan vom 07.12.2026 hatte es nicht erfasst. Im Kern-Repo kommt der Wert nicht vor. Einzelheiten stehen in `.aios/NOTIZEN.md` und in Abschnitt 2 der Einzelliste.
+
+Weiter offen sind der Push von Commit `05efdea`, die Sicherung des alten `agentic-os`, das Anlegen von `aios-privat` und `aios-blockbrain` und die Frage, ob Domain und Kennungen im privaten Sicherungsrepo bleiben. Aus Abschnitt 14 des Inventars sind die Punkte 3, 6, 8, 9, 11, 12, 16 und 19 nicht entschieden, Punkt 5 nur noch bei `lernvideo`.
