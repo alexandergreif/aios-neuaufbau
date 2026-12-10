@@ -73,6 +73,11 @@ ALT_DATEIEN = [
     "aios/context/schulungen.md",
     "aios/knowledge/atrio-umstellung.md",
     "aios/knowledge/team-brain-lesefassung.md",
+    # Nachtrag vom 10.12.2026 nach Axels Antworten: Sammelskript zum Test und Konzept-Renderer als Firmenmodul.
+    "skills/zeiterfassung-vorbereiten/scripts/arbeitsspuren.py",
+    "skills/use-case-konzept/scripts/render.py",
+    "skills/use-case-konzept/assets/konzept.css",
+    "tests/test_use_case_konzept.py",
 ]
 ALT_ZIEL = "altbestand/agentic-os/"
 

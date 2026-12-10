@@ -1,6 +1,6 @@
 # Schritt 2: Auswahl des allgemeinen Bestands
 
-Stand: 10.12.2026. Grundlage ist [docs/PRD.md](../../docs/PRD.md), Abschnitt 12 (Schritt 2) und Abschnitt 14 („Abnahme von Schritt 2 ergänzt“, „Repos für Klasse B und Klasse C“). Geprüft wurde der Stand `c94f98b` des Branches `umbau/aios-coding`.
+Stand: 10.12.2026. Grundlage ist [docs/PRD.md](../../docs/PRD.md), Abschnitt 12 (Schritt 2) und Abschnitt 14 („Abnahme von Schritt 2 ergänzt“, „Repos für Klasse B und Klasse C“). Geprüft wurde der Stand `c94f98b` des Branches `umbau/aios-coding`. Die Abschnitte 1 bis 6 zeigen den Stand des ersten Commits von Schritt 2. Was sich danach durch Axels Antworten geändert hat, steht in Abschnitt 7.
 
 Diese Datei fasst zusammen. Die Einzelheiten stehen in den Beilagen:
 
@@ -171,3 +171,76 @@ Vorschlag des Prüfagenten: `pr-review` bleibt die führende Fassung und bekommt
 Der wichtigste Widerspruch: `external-pr-review` postet, gibt frei und fordert Änderungen an, als wäre das der Normalfall. Der Regelkern verlangt dafür einen konkreten Auftrag.
 
 Die fünf Fragen an Axel und der Vorschlag für den PRD-Satz stehen in `pr-review-abgleich.md` und in der Übergabe. Am PRD ist dafür noch nichts geändert.
+
+## 7. Nachtrag vom 10.12.2026
+
+Die Abschnitte 1 bis 6 zeigen den Stand des ersten Commits von Schritt 2 (`717ba98`). Danach hat Axel die offenen Fragen beantwortet. Dieser Abschnitt hält fest, was sich dadurch geändert hat. Alle Antworten stehen in der Übergabe in Abschnitt 8.
+
+### Geänderte Urteile
+
+Die zwei Vorlagen `de/konfiguration/.env.example` und `en/configuration/.env.example` sind mit Axels Freigabe geöffnet. Beide sind leere Vorlagen: vier Kommentarzeilen und eine Variable ohne Wert. Zeile 4 und Zeile 5 nennen den Blockbrain-Schlüssel. Das Urteil lautet deshalb „A mit Stelle“. Die Stelle geht mit den anderen in Schritt 3. Zugangsdaten stehen in keiner der zwei Dateien.
+
+| Bereich | Dateien | A sauber | A mit Stelle | nicht A | offen |
+| --- | --- | --- | --- | --- | --- |
+| Paket `de/` und `en/` | 124 | 104 | 12 | 8 | 0 |
+
+Damit enthalten zwölf Dateien des Pakets Stellen mit Firmenbezug, sechs je Sprache. Die Stellenliste aus Abschnitt 2 bekommt eine Zeile dazu:
+
+| Datei deutsch | Datei englisch | Zeile | Art |
+| --- | --- | --- | --- |
+| `de/konfiguration/.env.example` | `en/configuration/.env.example` | 4, 5 | Kommentar und Variablenname für den Blockbrain-Schlüssel, Wert leer |
+
+Die erste der drei Einschränkungen aus Abschnitt 2 entfällt. Die zwei Vorlagen sind inhaltsgleich: Die Kommentare sind übersetzt, die Variable ist dieselbe. Von den 62 Sprachpaaren des Stands `c94f98b` sind damit 61 deckungsgleich, eine Abweichung ist gewollt. Nach dem Entfernen der vier Skills sind es 58 Paare, davon 57 deckungsgleich.
+
+### Kandidaten
+
+| Kandidat | Axels Entscheidung | Folge |
+| --- | --- | --- |
+| Referenz zur Slack-Suche (K28) | Option B: eine kurze, dienstneutrale Referenz zur Nachrichtensuche für Slack, Teams und Mail | für den Kern ausgewählt. Neufassung, Prüffälle und englische Fassung entstehen ab Schritt 3 |
+| Konzept-Renderer mit Test (T15) | nicht in den Kern, sondern als Firmenmodul nach `aios-blockbrain` | Renderer, Stildatei und Test sind unverändert dorthin kopiert. Im Kern bleibt `use-case-konzept` ohne HTML-Renderer |
+
+### Verteilung
+
+Vier weitere Dateien aus `agentic-os-archiv` (`eedd6ca`) liegen unverändert in `aios-blockbrain` unter `altbestand/agentic-os/`:
+
+| Datei | Bytes | Grund |
+| --- | --- | --- |
+| `skills/zeiterfassung-vorbereiten/scripts/arbeitsspuren.py` | 25468 | Sammelskript, das der vorhandene Test `tests/test_arbeitsspuren.py` prüft |
+| `skills/use-case-konzept/scripts/render.py` | 18904 | Konzept-Renderer |
+| `skills/use-case-konzept/assets/konzept.css` | 10438 | Stildatei des Renderers |
+| `tests/test_use_case_konzept.py` | 14817 | Test zum Renderer |
+
+Summen danach: 453 Dateien nach B, 145 nach C, davon 15 aus dem alten AIOS. `aios-blockbrain` enthält 149 Dateien. Der Prüflauf von `verteilung_schritt2.py` meldet weiter 0 Abweichungen. Das Skript führt die vier Dateien jetzt in seiner Liste.
+
+Eine Mustersuche in den vier Dateien findet keine Kundennamen, keine internen Hosts und keine echten Adressen. gitleaks meldet in `aios-blockbrain` weiter nur die drei bekannten künstlichen Testwerte. Diese Stellen sind für Schritt 5 wichtig:
+
+- Der Renderer setzt die Firmenpalette als Standard (Zeile 371) und einen Pfad im Home-Verzeichnis als Standard-Palettendatei (Zeile 372).
+- Der Test erwartet den Namen der Firmenpalette (Zeile 108) und nutzt die Kundenfarbdatei (Zeile 71).
+- Das Sammelskript liest in der Voreinstellung die Sitzungsordner von Claude Code und Codex und Projektordner im Home-Verzeichnis (Zeilen 26, 515 und 516) und schreibt in einen Ordner des alten AIOS (Zeile 519).
+- Die Beschreibung des Eingabeformats und der Skilltext des alten Skills `use-case-konzept` liegen weiter nur im Archiv.
+
+| Repo | Branch | auf GitHub | danach lokal committet, nicht gepusht |
+| --- | --- | --- | --- |
+| `aios-privat` | `umbau/verteilung` | `c35a93a`, 457 Dateien, gepusht am 10.12.2026 | `22afc60` (Plan und Notizen) |
+| `aios-blockbrain` | `umbau/verteilung` | `75e87e8`, 145 Dateien, gepusht am 10.12.2026 | `73a9522` (vier Dateien, Plan, Notizen, README, Herkunftsliste) und `c986b9a` (Notiz berichtigt), 149 Dateien |
+
+### Änderungen im Kern nach dem ersten Commit
+
+| Datei | Änderung |
+| --- | --- |
+| `docs/PRD.md` | Satz zu `pr-review` in Abschnitt 14 ersetzt, neuer Absatz „Änderungen nach Schritt 2“, mit Axels Zustimmung |
+| `docs/praesentation/build_diagram.py` | Die Quelle heißt jetzt öffentliches GitHub-Repository (Zeilen 52 und 92). Beide Zeichnungen und beide Bilder sind neu erzeugt |
+| `schritt-2-auswahl.tsv` | Urteil der zwei Vorlagen `.env.example`, Angaben zu Generator und Übersichtsbildern |
+| `verteilung_schritt2.py` | vier Dateien des alten AIOS ergänzt |
+
+### PR-Review
+
+Axel hat die fünf Fragen aus Abschnitt 6 entschieden:
+
+1. Vier Stufen ohne `nit`: Blocker, Bug, Verbesserung, Frage. Jeder Befund trägt eine feste Marke.
+2. Eine Änderungsanforderung empfiehlt der Skill bei jedem bestätigten Bug, nicht nur bei einem Blocker.
+3. Ein Auftrag „prüfe und poste“ postet nur die Kommentare. Freigabe oder Änderungsanforderung setzt der Skill auf GitHub nur bei ausdrücklichem Auftrag.
+4. Der firmeneigene Review-Ablauf wird ein Modul in `aios-blockbrain`. Der Kern behält nur den neutralen Satz zum Vorrang eines repoeigenen Review-Skills.
+5. Die zwei persönlichen Fassungen von `external-pr-review` entfallen in Schritt 7.
+
+Der PRD-Satz ist eingetragen.

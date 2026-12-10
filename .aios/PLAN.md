@@ -12,7 +12,7 @@ Schritt 1 (Bestand vergleichen) ist auf dem Branch `umbau/aios-coding` bearbeite
 
 Am 07.12.2026 hat Axel drei Fragen entschieden: `~/aios-extras` ist das private Erweiterungsrepo, die lokalen Codex-Fassungen werden verworfen, der Forge-Daemon wird vor Schritt 4 entladen. Für den Daemon ist das PRD geändert (Abschnitt 14, „Änderungen nach Schritt 1“). Am 10.12.2026 hat Axel die Zuordnungen entschieden, die zwei Verlaufseinträge bestätigt und die Sicherung von `~/aios-extras` freigegeben. Sie liegt seitdem im privaten Repo `alexandergreif/aios-extras`. Das Kern-Repo bleibt mit Absicht öffentlich. Ebenfalls am 10.12.2026 entschieden: `~/.claude/x.tsv` ist gelöscht, die Kennung in `inventar/uebersicht.md` bleibt stehen. Die [Einzelliste](../pruefungen/umbau-aios-coding/altes-repo-einzelliste.md) für 72 Dateien des alten Repos liegt mit Vorschlägen vor. Am 10.12.2026 mittags hat Axel auch diese Punkte entschieden. Die Liste ist bestätigt, der Pilot wird nicht weiter gepflegt, der Blockbrain-Stil von `lernvideo` geht nach C. Commit `05efdea` ist auf `main` gepusht, `aios-privat` und `aios-blockbrain` sind angelegt, das alte `agentic-os` liegt im privaten Repo `alexandergreif/agentic-os-archiv`. Die Organisations-Domain und die Kennungen bleiben im privaten Sicherungsrepo. Ein [Abgleich](../pruefungen/umbau-aios-coding/profil-abgleich.md) alter Kontextdateien mit dem Profil liegt vor. Der Stand je Frage steht in den Nachträgen der Übergabe (Abschnitte 7 bis 10), die Repos stehen in den Notizen unter „Repos im Überblick“.
 
-Schritt 2 (Allgemeinen Bestand auswählen) ist am 10.12.2026 bearbeitet. Der Kern ist Datei für Datei auf Klasse A geprüft, Deutsch und Englisch haben denselben Umfang. Die vier Zeiterfassungs-Skills sind aus dem Kern entfernt, jede Sprache hat jetzt 19 Skills, die 179 Tests laufen fehlerfrei. Der Inhalt von `~/aios-extras` ist auf `~/aios-privat` (Klasse B) und `~/aios-blockbrain` (Klasse C) verteilt und dort lokal auf dem Branch `umbau/verteilung` committet. Gepusht ist nichts. Im Kern bleiben Stellen mit Firmenbezug, die ab Schritt 3 neutralisiert werden.
+Schritt 2 (Allgemeinen Bestand auswählen) ist am 10.12.2026 bearbeitet. Der Kern ist Datei für Datei auf Klasse A geprüft, Deutsch und Englisch haben denselben Umfang. Die vier Zeiterfassungs-Skills sind aus dem Kern entfernt, jede Sprache hat jetzt 19 Skills, die 179 Tests laufen fehlerfrei. Der Inhalt von `~/aios-extras` ist auf `~/aios-privat` (Klasse B) und `~/aios-blockbrain` (Klasse C) verteilt. Der Branch `umbau/verteilung` liegt in beiden Repos seit dem 10.12.2026 auf GitHub. Im Kern bleiben Stellen mit Firmenbezug, die ab Schritt 3 neutralisiert werden. Am 10.12.2026 abends hat Axel alle 13 Fragen der Übergabe beantwortet. Die Antworten stehen in den Notizen und in Abschnitt 8 der Übergabe.
 
 ## Schritte
 
@@ -21,8 +21,8 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 | Schritt | Inhalt | Status |
 | --- | --- | --- |
 | 1 | Bestand vergleichen | abgenommen von Axel am 10.12.2026 |
-| 2 | Allgemeinen Bestand auswählen | bearbeitet am 10.12.2026, wartet auf Axels Abnahme |
-| 2b | Zielstruktur und Modulvertrag | offen |
+| 2 | Allgemeinen Bestand auswählen | bearbeitet am 10.12.2026. Axel hat am selben Tag die Freigabezeile für Schritt 2b eingetragen, die Hauptsession liest das als Abnahme |
+| 2b | Zielstruktur und Modulvertrag | freigegeben von Axel am 10.12.2026, noch nicht begonnen |
 | 3 | Installer in Testprofilen | offen |
 | 4 | AIOS Coding übernehmen | offen, vorher Forge-Daemon entladen und deaktivieren |
 | 5 | Persönliche und firmeninterne Module | offen |
@@ -39,11 +39,13 @@ Einen Schritt gibt nur Axel frei. Format und Regeln der Freigabezeile stehen im 
 Hier trägt Axel die Freigabezeilen ab Schritt 2 ein:
 Freigabe Schritt 2: Axel, 10.12.2026 wurde von Axel persönlich freigegeben.
 
+Freigabe Schritt 2b: Axel hat das am 10.12.2026 persönlich freigegeben. 
+
 ## Nächster Schritt
 
-Schritt 2 ist am 10.12.2026 bearbeitet und wartet auf Axels Abnahme. Die Ergebnisse stehen in [schritt-2-auswahl.md](../pruefungen/umbau-aios-coding/schritt-2-auswahl.md), die Übergabe mit Abweichungen, offenen Fragen und Risiken in [schritt-2-uebergabe.md](../pruefungen/umbau-aios-coding/schritt-2-uebergabe.md).
+Schritt 2 ist am 10.12.2026 bearbeitet. Die Ergebnisse stehen in [schritt-2-auswahl.md](../pruefungen/umbau-aios-coding/schritt-2-auswahl.md), die Übergabe mit Abweichungen, offenen Fragen und Risiken in [schritt-2-uebergabe.md](../pruefungen/umbau-aios-coding/schritt-2-uebergabe.md).
 
-Axel sieht die Verteilungsliste durch, beantwortet die offenen Fragen aus Abschnitt 4 der Übergabe und entscheidet über den ersten Push von `aios-privat` und `aios-blockbrain`. Nimmt er Schritt 2 ab, trägt er oben unter „Freigaben“ die Freigabezeile für Schritt 2b ein, im Format aus dem PRD (Abschnitt 14, Absatz „Freigabe“). Der Agent schreibt sie nie selbst. Schritt 2b (Zielstruktur und Modulvertrag) beginnt laut PRD in einer neuen Hauptsession, zuerst mit dem Vergleich gegen die Hash-Basis.
+Axel hat die Fragen aus Abschnitt 4 der Übergabe beantwortet, der erste Push von `aios-privat` und `aios-blockbrain` ist erledigt, und die Freigabezeile für Schritt 2b steht oben unter „Freigaben“. Axel hat sie selbst eingetragen. Schritt 2b (Zielstruktur und Modulvertrag) beginnt laut PRD in einer neuen Hauptsession. Sie liest PRD, Plan, Notizen und die Übergabe von Schritt 2 samt Abschnitt 8, gibt Axel die Startmeldung nach PRD, wartet auf seine Bestätigung und vergleicht die produktive Ablage gegen die Hash-Basis.
 
 ## Grenzen
 

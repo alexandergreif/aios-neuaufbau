@@ -5,7 +5,7 @@ pfad	bereich	urteil	entscheidung	stellen_oder_begruendung	quelle_des_urteils
 README.de.md	Wurzel und Verlauf	nicht A	offen, Entscheidung Axel	Z. 16 „Historischer Protokollstand: 20.10.2026“. Z. 62 bis 355 sind ein persönliches Entscheidungsprotokoll mit Vornamen des Nutzers an vielen Stellen und persönlicher Modellfreigabe (Z. 97). C-Stellen Z. 73 und 149 (Blockbrain-Zugang, Atrio), Z. 75 (blockbrain-slides, kundenunterlage), Z. 181 und 317 (Blockbrain-Design), Z. 187 (agentic-workflow-bauen), Z. 219 (Botticelli, interne Review-Skills und Name eines Repos des Arbeitgebers), Z. 265 (Blockbrain-Schlüssel in `.env`). Der Kopf Z. 1 bis 60 kann als A-Text neu geschrieben werden, das Protokoll gehört nicht in den Kern	schritt-2/kern-code-doku.md, Teil 1
 README.md	Wurzel und Verlauf	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z. 36 optionaler Blockbrain-Schlüssel im Setup (C-Stelle). Z. 23 Clone-Adresse des Kern-Repos ist erlaubt. Folgestellen Z. 3, 10 und 70 in Teil 3	schritt-2/kern-code-doku.md, Teil 1
 context-mode-pruefung.md	Wurzel und Verlauf	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Datierte Prüfung (18.10.2026). Z. 39 und 57 feste Pfade mit Nutzernamen, Z. 7 interne Agentenbezeichnung	schritt-2/kern-code-doku.md, Teil 1
-de/konfiguration/.env.example	Paket	offen, Inhalt nicht geöffnet	bleibt, Urteil offen	Vorlage mit Zugangsdaten-Namen, nur nach Pfad, Größe, Änderungszeit und Rechten erfasst. Eine Wortzählung findet den Firmennamen des Arbeitgebers zweimal	schritt-2/kern-de.md
+de/konfiguration/.env.example	Paket	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z. 4 und 5: Kommentar und Variablenname für den Blockbrain-Schlüssel, Wert leer. Leere Vorlage, geöffnet am 10.12.2026 mit Axels Freigabe	Hauptsession, Nachtrag vom 10.12.2026
 de/konfiguration/pfade.vorlage.json	Paket	A sauber	bleibt		schritt-2/kern-de.md
 de/referenzen/ablage.md	Paket	A sauber	bleibt		schritt-2/kern-de.md
 de/referenzen/externes-schreiben.md	Paket	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z. 24: firmeninternes Zielsystem (Planhat als Exportziel der Zeiterfassung, Bezug zu C-Skill)	schritt-2/kern-de.md
@@ -99,12 +99,12 @@ docs/bestand/setup.md	Dokumentation	aktueller Stand	bleibt	Keine. Z. 11 nennt ei
 docs/bestand/skill-loader.md	Dokumentation	datierter Beleg	bleibt	Keine	schritt-2/kern-code-doku.md, Teil 2
 docs/praesentation/README.md	Dokumentation	aktueller Stand	bleibt	Keine	schritt-2/kern-code-doku.md, Teil 2
 docs/praesentation/aios-overview.excalidraw	Dokumentation	aktueller Stand, erzeugt	bleibt	Keine B- oder C-Stelle gefunden	schritt-2/kern-code-doku.md, Teil 2
-docs/praesentation/aios-overview.png	Dokumentation	nicht geprüft	bleibt	Bild, Inhalt nicht geprüft	
+docs/praesentation/aios-overview.png	Dokumentation	nicht geprüft	bleibt	Bild, nicht auf Klasse A geprüft. Am 10.12.2026 neu erzeugt und angesehen	
 docs/praesentation/aios-uebersicht.excalidraw	Dokumentation	aktueller Stand, erzeugt	bleibt	Keine B- oder C-Stelle gefunden	schritt-2/kern-code-doku.md, Teil 2
-docs/praesentation/aios-uebersicht.png	Dokumentation	nicht geprüft	bleibt	Bild, Inhalt nicht geprüft	
-docs/praesentation/build_diagram.py	Dokumentation	aktueller Stand	bleibt	Z. 54 und 94 nennen das Repo privat. Folgestellen in Teil 3	schritt-2/kern-code-doku.md, Teil 2
+docs/praesentation/aios-uebersicht.png	Dokumentation	nicht geprüft	bleibt	Bild, nicht auf Klasse A geprüft. Am 10.12.2026 neu erzeugt und angesehen	
+docs/praesentation/build_diagram.py	Dokumentation	aktueller Stand	bleibt	Z. 52 und 92 nennen das Repo seit dem Nachtrag vom 10.12.2026 öffentlich. Folgestellen in Teil 3	schritt-2/kern-code-doku.md, Teil 2
 docs/profiltransfer.md	Dokumentation	aktueller Stand	bleibt	Keine	schritt-2/kern-code-doku.md, Teil 2
-en/configuration/.env.example	Paket	offen, Inhalt nicht geöffnet	bleibt, Urteil offen	Vorlage mit Zugangsdaten-Namen, nur nach Pfad, Größe, Änderungszeit und Rechten erfasst. Eine Wortzählung findet den Firmennamen des Arbeitgebers zweimal	schritt-2/kern-en.md
+en/configuration/.env.example	Paket	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z. 4 und 5: Kommentar und Variablenname für den Blockbrain-Schlüssel, Wert leer. Leere Vorlage, geöffnet am 10.12.2026 mit Axels Freigabe	Hauptsession, Nachtrag vom 10.12.2026
 en/configuration/paths.template.json	Paket	A sauber	bleibt	keine	schritt-2/kern-en.md
 en/references/connections.md	Paket	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z.3 Firmenname des Arbeitgebers. Z.16 firmeninternes Zielsystem der Zeiterfassung (Planhat) als fester Konnektor, gehört fachlich zum C-Modul. Z.20 Firmenname des Arbeitgebers als eigener Konnektor und Produkt des Arbeitgebers (Atrio).	schritt-2/kern-en.md
 en/references/external-writes.md	Paket	A mit Stelle	bleibt, Stelle ab Schritt 3 neutralisieren	Z.24 firmeninternes Zielsystem der Zeiterfassung (Planhat) als eigene Grenzregel.	schritt-2/kern-en.md

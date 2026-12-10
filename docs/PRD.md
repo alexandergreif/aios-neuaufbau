@@ -307,7 +307,7 @@ Für diese Punkte aus Schritt 1 sucht der Agent zuerst in der Inventur vom 22.10
 
 - Grundsatz: Wo das AIOS schon einen passenden Skill hat, wird dieser an die neuen Regeln angepasst. Ein zweiter Skill für dieselbe Aufgabe entsteht nicht.
 - `precommit-review` wird der Code-Review-Skill von Phase 5. Er bekommt die Prüffragen aus Abschnitt 7 dazu: Ergebnis gegen das ursprüngliche Ziel und die Projektstandards prüfen und beurteilen, ob die `REQ`-Tests das Richtige prüfen.
-- `pr-review` bleibt für eingehende Pull Requests zuständig und wird nur an die neuen Regeln angeglichen.
+- `pr-review` bleibt für eingehende Pull Requests und fremde Diffs zuständig und wird mit dem persönlichen Skill `external-pr-review` zu einem einzigen Skill zusammengeführt. Er übernimmt dessen Prüfdisziplin nur, soweit sie über das Verhalten des Modells hinausgeht, gibt den Review zuerst lokal aus und schreibt auf GitHub nur auf konkreten Auftrag. Firmeneigene Review-Abläufe bindet er über einen neutralen Erweiterungspunkt ein, und die persönlichen Fassungen entfallen nach der Übernahme.
 - Der Bug-Scan-Skill wird nur dann neu gebaut, wenn der Bestandsabgleich keinen passenden vorhandenen Skill findet.
 - `wochenreview`, `wochenplanung`, `system-retro`, `skill-builder` und `aios-audit` werden abgeglichen und angepasst, nicht ersetzt.
 - Vor jeder Anpassung legt der Agent dar, was er am bestehenden Skill ändert. Die Anpassung läuft im Repo auf dem Umbau-Branch, nie am installierten Skill.
@@ -384,6 +384,10 @@ B und C liegen in zwei getrennten Repos, weil sie verschiedene Eigentümer haben
   - Rückweg: den Job wieder aktivieren und laden, ebenfalls nur durch Axel selbst oder auf seinen ausdrücklichen Auftrag.
   - Geändert wurden dafür die Schutzgrenze zu \~/Library/LaunchAgents und der Absatz „Abnahmen ergänzt“ (neue Voraussetzung für Schritt 4, angepasster Punkt zu Schritt 7).
 - **Lokale Codex-Fassungen werden verworfen (Entscheidung Axel, 07.12.2026, im PRD nachgezogen am 10.12.2026).** Die 14 lokalen Fassungen unter `~/.codex/agents/` gehen nicht als Material in den Umbau ein. Sie enthalten keinen eigenen Inhalt und haben keine Quelle. Nur die beobachtete Feldabbildung (`model`, `model_reasoning_effort`, `name`, `description`, `developer_instructions`) bleibt als Notiz für die Mapping-Arbeit in Schritt 3 und wird dort gegen die offizielle Dokumentation geprüft. Die installierten Dateien bleiben bis Schritt 7 liegen. Geändert wurde dafür die Tabellenzeile „Lokale Codex-Fassungen“ in Abschnitt 10.
+
+### Änderungen nach Schritt 2
+
+- **`pr-review` und `external-pr-review` werden zusammengeführt (Entscheidung Axel, 10.12.2026).** Bisher sollte `pr-review` nur an die neuen Regeln angeglichen werden. Der Abgleich in Schritt 2 hat gezeigt, dass ein gemeinsamer Skill sinnvoll ist und aus dem persönlichen Skill nur wenig zu übernehmen ist. Geändert ist dafür der Satz zu `pr-review` im Absatz „Bestehende AIOS-Skills werden angepasst, nicht neu gebaut“. Axels Einzelentscheidungen zu Schweregraden, Änderungsanforderung, Posten, firmeneigenem Ablauf und Stilllegung der persönlichen Fassungen stehen in `.aios/NOTIZEN.md`.
 
 ### Modelle und Sessions während des Umbaus
 
