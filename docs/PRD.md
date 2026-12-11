@@ -144,7 +144,7 @@ Spartan Forge liefert nur noch Rohmaterial, kein System. Quelle ist der Snapshot
 | --- | --- | --- |
 | FDE-Methodik: Anforderungsklärung, Contracts vor Implementierung, TDD, dateigestützte Planung, Planen–Implementieren–Validieren | Übernehmen und kürzen | Ablauf-Skill und Phasenreferenzen |
 | Inhalte von Bug-Scanner und Reviewer | Übernehmen und kürzen | Phasen-Skills Bug-Scan und Code-Review, Reviewer-Agent |
-| Allgemein nutzbare Entwicklungsbefehle | Übernehmen, als Skill neu fassen | Skills |
+| Allgemein nutzbare Entwicklungsbefehle | Nicht als eigene Skills übernehmen (Entscheidung Axel, 11.12.2026). Der nützliche Teil von `repo-recon` geht in den Ablauf-Skill | Ablauf-Skill |
 | 13 lokal geänderte Forge-Dateien | Auf Verbesserungen prüfen, Nützliches einarbeiten | Je nach Inhalt |
 | Lokale Codex-Fassungen | Verwerfen (Entscheidung Axel, 07.12.2026). Nur die beobachtete Feldabbildung bleibt als Notiz für Schritt 3 | Künftige Fassungen erzeugt der Installer aus der Einquellen-Struktur aus Abschnitt 5 |
 | Zehn Testdateien | Als Anregung | Neue Tests für AIOS Coding |
@@ -288,7 +288,7 @@ In Schritt 2b werden zusätzlich festgelegt und von Axel abgenommen:
 
 - Format und Ablage des Contracts in `contracts/` sowie der Belege in `belege/`, inklusive Stand-Fingerprint für den Prüfstand.
 - Schreibweise der `REQ`-Kennung in `PLAN.md` und im Testnamen, die Markierung abhängiger Schritte, der Status je Schritt und der Testbefehl des Projekts in `PLAN.md`.
-- Die Erweiterung der Projektvorlage um diese Felder in Deutsch und Englisch. Die heutige Vorlage enthält nur Ziel, Aktueller Stand, Nächster Schritt und Grenzen.
+- Die Erweiterung der Projektvorlage um diese Felder in Deutsch und Englisch. Die heutige Vorlage enthält nur Ziel, Aktueller Stand, Nächster Schritt und Grenzen. Die Felder liegen als eigene Vorlagendatei im Modul AIOS Coding, der Ablauf-Skill fügt sie beim Start in `PLAN.md` ein (Entscheidung Axel, 11.12.2026).
 - Eine messbare Grenze für Kontextschonung, etwa die Höchstlänge einer `SKILL.md` und den Umfang der beim Start geladenen Regeln. Kontext-Bloat ist ein ausdrücklicher Prüfgegenstand.
 
 ### Abnahmen ergänzt
@@ -388,6 +388,11 @@ B und C liegen in zwei getrennten Repos, weil sie verschiedene Eigentümer haben
 ### Änderungen nach Schritt 2
 
 - **`pr-review` und `external-pr-review` werden zusammengeführt (Entscheidung Axel, 10.12.2026).** Bisher sollte `pr-review` nur an die neuen Regeln angeglichen werden. Der Abgleich in Schritt 2 hat gezeigt, dass ein gemeinsamer Skill sinnvoll ist und aus dem persönlichen Skill nur wenig zu übernehmen ist. Geändert ist dafür der Satz zu `pr-review` im Absatz „Bestehende AIOS-Skills werden angepasst, nicht neu gebaut“. Axels Einzelentscheidungen zu Schweregraden, Änderungsanforderung, Posten, firmeneigenem Ablauf und Stilllegung der persönlichen Fassungen stehen in `.aios/NOTIZEN.md`.
+
+### Änderungen nach Schritt 2b
+
+- **Der Coding-Teil des Plans ist eine eigene Vorlagendatei im Modul AIOS Coding (Entscheidung Axel, 11.12.2026).** Bisher sollte die Projektvorlage des Kerns um die Coding-Felder erweitert werden. Dann trüge jeder neue Plan leere Tabellen, auch ohne Coding. Jetzt fügt der Ablauf-Skill den Coding-Teil beim Start in `PLAN.md` ein. Geändert ist dafür der dritte Punkt im Absatz „Umfang von Schritt 2b“. Die Einzelheiten stehen in `docs/coding-ablage.md`, Abschnitt 11.
+- **Forge-Befehle werden keine eigenen Skills (Entscheidung Axel, 11.12.2026).** Bisher sollten allgemein nutzbare Entwicklungsbefehle als Skills neu gefasst werden. Schritt 2b hat gezeigt, dass `review` schon vom Kern-Skill `precommit-review` abgedeckt ist und die übrigen vier Befehle keinen eigenen Skill tragen. Geändert ist dafür die Zeile „Allgemein nutzbare Entwicklungsbefehle“ in der Tabelle von Abschnitt 10. Die Gründe je Befehl stehen in `docs/zielstruktur.md`, Abschnitt 9.
 
 ### Modelle und Sessions während des Umbaus
 

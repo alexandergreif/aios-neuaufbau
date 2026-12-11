@@ -1,6 +1,6 @@
 # Plan: Umbau zum AIOS mit Modul AIOS Coding
 
-Stand: 10.12.2026. Verbindliche Grundlage ist [docs/PRD.md](../docs/PRD.md). Innerhalb des PRD hat Abschnitt 14 Vorrang vor den Abschnitten 1 bis 13. Der frühere Plan zum AIOS-Neuaufbau bleibt auf `main` und in der Historie erhalten.
+Stand: 11.12.2026. Verbindliche Grundlage ist [docs/PRD.md](../docs/PRD.md). Innerhalb des PRD hat Abschnitt 14 Vorrang vor den Abschnitten 1 bis 13. Der frühere Plan zum AIOS-Neuaufbau bleibt auf `main` und in der Historie erhalten.
 
 ## Ziel
 
@@ -22,7 +22,7 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 | --- | --- | --- |
 | 1 | Bestand vergleichen | abgenommen von Axel am 10.12.2026 |
 | 2 | Allgemeinen Bestand auswählen | bearbeitet am 10.12.2026. Axel hat am selben Tag die Freigabezeile für Schritt 2b eingetragen, die Hauptsession liest das als Abnahme |
-| 2b | Zielstruktur und Modulvertrag | freigegeben von Axel am 10.12.2026, noch nicht begonnen |
+| 2b | Zielstruktur und Modulvertrag | bearbeitet am 10.12.2026 und 11.12.2026 in derselben Hauptsession. Die Abnahme durch Axel steht aus |
 | 3 | Installer in Testprofilen | offen |
 | 4 | AIOS Coding übernehmen | offen, vorher Forge-Daemon entladen und deaktivieren |
 | 5 | Persönliche und firmeninterne Module | offen |
@@ -45,7 +45,11 @@ Freigabe Schritt 2b: Axel hat das am 10.12.2026 persönlich freigegeben.
 
 Schritt 2 ist am 10.12.2026 bearbeitet. Die Ergebnisse stehen in [schritt-2-auswahl.md](../pruefungen/umbau-aios-coding/schritt-2-auswahl.md), die Übergabe mit Abweichungen, offenen Fragen und Risiken in [schritt-2-uebergabe.md](../pruefungen/umbau-aios-coding/schritt-2-uebergabe.md).
 
-Axel hat die Fragen aus Abschnitt 4 der Übergabe beantwortet, der erste Push von `aios-privat` und `aios-blockbrain` ist erledigt, und die Freigabezeile für Schritt 2b steht oben unter „Freigaben“. Axel hat sie selbst eingetragen. Schritt 2b (Zielstruktur und Modulvertrag) beginnt laut PRD in einer neuen Hauptsession. Sie liest PRD, Plan, Notizen und die Übergabe von Schritt 2 samt Abschnitt 8, gibt Axel die Startmeldung nach PRD, wartet auf seine Bestätigung und vergleicht die produktive Ablage gegen die Hash-Basis.
+Axel hat die Fragen aus Abschnitt 4 der Übergabe beantwortet, der erste Push von `aios-privat` und `aios-blockbrain` ist erledigt, und die Freigabezeile für Schritt 2b steht oben unter „Freigaben“. Axel hat sie selbst eingetragen. Schritt 2b (Zielstruktur und Modulvertrag) läuft seit dem 10.12.2026 abends. Axel hat angewiesen, ihn nach einer Kontextverdichtung in derselben Hauptsession zu beginnen. Die Unterlagen sind gelesen, die Startmeldung ist gegeben, der Vergleich gegen die Hash-Basis zeigt keine Abweichung in den festen Dateien.
+
+Schritt 2b ist am 10.12.2026 und 11.12.2026 bearbeitet. Die Entwürfe [zielstruktur.md](../docs/zielstruktur.md) und [coding-ablage.md](../docs/coding-ablage.md) liegen vor. Axel hat am 11.12.2026 acht Wahlen entschieden, sie sind eingearbeitet. Die Zweitmeinung von Codex hielt die Entwürfe für nicht abnahmefähig, ihre Befunde sind bis auf eine Stilfrage zum bestehenden PRD eingearbeitet oder offen benannt. Drei neu gestartete Opus-Agenten haben die Fassung und die Korrekturen danach geprüft. Stand, Abweichungen und offene Fragen stehen in der [Übergabe](../pruefungen/umbau-aios-coding/schritt-2b-uebergabe.md).
+
+Nächste Arbeit: Axel nimmt Zielstruktur und Modulvertrag gemeinsam mit dem Agenten ab. Vorher beantwortet er die Fragen aus Abschnitt 7 der Übergabe, zuerst die, ob Codex die korrigierte Fassung nachprüfen soll. Schritt 3 beginnt erst mit seiner Freigabezeile.
 
 ## Grenzen
 
@@ -53,6 +57,7 @@ Axel hat die Fragen aus Abschnitt 4 der Übergabe beantwortet, der erste Push vo
 - Dateien mit Zugangsdaten nur nach Pfad, Größe, Änderungszeit und Rechten erfassen.
 - In allen Repos außer `aios-neuaufbau` nur `git status`, `git diff`, `git log` und `git ls-files`. Ausgenommen sind seit dem 10.12.2026 die zwei neuen Repos `aios-privat` und `aios-blockbrain`. Für sie gelten laut PRD dieselben Git-Regeln wie für `aios-neuaufbau`.
 - Gebaut wird nur im Repo auf `umbau/aios-coding`. Kein Force-Push, keine geänderte Historie. Nach `main` nur per Pull Request mit Axels Freigabe.
+- Seit dem 11.12.2026 gilt Axels Dauerfreigabe für Pushes auf `umbau/verteilung` in `aios-privat` und `aios-blockbrain`, nie mit Force und nie auf `main`.
 - Das Kern-Repo ist auf GitHub öffentlich. Vor dem ersten Push von `umbau/aios-coding` entscheidet Axel ausdrücklich, ob die Prüfunterlagen öffentlich werden dürfen. Der Push von `05efdea` auf `main` am 10.12.2026 war eine einmalige Ausnahme auf Axels Auftrag.
 - Der Forge-Daemon wird vor Schritt 4 entladen und deaktiviert, durch Axel selbst oder auf seinen ausdrücklichen Auftrag. Ohne diesen Auftrag bleibt `~/Library/LaunchAgents` gesperrt.
 - Offene Wahl oder mehrdeutiger Befund: Optionen mit Empfehlung vorlegen und warten.
