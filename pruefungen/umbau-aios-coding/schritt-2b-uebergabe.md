@@ -283,3 +283,58 @@ Nicht geprüft hat Codex nach eigener Angabe: die Testsuite, Hooks, Installer, T
 ### Prüfung dieser Korrekturen
 
 Die Korrekturen dieses Abschnitts prüft Codex in einem vierten Auftrag nach. Das Ergebnis folgt in Abschnitt 13.
+
+## 13. Vierte Prüfung durch Codex am 11.12.2026
+
+Codex hat den Stand des Commits `5bd5479` geprüft, mit demselben Modell und hohem Denkaufwand, nur lesend. Sein Urteil: weiter nicht abnahmefähig. Fast alle Befunde sitzen an einer Stelle, dem Rot-Beleg über den ersten Code-Commit, weitere Teilcommits, einen Merge und einen Wechsel der Konfiguration. Die benannten Grenzen bei Arbeitsbaum, Laufumgebung und Client-Hooks kann nach Codex Schritt 4 untersuchen.
+
+### Stand der elf Befunde der dritten Prüfung
+
+| Nr. | Befund aus Abschnitt 12 | Stand laut Codex |
+| --- | --- | --- |
+| 1 | Rot-Beleg gegen den Plan im Index | geschlossen. Für spätere Commits blieb der Satz mehrdeutig, siehe neuer Befund 1 |
+| 2 | Später erzeugter Rot-Beleg ersetzt den ursprünglichen | nicht geschlossen, siehe neue Befunde 1 und 2 |
+| 3 | Fassung der Konfiguration beim Commit, der sie ändert | nicht geschlossen, siehe neuer Befund 3 |
+| 4 | Ablage eines gescheiterten Rot-Versuchs | geschlossen |
+| 5 | Wiederverwendung bei geändertem Testbefehl | geschlossen |
+| 6 | Umgebung des Laufs erzeugt einen falschen Rot-Beleg | offen benannt |
+| 7 | Basis außerhalb der Linie der ersten Elternteile | nicht geschlossen, siehe neuer Befund 5 |
+| 8 | Frischer Subagent als Prüfer | geschlossen. Der technische Nachweis steht mit Schritt 4 aus |
+| 9 | Sätze zum Fingerprint | geschlossen |
+| 10 | Aufruf von Python im vierten Vertragsbeispiel | geschlossen |
+| 11 | Nachtrag und Plan | geschlossen |
+
+Zwei Aussagen aus Abschnitt 12 schränkt diese Prüfung ein. „Zehn sind eingearbeitet“ beschrieb die Bearbeitung, nicht den Prüfstand: Drei dieser zehn stuft Codex als nicht geschlossen ein. Der Satz, der Stand `umgesetzt` folge allein `test.json`, gilt nur für Schritte mit Kennung. Bei einem Schritt ohne Kennung bestimmt der gültige grüne Beleg der Suite den Stand.
+
+### Neue Befunde und was geändert ist
+
+| Schwere | Befund | Was geändert ist |
+| --- | --- | --- |
+| blockierend | Für den ersten Code-Commit eines Schritts fehlte ein ausdrücklicher Prüfmaßstab. Der Commit konnte bei seiner eigenen Prüfung schon als erster Code-Commit gelten, dann entfiel der Vergleich mit seinem Vorgänger. Ein späterer Code-Commit konnte einen rechtmäßigen Rot-Beleg zurückweisen, wenn der Testbefehl inzwischen geändert war | Die Bedingung Zeitpunkt nennt drei Lagen: vor dem ersten Code-Commit, am ersten Code-Commit und danach. Am ersten Code-Commit vergleicht der Sperrpunkt für jede Kennung die Teilsumme `code` des Rot-Belegs mit der des Vorgängers. Mit diesem Commit sind die Rot-Belege des Schritts verankert, danach zählt der Plan des verankernden Commits. Abweichend vom Vorschlag von Codex zählt vor der Verankerung immer der Plan bei der Prüfung, auch wenn der Rot-Beleg schon in einem früheren Commit ohne Code liegt. Passt sein Befehl dann nicht mehr, wird er neu erzeugt |
+| blockierend | Die Merge-Regel konnte einen rechtmäßigen Schritt festsetzen. Abschnitt 2 verlangte nach jedem Merge neue Belege, ein neuer Rot-Beleg war nach einem Code-Commit aber ungültig. Vor dem ersten Code-Commit sperrte eine Regel das Ersetzen, das eine andere verlangte | Abschnitt 2 verlangt nach einem Merge nur neue Testergebnisse und einen neuen Beleg der Suite. Die Merge-Regel trennt zwei Fälle. Sind die Rot-Belege noch nicht verankert, darf der neue Rot-Lauf sie ersetzen. Sind sie verankert, bleiben sie unverändert. Ein Konflikt wird zugunsten der verankerten Fassung aufgelöst, sonst wird die verbleibende Arbeit ein neuer Schritt. Der Sperrpunkt Commit lehnt jeden Commit ab, der einen verankerten Rot-Beleg des laufenden Schritts ändert oder entfernt, auch einen Merge-Commit. Die Sperre gegen das Überschreiben ist berichtigt |
+| blockierend | Nach einer Änderung der Konfiguration ließ sich ein alter Beleg nicht von einem neuen unterscheiden, wenn Befehl und Fingerprint gleich blieben. Offen war auch, ob ein gewöhnlicher Lauf nach dem Stagen schon mit der Fassung im Index rechnet | Jeder Beleg hält die Fassung der Konfiguration fest, Belege zu Tests im neuen Feld `config`, Bug-Scan und Review in der neuen Kopfzeile `Konfiguration`. Ein Beleg gilt nur mit der Fassung, mit der die Prüfung rechnet. Die Sperre am Schreibwerkzeug rechnet mit der Fassung des letzten Commits, das Skript und der Sperrpunkt Commit mit der Fassung im Index. Verankerte Rot-Belege behalten ihren Bezug und ziehen bei einem verlegten Belegordner unverändert mit um. Über den Vorschlag von Codex hinaus gehen zwei Punkte: die Kopfzeile für Bug-Scan und Review und die Regel, dass ein Commit mit geänderter Konfiguration keine Code-Änderung enthält, ausgenommen im Einrichtungsschritt |
+| wichtig | Der Vergleich der Teilsumme belegt den Code-Stand des Rot-Laufs, nicht die Reihenfolge der Schreibvorgänge. Code, der vor dem Rot-Lauf geschrieben und vollständig zurückgenommen wurde, bleibt unerkannt | Nicht geschlossen. Der Weg steht neu in der Tabelle der offenen Wege und als offener Punkt für Schritt 4. Drei Sätze in den Abschnitten 7 und 9 sagen jetzt, dass nur der Code-Stand belegt ist |
+| wichtig | War die Basis nur über einen weiteren Elternteil erreichbar, konnte der Gesamtvergleich die zugesagten Listen nicht bilden. Der Satz, ein Vorspulen mache die Belege veraltet, stimmte bei reinen Doku-Änderungen nicht | Ist die Basis über einen anderen Elternteil erreichbar, wertet die Übergabe alle Commits aus, die seit der Basis dazugekommen und erreichbar sind. Ist sie nicht erreichbar, nennt die Übergabe jede Liste, die sich aus dem Gesamtvergleich nicht ermitteln lässt. Nach einem Vorspulen gelten Belege nach den üblichen Bedingungen aus Abschnitt 7 |
+| wichtig | Ein gewöhnlicher Lauf, in dem ein Test der Kennung scheitert, war nicht eindeutig `red` oder `error`. Statustabelle und Gültigkeitstabelle nannten verschiedene Bedingungen für Grün | Die Ergebnisse `green`, `red` und `error` sind für Läufe zur Kennung und für die Suite festgelegt. Der erwartete Fehlertext zählt nur beim Rot-Lauf. Die Statustabelle nennt für `grün` das gültige grüne Testergebnis. Bei einem Schritt ohne Kennung bestimmt der gültige grüne Beleg der Suite den Stand `umgesetzt` |
+| gering | Köpfe der Entwürfe, Übergabe, Notizen und Plan zeigten verschiedene Stände. Der Plan führte von der Nachprüfung direkt zur Abnahme | Die Köpfe beider Entwürfe nennen den Stand nach der vierten Prüfung und verweisen auf diesen Abschnitt. Plan und Notizen sind nachgezogen |
+
+Die Hauptsession hat jeden Befund am Text bestätigt. Sechs sind eingearbeitet, der Befund zur Reihenfolge der Schreibvorgänge ist offen benannt, wie Codex es vorschlägt. Die Tabelle der offenen Wege hat jetzt 17 Zeilen statt 16, das Review weiter sechs zusätzliche Prüfpunkte.
+
+Codex bestätigt außerdem: Die Zählung von 16 Wegen und sechs Prüfpunkten stimmte am Stand `5bd5479` an allen maßgeblichen Stellen. Wahl 3 ist für Build-Dateien richtig wiedergegeben. Alle vier Vertragsbeispiele sind gültiges JSON, und das vierte Beispiel passt zur Feldtabelle.
+
+Nicht geprüft hat Codex nach eigener Angabe: Hooks, Installer, Testwerkzeuge, Testsuite und Jobs in der Ausführung, dazu frühere Originalberichte, die Läufe der Hauptsession, externe Quellen, Lizenzen, andere Repos und produktive Ablagen. Die Abläufe hat es am Wortlaut durchgespielt.
+
+### Verlauf der vier Prüfungen
+
+| Prüfung | blockierend | wichtig | gering |
+| --- | --- | --- | --- |
+| Erste, die Zweitmeinung aus Abschnitt 5 | 3 | 5 | 2 |
+| Zweite, Abschnitt 11 | 3 | 4 | 1 |
+| Dritte, Abschnitt 12 | 3 | 5 | 3 |
+| Vierte, dieser Abschnitt | 3 | 3 | 1 |
+
+Die Zahl der blockierenden Befunde ist in vier Runden nicht gesunken. Der Bereich ist enger geworden: Von den elf Befunden der dritten Prüfung sind sieben geschlossen, und die drei blockierenden der vierten betreffen alle den Rot-Beleg und die Konfiguration. Die Hauptsession hat diese Regeln deshalb zusammenhängend neu gefasst, statt weitere Einzelsätze zu ergänzen.
+
+### Prüfung dieser Korrekturen
+
+Die Korrekturen dieses Abschnitts hat bisher nur die Hauptsession selbst gegengelesen. Codex prüft sie in einem fünften Auftrag nach. Das Ergebnis folgt in Abschnitt 14. Danach entscheidet Axel über die Abnahme.
