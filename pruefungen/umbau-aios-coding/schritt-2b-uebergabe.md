@@ -391,3 +391,53 @@ Die Zahl der blockierenden Befunde liegt weiter bei drei je Runde. Zwei der drei
 ### Prüfung dieser Korrekturen
 
 Die Korrekturen dieses Abschnitts hat bisher nur die Hauptsession selbst gegengelesen. Codex prüft sie in einem sechsten Auftrag nach. Das Ergebnis folgt in Abschnitt 15. Danach entscheidet Axel über die Abnahme.
+
+## 15. Sechste Prüfung durch Codex am 11.12.2026
+
+Codex hat den Stand des Commits `e49cc03` geprüft, mit demselben Modell und hohem Denkaufwand, nur lesend. Sein Urteil: weiter nicht abnahmefähig. Alle sechs Befunde der fünften Prüfung nennt es geschlossen. Die Verankerung der Rot-Belege trägt nach seiner Prüfung im Normalablauf. Drei neue Hindernisse bleiben, dazu zwei wichtige Befunde und ein geringer.
+
+Auf die Frage nach der Tragfähigkeit empfiehlt Codex, den Commit einfacher zu fassen: Für jede Art von Commit soll an einer Stelle stehen, welche Belege und welcher Planstand zählen und welche Regel bei einem Merge vorgeht.
+
+### Stand der sechs Befunde der fünften Prüfung
+
+Alle sechs sind laut Codex geschlossen: der Umzug des Belegordners, die Ergebnisse `green` und `red`, der Beleg vor einem Refactoring, die Testergebnisse im Merge-Commit, die Basis über einen weiteren Elternteil und die Kurzfassungen in Abschnitt 12 der Coding-Ablage.
+
+Die eine Linie zur Basis trägt Codex mit. Die Ausnahme für einen Merge-Commit, der die Konfiguration zusammen mit Code ändert, trägt es für einen Merge außerhalb eines laufenden Schritts und für den Einrichtungsschritt. Für einen Merge während eines laufenden Schritts fehlte der Vorrang, siehe neuer Befund 4.
+
+### Neue Befunde und was geändert ist
+
+| Schwere | Befund | Was geändert ist |
+| --- | --- | --- |
+| blockierend | Der Entwurf nannte einen Rot-Beleg in einem früheren Commit ohne Code. Ein solcher Commit scheitert aber an der grünen Suite, sobald die Suite die neuen Tests ausführt | Der Satz ist gestrichen. Neue Tests und ihre Rot-Belege bleiben bis zum ersten Code-Commit im Arbeitsbaum und gehen mit ihm mit. Der erste Code-Commit macht die Tests aller Kennungen des Schritts grün. Ein zu großer Schritt wird geteilt. Ein eigener Commit nur mit roten Tests bräuchte eine Änderung der PRD-Vorgabe zur grünen Suite und damit Axels Entscheidung |
+| blockierend | Bündelt ein Testbefehl mehrere Werkzeuge und kann eines nicht starten, konnte der Lauf trotzdem als Rot-Beleg gelten, wenn ein anderes den erwarteten Fehler meldet | Das Ergebnis eines Laufs entsteht in fester Reihenfolge, die erste zutreffende Bedingung entscheidet. Ein abgebrochener oder nicht gestarteter Teil und ein fehlender oder ungültiger Testbericht ergeben `error`, auch wenn schon ein passender gescheiterter Test gemeldet ist. Woran das Skript das je Testwerkzeug erkennt, ist ein offener Punkt für Schritt 4 |
+| blockierend | Fehlt das Commit-Objekt der Basis, war der Vergleich unmöglich, der Sperrpunkt Übergabe aber nicht geregelt | Bug-Scan und Review gelten dann nicht, und der Sperrpunkt Übergabe ist nicht erfüllt. Das Skript schreibt den Zwischenstand mit diesem Grund |
+| wichtig | Offen war, welche Regel gilt, wenn ein Merge während eines laufenden Schritts eine Änderung der Konfiguration mitbringt | Für eine eingehende Änderung gilt allein die Merge-Regel. Die Suite läuft mit der Fassung im Index, verankerte Rot-Belege bleiben geschützt. Eine eigene Änderung der Konfiguration geht weiter nur über den getrennten Commit |
+| wichtig | Kommt nach dem Review ein Eintrag in den Listen der Übergabe dazu, ohne dass sich der Fingerprint ändert, bleibt das Review gültig, hat den Eintrag aber nicht gesehen. Beispiel ist eine Änderung an einer Build-Datei samt ihrer Rücknahme nach einem Vorspulen | Nicht geschlossen. Der Weg steht neu in der Tabelle der offenen Wege, der offene Punkt für Schritt 4 nennt jetzt alle Listeneinträge nach dem Review. Für Doku war dieselbe Grenze schon benannt |
+| gering | Der Satz, nichts erscheine als neu, was schon in der Basis liegt, ging weiter als die Regel | Der Satz gilt jetzt nur für das, was die Übergabe einem Merge-Commit zurechnet |
+
+Die Hauptsession hat jeden Befund am Text bestätigt. Fünf sind eingearbeitet, der Befund zu Listeneinträgen nach dem Review ist offen benannt. Die Tabelle der offenen Wege hat jetzt 18 Zeilen statt 17, das Review weiter sechs zusätzliche Prüfpunkte.
+
+Der Empfehlung von Codex folgt ein neuer Unterabschnitt „Der Commit je Art“ in Abschnitt 9 der Coding-Ablage. Er nennt eine Grundregel für jeden Commit und je Art, was der Commit darüber hinaus verlangt und ob er die Konfiguration ändern darf. In diesen Fragen geht er anderen Stellen des Entwurfs vor. Für einen Merge-Commit gilt allein seine Zeile.
+
+Zwei Sätze hat die Hauptsession dabei ohne Befund von Codex ergänzt. Testergebnisse des Schritts gehen in seinen Code-Commit mit, ihr Ergebnis prüft der Sperrpunkt Commit aber nicht, darüber entscheidet die Suite. Und ein Scheitern wegen fehlenden Codes zählt nur als erwartet, wenn das Testwerkzeug den Test als gescheitert meldet.
+
+Codex bestätigt außerdem: Die Zählung von 17 Wegen und sechs Prüfpunkten stimmte am Stand `e49cc03`. Ein Refactoring mit vorbereitendem Beleg, mehreren Läufen, zwei Code-Commits und einem Wechsel des Testbefehls läuft durch. Die Ergebnisse der Läufe sind für alle durchgespielten Paare aus Rückgabewert und Testausgang eindeutig. Ein Merge vor der Verankerung, die Verankerung über zwei Code-Commits und ein neuer Rot-Beleg in einem späteren Schritt laufen durch. Die Listenregel trägt beim Vorspulen auf einen fremden Merge-Commit, bei einer Basis außerhalb der Ahnenlinie und bei der Basis `leer`.
+
+Nicht geprüft hat Codex nach eigener Angabe: Hooks, Skripte, Installer, Testwerkzeuge, Testsuite und Jobs in der Ausführung, dazu frühere Originalberichte, externe Quellen, Lizenzen, andere Repos und produktive Ablagen.
+
+### Verlauf der sechs Prüfungen
+
+| Prüfung | blockierend | wichtig | gering |
+| --- | --- | --- | --- |
+| Erste, die Zweitmeinung aus Abschnitt 5 | 3 | 5 | 2 |
+| Zweite, Abschnitt 11 | 3 | 4 | 1 |
+| Dritte, Abschnitt 12 | 3 | 5 | 3 |
+| Vierte, Abschnitt 13 | 3 | 3 | 1 |
+| Fünfte, Abschnitt 14 | 3 | 2 | 1 |
+| Sechste, dieser Abschnitt | 3 | 2 | 1 |
+
+Die Zahl der blockierenden Befunde liegt weiter bei drei je Runde. Anders als in der dritten bis fünften Runde sind diesmal alle Befunde der vorigen Prüfung geschlossen. Zwei der drei blockierenden Befunde setzen wieder an Sätzen an, die erst eine der letzten zwei Korrekturen gebracht hat: am Rot-Beleg in einem früheren Commit und an der Regel zur fehlenden Basis. Der dritte betrifft einen Randfall bei zusammengefassten Testbefehlen.
+
+### Prüfung dieser Korrekturen
+
+Die Korrekturen dieses Abschnitts hat bisher nur die Hauptsession selbst gegengelesen. Codex prüft sie in einem siebten Auftrag nach. Das Ergebnis folgt in Abschnitt 16. Danach entscheidet Axel über die Abnahme.
