@@ -106,7 +106,7 @@ Jede Regel hängt an einer Phase und wird bevorzugt als Test oder Skript umgeset
 | 4 · Implementierung | Für eine Verhaltensänderung zuerst das erwartete fachliche Scheitern des Tests belegen, danach seinen Erfolg. Ein kaputter Testaufruf zählt nicht als Rot-Beleg. | Skript erfasst Testfall, Ausgangsstand und erwarteten Fehler vor der Änderung |
 | 4 · Implementierung | Eine reproduzierbare Agentenkorrektur wird zu einem Regressionstest, der beim früheren Fehlverhalten scheitert, statt zu einer Zeile in der Regeldatei. Bei Ermessensfragen wird eine Reviewfrage mit Beleg festgehalten. | Test am betroffenen Einstiegspunkt |
 | 5 · Prüfung | Der Bug-Scan untersucht betroffene Zustandsübergänge. Das Code-Review vergleicht das Ergebnis mit dem ursprünglichen Ziel und den Projektstandards und prüft, ob die Tests das Richtige prüfen. | Prüffrage in den beiden Phasen-Skills, je Prüfauftrag ein frischer Subagent |
-| 5 · Prüfung | Prüfbelege gehören zum tatsächlich geprüften Stand. Nach jeder Codeänderung seit der letzten Prüfung laufen Bug-Scan und Code-Review vollständig über den gesamten neuen Änderungsstand, jeweils in frischem Kontext. | Skript vergleicht Prüfgegenstand mit gespeichertem Stand, einschließlich uncommitteter relevanter Dateien; der Commit-Hash allein reicht nicht |
+| 5 · Prüfung | Prüfbelege gehören zum tatsächlich geprüften Stand. Nach jeder Codeänderung seit der letzten Prüfung laufen Bug-Scan und Code-Review vollständig über den gesamten neuen Änderungsstand, jeweils in frischem Kontext. | Skript vergleicht Prüfgegenstand mit gespeichertem Stand, einschließlich uncommitteter relevanter Dateien. Der Commit-Hash allein reicht nicht |
 | 6 · Übergabe | Die Übergabe zeigt je Anforderungskennung den aktuellen Beleg: grün, rot, kein Test gefunden oder veraltet. Die noch nötige Entscheidung wird benannt. Die Übersicht ist keine weitere führende Aufgabenliste. | Skript ordnet Tests über die Kennung im Testnamen den Anforderungen in `PLAN.md` zu |
 
 **Wiederaufnahmetest.** Eine frische Sitzung erhält nur `PLAN.md`, `NOTIZEN.md` und die Übergabe und muss den letzten geprüften Schritt und den nächsten offenen Schritt richtig nennen. Ein Skript vergleicht die Antwort mit dem bekannten Sollwert. Das ist ein Abnahmetest für das AIOS selbst, nicht für jeden Commit, und läuft beim Umbau sowie nach größeren Änderungen am System.
@@ -142,7 +142,7 @@ Spartan Forge liefert nur noch Rohmaterial, kein System. Quelle ist der Snapshot
 
 | Bestandteil | Umgang | Ziel in AIOS Coding |
 | --- | --- | --- |
-| FDE-Methodik: Anforderungsklärung, Contracts vor Implementierung, TDD, dateigestützte Planung, Planen–Implementieren–Validieren | Übernehmen und kürzen | Ablauf-Skill und Phasenreferenzen |
+| FDE-Methodik: Anforderungsklärung, Contracts vor Implementierung, TDD, dateigestützte Planung, die Abfolge Planen, Implementieren, Validieren | Übernehmen und kürzen | Ablauf-Skill und Phasenreferenzen |
 | Inhalte von Bug-Scanner und Reviewer | Übernehmen und kürzen | Phasen-Skills Bug-Scan und Code-Review, Reviewer-Agent |
 | Allgemein nutzbare Entwicklungsbefehle | Nicht als eigene Skills übernehmen (Entscheidung Axel, 11.12.2026). Der nützliche Teil von `repo-recon` geht in den Ablauf-Skill | Ablauf-Skill |
 | 13 lokal geänderte Forge-Dateien | Auf Verbesserungen prüfen, Nützliches einarbeiten | Je nach Inhalt |
@@ -163,7 +163,7 @@ Spartan Forge liefert nur noch Rohmaterial, kein System. Quelle ist der Snapshot
 
 | Drittquelle | Herkunft | Lizenz |
 | --- | --- | --- |
-| pstack | Lauren Tan, Original in `cursor/plugins` unter `pstack`; Portierungen anderer Autoren sind nicht geprüft | MIT, Copyright 2026 Lauren Tan |
+| pstack | Lauren Tan, Original in `cursor/plugins` unter `pstack`. Portierungen anderer Autoren sind nicht geprüft | MIT, Copyright 2026 Lauren Tan |
 | Matt Pocock Skills | `mattpocock/skills`, für Claude Code als Plugin, für andere Agenten über die Skills CLI | MIT, Copyright 2026 Matt Pocock |
 
 **Weeklys und Coaching.**
@@ -186,11 +186,11 @@ Die Migration läuft in den Schritten 1 bis 8, dazu Schritt 2b. Jeder Schritt be
 | 2. Allgemeinen Bestand auswählen | Auswahl, welche Dateien für den Merge in Frage kommen. Umschreiben passiert erst ab Schritt 3. | Jede Datei als A geprüft. Deutsch und Englisch gleicher Umfang. Steuerweg, Knowledge-MCP und Secrets-Datei nicht im Bestand. | Entwurf verwerfen, zurück auf die gepinnten Ursprungsstände |
 | 2b. Zielstruktur und Modulvertrag | Ordnerstruktur, Modulvertrag, Aufbau eines Moduls, Inhalt von Kern, AIOS Coding und persönlichen Modulen | Axel nimmt Zielstruktur und Modulvertrag gemeinsam mit dem Agenten ab | Noch nichts installiert, Entwurf verwerfen |
 | 3. Installer in Testprofilen | Neuer Installer, geprüft mit kleinen Testmodulen ohne echten Inhalt, ausgehend vom AIOS-Kern und dessen Installer | Vorschau, Installation, Update, Entfernung, Wiederaufnahme nach Abbruch. Belegte Zielpfade, lokal geänderte Dateien, Symlinks, Neuinstallation mit vorhandenem Profil. Deterministische Clientfassungen für Skills und Agenten. | Testinstallation per Journal zurücknehmen, echtes Profil unberührt |
-| 4. AIOS Coding übernehmen | Portierung nach Abschnitt 10, mit dem Skill-Builder statt Leonidas | Synthetischer Auftrag läuft durch alle sechs Phasen. Lokal geänderter Agent bleibt als Konflikt sichtbar. Skill-Builder-Nachweis liegt vor. | Modul im Testprofil deaktivieren; alte Forge-Installation wird weder synchronisiert noch deinstalliert |
+| 4. AIOS Coding übernehmen | Portierung nach Abschnitt 10, mit dem Skill-Builder statt Leonidas | Synthetischer Auftrag läuft durch alle sechs Phasen. Lokal geänderter Agent bleibt als Konflikt sichtbar. Skill-Builder-Nachweis liegt vor. | Modul im Testprofil deaktivieren. Die alte Forge-Installation wird weder synchronisiert noch deinstalliert |
 | 5. Persönliche und firmeninterne Module | Jedes Modul einzeln aktivieren und entfernen | Freitagslauf stellt aus den Logs die richtige Woche zusammen. Medien- und Wissensmodule funktionieren mit neutralem Testziel. | Nur das betroffene Modul zurücknehmen |
 | 6. Clients auf dem Mac | Claude Code und Codex getrennt abnehmen, in Testprofilen auf dem Arbeits-Mac | Beide Clients laden Regeln und Skills nativ. Hook-Durchsetzung je Client nachgewiesen. Die Installer-Tests laufen zusätzlich in einem Linux-Container ohne launchd. | Nur den betroffenen Client abschalten, bisheriger Betrieb läuft weiter |
 | 7. Kontrolliert umschalten | Reihenfolge: zuerst das private MacBook als Neuinstallation von null, danach der Arbeits-Mac. Reste alter Installationen auf dem privaten MacBook vorher per Bestandsabgleich erfassen. | Modulbestand, Pfade und Rechte entsprechen der bestätigten Vorschau. Wiederherstellung aus der Sicherung wurde vorher tatsächlich geprüft. | Auf die zuletzt verifizierte Installation zurückschalten. Alte Jobs, Regelkopien und private Daten erst nach Zuordnung und Entscheidung bereinigen. |
-| 8. VPS und OpenBot | Nach Abschluss des Umbaus auf beiden Macs: AIOS auf dem Hostinger-VPS mit beiden Zielen installieren, Claude Code und Codex. OpenBot nutzt es über die Codex- und Claude-Code-CLI mit. Axel überträgt die Secrets-Datei selbst. | Installer läuft unter Linux. Secrets-Datei hat Rechte 600 und liegt außerhalb jedes Repos und der Runtime. Vorbehaltlich der Codex-Hook-Lösung aus Abschnitt 14: Hooks greifen auch in Sitzungen ohne Fenster, und offene Entscheidungen des FDE-Skills kommen im OpenBot-Chat bei Axel an. Ein lesender Testauftrag findet eine bekannte Funktion samt Prüfbeleg. Ob VPS-Sitzungen in den Freitagslauf eingehen, entscheidet Axel. | AIOS auf dem VPS entfernen; der bisherige OpenBot-Betrieb läuft unverändert weiter |
+| 8. VPS und OpenBot | Nach Abschluss des Umbaus auf beiden Macs: AIOS auf dem Hostinger-VPS mit beiden Zielen installieren, Claude Code und Codex. OpenBot nutzt es über die Codex- und Claude-Code-CLI mit. Axel überträgt die Secrets-Datei selbst. | Installer läuft unter Linux. Secrets-Datei hat Rechte 600 und liegt außerhalb jedes Repos und der Runtime. Vorbehaltlich der Codex-Hook-Lösung aus Abschnitt 14: Hooks greifen auch in Sitzungen ohne Fenster, und offene Entscheidungen des FDE-Skills kommen im OpenBot-Chat bei Axel an. Ein lesender Testauftrag findet eine bekannte Funktion samt Prüfbeleg. Ob VPS-Sitzungen in den Freitagslauf eingehen, entscheidet Axel. | AIOS auf dem VPS entfernen. Der bisherige OpenBot-Betrieb läuft unverändert weiter |
 
 ## 13. Zurückgestellt und Prüfpunkte
 
@@ -198,7 +198,7 @@ Die Migration läuft in den Schritten 1 bis 8, dazu Schritt 2b. Jeder Schritt be
 
 **Prüfpunkte für den umsetzenden Agenten.**
 
-- [ ] Format der Codex-Agentendateien gegen die offizielle OpenAI-Dokumentation verifizieren; die bisherigen Angaben stammen aus Drittquellen.
+- [ ] Format der Codex-Agentendateien gegen die offizielle OpenAI-Dokumentation verifizieren. Die bisherigen Angaben stammen aus Drittquellen.
 - [ ] Mapping-Tabelle der Agentenfelder zwischen Claude Code und Codex aufstellen und mit Tests absichern.
 - [ ] Doppelte Skills und Agenten-Aliase gegen die Einquellen-Struktur abgleichen.
 - [ ] Inhalt von `PLAN.md` und `NOTIZEN.md` lesen und Plan, Entscheidungen, Anforderungskennungen und Belege daran anbinden.
@@ -206,7 +206,7 @@ Die Migration läuft in den Schritten 1 bis 8, dazu Schritt 2b. Jeder Schritt be
 - [ ] Ordnerstruktur des lokalen Wissensspeichers und Format der Quellen-Konfiguration festlegen. Zugriffsvertrag für lokalen Speicher und Knowledge-MCP muss identisch sein.
 - [ ] Lizenzdateien von pstack und Matt Pocock Skills im Wortlaut lesen und entscheiden: externe Abhängigkeit oder mit Lizenzhinweis ins Paket.
 - [ ] `cleanupPeriodDays` in `~/.claude/settings.json` prüfen und in `~/.codex/sessions` nach Dateien suchen, die älter als 30 Tage sind.
-- [ ] Hook-Durchsetzung in beiden Clients über die normalen Einstiegspunkte nachweisen: fehlender Contract, Teststartfehler und fehlender Rot-Beleg verhindern die Implementierung; eine rote Suite verhindert den Commit; der Positivfall läuft. Ein manueller Skriptaufruf belegt keine Durchsetzung.
+- [ ] Hook-Durchsetzung in beiden Clients über die normalen Einstiegspunkte nachweisen: Fehlender Contract, Teststartfehler und fehlender Rot-Beleg verhindern die Implementierung. Eine rote Suite verhindert den Commit. Der Positivfall läuft. Ein manueller Skriptaufruf belegt keine Durchsetzung.
 - [ ] Synthetischen Auftrag in beiden Clients mit gleichem Ausgangsstand erproben: eine Tatsache steht im Repo, eine Zielentscheidung ist offen, nur ein Planschritt hängt davon ab. Beobachten, ob ohne zusätzliche Textregel unnötig gefragt oder geraten wird.
 - [ ] Review-Test: grüne Suite, aber eine Zielanforderung fehlt. Das frische Review muss die Lücke nennen. Für den Bug-Scan einen konkreten Übergangsfehler einbauen. Je Prüflauf nachweisen, dass ein eigener Kontext lief.
 - [ ] Nach erfolgreicher Prüfung eine relevante uncommittete Datei ändern: alte Prüfergebnisse gelten als veraltet, die Fertigmeldung bleibt gesperrt, bis Bug-Scan und Review den gesamten neuen Stand in frischem Kontext geprüft haben. Ein unveränderter Stand muss gültige Ergebnisse wiederverwenden.
@@ -277,7 +277,7 @@ Der Bestandsabgleich läuft auf Axels Arbeits-Mac, weil dort die geänderten For
 
 ### Durchsetzung präzisiert
 
-- **Sperrpunkte.** Es gibt drei: Beginn der Implementierung (Contract und Rot-Beleg nötig), Commit (Suite grün, kein Prüfstand veraltet, keine Datei unter `prototyp/`) und Übergabe (aktueller Bug-Scan und aktuelles Review für den gesamten Stand). Den Start eines abhängigen Planschritts prüft das Skript über einen Status in `PLAN.md`.
+- **Sperrpunkte.** Es gibt drei: Beginn der Implementierung (Contract und Rot-Beleg nötig), Commit (Suite grün für den aktuellen Stand, keine Datei unter `prototyp/`) und Übergabe (aktueller Bug-Scan und aktuelles Review für den gesamten Stand). Den Start eines abhängigen Planschritts prüft das Skript über einen Status in `PLAN.md`.
 - **Prototyp.** Die Freigabe in `PLAN.md` erteilt nur Axel. Ein Commit, der Dateien unter `prototyp/` enthält, wird abgelehnt.
 - **Übergabe.** Das Skript meldet je `REQ`-Kennung grün, rot, kein Test oder veraltet. Die noch nötige Entscheidung benennt der Agent in der Übergabe, nicht das Skript.
 - **Codex ohne gleichwertige Hooks.** Lässt sich die Durchsetzung in Codex nicht nativ umsetzen, legt der Agent Befund und Alternativen vor, etwa Git-Hooks. Er legt keinen Ersatz selbst fest.
@@ -293,7 +293,7 @@ In Schritt 2b werden zusätzlich festgelegt und von Axel abgenommen:
 
 ### Abnahmen ergänzt
 
-- **Schritt 3 und 4:** Kern installieren, ein Testmodul (Schritt 3) bzw. AIOS Coding (Schritt 4) hinzufügen und wieder entfernen; danach sind Profil, Projekte und Kern unversehrt. Ein Update trifft auf eine lokal veränderte Datei und meldet den Konflikt. Relevante Testfehler blockieren den Merge.
+- **Schritt 3 und 4:** Kern installieren, ein Testmodul (Schritt 3) bzw. AIOS Coding (Schritt 4) hinzufügen und wieder entfernen. Danach sind Profil, Projekte und Kern unversehrt. Ein Update trifft auf eine lokal veränderte Datei und meldet den Konflikt. Relevante Testfehler blockieren den Merge.
 - **Schritt 4:** Der Wiederaufnahmetest ist Teil der Abnahme. Die frische Sitzung antwortet in einem festen, maschinenlesbaren Format, das ein Skript mit dem Sollwert vergleicht.
 - **Schritt 4, Ersatz für Leonidas:** Der Skill-Builder erzeugt einen Phasen-Skill und die Quelle des Reviewer-Agenten. Beide bestehen die Mapping- und Ladetests in Claude Code und Codex.
 - **Schritt 4, Voraussetzung:** Der alte Forge-Daemon auf dem Arbeits-Mac ist vor Beginn von Schritt 4 entladen und gegen erneutes Laden deaktiviert, siehe „Änderungen nach Schritt 1“.
@@ -327,7 +327,7 @@ Für diese Punkte aus Schritt 1 sucht der Agent zuerst in der Inventur vom 22.10
 
 ### Ergänzungen aus dem zweiten Prüflauf
 
-- **Plan für den Umbau.** Die vorhandene `.aios/PLAN.md` in `aios-neuaufbau` beschreibt einen alten Stand. Auf dem Umbau-Branch wird sie ersetzt; der alte Stand bleibt auf main und in der Historie. Der Umbau bekommt auf `umbau/aios-coding` eine neue `PLAN.md`, die auf dieses PRD verweist und die Schritte 1 bis 8 führt.
+- **Plan für den Umbau.** Die vorhandene `.aios/PLAN.md` in `aios-neuaufbau` beschreibt einen alten Stand. Auf dem Umbau-Branch wird sie ersetzt. Der alte Stand bleibt auf main und in der Historie. Der Umbau bekommt auf `umbau/aios-coding` eine neue `PLAN.md`, die auf dieses PRD verweist und die Schritte 1 bis 8 führt.
 - **Ergebnis von Schritt 1.** „Rein lesend“ bezieht sich auf das System. Das Inventar wird als Markdown-Datei auf den Umbau-Branch geschrieben, etwa `pruefungen/umbau-aios-coding/inventur.md`. Den Branch darf der Agent dafür anlegen.
 - **Secrets in der Git-Historie.** Findet der Agent Keys oder Tenant-Angaben in einem Repo oder dessen Historie, stoppt er, informiert Axel und empfiehlt eine Rotation der Keys. Eine Änderung der Historie gibt es nur nach Axels ausdrücklicher Einzelentscheidung.
 - **precommit-review gehört zum Kern.** Der Skill bleibt im AIOS-Kern, damit das AIOS ohne AIOS Coding funktioniert. AIOS Coding nutzt ihn als Code-Review-Skill in Phase 5.
@@ -350,7 +350,7 @@ B und C liegen in zwei getrennten Repos, weil sie verschiedene Eigentümer haben
 | --- | --- | --- | --- |
 | `aios-neuaufbau` | A | AIOS-Kern und AIOS Coding | GitHub, bestehend |
 | `aios-privat` | B | Hyperframes, persönliche Skills, Medienabläufe, persönliche Hooks | Axels persönliches GitHub, privat |
-| `aios-blockbrain` | C | Steuerweg, Knowledge-MCP, Modul Zeiterfassung mit `zeiterfassung-vorbereiten`, Freitagslauf und `planhat-zeiterfassung` | Zunächst privat bei Axel; ob es in die Blockbrain-Organisation umzieht, klärt Axel intern |
+| `aios-blockbrain` | C | Steuerweg, Knowledge-MCP, Modul Zeiterfassung mit `zeiterfassung-vorbereiten`, Freitagslauf und `planhat-zeiterfassung` | Zunächst privat bei Axel. Ob es in die Blockbrain-Organisation umzieht, klärt Axel intern |
 
 - Der Installer bindet B- und C-Module aus lokalen Verzeichnissen ein.
 - Das bestehende private Erweiterungsrepo wird nicht umgebaut. Schritt 1 erfasst seinen Inhalt und ordnet jede Datei B oder C zu. In Schritt 2 wird verteilt, nachdem uncommittete Änderungen gesichert sind.
@@ -371,7 +371,7 @@ B und C liegen in zwei getrennten Repos, weil sie verschiedene Eigentümer haben
 - **Inventar erst nach Durchsicht pushen.** Das Inventar wird lokal committet. Gepusht wird es erst nach Axels Durchsicht, weil es Pfade, Kunden- und Tenant-Bezüge enthalten kann.
 - **Alte Zeitquellen.** Die Zeit-Hooks und der stündliche Workhours-Snapshot werden durch den Freitagslauf abgelöst. Sie werden im Inventar erfasst und erst in Schritt 7 nach Axels Freigabe abgeschaltet.
 - **Prototyp-Ordner.** `prototyp/` liegt in der Projektwurzel.
-- **Abnahme von Schritt 2 ergänzt.** Voraussetzung: Axel hat `aios-privat` und `aios-blockbrain` angelegt, uncommittete Änderungen im Erweiterungsrepo sind gesichert. Abnahme: Inhalt des Erweiterungsrepos ist auf B und C verteilt; `zeiterfassung-vorbereiten` und `planhat-zeiterfassung` sowie die englischen Fassungen `prepare-time-entries` und `planhat-time-tracking` sind aus `aios-neuaufbau` entfernt; Tests und Dokumente, die bisher 21 Skills zählen, sind angepasst. Rückfallweg: die Verteilung zurücknehmen.
+- **Abnahme von Schritt 2 ergänzt.** Voraussetzung: Axel hat `aios-privat` und `aios-blockbrain` angelegt, uncommittete Änderungen im Erweiterungsrepo sind gesichert. Abnahme: Der Inhalt des Erweiterungsrepos ist auf B und C verteilt. `zeiterfassung-vorbereiten` und `planhat-zeiterfassung` sowie die englischen Fassungen `prepare-time-entries` und `planhat-time-tracking` sind aus `aios-neuaufbau` entfernt. Tests und Dokumente, die bisher 21 Skills zählen, sind angepasst. Rückfallweg: die Verteilung zurücknehmen.
 - **Abnahme von Schritt 8 ergänzt.** Für Claude Code und für Codex wird auf dem VPS je ein eigener Nachweis erbracht.
 
 ### Änderungen nach Schritt 1
@@ -393,6 +393,8 @@ B und C liegen in zwei getrennten Repos, weil sie verschiedene Eigentümer haben
 
 - **Der Coding-Teil des Plans ist eine eigene Vorlagendatei im Modul AIOS Coding (Entscheidung Axel, 11.12.2026).** Bisher sollte die Projektvorlage des Kerns um die Coding-Felder erweitert werden. Dann trüge jeder neue Plan leere Tabellen, auch ohne Coding. Jetzt fügt der Ablauf-Skill den Coding-Teil beim Start in `PLAN.md` ein. Geändert ist dafür der dritte Punkt im Absatz „Umfang von Schritt 2b“. Die Einzelheiten stehen in `docs/coding-ablage.md`, Abschnitt 11.
 - **Forge-Befehle werden keine eigenen Skills (Entscheidung Axel, 11.12.2026).** Bisher sollten allgemein nutzbare Entwicklungsbefehle als Skills neu gefasst werden. Schritt 2b hat gezeigt, dass `review` schon vom Kern-Skill `precommit-review` abgedeckt ist und die übrigen vier Befehle keinen eigenen Skill tragen. Geändert ist dafür die Zeile „Allgemein nutzbare Entwicklungsbefehle“ in der Tabelle von Abschnitt 10. Die Gründe je Befehl stehen in `docs/zielstruktur.md`, Abschnitt 9.
+- **Die Bedingung des Commits steht an beiden Stellen gleich (Entscheidung Axel, 11.12.2026).** Bisher verlangte der Absatz „Durchsetzung präzisiert“ beim Commit „kein Prüfstand veraltet“, der Absatz „Sperrpunkte genauer“ dagegen nur die grüne Suite und keine Datei unter `prototyp/`. Jetzt verlangen beide die grüne Suite und keine Datei unter `prototyp/`. Der Absatz „Durchsetzung präzisiert“ sagt dabei ausdrücklich „für den aktuellen Stand“. Aktuelle Belege von Bug-Scan und Review verlangt erst die Übergabe. Geändert ist dafür der Punkt „Sperrpunkte“ im Absatz „Durchsetzung präzisiert“.
+- **Stil bereinigt (Entscheidung Axel, 11.12.2026).** Zehn Zeilen mit Semikolon als Satztrenner und eine Zeile mit Halbgeviertstrichen sind umgestellt, ohne inhaltliche Änderung. Sie stehen in den Abschnitten 7, 10, 11, 12, 13 und 14.
 
 ### Modelle und Sessions während des Umbaus
 

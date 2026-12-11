@@ -49,7 +49,9 @@ Axel hat die Fragen aus Abschnitt 4 der Übergabe beantwortet, der erste Push vo
 
 Schritt 2b ist am 10.12.2026 und 11.12.2026 bearbeitet. Die Entwürfe [zielstruktur.md](../docs/zielstruktur.md) und [coding-ablage.md](../docs/coding-ablage.md) liegen vor. Axel hat am 11.12.2026 acht Wahlen entschieden, sie sind eingearbeitet. Die Zweitmeinung von Codex hielt die Entwürfe für nicht abnahmefähig, ihre Befunde sind bis auf eine Stilfrage zum bestehenden PRD eingearbeitet oder offen benannt. Drei neu gestartete Opus-Agenten haben die Fassung und die Korrekturen danach geprüft. Stand, Abweichungen und offene Fragen stehen in der [Übergabe](../pruefungen/umbau-aios-coding/schritt-2b-uebergabe.md).
 
-Nächste Arbeit: Axel nimmt Zielstruktur und Modulvertrag gemeinsam mit dem Agenten ab. Vorher beantwortet er die Fragen aus Abschnitt 7 der Übergabe, zuerst die, ob Codex die korrigierte Fassung nachprüfen soll. Schritt 3 beginnt erst mit seiner Freigabezeile.
+Axel hat die fünf Fragen der Übergabe am 11.12.2026 beantwortet. Das PRD ist danach an einer Stelle angeglichen und im Stil bereinigt. Codex hat die korrigierte Fassung nachgeprüft und sie erneut abgelehnt, mit drei neuen blockierenden, vier wichtigen und einem geringen Befund. Sechs sind eingearbeitet, einer teilweise, einer ist offen benannt. Drei neu gestartete Opus-Agenten haben die Einarbeitung danach nacheinander geprüft. Der Stand steht im Nachtrag der Übergabe, Abschnitt 11.
+
+Nächste Arbeit: Axel beantwortet die zwei Fragen des Nachtrags, zum Fingerprint und zu einem dritten Lauf von Codex. Danach nimmt er Zielstruktur und Modulvertrag gemeinsam mit dem Agenten ab. Schritt 3 beginnt erst mit seiner Freigabezeile.
 
 ## Grenzen
 

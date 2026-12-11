@@ -1,6 +1,6 @@
 # Zielstruktur und Modulvertrag
 
-Stand: 11.12.2026. **Entwurf zu Schritt 2b, noch nicht abgenommen.** Axels Entscheidungen vom 11.12.2026 zu den acht offenen Wahlen und die Befunde der Zweitmeinung von Codex vom selben Tag sind eingearbeitet. Grundlage ist das [PRD](PRD.md), vor allem die Abschnitte 3 bis 5 und 14. Dieser Entwurf legt fest, wie die Quellen liegen und was ein Modul über sich erklärt. Die Ablage in Coding-Projekten (Contracts, Belege, Kennungen, Projektvorlage) steht in [coding-ablage.md](coding-ablage.md).
+Stand: 11.12.2026. **Entwurf zu Schritt 2b, noch nicht abgenommen.** Axels Entscheidungen vom 11.12.2026 zu den acht offenen Wahlen und die Befunde aus den zwei Prüfungen durch Codex vom selben Tag sind eingearbeitet. Grundlage ist das [PRD](PRD.md), vor allem die Abschnitte 3 bis 5 und 14. Dieser Entwurf legt fest, wie die Quellen liegen und was ein Modul über sich erklärt. Die Ablage in Coding-Projekten (Contracts, Belege, Kennungen, Projektvorlage) steht in [coding-ablage.md](coding-ablage.md).
 
 Wo das PRD eine Wahl offenließ, steht Axels Entscheidung in Abschnitt 9. Was über das PRD hinausgeht, steht in Abschnitt 10. Bis zur Abnahme ändert dieser Entwurf nichts am Paket.
 
@@ -105,7 +105,7 @@ Die Tabelle nennt die Felder und ihren Inhalt. Das vollständige Schema mit dem 
 | `requires` | nein | Voraussetzungen: andere Module mit Mindestversion (`modules`), Programme mit Mindestversion (`runtime`), Namen von Umgebungsvariablen ohne Werte (`env`) |
 | `skills` | nein | Je Skill: fachliche ID, Pfad je Sprache, Fähigkeiten (`needs` und `uses`). Fehlt `needs` oder `uses`, braucht oder nutzt der Skill keine Fähigkeit. Wahlweise eigene Herkunft und Lizenz, wenn sie von der des Moduls abweichen |
 | `agents` | nein | Je Agent: ID und Pfad der Agentenquelle je Sprache |
-| `tools` | nein | Skripte und Programme, die Skills aufrufen |
+| `tools` | nein | Skripte und Programme, die Skills oder Jobs aufrufen |
 | `resources` | nein | Referenzen, Vorlagen, Konfiguration und Bibliotheken, die mit in die Installation gehen |
 | `rules` | nein | Regelquelle. Nur im Modul `kern` erlaubt |
 | `extension_points` | nein | Erweiterungspunkte, die das Modul anbietet, siehe Abschnitt 5 |
@@ -242,7 +242,7 @@ Das Beispiel ist erfunden. Es zeigt die Felder, die in den anderen Beispielen fe
   "clients": ["claude-code"],
   "requires": {
     "modules": [{ "id": "beispiel-api", "min": "1.0.0" }],
-    "runtime": [{ "name": "node", "min": "24" }],
+    "runtime": [{ "name": "node", "min": "24" }, { "name": "npm", "min": "11" }, { "name": "python3", "min": "3.11" }],
     "env": ["BEISPIEL_API_TOKEN"]
   },
   "skills": [
@@ -252,6 +252,12 @@ Das Beispiel ist erfunden. Es zeigt die Felder, die in den anderen Beispielen fe
       "needs": ["timetracking.prepare"],
       "uses": ["calendar.read"]
     }
+  ],
+  "tools": [{ "id": "wochenlauf", "source": "scripts" }],
+  "resources": [
+    { "id": "server", "source": "server" },
+    { "id": "paketliste", "source": "package.json" },
+    { "id": "paketsperre", "source": "package-lock.json" }
   ],
   "extends": [{ "point": "kern/timetracking", "source": "de/erweiterung/exportziel.md" }],
   "jobs": [
@@ -268,7 +274,7 @@ Das Beispiel ist erfunden. Es zeigt die Felder, die in den anderen Beispielen fe
 }
 ```
 
-Der Installer schaltet `zeiten-server` erst ein, nachdem der Einrichtungsschritt `abhaengigkeiten` erfolgreich gelaufen ist. Beide Befehle laufen im Ordner des installierten Moduls. Ist das Modul `beispiel-api` nicht installiert, lehnt der Installer das Modul ab, weil es unter `requires.modules` steht.
+Der Installer schaltet `zeiten-server` erst ein, nachdem der Einrichtungsschritt `abhaengigkeiten` erfolgreich gelaufen ist. Die Befehle unter `setup`, `mcp` und `jobs` laufen im Ordner des installierten Moduls. Was sie brauchen, ist erklärt: die Paketliste und ihre Sperrdatei für `npm ci`, der Ordner `server` für den Server und der Ordner `scripts` für den Job. Die drei Programme, die sie starten, stehen unter `requires.runtime`. Unter welchem Pfad die Quellen aus `resources` im installierten Modul liegen, legt Schritt 3 mit den Zielpfaden fest. Ist das Modul `beispiel-api` nicht installiert, lehnt der Installer das Modul ab, weil es unter `requires.modules` steht.
 
 ### Agentenquelle
 
@@ -437,7 +443,7 @@ Axel hat die acht offenen Wahlen am 11.12.2026 entschieden. Die zwei Entwürfe s
 | --- | --- | --- | --- |
 | 1 | Ablage des Kerns | Der Kern liegt unter `module/kern/`. Alle drei Repos sind gleich aufgebaut, der Installer kennt nur einen Weg | Der Kern bleibt mit `de/` und `en/` in der Wurzel |
 | 2 | Coding-Teil des Plans | Eigene Vorlagendatei im Modul `aios-coding`. Der Ablauf-Skill fügt sie beim Start ein. Der Satz im PRD ist angepasst | Die Kernvorlage trägt den Coding-Teil immer |
-| 3 | Ausnahmen an den Sperrpunkten | Der Agent trägt Art und Contract-Angabe selbst ein. Die Übergabe listet jede Ausnahme und jede Lockerung. Das Review prüft sie mit zusätzlichen Prüfpunkten über die zwei Prüffragen des PRD hinaus, siehe [coding-ablage.md](coding-ablage.md), Abschnitt 9. Bei Axels Entscheidung waren es drei, nach der Zweitmeinung von Codex sind es fünf | Freigabezeile des Auftraggebers für jeden Schritt der Arten `Refactoring` und `Einrichtung` |
+| 3 | Ausnahmen an den Sperrpunkten | Der Agent trägt Art und Contract-Angabe selbst ein. Die Übergabe listet jede Ausnahme und jede Lockerung. Das Review prüft sie mit zusätzlichen Prüfpunkten über die zwei Prüffragen des PRD hinaus, siehe [coding-ablage.md](coding-ablage.md), Abschnitt 9. Bei Axels Entscheidung waren es drei, nach den zwei Prüfungen durch Codex sind es sechs. Axel hat am 11.12.2026 bestätigt, dass es auch für Build-Dateien bei Liste und Review bleibt | Freigabezeile des Auftraggebers für jeden Schritt der Arten `Refactoring` und `Einrichtung` |
 | 4 | Kontextgrenzen | Die Werte aus Abschnitt 7 gelten. Grenze 6 warnt nur. `humanizer` wird für den Kern gekürzt oder aufgeteilt | Strengere oder lockerere Werte. Sperre bei Grenze 6 |
 | 5 | Forge-Befehle als Skills | Keiner der vier Befehle wird ein eigener Skill. Der Satz im PRD ist angepasst | `e2e` oder `mcp-builder` als Skill in AIOS Coding |
 | 6 | Modulschnitt für B und C | Die Tabellen in 6.3 und 6.4 sind der Ausgangspunkt für Schritt 5 | Anderer Schnitt |

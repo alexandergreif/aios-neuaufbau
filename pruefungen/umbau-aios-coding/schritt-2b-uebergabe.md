@@ -145,3 +145,89 @@ Die Nachprüfung hat ein weiterer neu gestarteter Opus-Agent übernommen, gestar
 Die Einträge zu diesen fünf Befunden hat ein dritter neu gestarteter Opus-Agent gegengelesen, dazu einen offenen Punkt, den die Hauptsession danach in Abschnitt 13 der Coding-Ablage ergänzt hat: ob ein Rot-Beleg mehrere erwartete Fehlertexte tragen darf. Er hatte beide Entwürfe, diese Übergabe, Notizen, Plan, den Antwortentwurf und die Berichte der zwei Prüfungen davor. Ergebnis: Die fünf Befunde sind behoben. Neu kamen kein blockierender und kein wichtiger Befund, nur vier geringe zum Wortlaut und zu einer Zählangabe. Sie sind im Wortlaut des Prüfers eingetragen und nicht erneut geprüft. Zwei Vermutungen des Prüfers bleiben offen und gehören zu Schritt 4: ob `git hash-object <pfad>` und `git add` bei besonderen Zeilenenden immer denselben Wert liefern, und dass ein Fehler beim Einsammeln der Tests zu `error` statt zu einem Rot-Beleg führt.
 
 Nicht unabhängig geprüft sind: die Webquellen in `client-grenzen.md`, die nur der Recherche-Agent gelesen hat. Die vier Beilagen als Ganzes. Die zwei privaten Repos, die die Prüfer nur aus der Beilage kennen. Die Größe der HyperFrames-Skills, die nicht gemessen ist. Der Inhalt der gepushten Commits über gitleaks hinaus. Die Läufe von gitleaks, den Hash-Vergleich und den Stand auf GitHub hat nur die Hauptsession ausgeführt. Den Bericht von Codex kennen die Prüfer nur als Abschrift der Hauptsession, Axels Antworten nur aus den Notizen.
+
+## 11. Nachtrag vom 11.12.2026: Axels Antworten und Folgearbeiten
+
+Die Abschnitte 1 bis 10 zeigen den Stand des Commits `4c3ff3f`. Danach hat Axel die fünf Fragen aus Abschnitt 7 beantwortet.
+
+### Antworten
+
+| Frage | Antwort | Folge |
+| --- | --- | --- |
+| 1. Codex nachprüfen lassen | Ja, wie vorgeschlagen | Ein zweiter Auftrag an Codex ist gelaufen, siehe unten |
+| 2. Build-Dateien | So, wie mit Wahl 3 entschieden | Es bleibt bei Liste und Review. `coding-ablage.md`, Abschnitt 9, hält die Bestätigung fest |
+| 3. Zwei PRD-Stellen zum Commit | Die ältere angleichen | Geändert, siehe unten |
+| 4. Stil im PRD | Bereinigen | Geändert, siehe unten |
+| 5. Wortlaut der PRD-Änderung | Passt | Keine |
+
+### Weitere Änderungen am PRD
+
+- **Abschnitt 14, „Durchsetzung präzisiert“, Punkt „Sperrpunkte“.** Bisher: „Commit (Suite grün, kein Prüfstand veraltet, keine Datei unter `prototyp/`)“. Jetzt: „Commit (Suite grün für den aktuellen Stand, keine Datei unter `prototyp/`)“.
+- **Stil.** In zehn Zeilen ist das Semikolon als Satztrenner durch einen Punkt ersetzt und der Satzanfang angepasst. In der Tabelle von Abschnitt 10 steht statt der Wortfolge mit zwei Halbgeviertstrichen jetzt „die Abfolge Planen, Implementieren, Validieren“. Betroffen sind die Abschnitte 7, 10, 11, 12, 13 und 14. Am Inhalt ist nichts geändert.
+- **Abschnitt 14, „Änderungen nach Schritt 2b“.** Zwei neue Punkte halten beides fest. Der Punkt zur Bedingung des Commits ist nach der Prüfung dieses Nachtrags berichtigt. Er sagt jetzt, dass nur der Absatz „Durchsetzung präzisiert“ ausdrücklich „für den aktuellen Stand“ nennt.
+
+Das PRD enthält damit keinen Gedankenstrich und kein Semikolon mehr.
+
+### Nachprüfung durch Codex
+
+Codex hat die korrigierte Fassung mit demselben Modell und demselben Denkaufwand nur lesend geprüft. Sein Urteil: weiter nicht abnahmefähig.
+
+Zu den zehn Befunden der ersten Prüfung sagt Codex: Die Befunde 6 bis 10 sind behoben, bei 6 mit offener Lizenzklärung und bei 7 mit offen benanntem Nachweis in Schritt 4. Befund 5 ist für seine drei ursprünglichen Fragen behoben, am vierten Vertragsbeispiel blieb eine Lücke. Die Befunde 1 bis 4 waren nur teilweise behoben. Aus diesen Resten folgen die neuen Befunde unten. Zu Befund 9 merkt Codex an, dass nur die ältere der zwei PRD-Stellen ausdrücklich „für den aktuellen Stand“ sagt. Inhaltlich hält es die zwei Stellen für gleich, das PRD ist dafür nicht weiter geändert. Den Prüfwert des Fingerprints hat Codex nachgerechnet, alle Werte stimmen. Die Stilbereinigung im PRD ändert nach seinem Urteil keine Vorgabe. Die Änderungen zu Projektvorlage und Entwicklungsbefehlen ergeben nach seinem Urteil keinen neuen Widerspruch im PRD.
+
+Neu gemeldet hat Codex drei blockierende, vier wichtige und einen geringen Befund. Die Hauptsession hat jeden am Text bestätigt.
+
+| Schwere | Befund | Was geändert ist |
+| --- | --- | --- |
+| blockierend | Eine grüne Suite hing nicht am Testbefehl des Plans. Ein vorübergehend verkürzter Befehl erzeugte einen gültigen Beleg | Ein Beleg zu Tests gilt nur für den Befehl, der im Plan steht. Am Commit zählt der Plan des Commits. Eine committete Änderung des Befehls listet die Übergabe. Die Übergabe wertet nur Belege, die zum Befehl passen. Testbefehle ändern sich in der Regel zwischen zwei Schritten und werden vorher committet. Für eine nötige Änderung während eines Schritts gibt es einen festen Weg |
+| blockierend | Der Fingerprint folgt dem Stand, den Git führt. Der Arbeitsbaum kann davon abweichen, etwa beim Ausführungsrecht mit ausgeschaltetem `core.fileMode` oder bei Zeilenenden, die Git umwandelt | Nicht technisch geschlossen. Die Grenze steht jetzt in `coding-ablage.md`, Abschnitt 6, in der Tabelle der offenen Wege und als offener Punkt für Schritt 4. Siehe Frage 1 unten |
+| blockierend | In der Prüfsumme der Anforderungen konnte ein Tabulator in einer Zelle die Spaltengrenze verschieben, ohne dass sich die Prüfsumme ändert | Ein Tabulator innerhalb einer Zelle ist unzulässig, das Skript bricht ab |
+| wichtig | Die Liste der Build-Dateien ließ offen, ob Zwischenstände, Umbenennungen und Wechsel der Klasse zählen | Die Liste nennt geänderte, gelöschte, umbenannte und umgeordnete Dateien. Alle Listen gehen Commit für Commit vor und nehmen Index und Arbeitsbaum dazu. Eine zurückgenommene Änderung bleibt stehen |
+| wichtig | Eine Datei, die das Produkt zur Laufzeit liest, kann als Doku durchgehen, etwa eine Markdown-Datei | Solche Dateien gehören in die Klasse Code. Die Übergabe listet jede geänderte Doku-Datei. Das Review prüft die, die bis zu seinem Lauf geändert waren. Eine spätere Doku-Änderung macht es nicht ungültig. Der Weg steht mit dieser Grenze in der Tabelle der offenen Wege |
+| wichtig | Die Übergabe konnte das Ergebnis `error` verdecken, und das Ergebnis der Suite fehlte | Der Vermerk steht bei jedem Stand. Die Übergabe zeigt das letzte Ergebnis der Suite |
+| wichtig | Das vierte Vertragsbeispiel erklärte die Dateien nicht, die seine Befehle brauchen | Paketliste, Sperrdatei, Serverordner und Skriptordner sind erklärt, die Programme, die die Befehle starten, stehen unter `requires.runtime` |
+| gering | Abschnitt 5 dieser Übergabe behauptet zu viel: Das Format des Fingerprints sei festgelegt und `error` erscheine als `rot` | Abschnitt 5 bleibt als Stand des Commits `4c3ff3f` stehen. Es gelten die Einschränkungen aus dieser Tabelle |
+
+Die Tabelle der offenen Wege hat jetzt 16 Zeilen statt 13. Zwei kamen mit den Befunden von Codex dazu, eine mit der Prüfung dieses Nachtrags, siehe unten. Das Review hat sechs zusätzliche Prüfpunkte statt fünf.
+
+Nicht geprüft hat Codex nach eigener Angabe: die Dokumentation der Clients, die Ausführung von Hooks, den Installer, die privaten Repos, die Lizenzen und die Tests. Seine erste Zweitmeinung kannte es nur aus der Kurzfassung im Auftrag.
+
+### Offene Fragen an Axel
+
+1. **Fingerprint und Arbeitsbaum.** Der Fingerprint beschreibt den Stand so, wie Git ihn committen würde. Das hat einen Grund: So lässt er sich auch für einen Commit berechnen, und das braucht die Zeitbedingung des Rot-Belegs. Der Preis: Was Git nicht führt, sieht er nicht. Das betrifft das Ausführungsrecht bei ausgeschaltetem `core.fileMode` und Inhalte, die Git beim Aufnehmen umwandelt, vor allem Zeilenenden, aber auch Filter. Optionen: A, wie im Entwurf. Die Grenze ist offen benannt. Ob das Skript die Abweichung erkennt und meldet, klärt Schritt 4. B, Vorschlag von Codex. Jeder Beleg trägt zusätzlich eine Prüfsumme über die tatsächlichen Bytes und das tatsächliche Ausführungsrecht im Arbeitsbaum und gilt nur, solange auch sie passt. Das braucht ein zweites Byteformat mit eigenem Prüfwert. C, Vorschlag aus der Prüfung dieses Nachtrags. Das Skript vergleicht vor jedem Beleg, ob Arbeitsbaum und Git-Stand bei Ausführungsrecht oder Bytes abweichen, und schreibt dann keinen Beleg. Das braucht kein zweites Format. In einem Projekt, in dem `core.fileMode` aus ist oder Git Inhalte gewollt umwandelt, entsteht dann ohne erklärte Ausnahme kein Beleg. Ob der Vergleich in allen Fällen trägt, ist nicht belegt und wäre in Schritt 4 nachzuweisen. Empfehlung: C, weil es den Befund für den üblichen Fall schließt, ohne die Festlegung des Fingerprints zu ändern. Codex stuft den Punkt als blockierend ein. Im Entwurf steht bis zu Axels Entscheidung A.
+2. **Dritter Lauf von Codex.** Codex hat die Entwürfe zweimal abgelehnt und beim zweiten Mal drei neue blockierende Befunde gefunden. Eine zustimmende Zweitmeinung des anderen Anbieters gibt es damit nicht. Die zwei freigegebenen Aufträge sind verbraucht. Optionen: A, ein dritter Auftrag an Codex, begrenzt auf die Korrekturen dieses Nachtrags. Anbieter wäre wieder OpenAI über den Codex-Zugang in T3, Modell `gpt-6.2-sol` mit hohem Denkaufwand, nur lesend. Codex läse im Kern-Repo die zwei Entwürfe, das PRD, die Beilagen und diese Übergabe. Es wäre ein weiterer Auftrag über das Codex-Kontingent. Bleibt danach kein blockierender Befund, arbeitet die Hauptsession wichtige und geringe Befunde ein oder benennt sie als offene Punkte für Schritt 4 und beginnt keine vierte Runde. B, Abnahme ohne weitere Prüfung durch Codex. Die Regeln der Coding-Ablage werden in Schritt 4 gebaut und dort getestet. Empfehlung: A, nach der Entscheidung zu Frage 1, weil das PRD die Zweitmeinung zur Abnahme von Schritt 2b vorsieht und beide Runden belastbare Befunde gebracht haben.
+
+### Was sich an den Abschnitten 1 bis 10 ändert
+
+- Kopf: Codex hat die korrigierte Fassung inzwischen gesehen und erneut abgelehnt. Nicht gesehen hat Codex die Korrekturen dieses Nachtrags.
+- Abschnitt 1, Punkt 7: Am PRD sind seit dem Commit weitere Stellen geändert, siehe „Weitere Änderungen am PRD“ oben.
+- Abschnitt 2: Es sind 16 offen benannte Wege, nicht 13.
+- Abschnitt 5: Zu Befund 2 gilt die Einschränkung aus Frage 1. Zu Befund 4 steht der Vermerk zu `error` jetzt bei jedem Stand.
+- Abschnitt 6, „Codex vor den Korrekturen“: Der Satz gilt jetzt für die Korrekturen dieses Nachtrags. Sie haben nur Opus-Agenten geprüft.
+- Abschnitt 6, „Codex-Lauf“: Auch seit dem zweiten Lauf sind unter `~/.codex` Zustands- und Verlaufsdateien des Clients geändert. Die Hauptsession hat dazu nur Ordner und Änderungszeit erfasst. Die Klasse `fest` der Hash-Basis ist unverändert.
+- Abschnitt 7: Die Fragen 1 bis 5 sind beantwortet. Offen sind die zwei Fragen dieses Nachtrags.
+- Abschnitt 8, „Frische Stellen“: Die Korrekturen zu den acht neuen Befunden von Codex hat nur die Prüfung dieses Nachtrags gesehen, die Korrekturen nach ihrem Bericht nur die Nachprüfung.
+- Abschnitt 8: Dazu kommt das Risiko, dass es keine zustimmende Zweitmeinung gibt.
+
+### Prüfung des Nachtrags
+
+Die Änderungen am PRD nach dem Commit `4c3ff3f` hat Codex in seiner Nachprüfung gesehen. Nicht gesehen hat es die spätere Berichtigung eines Satzes im Absatz „Änderungen nach Schritt 2b“.
+
+Alle Änderungen seit diesem Commit hat danach ein neu gestarteter Opus-Agent geprüft: beide Entwürfe, das PRD, Notizen, Plan, diesen Nachtrag und den Entwurf der Antwort an Axel, dazu eine Abschrift des zweiten Berichts von Codex. Die Hauptsession hat ihn mit der Einstellung für hohen Denkaufwand gestartet, bestätigen konnte der Agent sie nicht. Ergebnis: kein blockierender Befund, fünf wichtige und acht geringe.
+
+| Wichtiger Befund | Was geändert ist |
+| --- | --- |
+| Die neue Bindung an den Testbefehl stand nicht in der Statustabelle der Übergabe, nicht beim Ergebnis der Suite und nicht beim Stand `umgesetzt` | Alle drei Stellen werten nur Belege, die zum aktuellen Stand und zum Befehl im Plan passen. Die Übergabe zeigt die Zahl der gelaufenen Tests der Suite |
+| Die Bindung traf auch den Rot-Beleg. Eine rechtmäßige Änderung des Testbefehls hätte ihn ungültig gemacht, ohne Weg zurück | Für einen Rot-Beleg zählt der Plan des ersten Commits, der ihn enthält. Testbefehle ändern sich in der Regel zwischen zwei Schritten und werden vorher committet. Für eine nötige Änderung während eines Schritts gibt es einen festen Weg. In einem neuen Projekt legt sie der Einrichtungsschritt fest. Diese Fassung stammt aus der Nachprüfung, siehe unten |
+| Eine Doku-Datei, die nach dem Review geändert wird, sieht das Review nicht, weil Doku nicht im Fingerprint zählt | Nicht geschlossen. Die Grenze steht in der Tabelle der offenen Wege und als offener Punkt für Schritt 4 |
+| Frage 1 nannte die Grenze des Fingerprints enger als der Entwurf und ließ eine dritte Option aus | Frage 1 nennt jetzt auch Filter und die Option C |
+| Die Suite lässt sich bei gleichem Befehl und gleichem Fingerprint über die Umgebung des Laufs verkürzen, etwa über eine Umgebungsvariable des Testwerkzeugs | Nicht geschlossen. Neue Zeile in der Tabelle der offenen Wege und offener Punkt für Schritt 4 |
+
+Die acht geringen Befunde betrafen einen Satz im Änderungsabsatz des PRD, eine Zählangabe im Plan, die Liste der überholten Stellen oben, einen Satz zur Kernaussage des Fingerprints und einen im Kopf der Coding-Ablage, der alle Befunde eingearbeitet nannte, die fehlende zweite Laufzeit im vierten Vertragsbeispiel, vier Unschärfen in den Regeln der Listen, den Lesestoff in Frage 2 und Produktcode, der unter ein Test-Muster fällt. Alle dreizehn Befunde sind eingetragen.
+
+Die Einarbeitung hat ein weiterer neu gestarteter Opus-Agent nachgeprüft, mit der vollständigen überarbeiteten Fassung und dem überarbeiteten Entwurf der Antwort. Ergebnis: kein blockierender Befund. Zwölf der dreizehn Befunde sind behoben oder offen benannt. Die Regel zum Rot-Beleg bei geändertem Testbefehl war nur teilweise richtig. Sie hielt einen Schritt über mehrere Commits und die Einrichtung eines neuen Projekts auf. Das waren zwei wichtige Befunde. Dazu kamen sechs geringe: eine Zählangabe in der Antwort, zwei Formulierungen, das vierte Vertragsbeispiel, eine Listenregel und ein Befund zu zwei älteren Unstimmigkeiten in der Regel zum Merge und in der Regel zur Konfiguration. Alle acht sind eingetragen, nach den Vorschlägen des Prüfers.
+
+Diese acht Einträge hat ein dritter neu gestarteter Opus-Agent gegengelesen. Er hat dazu acht Abläufe am Wortlaut der Regel zum Testbefehl durchgespielt, vom neuen Projekt über die Änderung des Befehls während eines Schritts bis zum Missbrauch. Ergebnis: Alle acht Befunde sind behoben, jeder Ablauf läuft durch oder wird zu Recht gesperrt. Es bleibt kein blockierender und kein wichtiger Befund. Er hält fest: Verkürzt der Agent einen Testbefehl und committet das, gilt der Beleg für diesen Commit. Sichtbar wird das nur in der Liste der Befehlsänderungen der Übergabe. Der Weg steht in der Tabelle der offenen Wege.
+
+Seine sechs geringen Befunde zum Wortlaut sind nach seinen Vorschlägen eingetragen und nicht erneut geprüft. Das betrifft in der Coding-Ablage vier Sätze: den Zeitpunkt der Testbefehle in Abschnitt 3, den committeten verkürzten Befehl in Abschnitt 7, den Schlusssatz der Merge-Regel in Abschnitt 9 und die Konfiguration während eines Schritts in Abschnitt 10. Dazu drei Formulierungen in diesem Nachtrag und zwei in der Antwort an Axel.
+
+Läufe der Hauptsession nach dem Nachtrag: 179 Tests grün. gitleaks über den Arbeitsbaum ohne Fund. Hash-Vergleich mit 0 Abweichungen in Klasse `fest`, 245 in Klasse `beweglich`.

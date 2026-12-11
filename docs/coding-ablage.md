@@ -1,6 +1,6 @@
 # Ablage und Kennungen in Coding-Projekten
 
-Stand: 11.12.2026. **Entwurf zu Schritt 2b, noch nicht abgenommen.** Axels Entscheidungen vom 11.12.2026 und die Befunde der Zweitmeinung von Codex vom selben Tag sind eingearbeitet. Grundlage ist das [PRD](PRD.md), Abschnitte 6, 7 und 14 („Umfang von Schritt 2b“). Dieser Entwurf legt fest, was AIOS Coding in einem Projekt ablegt und wie es geschrieben wird. Er gehört zu [zielstruktur.md](zielstruktur.md).
+Stand: 11.12.2026. **Entwurf zu Schritt 2b, noch nicht abgenommen.** Axels Entscheidungen vom 11.12.2026 und die Befunde aus den zwei Prüfungen durch Codex vom selben Tag sind eingearbeitet oder offen benannt. Grundlage ist das [PRD](PRD.md), Abschnitte 6, 7 und 14 („Umfang von Schritt 2b“). Dieser Entwurf legt fest, was AIOS Coding in einem Projekt ablegt und wie es geschrieben wird. Er gehört zu [zielstruktur.md](zielstruktur.md).
 
 Die Skripte und Hooks, die diese Festlegungen prüfen, entstehen in Schritt 4. Hier steht, was sie vorfinden und nach welchen Regeln sie urteilen. Was über das PRD hinausgeht, steht in Abschnitt 12. Was sich technisch nicht erzwingen lässt, steht offen in Abschnitt 9.
 
@@ -95,7 +95,7 @@ Diese Zeilen schreibt nur der Auftraggeber.
 | Freigabe für einen Prototyp | `Freigabe Prototyp: <Name>, <Datum>, Frage: <Beobachtungsfrage>`. Der Agent schreibt diese Zeile nie |
 | Senkrechter Strich im Text | In einer Tabellenzelle als `\|` |
 
-Beide Testbefehle sind Pflicht. Findet das Skript eine Tabellenzeile, die es nicht lesen kann, bricht es mit der Zeilennummer ab und rät nicht.
+Beide Testbefehle sind Pflicht. In einem Projekt ohne lauffähigen Test stehen sie spätestens im ersten Commit des Einrichtungsschritts. Findet das Skript eine Tabellenzeile, die es nicht lesen kann, bricht es mit der Zeilennummer ab und rät nicht.
 
 ### Status
 
@@ -111,7 +111,7 @@ Im Plan stehen nur vier Status. Der Agent setzt sie. Alles Weitere berechnet das
 | Berechnet | Gilt für | Bedingung |
 | --- | --- | --- |
 | wartet | Schritte, die `offen` oder `in Arbeit` sind | Unter „Wartet auf“ steht eine Entscheidung ohne Eintrag in `NOTIZEN.md` oder ein Schritt, der nicht `erledigt` ist |
-| umgesetzt | Schritte, die `in Arbeit` oder `erledigt` sind | Alle Kennungen des Schritts sind für den aktuellen Stand grün. Trägt der Schritt keine Kennung, ist die Suite für den aktuellen Stand grün |
+| umgesetzt | Schritte, die `in Arbeit` oder `erledigt` sind | Alle Kennungen des Schritts stehen nach der Tabelle in Abschnitt 7 auf `grün`. Trägt der Schritt keine Kennung, ist die Suite grün, und ihr Beleg passt zum aktuellen Stand und zum Testbefehl im Plan |
 | geprüft | Schritte, die `erledigt` sind | Der Schritt ist umgesetzt, und Bug-Scan und Code-Review gelten nach Abschnitt 7 für den aktuellen Stand. Ihr Ergebnis zeigt die Übergabe daneben |
 
 Ein Schritt darf nur `in Arbeit` sein, wenn er nicht wartet. Das Skript prüft das beim Start des Schritts und an den Sperrpunkten. Für die Wiederaufnahme in einer neuen Sitzung nennt die zuletzt erzeugte Übergabe den letzten geprüften Schritt. Das ist der geprüfte Schritt, der zuletzt auf `erledigt` gesetzt wurde. Der nächste offene Schritt steht im Plan.
@@ -157,7 +157,7 @@ Namen der Tests, die diesen Contract aus Sicht des Aufrufers prüfen. Ändert de
 
 ## 6. Stand-Fingerprint
 
-Der Fingerprint ist eine Prüfsumme über die Dateien, die für eine Prüfung zählen. Er beschreibt den Stand, der geprüft wurde. Er hängt nicht am Commit und erfasst auch uncommittete Dateien.
+Der Fingerprint ist eine Prüfsumme über die Dateien, die für eine Prüfung zählen. Er beschreibt den Stand, der geprüft wurde, so wie Git ihn führt. Die Grenze steht unten bei den Folgen. Er hängt nicht am Commit und erfasst auch uncommittete Dateien.
 
 1. **Dateiliste.** Alle von Git erfassten Dateien und alle nicht erfassten, die nicht ignoriert sind. Im Arbeitsbaum gelöschte Dateien fallen heraus.
 2. **Auswahl.** Es zählen nur die Pfadklassen Code, Build, Test und Contract, siehe Abschnitt 8.
@@ -192,6 +192,7 @@ Folgen:
 - Ein unveränderter Stand hat denselben Fingerprint. Gültige Ergebnisse werden wiederverwendet.
 - Die Teilsummen erlauben gezielte Fragen, etwa ob sich seit einem Beleg nur der Code geändert hat.
 - Verändert ein Testlauf selbst den Fingerprint, etwa durch Zwischendateien, meldet das Skript die betroffenen Dateien. Sie gehören in `.gitignore`.
+- Der Fingerprint beschreibt den Stand so, wie Git ihn committen würde. Was Git nicht führt, sieht er nicht. Das betrifft ein Ausführungsrecht im Arbeitsbaum, wenn `core.fileMode` ausgeschaltet ist, und Zeilenenden oder andere Inhalte, die Git beim Aufnehmen umwandelt. In diesen Fällen kann der Arbeitsbaum, auf dem die Tests liefen, vom committeten Stand abweichen, ohne dass sich der Fingerprint ändert. Der Weg steht in der Tabelle in Abschnitt 9. Ob das Skript eine solche Abweichung erkennt und meldet, klärt Schritt 4.
 
 ## 7. Belege
 
@@ -238,6 +239,11 @@ Hat sich der Code seit dem letzten Commit schon geändert, überschreibt das Skr
 | Testergebnis grün | Der Befehl endet erfolgreich, mindestens ein gelaufener Test trägt die Kennung, und `total` entspricht dem aktuellen Stand |
 | Suite grün | Der Befehl endet erfolgreich, mindestens ein Test ist gelaufen, und `total` entspricht dem aktuellen Stand |
 
+- Jeder Beleg zu Tests gilt nur, wenn sein Feld `command` dem Befehl im Plan entspricht. Bei `suite` ist das der Testbefehl, bei `red` und `test` der Testbefehl je Kennung mit eingesetzten Platzhaltern. Für `suite` und `test` zählt der Plan bei der Prüfung: am Commit der Plan des Commits, sonst der Plan im Arbeitsbaum. Ein Beleg aus einem vorübergehend verkürzten Befehl, der nicht committet ist, gilt damit nicht. Wird die Verkürzung committet, gilt der Beleg für diesen Commit, und die Übergabe listet die Änderung, siehe Abschnitt 9.
+- Für einen Rot-Beleg zählt der Plan des ersten Commits, der ihn enthält. Solange er nicht committet ist, zählt der Plan im Arbeitsbaum. Eine spätere Änderung der Testbefehle macht ihn nicht ungültig. Die Übergabe listet sie.
+- Eine Änderung an den Testbefehlen wird wie die Konfiguration committet, bevor der nächste Schritt beginnt. Gibt es noch keinen lauffähigen Test, legt der Einrichtungsschritt die Testbefehle fest, und sie gehen mit seinem ersten Commit mit. Nach einer Änderung sind Testergebnisse und der Beleg der Suite veraltet und werden neu erzeugt.
+- Während eines Schritts der Art `Verhalten` oder `Refactoring` ändert sich kein Testbefehl. Ist es doch nötig, legt der Agent seine Änderungen an Code und Tests beiseite und committet den neuen Befehl. Bei `Refactoring` holt er danach seine Änderungen zurück. Bei `Verhalten` kommt es auf den Rot-Beleg an. Ist er schon committet, gilt er weiter, und der Agent holt seine Änderungen zurück. Ist er noch nicht committet, holt der Agent die Tests zurück, erzeugt den Rot-Beleg neu und holt dann die Code-Änderung zurück.
+
 - Ein Lauf, der keinen Test zur Kennung findet oder mit einem anderen als dem erwarteten Fehler endet, hat das Ergebnis `error` und zählt nicht als Rot-Beleg. Dasselbe gilt, wenn in dem Lauf ein Test ohne die Kennung scheitert. Auch ein Lauf der Suite, in dem kein einziger Test läuft, hat das Ergebnis `error`.
 - Als erwartetes Scheitern zählt auch, dass der Test ein noch fehlendes Stück Code nicht findet, wenn genau dieser Fehler vorher als erwartet erklärt wurde. Das ist eine Lesart des PRD-Satzes „Ein kaputter Testaufruf zählt nicht als Rot-Beleg“ und steht in Abschnitt 12.
 - Den erwarteten Fehler vergleicht das Skript nur als Text. Ein falscher Befehl oder ein Lauf ohne Tests fällt sicher auf. Ein Tippfehler im Test fällt nur auf, wenn der erwartete Fehlertext genau genug ist. Deshalb steht der Text im Beleg, und das Review prüft ihn.
@@ -259,7 +265,7 @@ Erstellt: 2026-12-12T09:30:00Z
 ```
 
 - `Stand` ist der Gesamtwert des Fingerprints. `Basis` ist die Basis aus dem Plan. Geprüft wird der gesamte Änderungsstand seit der Basis.
-- `Anforderungen` ist eine Prüfsumme über die Tabelle Anforderungen im Plan. Je Zeile der Tabelle entsteht ein Eintrag aus Kennung, Anforderung und Abnahme, getrennt durch je einen Tabulator und abgeschlossen mit einem Zeilenvorschub. Der Text einer Zelle zählt so, wie er im Plan steht, also mit `\|` für einen senkrechten Strich. Leerzeichen und Tabulatoren am Rand einer Zelle entfallen. Die Einträge sind nach Kennung sortiert. Die Prüfsumme ist SHA-256 über ihre Bytes in UTF-8.
+- `Anforderungen` ist eine Prüfsumme über die Tabelle Anforderungen im Plan. Je Zeile der Tabelle entsteht ein Eintrag aus Kennung, Anforderung und Abnahme, getrennt durch je einen Tabulator und abgeschlossen mit einem Zeilenvorschub. Der Text einer Zelle zählt so, wie er im Plan steht, also mit `\|` für einen senkrechten Strich. Leerzeichen und Tabulatoren am Rand einer Zelle entfallen. Ein Tabulator innerhalb einer Zelle ist unzulässig. Findet das Skript einen, bricht es mit der Zeilennummer ab. Die Einträge sind nach Kennung sortiert. Die Prüfsumme ist SHA-256 über ihre Bytes in UTF-8.
 - Der Beleg gilt, solange `Stand` dem aktuellen Stand, `Anforderungen` der aktuellen Tabelle und `Basis` der Basis im Plan entspricht. Ändert sich die Tabelle, etwa der Text einer Abnahme, oder kommt eine Anforderung dazu, laufen Bug-Scan und Review neu. Beide messen das Ergebnis am Auftragsziel, und das steht in dieser Tabelle. Testergebnisse bleiben davon unberührt.
 - `Ergebnis` ist `ohne Befund` oder `Befunde`.
 - `Kontext` ist die Kennung des Subagenten oder der Sitzung, die geprüft hat. Sie soll belegen, dass ein eigener Prüflauf in frischem Kontext lief. Bug-Scan und Review tragen verschiedene Kennungen, und keine ist die der Sitzung, die den Code geschrieben hat. Tragen beide dieselbe, gilt der später abgelegte Beleg nicht. Was der jeweilige Client als Kennung liefert und ob das Skript sie gegen die schreibende Sitzung prüfen kann, wird in Schritt 4 nachgewiesen.
@@ -274,21 +280,25 @@ Erstellt: 2026-12-12T09:30:00Z
 - je Schritt, der `in Arbeit` oder `erledigt` ist, Art, Contract-Angabe und den berechneten Stand aus Abschnitt 3,
 - den letzten geprüften Schritt,
 - das Ergebnis von Bug-Scan und Code-Review,
+- das letzte Ergebnis der Suite, die Zahl ihrer gelaufenen Tests und ob der Beleg zum aktuellen Stand und zum Testbefehl im Plan passt,
 - jeden Schritt der Arten `Refactoring` und `Einrichtung` mit den Code-Dateien seiner Commits und ihrer Zeilenzahl. Die Zuordnung folgt dem Plan des jeweiligen Commits,
 - jeden Commit seit der Basis mit Code-Änderungen, der keinem Schritt zugeordnet ist, etwa weil in seinem Plan die Modus-Zeile fehlt. Dazu jeden Merge-Commit. Beide je mit den Code-Dateien, beim Merge-Commit mit denen, die er gegenüber seinem ersten Elternteil ändert,
-- jede Datei der Klasse Build, die sich seit der Basis geändert hat, mit ihren Commits,
+- jede Datei, die seit der Basis geändert, gelöscht, umbenannt oder einer anderen Klasse zugeordnet wurde und davor oder danach zur Klasse Build gehört, mit ihren Commits oder dem Vermerk „uncommittet“. Die Klasse bestimmt sich jeweils nach der Konfiguration dieses Stands,
+- jede Datei, auf die dasselbe für die Klasse Doku zutrifft. Das Review prüft, ob das Produkt eine davon zur Laufzeit liest. Es sieht dabei nur die Doku-Dateien, die bis zu seinem Lauf geändert waren,
 - jede Änderung seit der Basis an `.aios/config.json`, an den Testbefehlen und an der Modus-Zeile. Dazu jede Änderung der Basis-Zeile gegenüber dem ersten Commit, der eine Basis-Zeile enthält, auch wenn er vor der aktuellen Basis liegt. Dazu die Basis selbst mit Kennung, Commit-Datum und Betreff ihres Commits,
-- jede nachträgliche Änderung an den Spalten Anforderungen, Art, Contract und Wartet auf eines Schritts, der schon einmal committet war. Dazu jede Anforderung, die neu auf „entfällt“ steht, und jede Zeile der Tabellen Anforderungen, Offene Entscheidungen und Schritte, die schon einmal committet war und jetzt fehlt. Dazu jede Änderung am Text von Anforderung oder Abnahme einer Kennung, die schon einmal committet war, mit altem und neuem Wortlaut,
+- jede nachträgliche Änderung an den Spalten Anforderungen, Art, Contract und Wartet auf eines Schritts, der schon einmal committet war. Dazu jede Anforderung, die neu auf „entfällt“ steht, und jede Zeile der Tabellen Anforderungen, Offene Entscheidungen und Schritte, die schon einmal committet war und seither gelöscht wurde, auch wenn sie wieder eingefügt ist. Dazu jede Änderung am Text von Anforderung oder Abnahme einer Kennung, die schon einmal committet war, mit altem und neuem Wortlaut,
 - jede Entscheidung, die seit der Basis in `NOTIZEN.md` eingetragen wurde, und jede Freigabezeile, die seit der Basis im Plan dazugekommen ist.
+
+Alle Listen seit der Basis gehen Commit für Commit vor und nehmen Index und Arbeitsbaum dazu. Sie folgen der Linie der ersten Elternteile. Ein Merge-Commit zählt mit dem, was er gegenüber seinem ersten Elternteil ändert. Eine später zurückgenommene Änderung bleibt in der Liste.
 
 | Stand der Kennung | Bedingung |
 | --- | --- |
 | `kein Test gefunden` | Kein Testname trägt die Kennung |
-| `veraltet` | Es gibt keinen Beleg zum aktuellen Stand |
-| `rot` | Der Beleg zum aktuellen Stand ist rot oder hat das Ergebnis `error`. Bei `error` steht das als Vermerk daneben |
-| `grün` | Der Beleg zum aktuellen Stand ist grün |
+| `veraltet` | Es gibt keinen passenden Beleg. Ein Beleg passt, wenn sein `total` dem aktuellen Stand und sein `command` dem Befehl im Plan entspricht |
+| `rot` | Der passende Beleg ist rot oder hat das Ergebnis `error`. Bei `error` steht das als Vermerk daneben |
+| `grün` | Der passende Beleg ist grün |
 
-Die Bedingungen gelten in dieser Reihenfolge, die erste zutreffende entscheidet. Ein fehlender Rot-Beleg ändert den Stand nicht, er steht als eigener Vermerk daneben. Den Text zur noch nötigen Entscheidung übergibt der Agent dem Skript, das ihn in einen eigenen Abschnitt derselben Datei schreibt. Die Übergabe ist keine zweite Aufgabenliste.
+Die Bedingungen gelten in dieser Reihenfolge, die erste zutreffende entscheidet. Hat der letzte Lauf zu einer Kennung, gleich ob als `red` oder `test`, das Ergebnis `error`, steht das bei jedem Stand als Vermerk daneben, auch bei `kein Test gefunden` und `veraltet`. Ein fehlender Rot-Beleg ändert den Stand nicht, er steht als eigener Vermerk daneben. Den Text zur noch nötigen Entscheidung übergibt der Agent dem Skript, das ihn in einen eigenen Abschnitt derselben Datei schreibt. Die Übergabe ist keine zweite Aufgabenliste.
 
 ## 8. Pfadklassen
 
@@ -304,11 +314,12 @@ Die Muster sind wie in `.gitignore` geschrieben: `**` steht für beliebig viele 
 | Contract | `.aios/contracts/**` | ja | erlaubt |
 | Test | `tests/**`, `test/**`, `spec/**`, `**/tests/**`, `**/test/**`, `**/__tests__/**`, `**/*.test.*`, `**/*.spec.*`, `**/*_spec.*`, `**/test_*.py`, `**/*_test.*`, `**/*Test.java`, `**/*Test.kt`, `**/*Tests.cs`, `**/*Tests.swift` | ja | erlaubt |
 | Build | Manifeste und Sperrdateien der Paketverwaltung, etwa `package.json`, `pyproject.toml` und `*.lock`. Dazu `.gitignore`, `.gitattributes`, `.github/workflows/**` und `.github/dependabot.yml` | ja | erlaubt. Die Übergabe listet jede geänderte Datei |
-| Doku | `**/*.md`, `LICENSE*` | nein | erlaubt |
+| Doku | `**/*.md`, `LICENSE*` | nein | erlaubt. Die Übergabe listet jede geänderte Datei |
 | Code | alles andere | ja | gesperrt |
 
 - Eine unbekannte Datei gilt als Code.
 - Ein Projekt, dessen Produkt aus Markdown besteht, etwa ein Skill-Paket, ordnet die betroffenen Ordner in seiner Konfiguration der Klasse Code zu.
+- Eine Datei, die das Produkt zur Laufzeit liest, gehört in die Klasse Code, auch wenn sie auf `.md` endet. Das Projekt ordnet sie in seiner Konfiguration zu. Weil das Standardmuster sie sonst als Doku führt, listet die Übergabe jede geänderte Doku-Datei, und das Review prüft die, die bis zu seinem Lauf geändert waren.
 - **Build.** In die Klasse gehören nur Dateien, die Abhängigkeiten, Paketierung oder die Pipeline beschreiben. Eine Datei mit eigener Programmlogik ist Code, auch wenn sie dem Bau dient, etwa ein Makefile mit Installationsschritten oder ein Bauskript. Auch eine Build-Datei kann Verhalten ändern, etwa über ein Skript im Manifest. Einen Rot-Beleg verlangt die Klasse trotzdem nicht. Deshalb listet die Übergabe jede Änderung in dieser Klasse, und das Review prüft sie.
 - Die vollständigen Standardlisten der Klassen Test und Build legt Schritt 4 fest.
 - **Prototyp.** Wegwerfcode liegt nur unter `prototyp/` und nur nach einer Freigabezeile im Plan. Die Hooks prüfen den Ordner nicht. Der Commit lehnt jede Datei aus dem Ordner ab.
@@ -336,7 +347,7 @@ Der erste Sperrpunkt hängt am Schreibwerkzeug des Clients. Schreibt ein Agent C
 
 Der erste Commit eines Coding-Auftrags enthält mindestens einen lauffähigen Test, sonst ist die Suite nicht grün. Ein bestehendes Projekt mit bekannten roten Tests nimmt sie im Testbefehl aus.
 
-Zwischen Rot-Beleg und Commit eines Schritts wird nicht gemergt und nicht umgestellt (Rebase). Ist es doch nötig, legt der Agent seine Code-Änderung beiseite, führt den Merge aus, erzeugt den Rot-Beleg neu und holt die Änderung zurück.
+Zwischen Rot-Beleg und Commit eines Schritts wird nicht gemergt und nicht umgestellt (Rebase). Ist es doch nötig, legt der Agent seine Änderungen an Code und Tests beiseite, führt den Merge aus, holt die Tests zurück, erzeugt den Rot-Beleg neu und holt dann die Code-Änderung zurück. Liegt der Rot-Beleg schon in einem Commit des Schritts und lässt der Merge ihn unverändert, gilt er weiter, und der Agent holt nur seine Änderungen zurück.
 
 ### Art eines Schritts
 
@@ -362,13 +373,16 @@ Die Sperrpunkte machen Abkürzungen sichtbar, aber nicht unmöglich. Diese Wege 
 | Der Agent schwächt einen Test nach dem Rot-Beleg ab | Der Rot-Beleg hält die Testdateien fest. Die Übergabe nennt jede Kennung, deren Testdateien sich danach geändert haben. Das Review prüft diese Tests |
 | Der Agent erklärt einen allgemeinen Fehlertext wie „Error“ als erwartet | Der Text steht im Rot-Beleg. Das Review prüft, ob er den fehlenden Teil benennt |
 | Der Agent lockert Pfadklassen oder Testbefehle und committet das | Die Übergabe listet jede solche Änderung seit der Basis |
+| Der Agent verkürzt die Suite über die Umgebung des Laufs, etwa über eine Umgebungsvariable des Testwerkzeugs oder eine ignorierte Datei, die das Werkzeug liest | Befehl und Fingerprint bleiben gleich, der Beleg gilt. Die Übergabe zeigt die Zahl der gelaufenen Tests der Suite. Ob das Skript die Umgebung des Laufs festlegen kann, klärt Schritt 4 |
+| Eine Datei des Produkts fällt unter ein Muster von Doku oder Test, etwa eine `.md`-Datei, die das Produkt zur Laufzeit liest, oder Produktcode in einem Ordner namens `test` | Beide Klassen brauchen keinen Rot-Beleg, und Doku zählt nicht im Fingerprint. Die Übergabe listet jede geänderte Doku-Datei seit der Basis. Das Review prüft, ob das Produkt eine davon zur Laufzeit liest. Es sieht nur die Doku-Dateien, die bis zu seinem Lauf geändert waren. Eine spätere Doku-Änderung macht es nicht ungültig und steht dann nur in der Liste. Dateien der Klasse Test zählen im Fingerprint. Bug-Scan und Review sehen sie mit, eine eigene Liste gibt es für sie nicht |
+| Der Arbeitsbaum weicht vom Stand ab, den Git führt, etwa durch ein Ausführungsrecht bei ausgeschaltetem `core.fileMode` oder durch Zeilenenden, die Git beim Aufnehmen umwandelt | Der Fingerprint folgt dem Stand, den Git führt, und ändert sich nicht. Belege bleiben gültig, obwohl die Tests auf anderen Bytes liefen. Ob das Skript die Abweichung meldet, klärt Schritt 4 |
 | Jemand schreibt einen Beleg von Hand über die Shell | Nichts Technisches. Der Hook sperrt nur das Schreibwerkzeug |
 | Der Agent legt einen Prüfbericht ab, den kein eigener Prüflauf erzeugt hat, oder nennt dabei eine fremde Kontextkennung | Die Kennung steht im Beleg. Ob das Skript sie prüfen kann, weist Schritt 4 je Client nach. Bis dahin ist sie eine Angabe des Agenten |
 | Ein Commit läuft außerhalb des Clients, etwa von Hand im Terminal | Die Sperrpunkte greifen nur, wo der Hook läuft. Wie weit das je Client reicht, weist Schritt 4 nach |
 | Der Agent meldet fertig, obwohl das Übergabe-Skript mit Fehler endet | Der Kopf der Übergabe vermerkt den nicht erfüllten Sperrpunkt. Ob ein Hook am Ende der Sitzung die Fertigmeldung sperren kann, weist Schritt 4 je Client nach |
 | Code liegt ohne Freigabezeile unter `prototyp/` | Die Hooks prüfen den Ordner nicht, so sieht es das PRD vor. Der Commit lehnt den Ordner ab |
 
-Die Gegenmittel geben dem Code-Review zusätzliche Prüfpunkte: Art und Contract-Angabe, nachträglich geänderte Tests, der erwartete Fehlertext, geänderte Build-Dateien und geänderte Texte von Anforderung und Abnahme. Die letzten zwei sind nach der Zweitmeinung von Codex dazugekommen. Axel hat am 11.12.2026 entschieden, dass die Listen in der Übergabe und die Prüfung im Review reichen. Eine Freigabe je Ausnahme gibt es nicht, siehe Wahl 3 in [zielstruktur.md](zielstruktur.md), Abschnitt 9.
+Die Gegenmittel geben dem Code-Review zusätzliche Prüfpunkte: Art und Contract-Angabe, nachträglich geänderte Tests, der erwartete Fehlertext, geänderte Build-Dateien, geänderte Texte von Anforderung und Abnahme und geänderte Doku-Dateien. Die letzten drei sind nach den zwei Prüfungen durch Codex dazugekommen. Axel hat am 11.12.2026 entschieden, dass die Listen in der Übergabe und die Prüfung im Review reichen. Eine Freigabe je Ausnahme gibt es nicht, siehe Wahl 3 in [zielstruktur.md](zielstruktur.md), Abschnitt 9. Nach der Zweitmeinung von Codex hat er am selben Tag bestätigt, dass das auch für Build-Dateien gilt: Liste in der Übergabe und Prüfung im Review, keine eigene Sperre am Commit.
 
 ## 10. Projektkonfiguration
 
@@ -389,7 +403,7 @@ Die Gegenmittel geben dem Code-Review zusätzliche Prüfpunkte: Art und Contract
 - Überschreibbar sind die Muster jeder Pfadklasse und die Ordner für Contracts und Belege. Die Klassen Contract und Beleg folgen diesen Ordnern.
 - Die Hooks lesen die Pfade nur aus den Standardwerten und dieser Datei.
 - Es gilt die Fassung des letzten Commits. Eine Änderung wirkt erst, wenn sie committet ist. So gibt es nie zwei gültige Fassungen. Ohne Commit gilt die Fassung im Arbeitsbaum.
-- Eine neue oder geänderte Konfiguration wird committet, bevor der nächste Schritt beginnt. Gibt es noch keinen lauffähigen Test, geht sie mit dem ersten Commit des Einrichtungsschritts mit. Weil sich damit die Zuordnung der Dateien ändert, sind danach alle Belege veraltet und werden neu erzeugt.
+- Eine neue oder geänderte Konfiguration wird committet, bevor der nächste Schritt beginnt. Gibt es noch keinen lauffähigen Test, geht sie mit dem ersten Commit des Einrichtungsschritts mit. Weil sich damit die Zuordnung der Dateien ändert, sind danach alle Belege außer den committeten Rot-Belegen veraltet und werden neu erzeugt. Während eines Schritts ändert sich die Konfiguration nur auf dem Weg, den Abschnitt 7 für die Testbefehle beschreibt.
 - Im Beispiel zählen die Markdown-Dateien unter `module/` damit als Code.
 
 ## 11. Erweiterung der Projektvorlage
@@ -497,11 +511,12 @@ Diese Punkte stehen so nicht im PRD und gelten erst mit Axels Abnahme:
 - **Contract auch bei Bestandsänderung.** Das PRD macht den Contract nur bei geändertem Schnittstellenverhalten zur Pflicht. Der Vorschlag verlangt ihn auch, wenn ein Schritt bestehende Daten, Konfiguration oder installierte Dateien ändert, damit Bestand und Rückfallweg einen festen Ort haben.
 - **Commit prüft mehr.** Das PRD verlangt beim Commit eine grüne Suite für den aktuellen Stand und keine Datei unter `prototyp/`. Aktuelle Belege von Bug-Scan und Review verlangt es erst zur Übergabe, so steht es im Absatz „Sperrpunkte genauer“. Der Vorschlag prüft zusätzlich die Bedingung des ersten Sperrpunkts nach, lässt keine Änderung außerhalb des Commits zu, verlangt die Belege im selben Commit und ordnet jeden Commit mit Code einem Schritt zu. Ein solcher Commit setzt höchstens einen Schritt neu auf `erledigt`. Für Merge-Commits gilt eine eigene Regel.
 - **Start nur mit sauberem Stand.** Der Ablauf-Skill prüft beim Start, ob die Hooks aktiv sind und ob uncommittete Änderungen vorliegen.
-- **Zusätzliche Prüfpunkte für das Review.** Das PRD nennt zwei Prüffragen für das Code-Review. Abschnitt 9 gibt ihm fünf weitere Prüfpunkte, weil sich diese Wege technisch nicht schließen lassen.
+- **Zusätzliche Prüfpunkte für das Review.** Das PRD nennt zwei Prüffragen für das Code-Review. Abschnitt 9 gibt ihm sechs weitere Prüfpunkte, weil sich diese Wege technisch nicht schließen lassen.
 - **Rot-Beleg gehört zu einem Schritt.** Er trägt die Schrittnummer und die Testdateien. Vor einem neuen Schritt ist der Code committet.
 - **Höchstens ein Schritt in Arbeit.**
 - **Lesart zum Rot-Beleg.** Ein vorher erklärter Fehler wegen fehlenden Codes zählt als erwartetes Scheitern.
-- **Pfadklassen Build und Beleg** und die Art `Einrichtung`. Die Übergabe listet jede geänderte Build-Datei.
+- **Pfadklassen Build und Beleg** und die Art `Einrichtung`. Die Übergabe listet jede geänderte Build-Datei und jede geänderte Doku-Datei.
+- **Testbeleg hängt am Testbefehl.** Ein Beleg zu Tests gilt nur für den Befehl, der im Plan steht. Eine Änderung an den Testbefehlen wird committet, bevor der nächste Schritt beginnt.
 - **Anforderungen im Prüfstand.** Bug-Scan und Review halten zusätzlich eine Prüfsumme der Tabelle Anforderungen fest und gelten nur, solange sie passt. Das PRD bindet Prüfbelege nur an den Stand der Dateien.
 - **Git als Voraussetzung.** Der Modus gilt, wenn seine Zeile im letzten Commit oder im Arbeitsbaum steht.
 - **Kein Merge zwischen Rot-Beleg und Commit.**
@@ -517,3 +532,6 @@ Diese Punkte stehen so nicht im PRD und gelten erst mit Axels Abnahme:
 - Die vollständigen Standardlisten der Pfadklassen Test und Build und der Umgang mit sehr großen Repos.
 - Die Schreibweise von Pfaden mit Umlauten im Fingerprint (Unicode-Normalform) und der Umgang mit geändertem Inhalt in einem Untermodul.
 - Ob sich die Basis gegen den Stand beim Start prüfen lässt.
+- Ob das Skript erkennt und meldet, wenn der Arbeitsbaum von dem Stand abweicht, den Git führt, etwa beim Ausführungsrecht mit ausgeschaltetem `core.fileMode` oder bei umgewandelten Zeilenenden.
+- Ob das Skript die Umgebung eines Testlaufs festlegen kann, damit sich die Suite nicht über eine Umgebungsvariable oder eine ignorierte Datei verkürzen lässt.
+- Ob die Übergabe Doku-Dateien kennzeichnen kann, die sich nach dem letzten Review geändert haben.
