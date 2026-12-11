@@ -264,7 +264,7 @@ Das Beispiel ist erfunden. Es zeigt die Felder, die in den anderen Beispielen fe
     {
       "id": "wochenlauf",
       "schedule": "0 14 * * 5",
-      "command": "scripts/wochenlauf.py",
+      "command": "python3 scripts/wochenlauf.py",
       "client": "claude-code",
       "needs": ["timetracking.prepare"]
     }
