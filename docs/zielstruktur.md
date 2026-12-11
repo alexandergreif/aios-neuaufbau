@@ -1,6 +1,6 @@
 # Zielstruktur und Modulvertrag
 
-Stand: 11.12.2026. **Von Axel am 11.12.2026 abgenommen, mit der Liste offener Punkte in [coding-ablage.md](coding-ablage.md), Abschnitt 13.** Axels Entscheidungen vom 11.12.2026 zu den acht offenen Wahlen und die Befunde aus den Prüfungen durch Codex vom selben Tag sind eingearbeitet. Die Befunde der vierten bis achten Prüfung betreffen vor allem [coding-ablage.md](coding-ablage.md). Der Stand dazu steht in den Abschnitten 13 bis 18 der [Übergabe](../pruefungen/umbau-aios-coding/schritt-2b-uebergabe.md). Codex prüft die Coding-Ablage vor Schritt 4 weiter, neue Befunde gehen an Axel. Grundlage ist das [PRD](PRD.md), vor allem die Abschnitte 3 bis 5 und 14. Dieser Entwurf legt fest, wie die Quellen liegen und was ein Modul über sich erklärt. Die Ablage in Coding-Projekten (Contracts, Belege, Kennungen, Projektvorlage) steht in [coding-ablage.md](coding-ablage.md).
+Stand: 11.12.2026. **Von Axel am 11.12.2026 abgenommen, mit der Liste offener Punkte in [coding-ablage.md](coding-ablage.md), Abschnitt 13.** Axels Entscheidungen vom 11.12.2026 zu den acht offenen Wahlen und die Befunde aus den Prüfungen durch Codex vom selben Tag sind eingearbeitet. Die Befunde der vierten bis neunten Prüfung betreffen vor allem [coding-ablage.md](coding-ablage.md). Der Stand dazu steht in den Abschnitten 13 bis 19 der [Übergabe](../pruefungen/umbau-aios-coding/schritt-2b-uebergabe.md). Codex prüft die Coding-Ablage danach ein zehntes Mal, die Befunde gehen an Axel. Eine weitere Runde vor Schritt 4 gibt es nach seiner Entscheidung nicht. Grundlage ist das [PRD](PRD.md), vor allem die Abschnitte 3 bis 5 und 14. Dieser Entwurf legt fest, wie die Quellen liegen und was ein Modul über sich erklärt. Die Ablage in Coding-Projekten (Contracts, Belege, Kennungen, Projektvorlage) steht in [coding-ablage.md](coding-ablage.md).
 
 Wo das PRD eine Wahl offenließ, steht Axels Entscheidung in Abschnitt 9. Was über das PRD hinausgeht, steht in Abschnitt 10. Bis zur Abnahme ändert dieser Entwurf nichts am Paket.
 
@@ -201,7 +201,7 @@ Der Auszug zeigt zwei der 20 Skills. Regeln, Referenzen, Vorlagen und Werkzeuge 
 }
 ```
 
-Die englischen Skillnamen im Beispiel sind Platzhalter. Maßgeblich ist die bestehende Namenstabelle. Die Angaben zu `humanizer` zeigen den Zielzustand. Quelle, Stand und Lizenz sind Platzhalter, bis Axel sie bei der Aufnahme belegt. Vorher kommt der Skill nicht in den Kern.
+Die englischen Skillnamen im Beispiel sind Platzhalter. Maßgeblich ist die bestehende Namenstabelle. Die Angaben zu `humanizer` zeigen den Zielzustand. Quelle und Lizenz sind seit dem 11.12.2026 bestätigt, siehe Abschnitt 6.1. Der Commit wird bei der Aufnahme eingetragen. Vorher kommt der Skill nicht in den Kern.
 
 ### Beispiel: kleinstes Modul
 
@@ -329,7 +329,7 @@ Vorgeschlagene Punkte:
 
 Die sechs Konnektor-Skills bleiben im Kern: `tagesstart`, `terminvorbereitung`, `terminnachbereitung`, `aufgabenassistenz`, `wochenplanung`, `wochenreview`. `wochenreview` weist auf den Zeitvorschlag hin, wenn im Erweiterungspunkt `kern/timetracking` ein Beitrag liegt. Daran erkennt der Kern, dass ein Modul für Zeiterfassung installiert ist.
 
-`humanizer` ist fremder Herkunft. Laut Axel sind Herkunft und Lizenz geklärt, im Repo liegt dazu kein Beleg. Vor der Aufnahme trägt Axel Quelle, Stand und Lizenzhinweis nach, sonst verletzt der Kern die Regeln Lizenz und Herkunft aus Abschnitt 4. Die Vorlage ist laut Notizen rund zwölfmal so groß wie die größte `SKILL.md` des Kerns. Wegen Grenze 1 aus Abschnitt 7 wird sie für den Kern gekürzt oder in Zusatzdateien aufgeteilt.
+`humanizer` ist fremder Herkunft. Die Vorlage ist das öffentliche GitHub-Repo `blader/humanizer`, Lizenz MIT. Die bisher installierte Fassung 2.8.2 ist bytegleich mit der `SKILL.md` am Commit `1b48564898e999219882660237fde01bf4843a0f` vom 29.06.2026. Axel hat die Quelle am 11.12.2026 bestätigt und entschieden, dass der heutige Stand der Quelle Grundlage für den Kern wird, also die heutige Fassung der Quelle, umgebaut seit dem Release 4.0.0 vom 10.11.2026. Sie wird vor der Aufnahme neu gelesen und geprüft. Bei der Aufnahme werden ihr Commit eingetragen und die `LICENSE` der Quelle unverändert beigelegt, sonst verletzt der Kern die Regeln Lizenz und Herkunft aus Abschnitt 4. Die Fassung 2.8.2 ist laut Notizen rund zwölfmal so groß wie die größte `SKILL.md` des Kerns, die heutige Fassung der Quelle ist mit 33.628 Bytes kaum kleiner. Wegen Grenze 1 aus Abschnitt 7 wird sie für den Kern gekürzt oder in Zusatzdateien aufgeteilt.
 
 ### 6.2 `aios-coding` (Klasse A)
 

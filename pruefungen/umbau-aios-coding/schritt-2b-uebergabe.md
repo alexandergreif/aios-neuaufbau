@@ -718,3 +718,81 @@ Seine acht Punkte:
 Die Hauptsession hat zu allen acht Punkten seine Formulierungsvorschläge übernommen. Diese Stellen sind danach nicht erneut unabhängig geprüft: die zwei Sätze zum Gleichstand in Abschnitt 3 der Coding-Ablage und ihre Wiedergabe in Abschnitt 12, der Satz zur Lesart im PRD, in dieser Übergabe die Sätze zu gitleaks, zur Sitzung nach der Übergabe und zum Vergleich mit dem Protokoll, und der letzte Eintrag in den Notizen. Die Sätze zum Gleichstand liest Codex in der neunten Prüfung mit.
 
 Nicht geprüft hat er: die Abschrift selbst, die Zahlen 302 und rund 760, die Läufe von gitleaks, die Gegenprobe, die Angaben zum Forge-Daemon, die Coding-Ablage außerhalb der Abschnitte 3, 7, 9, 12 und 13 und das PRD außerhalb von Abschnitt 14.
+
+## 19. Neunte Prüfung durch Codex, Axels Entscheidungen dazu und die Lizenzrecherche
+
+### Neunte Prüfung
+
+Codex hat die Coding-Ablage am 11.12.2026 am Stand `bff045d` zum neunten Mal geprüft, nur lesend. Urteil: „Vor Schritt 4 zu klären“. Axels Abnahme von Schritt 2b bleibt bestehen, das sagt auch der Bericht. Die Hauptsession hat die Befunde Axel vorgelegt und vorher nichts geändert. Die vier blockierenden hat er einzeln entschieden.
+
+| Nr. | Einstufung | Befund | Axels Wahl | Umsetzung in der Coding-Ablage |
+| --- | --- | --- | --- | --- |
+| 1 | blockierend | Es fehlt eine verbindliche Quelle für den Status eines Schritts, wenn Index und Arbeitsbaum verschiedene Fassungen des Plans zeigen | „Vorschlag annehmen“ | Neuer Absatz in Abschnitt 3: Der erste Sperrpunkt und die Übergabe lesen Plan und Notizen im Arbeitsbaum, der Sperrpunkt Commit liest den anstehenden Commit. Ein Abschluss ist vorläufig, bis er committet ist. Er hebt das Verbot des Vorspulens erst mit seinem Commit auf (Abschnitt 9) |
+| 2 | blockierend | Die Sperren können den Neubeginn mit frischen Rot-Belegen nach einer Wiederöffnung nicht sicher nachweisen | „Beides annehmen“ | Neue Grundregel in Abschnitt 9: Ein Commit mit Code-Änderung öffnet keinen erledigten Schritt wieder, auch kein Merge-Commit. Neues Feld `reopen_commit` im Rot-Beleg, und die Bedingung Schritt in Abschnitt 7 verlangt es |
+| 3 | blockierend | Bei einer Bestandsänderung ist der Contract für `Einrichtung` zugleich Pflicht und nicht anlegbar, und für `Refactoring` prüft ihn keine Sperre | „Vorschlag annehmen“ | Bei Contract `ja` verlangen beide Sperrpunkte den vollständigen Contract, bei jeder Art. Ohne Anforderung wird er über die Schrittnummer zugeordnet (Abschnitte 5 und 9) |
+| 4 | blockierend | Eine Wiederöffnung in einem hereingemergten Zweig fehlt in der Liste der Übergabe | „Als offenen Weg führen“ | Neue Zeile in der Tabelle „Was sich technisch nicht erzwingen lässt“, sie hat jetzt 19 Zeilen. Verworfen ist der Vorschlag von Codex, die hereingeholten Commits zu durchsuchen |
+| 5 | wichtig | Kennungen in tatsächlichen Testnamen nachweisen, nicht nur per Textsuche | ohne Rückfrage | Neuer Punkt in Abschnitt 13 |
+| 6 | gering | Die Kurzfassung „Commit prüft mehr“ in Abschnitt 12 war weiter gefasst als die Detailregel | ohne Rückfrage | In Abschnitt 12 berichtigt. Angekündigt hatte die Hauptsession einen Punkt für die Liste, die Berichtigung war kleiner |
+
+Von den sieben Befunden der achten Prüfung nennt Codex fünf geschlossen (1, 2, 3, 5, 7) und einen offen benannt (6). Den vierten nennt es nicht geschlossen: Für einen Abschluss, der nur im Index steht, fehlte die maßgebliche Fassung des Plans. Das deckt Befund 1 oben ab.
+
+Bestätigt hat Codex die Zählungen am Stand `bff045d` und die drei Stellen zum letzten geprüften Schritt in den Abschnitten 3, 9 und 12. Diese Stellen waren nach der Nachprüfung in Abschnitt 18 nicht erneut unabhängig gelesen. Das ist damit nachgeholt.
+
+### Festlegungen der Hauptsession über Axels Antworten hinaus
+
+Axels Antworten nennen die Regel, aber nicht jede Einzelheit. Diese Einzelheiten hat die Hauptsession beim Einarbeiten festgelegt. Axel hat sie nicht einzeln entschieden.
+
+- **Wie die jüngste Wiederöffnung bestimmt wird.** Auf der Linie der ersten Elternteile: vom jüngsten Commit, in dessen Plan der Schritt `in Arbeit` ist, zurück bis zum ersten Commit, in dessen Plan er es nicht ist. Fehlt der Elternteil, zählt der leere Stand. Der Feldname ist `reopen_commit`.
+- **Wiederöffnung, die nicht committet ist.** Steht der Schritt im letzten Commit auf `erledigt` und nur im Arbeitsbaum auf `in Arbeit`, schreibt das Skript keinen Rot-Beleg, und der erste Sperrpunkt lehnt Code-Änderungen ab, bei jeder Art. Das ist eine Ausnahme von der Regel, dass der erste Sperrpunkt den Arbeitsbaum liest.
+- **Merge-Commit.** Die neue Grundregel gilt auch für Merge-Commits, als Vorgänger zählt der erste Elternteil. Axels Wahl nennt keine Ausnahme. Der erste Entwurf nahm Merge-Commits aus, das hat der Prüfagent beanstandet. Nicht ausgearbeitet ist, wie ein Zweig hereinkommt, in dem ein hier erledigter Schritt noch `in Arbeit` ist. Naheliegend ist, ihn dort zuerst abzuschließen. Dann gilt der offene Weg aus der Tabelle.
+- **Contract ohne Anforderung.** Die Zuordnung über die Schrittnummer gilt für jeden Schritt ohne Anforderung, also auch für ein Refactoring ohne Kennung. Axel hat sie für den Einrichtungsschritt gewählt. Der Kopf trägt dann die Zeile „Schritt“, englisch `Step`, und der Dateiname beginnt mit der Schrittnummer.
+- **Was vollständig heißt.** Zu jeder Kennung des Schritts gibt es einen Contract, der sie nennt und dessen vier Abschnitte vorhanden und nicht leer sind. Ohne Anforderung gibt es einen solchen Contract mit der Schrittnummer.
+- **Vorspulen.** Das Verbot gilt, solange der Schritt im letzten Commit oder im Arbeitsbaum `in Arbeit` ist. Ein Abschluss hebt es erst mit seinem Commit auf.
+- **Was der Arbeitsbaum umfasst.** Der erste Sperrpunkt und die Übergabe lesen dort Plan und Notizen ganz, also auch die übrigen Spalten der Schritte, die Tabelle Anforderungen und die Basis. Der Befund von Codex betraf den Status der Schritte.
+- **Ausnahmen von der Fassung im Arbeitsbaum.** Modus-Zeile, Testbefehle und Konfiguration folgen weiter den Abschnitten 1, 7 und 10. Bei einer nicht committeten Wiederöffnung liest der erste Sperrpunkt den letzten Commit.
+- **Rot-Beleg in der Übergabe.** Die Übergabe vermerkt je Kennung, ob ein Rot-Beleg vorliegt, dessen Feld `reopen_commit` zur jüngsten Wiederöffnung passt. Ohne Wiederöffnung muss das Feld leer sein.
+- **Offener Punkt entfällt.** Der Punkt in Abschnitt 13 zur Unterscheidung des früheren vom neuen Rot-Beleg ist durch das neue Feld erledigt und gestrichen.
+
+### Zählungen nach dem Einarbeiten
+
+Die Tabelle „Was sich technisch nicht erzwingen lässt“ hat 19 Zeilen. Das Review hat weiter sechs zusätzliche Prüfpunkte. Abschnitt 13 nennt weiter 13 offene Punkte: Einer ist entfallen, einer ist dazugekommen.
+
+Verlauf der neun Prüfungen nach blockierenden, wichtigen und geringen Befunden: 3, 5, 2. Dann 3, 4, 1. Dann 3, 5, 3. Dann 3, 3, 1. Dann 3, 2, 1. Dann 3, 2, 1. Dann 3, 3, 1. Dann 4, 2, 1. Dann 4, 1, 1.
+
+### Wie es mit Codex weitergeht
+
+Axel hat „Noch eine Runde, dann Schluss“ gewählt. Codex prüft den neuen Stand in dieser Hauptsession ein zehntes Mal, die Befunde gehen an Axel. Danach gibt es vor Schritt 4 keine weitere Runde. Was dann offen ist, kommt auf die Liste für Schritt 4.
+
+### Lizenzrecherche
+
+Die Hauptsession hat Herkunft und Lizenz von `humanizer`, den zwölf Video-Skills und `excalidraw-diagram` nur lesend über die öffentliche GitHub-API geklärt und über Prüfsummen verglichen. Das ist keine Rechtsberatung.
+
+| Gegenstand | Quelle und Stand | Lizenz | Axels Wahl | Was getan ist |
+| --- | --- | --- | --- | --- |
+| `humanizer` | `blader/humanizer`. Die installierte Fassung 2.8.2 ist bytegleich mit der `SKILL.md` am Commit `1b48564898e999219882660237fde01bf4843a0f` vom 29.06.2026 | MIT. Urheberzeile und Erlaubnistext gehen in jeder Kopie mit | „Bestätigt, neuer Stand 4.0.0“ | Quelle in der Zielstruktur eingetragen. Grundlage für den Kern wird der heutige Stand der Quelle. Er wird vor der Aufnahme neu gelesen und geprüft |
+| Zwölf Video-Skills | `heygen-com/hyperframes`. Jeder Ordner in `aios-privat` hat den Git-Baum-Hash aus der Herkunftsdatei, und jedes Baum-Objekt gibt es im öffentlichen Repo | Apache-2.0 seit dem 01.04.2026. Eine Kopie der Lizenz muss mitgehen | „LICENSE beilegen“ | Die `LICENSE` der Quelle liegt unverändert in `aios-privat` unter `skills/LICENSE-hyperframes`, Commit `6c4d009`, gepusht auf `umbau/verteilung` |
+| `excalidraw-diagram` | `coleam00/excalidraw-diagram-skill`. Sieben der neun Dateien sind gleich, zwei sind lokal in je einer Zeile geändert | Keine. Ohne Lizenz ist kein Recht zum Kopieren, Ändern oder Weitergeben eingeräumt | „Vorerst so lassen“ | Nichts geändert. Der Skill gilt als ungeklärt, entschieden wird in Schritt 5. Solange die Lizenz ungeklärt ist, installiert der neue Installer ihn nicht |
+
+Fremdmaterial in zwei Ordnern der Video-Skills: `hyperframes-creative` bringt drei Lizenztexte der SIL Open Font License 1.1 zu sechs Schriften mit. `media-use` bringt 19 Tondateien mit, die laut der beiliegenden `CREDITS.md` unter der Pixabay Content License stehen. Deren Bedingungen sind nicht gelesen. Ob sie die Weitergabe der einzelnen Dateien decken, ist vor jeder Weitergabe von `aios-privat` an andere zu klären. Der Punkt steht in den Notizen von `aios-privat`.
+
+Abweichung von der Ankündigung: Der Verweis auf die Lizenzdatei steht im README und in den Notizen von `aios-privat` und nicht in `skills/HERKUNFT-video-skills.json`. Diese Datei ist unverändert aus der Quelle übernommen, und ihre Prüfsumme ist festgehalten.
+
+Ein unbeteiligter Prüfagent (Opus 5.5) hat die Angaben vor Axels Entscheidung über die API und die lokalen Prüfsummen nachgeprüft. Urteil: „trägt mit Korrekturen“. Quelle, Commit, Prüfsummen und Lizenz hat er bei allen drei Gruppen bestätigt. Ein wichtiger Befund: Der Entwurf sagte, in den zwölf Ordnern liege keine Lizenzdatei. Das war falsch, die Suche der Hauptsession hatte die Lizenztexte der Schriften und die `CREDITS.md` übersehen. Dazu kamen sechs geringe Punkte. Alle sind nach seinen Vorschlägen eingearbeitet und danach nicht erneut geprüft. Er hat zwei Abweichungen von seinen Grenzen selbst gemeldet: eine kurz angelegte und wieder gelöschte temporäre Datei mit lokalen Dateipfaden unter `/tmp` und drei zusätzliche lesende Befehle in `aios-privat`.
+
+Nicht geprüft sind der Wortlaut der Pixabay Content License, Fremdlizenzen der Quelle außerhalb der zwölf Ordner und ob die heutige Fassung von `humanizer` inhaltlich in den Kern passt.
+
+### Prüfung dieses Abschnitts
+
+Ein neu gestarteter, unbeteiligter Prüfagent (Opus 5.5, nur lesend) hat die Änderungen an der Coding-Ablage nach der neunten Prüfung und diesen Abschnitt gegengelesen: die Umsetzung der vier Entscheidungen gegen Axels Antworten und gegen den übrigen Entwurf, die Festlegungen der Hauptsession, die Zählungen und die Wiedergabe in Notizen und Plan. Axels Antworten lagen ihm als Abschrift der Hauptsession vor.
+
+Ergebnis: „tragen mit Korrekturen“, mit zwei blockierenden, drei wichtigen und fünf geringen Befunden. Bestätigt hat er die durchgespielten Abläufe an den Sperrpunkten, die Zuordnung des Contracts, die Zählungen (19 Zeilen, 13 offene Punkte, sechs Prüfpunkte), die Verweise und die Wiedergabe von Axels acht Antworten bis auf eine Stelle.
+
+Blockierend waren zwei Stellen. Die Suche nach der jüngsten Wiederöffnung versagte bei einem erledigten Schritt, und der Vermerk der Übergabe hing daran. Abschnitt 12 schrieb Axel die Zuordnung über die Schrittnummer für jeden Schritt ohne Anforderung zu, gewählt hat er sie für den Einrichtungsschritt.
+
+Wichtig waren drei Stellen. Die neue Sperre nahm Merge-Commits aus, das steht weder in Axels Wahl noch im Vorschlag von Codex. Die maßgebliche Fassung war nur für Status und Entscheidungen geregelt. Zwei Sätze zum Vorspulen widersprachen sich.
+
+Gering waren fünf Stellen: die unvollständige Liste der Festlegungen oben, ein fehlender Satz in der neuen Zeile der Tabelle und drei Formulierungen zu `humanizer` und `excalidraw-diagram`.
+
+Alle zehn sind eingearbeitet, bis auf zwei Stellen nach seinem Wortlaut. Der Vermerk der Übergabe in Abschnitt 7 der Coding-Ablage trägt eine eigene Formulierung der Hauptsession, die das Feld `reopen_commit` auch bei einem nicht erneut begonnenen Schritt prüft. Bei der Merge-Ausnahme schlug er vor, die Worte zu streichen. Die Hauptsession hat zusätzlich ausgeschrieben, dass die Regel für Merge-Commits gilt und der erste Elternteil als Vorgänger zählt, und die zwei Stellen zum Merge-Commit in Abschnitt 9 daran angepasst.
+
+Diese Korrekturen sind nicht erneut unabhängig geprüft. Das betrifft vor allem die Suche nach der jüngsten Wiederöffnung, die Regel für Merge-Commits, die erweiterte Fassung im Arbeitsbaum und die Liste der Festlegungen. Die Nachprüfung übernimmt die zehnte Prüfung durch Codex, die den ganzen Stand liest. Axels Antworten hat der Prüfagent gegen die Abschrift der Hauptsession gelesen, nicht gegen das Protokoll.

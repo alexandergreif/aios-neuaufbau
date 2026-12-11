@@ -24,7 +24,7 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 | 2 | Allgemeinen Bestand auswählen | bearbeitet am 10.12.2026. Axel hat am selben Tag die Freigabezeile für Schritt 2b eingetragen, die Hauptsession liest das als Abnahme |
 | 2b | Zielstruktur und Modulvertrag | bearbeitet am 10.12.2026 und 11.12.2026 in derselben Hauptsession. Von Axel am 11.12.2026 im Dialog abgenommen, mit der Liste offener Punkte aus Abschnitt 13 der Coding-Ablage |
 | 3 | Installer in Testprofilen | offen |
-| 4 | AIOS Coding übernehmen | offen. Der Forge-Daemon ist seit dem 11.12.2026 entladen und deaktiviert. Vorher prüft Codex die Coding-Ablage weiter |
+| 4 | AIOS Coding übernehmen | offen. Der Forge-Daemon ist seit dem 11.12.2026 entladen und deaktiviert. Codex prüft die Coding-Ablage vorher noch ein zehntes und letztes Mal |
 | 5 | Persönliche und firmeninterne Module | offen |
 | 6 | Clients auf dem Mac | offen |
 | 7 | Kontrolliert umschalten | offen |
@@ -67,7 +67,11 @@ Codex hat die Fassung am 11.12.2026 zum achten Mal geprüft und erneut abgelehnt
 
 Axel ist am 11.12.2026 nachmittags alle offenen Punkte im Dialog durchgegangen. Er hat Schritt 2b mit der Liste offener Punkte aus Abschnitt 13 der Coding-Ablage abgenommen. Seine Antworten sind eingearbeitet, geändert ist dabei eine Regel: Ein Commit, der kein Merge-Commit ist, schließt höchstens einen Schritt ab. Die Modelltabelle des PRD nennt jetzt die Dauerfreigabe für Codex. Der Forge-Daemon ist entladen und deaktiviert. Der Stand steht in der Übergabe, Abschnitt 18.
 
-Nächste Arbeit: Codex prüft die Coding-Ablage in einem neunten Auftrag weiter, in dieser Hauptsession. Die Abnahme wartet nicht darauf, neue Befunde gehen an Axel. Schritt 3 beginnt in einer neuen Hauptsession, sobald Axel die Freigabezeile für Schritt 3 eingetragen hat. Vor Schritt 5 legt die Hauptsession Herkunft und Lizenz der zwölf Video-Skills und von `excalidraw-diagram` vor. Für `humanizer` sucht sie die Quelle der Vorlage und legt sie Axel zur Bestätigung vor.
+Codex hat die Fassung am 11.12.2026 zum neunten Mal geprüft, mit dem Urteil „Vor Schritt 4 zu klären“ und vier blockierenden, einem wichtigen und einem geringen Befund. Axels Abnahme bleibt bestehen. Die vier blockierenden Befunde hat Axel einzeln entschieden, alle sechs sind eingearbeitet. Der Stand steht in der Übergabe, Abschnitt 19.
+
+Herkunft und Lizenzen sind am 11.12.2026 geklärt: `humanizer` stammt aus `blader/humanizer` (MIT), die zwölf Video-Skills aus `heygen-com/hyperframes` (Apache-2.0, Lizenztext liegt in `aios-privat`), `excalidraw-diagram` hat keine Lizenz und gilt als ungeklärt. Einzelheiten stehen in der Übergabe, Abschnitt 19.
+
+Nächste Arbeit: Codex prüft die Coding-Ablage ein zehntes Mal, in dieser Hauptsession. Die Befunde gehen an Axel. Danach gibt es vor Schritt 4 keine weitere Runde. Schritt 3 beginnt in einer neuen Hauptsession, sobald Axel die Freigabezeile für Schritt 3 eingetragen hat. Vor der Aufnahme von `humanizer` in den Kern wird der heutige Stand der Quelle neu gelesen und geprüft. Über `excalidraw-diagram` entscheidet Axel beim Modulschnitt in Schritt 5.
 
 ## Grenzen
 
