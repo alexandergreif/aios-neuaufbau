@@ -57,7 +57,9 @@ Codex hat die Fassung am 11.12.2026 zum dritten Mal geprüft und erneut abgelehn
 
 Codex hat die Fassung am 11.12.2026 zum vierten Mal geprüft und erneut abgelehnt, mit drei blockierenden, drei wichtigen und einem geringen Befund. Sie betreffen fast alle den Rot-Beleg über mehrere Commits, den Merge und den Wechsel der Konfiguration. Sechs sind eingearbeitet, einer ist offen benannt. Der Stand steht in der Übergabe, Abschnitt 13.
 
-Nächste Arbeit: Codex prüft diese Korrekturen in einem fünften Auftrag nach. Meldet es weitere Befunde, werden sie eingearbeitet und erneut geprüft. Danach entscheidet Axel über die Abnahme von Zielstruktur und Modulvertrag. Schritt 3 beginnt erst mit seiner Freigabezeile.
+Codex hat die Fassung am 11.12.2026 zum fünften Mal geprüft und erneut abgelehnt, mit drei blockierenden, zwei wichtigen und einem geringen Befund. Die Verankerung der Rot-Belege hat es bestätigt. Alle sechs Befunde sind eingearbeitet. Der Stand steht in der Übergabe, Abschnitt 14.
+
+Nächste Arbeit: Codex prüft diese Korrekturen in einem sechsten Auftrag nach. Meldet es weitere Befunde, werden sie eingearbeitet und erneut geprüft. Danach entscheidet Axel über die Abnahme von Zielstruktur und Modulvertrag. Schritt 3 beginnt erst mit seiner Freigabezeile.
 
 ## Grenzen
 

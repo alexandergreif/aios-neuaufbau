@@ -338,3 +338,56 @@ Die Zahl der blockierenden Befunde ist in vier Runden nicht gesunken. Der Bereic
 ### Prüfung dieser Korrekturen
 
 Die Korrekturen dieses Abschnitts hat bisher nur die Hauptsession selbst gegengelesen. Codex prüft sie in einem fünften Auftrag nach. Das Ergebnis folgt in Abschnitt 14. Danach entscheidet Axel über die Abnahme.
+
+## 14. Fünfte Prüfung durch Codex am 11.12.2026
+
+Codex hat den Stand des Commits `d0a7a3b` geprüft, mit demselben Modell und hohem Denkaufwand, nur lesend. Sein Urteil: weiter nicht abnahmefähig. Die Verankerung der Rot-Belege über mehrere Code-Commits trägt nach seiner Prüfung. Die drei blockierenden Befunde liegen an anderen Stellen: beim Umzug des Belegordners, beim Ergebnis eines Laufs und beim Beleg vor einem Refactoring.
+
+### Stand der sieben Befunde der vierten Prüfung
+
+| Nr. | Befund aus Abschnitt 13 | Stand laut Codex |
+| --- | --- | --- |
+| 1 | Prüfmaßstab für den ersten Code-Commit | geschlossen |
+| 2 | Merge-Regel setzt einen rechtmäßigen Schritt fest | geschlossen. Welche Testergebnisse der Merge-Commit enthalten muss, blieb mehrdeutig, siehe neuer Befund 4 |
+| 3 | Alter Beleg nach einer Änderung der Konfiguration | nicht geschlossen. Die Fassung im Beleg trennt alt und neu. Der Umzug des Belegordners stieß aber an das Verbot von Code-Änderungen, siehe neuer Befund 1 |
+| 4 | Reihenfolge der Schreibvorgänge | offen benannt |
+| 5 | Basis nur über einen weiteren Elternteil erreichbar | nicht geschlossen, siehe neuer Befund 5 |
+| 6 | Ergebnis eines gewöhnlichen Fehllaufs | nicht geschlossen. Die Bedingungen für Grün und Rot überschnitten sich, siehe neuer Befund 2 |
+| 7 | Verschiedene Stände in Köpfen, Übergabe, Notizen und Plan | geschlossen |
+
+Die drei bewussten Abweichungen aus Abschnitt 13 trägt Codex mit: den Plan bei der Prüfung vor der Verankerung, die Kopfzeile `Konfiguration` für Bug-Scan und Review und den Commit der Konfiguration ohne Code. Für die dritte verlangt es die Regel aus dem neuen Befund 1.
+
+### Neue Befunde und was geändert ist
+
+| Schwere | Befund | Was geändert ist |
+| --- | --- | --- |
+| blockierend | Der zugesagte Umzug des Belegordners konnte den Commit sperren, der die Konfiguration ändert. Der neue Pfad eines Belegs galt nach der alten Zuordnung als Code, und der Commit durfte nach keiner der beiden Zuordnungen Code ändern | Der Sperrpunkt beurteilt den Stand vor dem Commit nach der alten Fassung und den Stand danach nach der neuen. Ein Beleg oder Contract, der mit seinem Ordner umzieht, ist an beiden Orten Beleg oder Contract und keine Code-Änderung |
+| blockierend | Endete ein Befehl trotz eines gescheiterten Tests erfolgreich, trafen die Bedingungen für `green` und `red` zugleich zu. Für die Suite galt dasselbe, obwohl der Commit eine grüne Suite voraussetzt | `green` verlangt einen erfolgreichen Befehl, mindestens einen einschlägigen gelaufenen Test und keinen gescheiterten Test. `red` verlangt einen gescheiterten Befehl. Alles andere ist `error`. Die drei Ergebnisse schließen einander aus. Die Gültigkeitstabelle verlangt das Ergebnis `green` im Feld `result` |
+| blockierend | Beim ersten Commit eines Refactorings konnte der Beleg der Suite von vor dem Umbau schon überschrieben sein, weil jeder Lauf dieselbe `suite.json` schreibt. Der Commit konnte die Bedingung dann nicht nachprüfen | Als Beleg vor Beginn zählt der Beleg der Suite im letzten Commit, nicht der im Arbeitsbaum. Der Sperrpunkt Commit prüft dasselbe am Vorgänger des Commits. Fehlt der Beleg dort, committet der Agent ihn zuerst ohne Code-Änderung |
+| wichtig | Offen war, ob ein Merge-Commit Testergebnisse für alle Kennungen des laufenden Schritts verlangt, obwohl dessen Tests dabei beiseitegelegt sind | Der Merge-Commit verlangt von den Belegen nur den grünen Beleg der Suite. Rot-Belege und Testergebnisse je Kennung verlangt er nicht. Einen verankerten Rot-Beleg ändert oder entfernt er nicht. Testergebnisse zu zurückgestellten Tests gehen mit dem nächsten Commit des Schritts mit |
+| wichtig | War die Basis nur über einen weiteren Elternteil erreichbar, konnten Änderungen, die schon in der Basis liegen, als neue Änderungen eines fremden Merge-Commits erscheinen. Eine Basis, deren Commit lokal fehlt, war nicht geregelt | Die Listen folgen an jedem Commit dem ersten Elternteil, der die Basis ist oder von dem aus sie erreichbar ist, und vergleichen einen Merge-Commit mit diesem Elternteil. Weicht die Linie vom ersten Elternteil ab, meldet die Übergabe das im Kopf. Fehlt das Commit-Objekt der Basis, meldet sie das und bildet keine Listen seit der Basis. Abweichend vom Vorschlag von Codex gibt es keine getrennte Angabe zum Vergleich mit dem ersten Elternteil, weil die eine Linienregel beide Fälle abdeckt |
+| gering | Abschnitt 12 der Coding-Ablage nannte das Merge-Verbot und den Commit der Konfiguration ohne Code ohne ihre Ausnahmen | Beide Kurzfassungen nennen die Ausnahme oder verweisen auf die Regel |
+
+Die Hauptsession hat jeden Befund am Text bestätigt. Alle sechs sind eingearbeitet. Die Tabelle der offenen Wege hat weiter 17 Zeilen, das Review weiter sechs zusätzliche Prüfpunkte.
+
+Beim Einarbeiten hat die Hauptsession selbst eine weitere Lücke gefunden, die Codex nicht gemeldet hat. Die Regel aus Abschnitt 13, dass ein Commit mit geänderter Konfiguration keine Code-Änderung enthält, hätte auch einen Merge-Commit gesperrt, der eine Änderung der Konfiguration aus dem anderen Zweig mitbringt. Die Regel lautet jetzt: Ein Commit, der die Konfiguration ändert, gehört zu keinem Schritt der Art `Verhalten` oder `Refactoring`. Ein Merge-Commit und ein Commit eines Einrichtungsschritts dürfen sie zusammen mit Code ändern.
+
+Codex bestätigt außerdem: Die Zählung von 17 Wegen und sechs Prüfpunkten stimmt am Stand `d0a7a3b`. Ein Schritt mit zwei Kennungen über drei Commits läuft durch, auch mit einem Wechsel des Testbefehls je Kennung, und ein späterer Schritt kann für dieselbe Kennung wieder einen eigenen Rot-Beleg anlegen. Ein Wechsel der Konfiguration am unveränderten Belegort läuft im Einrichtungsschritt, zwischen zwei Schritten und während eines Schritts durch. Die vier Vertragsbeispiele sind gültiges JSON, und Wahl 3 ist einschließlich der Build-Dateien stimmig beschrieben.
+
+Nicht geprüft hat Codex nach eigener Angabe: Hooks, Skripte, Installer, Testwerkzeuge, Jobs und Testsuite in der Ausführung, dazu externe Quellen, Lizenzen, frühere Originalberichte, andere Repos und produktive Ablagen.
+
+### Verlauf der fünf Prüfungen
+
+| Prüfung | blockierend | wichtig | gering |
+| --- | --- | --- | --- |
+| Erste, die Zweitmeinung aus Abschnitt 5 | 3 | 5 | 2 |
+| Zweite, Abschnitt 11 | 3 | 4 | 1 |
+| Dritte, Abschnitt 12 | 3 | 5 | 3 |
+| Vierte, Abschnitt 13 | 3 | 3 | 1 |
+| Fünfte, dieser Abschnitt | 3 | 2 | 1 |
+
+Die Zahl der blockierenden Befunde liegt weiter bei drei je Runde. Zwei der drei blockierenden Befunde dieser Runde gehen auf Sätze zurück, die erst die Einarbeitung der vierten Prüfung gebracht hat: die Regel zum Commit der Konfiguration und die Festlegung der Ergebnisse. Der dritte betrifft die ältere Regel zum Refactoring. Jede Korrektur bringt also neue Sätze, an denen die nächste Prüfung ansetzt. Die Regeln, die eine Prüfung bestätigt hat, sind danach stabil geblieben.
+
+### Prüfung dieser Korrekturen
+
+Die Korrekturen dieses Abschnitts hat bisher nur die Hauptsession selbst gegengelesen. Codex prüft sie in einem sechsten Auftrag nach. Das Ergebnis folgt in Abschnitt 15. Danach entscheidet Axel über die Abnahme.
