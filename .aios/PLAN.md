@@ -61,7 +61,9 @@ Codex hat die Fassung am 11.12.2026 zum fünften Mal geprüft und erneut abgeleh
 
 Codex hat die Fassung am 11.12.2026 zum sechsten Mal geprüft und erneut abgelehnt, mit drei blockierenden, zwei wichtigen und einem geringen Befund. Alle Befunde der fünften Prüfung nennt es geschlossen. Fünf der neuen sind eingearbeitet, einer ist offen benannt. Auf Empfehlung von Codex fasst die Coding-Ablage den Commit je Art jetzt an einer Stelle. Der Stand steht in der Übergabe, Abschnitt 15.
 
-Nächste Arbeit: Codex prüft diese Korrekturen in einem siebten Auftrag nach. Meldet es weitere Befunde, werden sie eingearbeitet und erneut geprüft. Danach entscheidet Axel über die Abnahme von Zielstruktur und Modulvertrag. Schritt 3 beginnt erst mit seiner Freigabezeile.
+Codex hat die Fassung am 11.12.2026 zum siebten Mal geprüft und erneut abgelehnt, mit drei blockierenden, drei wichtigen und einem geringen Befund. Alle sind eingearbeitet. Der Stand steht in der Übergabe, Abschnitt 16.
+
+Nächste Arbeit: Codex prüft diese Korrekturen in einem achten Auftrag nach. Die Zahl der blockierenden Befunde ist in sieben Runden nicht gesunken. Ob danach weiter geprüft oder mit einer Liste offener Punkte abgenommen wird, entscheidet Axel. Danach entscheidet Axel über die Abnahme von Zielstruktur und Modulvertrag. Schritt 3 beginnt erst mit seiner Freigabezeile.
 
 ## Grenzen
 

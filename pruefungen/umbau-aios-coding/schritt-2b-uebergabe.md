@@ -441,3 +441,63 @@ Die Zahl der blockierenden Befunde liegt weiter bei drei je Runde. Anders als in
 ### Prüfung dieser Korrekturen
 
 Die Korrekturen dieses Abschnitts hat bisher nur die Hauptsession selbst gegengelesen. Codex prüft sie in einem siebten Auftrag nach. Das Ergebnis folgt in Abschnitt 16. Danach entscheidet Axel über die Abnahme.
+
+## 16. Siebte Prüfung durch Codex am 11.12.2026
+
+Codex hat den Stand des Commits `91e6380` geprüft, mit demselben Modell und hohem Denkaufwand, nur lesend. Sein Urteil: weiter nicht abnahmefähig. Es bestätigt den Standardablauf für Rot-Belege, den Vorrang von `error` bei abgebrochenen Testläufen und die Regel für ein fehlendes Objekt der Basis. Drei neue Hindernisse bleiben, dazu drei wichtige Befunde und ein geringer.
+
+Zum Stand insgesamt sagt Codex: Die drei blockierenden Fälle betreffen Entscheidungen der Spezifikation und gehören vor die Abnahme. Die Erkennung von Werkzeugfehlern und die Hook-Anbindung können in Schritt 4 geklärt werden.
+
+### Stand der sechs Befunde der sechsten Prüfung
+
+| Nr. | Befund aus Abschnitt 15 | Stand laut Codex |
+| --- | --- | --- |
+| 1 | Rot-Beleg in einem früheren Commit ohne Code | geschlossen |
+| 2 | Teilweise abgebrochener zusammengefasster Testbefehl | geschlossen |
+| 3 | Fehlendes Commit-Objekt der Basis | geschlossen. Für die Basis `leer` entstand eine neue Unstimmigkeit, siehe neuer Befund 2 |
+| 4 | Merge mit Konfiguration und Code während eines Schritts | geschlossen |
+| 5 | Listeneinträge nach dem Review | offen benannt |
+| 6 | Satz zu dem, was einem Merge-Commit zugerechnet wird | nicht geschlossen. Der Satz versprach weiter zu viel |
+
+Zur Übersicht „Der Commit je Art“ sagt Codex: Die Grundregel und die Zeilen für Merge-Commit, Commit ohne Code, Einrichtung und Code ohne passenden Schritt liefern in den durchgespielten Fällen ein eindeutiges Ergebnis. Bei den zwei Zeilen zu `Verhalten` trägt die Wahl des Plans. Offen waren der Planstatus beim abschließenden Commit und der Erhalt der Kennungen beim Refactoring, siehe neue Befunde 1 und 4.
+
+### Neue Befunde und was geändert ist
+
+| Schwere | Befund | Was geändert ist |
+| --- | --- | --- |
+| blockierend | Der Code-Commit, der einen Schritt auf `erledigt` setzt, hatte keinen eindeutigen Planstatus für die Nachprüfung. Die Bedingung des ersten Sperrpunkts verlangt einen Schritt `in Arbeit` | Der Sperrpunkt Commit prüft den Schritt im Plan des Commits. Ein Schritt, den der Commit neu auf `erledigt` setzt, zählt dabei wie `in Arbeit`. Er wartet nicht und erfüllt die Bedingung seiner Art |
+| blockierend | Die Regeln zur Basis widersprachen sich in zwei Fällen. Bei der Basis `leer` verlangte der Sperrpunkt Übergabe ein Commit-Objekt. Lag die Basis außerhalb der Ahnenlinie, fehlte die Linie, auf der der erste Code-Commit eines Schritts gesucht wird | `leer` bezeichnet den leeren Ausgangsstand und braucht kein Commit-Objekt. Der erste Code-Commit eines Schritts wird ohne die Basis gesucht: auf der Linie der ersten Elternteile zurück bis zum ersten Commit, in dessen Plan der Schritt nicht `in Arbeit` ist. Codex ließ die Wahl zwischen einer eigenen Regel für die Historie und einem geregelten Stopp. Gewählt ist die eigene Regel |
+| blockierend | Ein Commit ohne Code konnte die Modus-Zeile entfernen und damit die Hooks abschalten, obwohl Abschnitt 1 der Coding-Ablage das Gegenteil zusagt | Der Sperrpunkt Commit lehnt jeden Commit ab, der die Zeile entfernt oder ändert, solange sie im letzten Commit steht. Den Modus beendet nur der Auftraggeber selbst, mit einem Commit außerhalb des Clients |
+| wichtig | Der Erhalt der Kennungen in den Testnamen fehlte in der Zeile zum Refactoring | Die Zeile nennt ihn. Der Sperrpunkt prüft ihn an jedem Code-Commit des Schritts gegen dessen Vorgänger |
+| wichtig | Eine grüne Suite ließ offen, ob die Tests je Kennung am Endstand grün belegt sind. Ein Schritt konnte `erledigt` sein, ohne umgesetzt zu sein | Der Agent setzt einen Schritt erst auf `erledigt`, wenn die Tests jeder Kennung am Endstand gelaufen sind und ihr Stand `grün` ist. Der Sperrpunkt Commit prüft das nicht, er prüft die Suite. Die Übergabe zeigt einen Schritt, der `erledigt`, aber nicht umgesetzt ist |
+| wichtig | Für einen Testbefehl, den ein Merge mitbringt, fehlte der Vorrang | Für eingehende Testbefehle gilt wie für die Konfiguration allein die Merge-Regel |
+| gering | Die Kurzfassung zur Lesart des Rot-Belegs nannte die Voraussetzung nicht | Abschnitt 12 der Coding-Ablage nennt sie und verweist auf Abschnitt 7 |
+| gering | Aus der sechsten Prüfung nicht geschlossen: der Satz zu dem, was einem Merge-Commit zugerechnet wird | Der Satz lautet jetzt, dass die Übergabe einem Merge-Commit die Unterschiede zum gewählten Elternteil zurechnet |
+
+Die Hauptsession hat jeden Befund am Text bestätigt. Alle sind eingearbeitet. Die Tabelle der offenen Wege hat weiter 18 Zeilen, das Review weiter sechs zusätzliche Prüfpunkte.
+
+Ohne Befund von Codex hat die Hauptsession eine Auffangregel ergänzt: Passt ein Commit zu keiner Art oder lässt sich eine Prüfung nicht durchführen, lehnt der Sperrpunkt ab, und der Agent legt den Fall dem Auftraggeber vor.
+
+Zwei dieser Korrekturen sind Festlegungen, die so nicht im PRD stehen und Axel mit der Abnahme vorliegen: Der Modus endet nur durch den Auftraggeber außerhalb des Clients. Und ein Schritt wird erst nach grünen Läufen je Kennung auf `erledigt` gesetzt. Beide stehen in Abschnitt 12 der Coding-Ablage.
+
+Codex bestätigt außerdem: Die Zählung von 18 Wegen und sechs Prüfpunkten stimmt am Stand `91e6380`. Ein Schritt der Art `Verhalten` mit zwei Kennungen läuft durch, auch mit einem Wechsel des Testbefehls vor und nach der Verankerung. Die Ergebnisse zusammengefasster Testbefehle aus zwei Werkzeugen sind eindeutig. Ein Merge mit Code und Konfiguration, der Umzug des Belegordners mit verankerten Rot-Belegen und ein Refactoring ohne Beleg der Suite im letzten Commit laufen durch. Die Übergabe bei einer Basis außerhalb der Ahnenlinie ist bestimmt.
+
+Nicht geprüft hat Codex nach eigener Angabe: Hooks, Skripte, Installer, Testwerkzeuge, Testsuite und Jobs in der Ausführung, dazu frühere Originalberichte, externe Quellen, Lizenzen, andere Repos und produktive Ablagen.
+
+### Verlauf der sieben Prüfungen
+
+| Prüfung | blockierend | wichtig | gering |
+| --- | --- | --- | --- |
+| Erste, die Zweitmeinung aus Abschnitt 5 | 3 | 5 | 2 |
+| Zweite, Abschnitt 11 | 3 | 4 | 1 |
+| Dritte, Abschnitt 12 | 3 | 5 | 3 |
+| Vierte, Abschnitt 13 | 3 | 3 | 1 |
+| Fünfte, Abschnitt 14 | 3 | 2 | 1 |
+| Sechste, Abschnitt 15 | 3 | 2 | 1 |
+| Siebte, dieser Abschnitt | 3 | 3 | 1 |
+
+Die Zahl der blockierenden Befunde liegt auch nach sieben Runden bei drei. Was eine Runde als geschlossen bestätigt, ist danach geschlossen geblieben, und die Liste der bestätigten Abläufe wächst. Jede Runde findet aber neue Stellen, zuletzt den Schutz der Modus-Zeile, den Planstatus am abschließenden Commit und die Basis `leer`. Ob eine weitere Runde ohne blockierenden Befund endet, ist offen. Ob weiter geprüft oder mit einer Liste offener Punkte abgenommen wird, entscheidet Axel.
+
+### Prüfung dieser Korrekturen
+
+Die Korrekturen dieses Abschnitts hat bisher nur die Hauptsession selbst gegengelesen. Codex prüft sie in einem achten Auftrag nach. Das Ergebnis folgt in Abschnitt 17. Danach entscheidet Axel über die Abnahme.
