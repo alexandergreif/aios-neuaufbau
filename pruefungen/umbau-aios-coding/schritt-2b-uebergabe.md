@@ -500,4 +500,119 @@ Die Zahl der blockierenden Befunde liegt auch nach sieben Runden bei drei. Was e
 
 ### Prüfung dieser Korrekturen
 
-Die Korrekturen dieses Abschnitts hat bisher nur die Hauptsession selbst gegengelesen. Codex prüft sie in einem achten Auftrag nach. Das Ergebnis folgt in Abschnitt 17. Danach entscheidet Axel über die Abnahme.
+Codex hat die Korrekturen dieses Abschnitts im achten Auftrag nachgeprüft und alle acht Befunde als geschlossen bestätigt. Das Ergebnis steht in Abschnitt 17.
+
+## 17. Achte Prüfung durch Codex am 11.12.2026
+
+Codex hat den Stand des Commits `5e71956` geprüft, mit demselben Modell und hohem Denkaufwand, nur lesend. Sein Urteil: weiter nicht abnahmefähig. Alle acht Befunde der siebten Prüfung nennt es geschlossen. Neu sind vier blockierende, zwei wichtige und ein geringer Befund.
+
+Auf Bitte der Hauptsession hat Codex die neuen Befunde in zwei Gruppen geteilt. Vor dem Bau zu klären sind die vier blockierenden und einer der wichtigen. Auf die Liste für Schritt 4 können der zweite wichtige und der geringe. Im Urteil nennt Codex für diese Liste außerdem den Nachweis der Hook-Anbindung. Er steht schon in Abschnitt 13 der Coding-Ablage.
+
+Zum Stand insgesamt sagt Codex: Es rechnet mit weiteren Befunden der ersten Gruppe, vor allem dort, wo Arbeitsbaum, Index und Git-Historie verschiedene Planstände zeigen.
+
+### Stand der acht Befunde der siebten Prüfung
+
+| Nr. | Befund aus Abschnitt 16 | Stand laut Codex |
+| --- | --- | --- |
+| 1 | Planstatus am Code-Commit, der einen Schritt auf `erledigt` setzt | geschlossen. Das Wiederöffnen eines Schritts ist ein eigener Fall, siehe neuer Befund 2 |
+| 2 | Basis `leer` und Basis außerhalb der Ahnenlinie | geschlossen. Die Folgen eines Vorspulens für die Suche sind ein eigener Fall, siehe neuer Befund 3 |
+| 3 | Modus-Zeile ließ sich per Commit entfernen | geschlossen. Die erste Aktivierung im Index blieb offen, siehe neuer Befund 1 |
+| 4 | Erhalt der Kennungen in der Zeile zum Refactoring | geschlossen |
+| 5 | Grüne Läufe je Kennung vor `erledigt` | geschlossen |
+| 6 | Testbefehl, den ein Merge mitbringt | geschlossen |
+| 7 | Kurzfassung zur Lesart des Rot-Belegs | geschlossen |
+| 8 | Satz zu dem, was einem Merge-Commit zugerechnet wird | geschlossen |
+
+### Neue Befunde und was geändert ist
+
+| Schwere | Gruppe | Befund | Was geändert ist |
+| --- | --- | --- | --- |
+| blockierend | vor dem Bau | Der erste markierte Commit konnte an der Sperre vorbeigehen. Der Modus galt nur, wenn die Zeile im letzten Commit oder im Arbeitsbaum stand. Stand sie nur im Index, blieb der Hook still | Der Modus gilt, wenn die Zeile im letzten Commit, im Index oder im Arbeitsbaum steht. Am Sperrpunkt Commit gilt er damit auch, wenn nur der Plan des anstehenden Commits sie enthält |
+| blockierend | vor dem Bau | Ein Schritt, der `erledigt` ist, ließ sich nicht in einem Commit erneut beginnen und abschließen. Vorgänger und Commit zeigten beide `erledigt`, der Sperrpunkt fand keinen passenden Schritt | Ein erledigter Schritt kann erneut begonnen werden. Der Agent committet den Wechsel auf `in Arbeit` ohne Code-Änderung, bevor er neue Tests oder neuen Code schreibt. Der Schritt beginnt damit für die Sperrpunkte neu und braucht bei der Art `Verhalten` neue Rot-Belege. Das ist der Vorschlag von Codex. Nach der Nachprüfung unten listet die Übergabe jeden erneut begonnenen Schritt |
+| blockierend | vor dem Bau | Ein Vorspulen auf einen fremden Merge-Commit konnte den verankernden Commit aus der Linie der ersten Elternteile nehmen. Die Suche fand die Verankerung nicht mehr, obwohl Abschnitt 7 der Coding-Ablage sie weiter als maßgeblich nannte | Ob Rot-Belege verankert sind, entscheidet allein die Suche. Solange ein Schritt der Art `Verhalten` `in Arbeit` ist, spult der Agent nicht vor, auch nicht über einen Pull. Einen nötigen Merge führt er als Merge-Commit aus, dessen erster Elternteil der bisherige letzte Commit ist. Geschieht ein Vorspulen doch und erfüllen die Rot-Belege danach die Bedingung Zeitpunkt nicht mehr, lehnen beide Sperrpunkte Code-Änderungen ab, und die verbleibende Arbeit wird ein neuer Schritt. Das ist strenger als der Vorschlag von Codex, der ein Vorspulen unter Bedingungen zuließ |
+| blockierend | vor dem Bau | Der letzte geprüfte Schritt ließ sich nicht immer bestimmen, etwa wenn ein Commit ohne Code-Änderung zwei Schritte abschließt | Die Reihenfolge folgt den Commits auf der Linie der ersten Elternteile. Es zählt der jüngste Commit, der den Schritt neu auf `erledigt` setzt. Ein noch nicht committeter Abschluss zählt als der jüngste und trägt in der Übergabe den Vermerk „vorläufig“. Bei Gleichstand zählt der Schritt, der in der Tabelle Schritte weiter unten steht |
+| wichtig | vor dem Bau | Die Übersicht „Der Commit je Art“ nannte die Pflicht zu mindestens einer Kennung bei `Verhalten` nur mittelbar. Bei einer leeren Liste lief die Prüfung „für jede Kennung“ leer durch. Bei `Einrichtung` stand „Nichts“, obwohl der Schritt keine Anforderung tragen darf | Beide Zeilen zu `Verhalten` verlangen mindestens eine Kennung. Der weitere Code-Commit verlangt für jede Kennung des Schritts den verankerten Rot-Beleg. Die Zeile zu `Einrichtung` nennt, dass der Schritt keine Anforderung trägt |
+| wichtig | Liste für Schritt 4 | Wie das Skript je Testwerkzeug vollständige Berichte, Testnamen, Fehlertext und den Abbruch eines Teilbefehls erkennt, ist nicht nachgewiesen. Die Regel selbst steht fest | Abschnitt 13 der Coding-Ablage verlangt dafür Prüffälle je unterstütztem Werkzeug |
+| gering | Liste für Schritt 4 | Die Übergabe verlangte Commit-Datum und Betreff der Basis, auch bei der Basis `leer`, die keinen Commit hat | Gleich eingearbeitet: Bei der Basis `leer` steht in der Übergabe nur „leerer Ausgangsstand“ |
+
+Die Hauptsession hat jeden Befund am Text bestätigt. Alle sind eingearbeitet. Die Tabelle der offenen Wege hat weiter 18 Zeilen, das Review weiter sechs zusätzliche Prüfpunkte.
+
+Ohne eigenen Befund von Codex, aber wegen seiner Erwartung zu den Planständen, hat die Hauptsession einen offenen Punkt für Schritt 4 ergänzt: Prüffälle für beide Hooks und das Übergabe-Skript, in denen Arbeitsbaum, Index und letzter Commit verschiedene Planstände zeigen. Zeigt ein Prüffall eine Lücke im Entwurf, legt der Agent sie dem Auftraggeber vor.
+
+### Festlegungen, die Axel mit der Abnahme vorliegen
+
+Vier dieser Korrekturen stehen so nicht im PRD. Sie stehen in Abschnitt 12 der Coding-Ablage.
+
+- **Modus über den Index.** Der Modus gilt auch, wenn die Zeile nur im Index steht.
+- **Erneut begonnener Schritt.** Ein erledigter Schritt kann wieder auf `in Arbeit` gesetzt werden, mit einem eigenen Commit ohne Code-Änderung. Die Alternative wäre, das Wiederöffnen zu verbieten und jede Korrektur als neuen Schritt zu planen. Gewählt ist der Vorschlag von Codex, weil er ohne neue Sperre auskommt und ein vorschnell gesetztes `erledigt` sich so berichtigen lässt.
+- **Kein Vorspulen im laufenden Verhaltensschritt.** Das ist eine Ablaufregel für den Agenten. Ein Hook sieht ein Vorspulen nicht. Geschieht es doch, entscheidet die Suche, und die Sperrpunkte lehnen Code-Änderungen ab, wenn die Rot-Belege die Bedingung Zeitpunkt nicht mehr erfüllen. Codex hatte ein Vorspulen unter Bedingungen vorgeschlagen. Gewählt ist das Verbot, weil es ohne Fallunterscheidung auskommt.
+- **Reihenfolge der geprüften Schritte.** Das PRD verlangt den letzten geprüften Schritt, nennt aber keine Reihenfolge.
+
+### Was Codex bestätigt und nicht geprüft hat
+
+Codex bestätigt: Die Zählung von 18 Wegen und sechs Prüfpunkten stimmt am Stand `5e71956`. Der reguläre Start trägt, im leeren Repo mit einem Einrichtungsschritt und im sauberen Bestandsprojekt mit grüner Suite. Eine spätere Entfernung der Modus-Zeile per Commit scheitert. Der erstmalige Abschluss eines Schritts der Art `Verhalten` trägt in einem und in zwei Code-Commits. Ein Merge mit Code, Konfiguration und Testbefehl trägt vor und nach der Verankerung, wenn der laufende Schritt auf der Linie der ersten Elternteile bleibt. Beim Merge mit einem Zweig ohne Modus-Zeile kann der Agent die Zeile im Ergebnis erhalten. Ein Refactoring mit gültigem Beleg der Suite im Vorgänger darf einen Test umbenennen, wenn die Kennung bleibt. Verschwindet sie, lehnt der Hook ab. Die Auffangregel greift bei einem unlesbaren Plan. Beim wieder geöffneten Schritt greift am Stand `5e71956` die Ablehnung für Code ohne passenden Schritt.
+
+Nicht geprüft hat Codex nach eigener Angabe: Hooks, Skripte, Installer, Testwerkzeuge, Testsuite und Jobs in der Ausführung, dazu frühere Originalberichte, externe Quellen, Lizenzen, andere Repos und produktive Ablagen.
+
+### Verlauf der acht Prüfungen
+
+| Prüfung | blockierend | wichtig | gering |
+| --- | --- | --- | --- |
+| Erste, die Zweitmeinung aus Abschnitt 5 | 3 | 5 | 2 |
+| Zweite, Abschnitt 11 | 3 | 4 | 1 |
+| Dritte, Abschnitt 12 | 3 | 5 | 3 |
+| Vierte, Abschnitt 13 | 3 | 3 | 1 |
+| Fünfte, Abschnitt 14 | 3 | 2 | 1 |
+| Sechste, Abschnitt 15 | 3 | 2 | 1 |
+| Siebte, Abschnitt 16 | 3 | 3 | 1 |
+| Achte, dieser Abschnitt | 4 | 2 | 1 |
+
+Die Zahl der blockierenden Befunde ist in acht Runden nicht gesunken, zuletzt waren es vier. Nach Lesart der Hauptsession ist geschlossen geblieben, was eine Runde als geschlossen bestätigt hat, und die Liste der bestätigten Abläufe wächst. Drei der vier neuen blockierenden Befunde betreffen Randfälle: eine Modus-Zeile nur im Index, ein Vorspulen auf einen fremden Merge-Commit und zwei Abschlüsse in einem Commit ohne Code. Der vierte betrifft einen gewöhnlichen Ablauf: die Korrektur an einem erledigten Schritt, etwa nach einem Befund aus dem Review. Auch nach acht Runden war also ein gewöhnlicher Ablauf noch nicht geregelt. Codex rechnet mit weiteren Befunden.
+
+### Die zwei Wege
+
+Die Entscheidung liegt bei Axel.
+
+- **Weiter prüfen.** Codex prüft die Korrekturen dieses Abschnitts in einem neunten Auftrag und sucht weiter. Das schließt Lücken vor dem Bau, hat aber kein absehbares Ende.
+- **Mit Liste abnehmen.** Axel nimmt Zielstruktur und Modulvertrag mit den offenen Punkten aus Abschnitt 13 der Coding-Ablage ab. Die Regeln, um die es in den letzten fünf Runden ging, baut erst Schritt 4. Schritt 3 prüft den Installer mit Testmodulen ohne echten Inhalt und hängt an ihnen nicht. Lücken, die erst beim Bau der Hooks auffallen, fängt die Auffangregel: Der Sperrpunkt lehnt ab, und der Agent legt den Fall vor. Das Risiko ist, dass eine solche Lücke eine Regel dieses Entwurfs ändert und Schritt 4 dafür anhält.
+
+Die Hauptsession empfiehlt den zweiten Weg. Die Nachprüfung unten bestätigt die Korrekturen. Die Prüffälle in Schritt 4 spielen die Abläufe am laufenden Hook durch und finden Lücken zu den Planständen verlässlicher als eine weitere Leserunde. Die Auffangregel hält den Schaden einer Lücke klein. Gegen den zweiten Weg spricht, dass die achte Runde noch einen gewöhnlichen Ablauf ungeregelt fand. Wer das höher gewichtet, lässt vor Schritt 4 noch einmal prüfen. Das geht auch nach der Abnahme, während Schritt 3 läuft.
+
+### Prüfung dieser Korrekturen
+
+Ein unbeteiligter Prüfagent (Opus 5.5, hoher Denkaufwand, nur lesend) hat die Korrekturen dieses Abschnitts eng nachgeprüft: ob sie die Befunde der achten Prüfung schließen, ob die geänderten Sätze dem übrigen Entwurf widersprechen, ob dieser Abschnitt den Bericht von Codex richtig wiedergibt und ob Zählungen und Stil stimmen. Das ist keine neunte Prüfung des ganzen Entwurfs, und Codex hat diese Korrekturen nicht gesehen.
+
+Ergebnis der Nachprüfung: Die Korrekturen tragen. Alle sieben Befunde der achten Prüfung nennt der Prüfagent geschlossen. Einen harten Widerspruch zum übrigen Entwurf findet er nicht. Er meldet an den neuen Sätzen einen wichtigen und vier geringe Punkte und merkt einen weiteren nebenbei an. Die Zählung von 18 Wegen und sechs Prüfpunkten und den Stil der geänderten Zeilen bestätigt er.
+
+| Schwere | Punkt der Nachprüfung | Was geändert ist |
+| --- | --- | --- |
+| wichtig | Ein erneut begonnener Schritt bekommt neue Rot-Belege. Der Vergleich, ob sich Testdateien seit dem Rot-Beleg geändert haben, beginnt damit neu, und das erneute Beginnen stand nur in der Git-Historie | Die Übergabe listet jeden Schritt, dessen Status seit der Basis von `erledigt` auf einen anderen gewechselt hat, mit seinen Kennungen. Das Review prüft die Tests dieser Kennungen wie nachträglich geänderte Tests. Die Zeile zum abgeschwächten Test in der Tabelle der offenen Wege nennt das. Die Tabelle hat weiter 18 Zeilen, das Review weiter sechs zusätzliche Prüfpunkte |
+| gering | Der Satz zum Vorspulen sagte mehr zu, als die Hooks durchsetzen. Sie lehnen nur Code-Änderungen ab, und ein neuer Rot-Lauf wäre technisch möglich | Der Satz nennt Code-Änderungen. Dass der Agent dann keine neuen Rot-Belege für den Schritt erzeugt, steht als Ablaufregel da |
+| gering | Es fehlte, was gilt, wenn die Suche nach einem Vorspulen einen fremden Commit findet | Dessen Fassung der Rot-Belege gilt als verankert. Ob er unter den Sperrpunkten entstanden ist, lässt sich nicht prüfen |
+| gering | Der Verweis „wie vor dem ersten Code-Commit“ nannte für den Sperrpunkt Commit die falsche Lage | Der Satz nennt die ersten zwei Lagen der Bedingung Zeitpunkt |
+| gering | Der Satz zur Ablehnung beim erneut begonnenen Schritt setzte voraus, dass kein anderer Schritt `in Arbeit` ist | Der Satz nennt die Voraussetzung |
+| nebenbei | Die Übergabe zeigt bei einem erneut begonnenen Schritt den früheren Rot-Beleg als vorliegend, solange der neue fehlt | Offener Punkt in Abschnitt 13 der Coding-Ablage |
+
+An diesem Abschnitt hat der Prüfagent vier geringe Punkte gemeldet. Alle sind eingearbeitet: der Hinweis auf die Hook-Anbindung im Urteil von Codex, drei fehlende Bestätigungen, die Abweichung vom Vorschlag von Codex beim Vorspulen und die Einordnung der neuen Befunde als Randfälle. Die Zahlen, die Zuordnung zu den zwei Gruppen, die Verlaufstabelle und die Aussagen darüber, was geändert ist, hat er bestätigt.
+
+Nicht belegen konnte der Prüfagent die Angaben zu Modell und Denkaufwand von Codex und die Bitte um zwei Gruppen. Beide sind Angaben der Hauptsession aus ihrem Auftrag an Codex, sie stehen nicht im Bericht. Die Prüfagenten hatten diesen Auftrag nicht vorliegen. Den eigenen Denkaufwand konnte er ebenfalls nicht belegen. Auch das ist eine Angabe der Hauptsession aus ihrem Auftrag.
+
+Nicht geprüft hat der Prüfagent: den übrigen Entwurf außerhalb der geänderten Sätze und ihrer direkten Gegenstellen, frühere Abschnitte dieser Übergabe außer 16 und 17, das PRD außer dem Absatz zum Wiederaufnahmetest und die Ausführung von Hooks, Skripten und Tests.
+
+Die Folgekorrekturen aus dieser Tabelle und an diesem Abschnitt, die Fortschreibung in den Notizen und im Plan sowie Zählungen und Stil hat ein zweiter, neu gestarteter Prüfagent (Opus 5.5, nur lesend, hoher Denkaufwand laut Auftrag der Hauptsession) eng nachgeprüft.
+
+Ergebnis der zweiten Nachprüfung: Die Folgekorrekturen tragen. Alle Punkte der ersten Nachprüfung nennt der zweite Prüfagent geschlossen oder offen benannt. Einen harten Widerspruch zu den unveränderten Regeln findet er nicht. Es bleibt bei 18 Zeilen in der Tabelle der offenen Wege und nach seiner Einschätzung bei sechs zusätzlichen Prüfpunkten. Er meldet drei geringe Punkte an Abschnitt 9 der Coding-Ablage und nach eigener Zählung vier geringe an der Fortschreibung.
+
+| Schwere | Punkt der zweiten Nachprüfung | Was geändert ist |
+| --- | --- | --- |
+| gering | Der Satz, nach einem Vorspulen keine neuen Rot-Belege zu erzeugen, traf auch den Fall vor der Verankerung. Dort werden Rot-Belege nach dem Weg „Noch nicht verankert“ gerade neu erzeugt | Der Satz gilt nur, wenn der Schritt vor dem Vorspulen schon einen Code-Commit hatte. Sonst gilt der Weg „Noch nicht verankert“ |
+| gering | Der Verweis auf „die Tabelle unten“ war unscharf, die nächste Tabelle ist eine andere | Der Verweis nennt die Tabelle „Was sich technisch nicht erzwingen lässt“ und ihre Zeile zum Commit außerhalb des Clients |
+| gering | Die Ablaufregel zum Vorspulen ist nicht erzwungen. Erzeugt der Agent danach doch neue Rot-Belege für einen verankerten Schritt, beginnt der Vergleich der Testdateien neu, ohne dass die Übergabe es zeigt | Die Zeile zum abgeschwächten Test in der Tabelle der offenen Wege nennt das offen. Die Tabelle hat weiter 18 Zeilen |
+
+Die drei Sätze in dieser Tabelle folgen den Formulierungsvorschlägen des zweiten Prüfagenten. Ein dritter Prüfagent hat sie nicht gesehen, sie sind also nicht erneut geprüft.
+
+An diesem Abschnitt hat der zweite Prüfagent gemeldet: Die Beschreibung seines Auftrags war zu eng, sie ist oben erweitert. Die Aussage, Modell, Denkaufwand und die Bitte um zwei Gruppen stammten aus dem Auftrag an Codex, war aus seinen Quellen nicht belegt, sie ist jetzt als Angabe der Hauptsession gekennzeichnet. Dieselben Angaben stehen im Kopf dieses Abschnitts und in den Notizen weiter als Tatsache, das bleibt so.
+
+Die Einordnung von drei der vier blockierenden Befunde als Randfälle nennt er vertretbar, mit zwei Einschränkungen: Ein Vorspulen entsteht schon durch einen gewöhnlichen Pull. Und die Regel zum letzten geprüften Schritt betrifft auch den Abschluss, der noch nicht committet ist, und der ist nicht selten. Die Aussage, dass Schritt 3 an den Regeln der Coding-Ablage nicht hängt, nennt er einen Schluss, der zum PRD passt, aber dort nicht wörtlich steht.
+
+Nicht geprüft hat der zweite Prüfagent: den übrigen Entwurf außerhalb der Folgekorrekturen und ihrer Gegenstellen, die Abschnitte 13 bis 16 dieser Übergabe, das PRD außer einzelnen Zeilen, den Auftrag der Hauptsession an Codex und die Ausführung von Hooks, Skripten und Tests.

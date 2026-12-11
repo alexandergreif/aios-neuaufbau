@@ -63,7 +63,9 @@ Codex hat die Fassung am 11.12.2026 zum sechsten Mal geprüft und erneut abgeleh
 
 Codex hat die Fassung am 11.12.2026 zum siebten Mal geprüft und erneut abgelehnt, mit drei blockierenden, drei wichtigen und einem geringen Befund. Alle sind eingearbeitet. Der Stand steht in der Übergabe, Abschnitt 16.
 
-Nächste Arbeit: Codex prüft diese Korrekturen in einem achten Auftrag nach. Die Zahl der blockierenden Befunde ist in sieben Runden nicht gesunken. Ob danach weiter geprüft oder mit einer Liste offener Punkte abgenommen wird, entscheidet Axel. Danach entscheidet Axel über die Abnahme von Zielstruktur und Modulvertrag. Schritt 3 beginnt erst mit seiner Freigabezeile.
+Codex hat die Fassung am 11.12.2026 zum achten Mal geprüft und erneut abgelehnt, mit vier blockierenden, zwei wichtigen und einem geringen Befund. Alle Befunde der siebten Prüfung nennt es geschlossen. Alle neuen sind eingearbeitet. Zwei unbeteiligte Prüfagenten haben diese Korrekturen nacheinander eng nachgeprüft und bestätigt. Drei kleine Formulierungen aus der zweiten Nachprüfung sind nicht erneut geprüft. Der Stand steht in der Übergabe, Abschnitt 17.
+
+Nächste Arbeit: Axel entscheidet, ob Codex in einem neunten Auftrag weiter prüft oder ob er Zielstruktur und Modulvertrag mit der Liste offener Punkte aus Abschnitt 13 der Coding-Ablage abnimmt. Die Zahl der blockierenden Befunde ist in acht Runden nicht gesunken. Die Hauptsession startet ohne Axels Wort keine neunte Prüfung. Schritt 3 beginnt erst mit seiner Freigabezeile.
 
 ## Grenzen
 
