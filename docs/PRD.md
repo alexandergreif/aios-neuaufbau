@@ -394,6 +394,7 @@ B und C liegen in zwei getrennten Repos, weil sie verschiedene Eigentümer haben
 - **Der Coding-Teil des Plans ist eine eigene Vorlagendatei im Modul AIOS Coding (Entscheidung Axel, 11.12.2026).** Bisher sollte die Projektvorlage des Kerns um die Coding-Felder erweitert werden. Dann trüge jeder neue Plan leere Tabellen, auch ohne Coding. Jetzt fügt der Ablauf-Skill den Coding-Teil beim Start in `PLAN.md` ein. Geändert ist dafür der dritte Punkt im Absatz „Umfang von Schritt 2b“. Die Einzelheiten stehen in `docs/coding-ablage.md`, Abschnitt 11.
 - **Forge-Befehle werden keine eigenen Skills (Entscheidung Axel, 11.12.2026).** Bisher sollten allgemein nutzbare Entwicklungsbefehle als Skills neu gefasst werden. Schritt 2b hat gezeigt, dass `review` schon vom Kern-Skill `precommit-review` abgedeckt ist und die übrigen vier Befehle keinen eigenen Skill tragen. Geändert ist dafür die Zeile „Allgemein nutzbare Entwicklungsbefehle“ in der Tabelle von Abschnitt 10. Die Gründe je Befehl stehen in `docs/zielstruktur.md`, Abschnitt 9.
 - **Die Bedingung des Commits steht an beiden Stellen gleich (Entscheidung Axel, 11.12.2026).** Bisher verlangte der Absatz „Durchsetzung präzisiert“ beim Commit „kein Prüfstand veraltet“, der Absatz „Sperrpunkte genauer“ dagegen nur die grüne Suite und keine Datei unter `prototyp/`. Jetzt verlangen beide die grüne Suite und keine Datei unter `prototyp/`. Der Absatz „Durchsetzung präzisiert“ sagt dabei ausdrücklich „für den aktuellen Stand“. Aktuelle Belege von Bug-Scan und Review verlangt erst die Übergabe. Geändert ist dafür der Punkt „Sperrpunkte“ im Absatz „Durchsetzung präzisiert“.
+- **Codex prüft ohne Begrenzung der Zahl der Aufträge (Entscheidung Axel, 11.12.2026).** Bisher nannte die Modelltabelle Codex nur als Zweitmeinung bei den Abnahmen von 2b, 3 und 7. Axel hat am 11.12.2026 erlaubt, Codex darüber hinaus so oft wie nötig als Prüfer einzusetzen. Dass Codex dabei nur lesend prüft, ist eine Lesart der Hauptsession, siehe Übergabe von Schritt 2b, Abschnitt 18. Geändert ist die Zeile zu Codex im Absatz „Modelle und Sessions während des Umbaus“.
 - **Stil bereinigt (Entscheidung Axel, 11.12.2026).** Zehn Zeilen mit Semikolon als Satztrenner und eine Zeile mit Halbgeviertstrichen sind umgestellt, ohne inhaltliche Änderung. Sie stehen in den Abschnitten 7, 10, 11, 12, 13 und 14.
 
 ### Modelle und Sessions während des Umbaus
@@ -403,7 +404,7 @@ B und C liegen in zwei getrennten Repos, weil sie verschiedene Eigentümer haben
 | Fable 5.2 | Hauptsession: plant, entscheidet, entwirft, schreibt Inventar und Übergaben | Maximum |
 | Opus 5.5 | Subagenten für Umsetzung, Bewertung, Code-Review und Bug-Scan in frischem Kontext | hoch |
 | Sonnet 5.5 | Parallele Subagenten für Datensammlung und mechanische Arbeit | mittel |
-| Codex | Zweitmeinung eines anderen Anbieters bei den Abnahmen von 2b, 3 und 7 | hoch |
+| Codex | Zweitmeinung eines anderen Anbieters bei den Abnahmen von 2b, 3 und 7. Darüber hinaus als Prüfer so oft wie nötig (Dauerfreigabe Axel, 11.12.2026), dabei nur lesend | hoch |
 
 - Fable bewertet nie die eigene Arbeit. Wer baut, prüft nicht.
 - Subagenten liefern Zusammenfassungen, keine Rohdaten. Jeder Subagent erhält die harten Grenzen dieses PRD ausdrücklich in seinem Auftrag.

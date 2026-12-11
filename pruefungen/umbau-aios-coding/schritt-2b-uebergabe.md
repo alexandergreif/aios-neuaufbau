@@ -616,3 +616,105 @@ An diesem Abschnitt hat der zweite Prüfagent gemeldet: Die Beschreibung seines 
 Die Einordnung von drei der vier blockierenden Befunde als Randfälle nennt er vertretbar, mit zwei Einschränkungen: Ein Vorspulen entsteht schon durch einen gewöhnlichen Pull. Und die Regel zum letzten geprüften Schritt betrifft auch den Abschluss, der noch nicht committet ist, und der ist nicht selten. Die Aussage, dass Schritt 3 an den Regeln der Coding-Ablage nicht hängt, nennt er einen Schluss, der zum PRD passt, aber dort nicht wörtlich steht.
 
 Nicht geprüft hat der zweite Prüfagent: den übrigen Entwurf außerhalb der Folgekorrekturen und ihrer Gegenstellen, die Abschnitte 13 bis 16 dieser Übergabe, das PRD außer einzelnen Zeilen, den Auftrag der Hauptsession an Codex und die Ausführung von Hooks, Skripten und Tests.
+
+## 18. Axels Entscheidungen im Dialog am 11.12.2026 und Abnahme
+
+Axel ist am 11.12.2026 nachmittags alle offenen Punkte im Dialog durchgegangen, in fünf Fragerunden mit Auswahl. Die Hauptsession hat je Frage den Zusammenhang und die Optionen vorgelegt und nichts geändert, bevor er geantwortet hatte. Die Tabelle nennt seine Wahl im Wortlaut der gewählten Option.
+
+### Antworten
+
+| Nr. | Frage | Axels Wahl | Folge |
+| --- | --- | --- | --- |
+| 1 | Schutz der Modus-Zeile, Modus auch über den Index | „So annehmen“ | Entwurf unverändert |
+| 2 | Neue Tests bis zum ersten Code-Commit | „Lokal bleiben“ | Entwurf unverändert, keine PRD-Änderung |
+| 3 | Wann ein Schritt `erledigt` wird | „Ablaufregel reicht“ | Entwurf unverändert |
+| 4 | Ungeregelter Fall am Commit | „Im Zweifel ablehnen“ | Entwurf unverändert |
+| 5 | Korrektur an einem erledigten Schritt | „Wiederöffnen mit Commit“ | Entwurf unverändert. Verworfen: jede Korrektur als neuer Schritt |
+| 6 | Vorspulen im laufenden Schritt | „Verbot im Schritt“ | Entwurf unverändert. Verworfen: der Vorschlag von Codex, es unter Bedingungen zu erlauben |
+| 7 | Reihenfolge der geprüften Schritte | „Ein Abschluss je Commit“, auf die Folgefrage „Sperre plus Planreihenfolge“ | Entwurf geändert, siehe unten |
+| 8 | Abnahme von Schritt 2b | „Abnehmen, Codex vor Schritt 4“, zum Zeitpunkt „Gleich im Anschluss“ | Abnahme mit Liste offener Punkte. Die neunte Prüfung durch Codex folgt in dieser Hauptsession nach dem Push, die Abnahme wartet nicht darauf |
+| 9 | Zeile zu Codex in der Modelltabelle des PRD | „Angleichen“ | PRD geändert, siehe unten |
+| 10 | Offene Punkte für Schritt 4 einzeln durchgehen | „Kurzliste am Ende“ | Keine Änderung |
+| 11 | Push von `umbau/aios-coding` in das öffentliche Kern-Repo | „Öffentlich pushen“, nach der Prüfung unten „Dauerfreigabe für den Branch“ | Push nach `origin`, zuerst nach dem Einarbeiten, danach ohne Rückfrage, nie mit Force und nie auf `main` |
+| 12 | Lizenzdateien der zwölf Video-Skills und von `excalidraw-diagram` | „Ich recherchiere“ | Die Hauptsession legt vor Schritt 5 eine Liste mit Belegen vor, Axel entscheidet je Skill |
+| 13 | Quelle von `humanizer` | „Ich suche die Quelle“ | Die Hauptsession sucht die Vorlage und legt den Fund zur Bestätigung vor |
+| 14 | Forge-Daemon | „Jetzt durch mich“ | Am 11.12.2026 um 15:51 Uhr entladen und deaktiviert, siehe unten |
+| 15 | Änderungszeit von `~/.codex/config.toml` | „Hinnehmen“ | Geschlossen, die Ursache bleibt ungeprüft |
+
+In vier Fragen ist Axel der Empfehlung der Hauptsession nicht gefolgt. Sie hatte bei Frage 7 die Reihenfolge allein nach dem Plan empfohlen, bei Frage 8 die Abnahme ohne weitere Runde von Codex, bei Frage 11 die private Sicherung und bei Frage 14 den Beginn von Schritt 4.
+
+### Was geändert ist
+
+- **Ein Abschluss je Commit.** Die Grundregel in Abschnitt 9 der Coding-Ablage hat einen neuen Punkt: Ein Commit, der kein Merge-Commit ist, setzt höchstens einen Schritt neu auf `erledigt`. Abschnitt 3 nennt die Folge: Die Reihenfolge der geprüften Schritte ist die der Commits. Ist bei mehreren geprüften Schritten derselbe Commit der jüngste, der sie neu auf `erledigt` setzt, oder sind ihre Abschlüsse noch nicht committet, entscheidet die Reihenfolge im Plan. Unter den Commits betrifft das Merge-Commits und Commits, die die Sperre nicht geprüft hat, etwa weil sie außerhalb des Clients, ohne aktiven Modus oder in einem vorgespulten Zweig entstanden sind. Abschnitt 12 nennt die Regel als Ergänzung zum PRD.
+- **Ergänzung der Hauptsession, von Axel nicht einzeln entschieden.** Axel hat die Reihenfolge im Plan für zwei Restfälle gewählt: den Merge-Commit und mehrere nicht committete Abschlüsse. Der Prüfagent hat einen dritten Fall gezeigt: einen Commit, den die Sperre nicht geprüft hat und der mehrere Schritte abschließt. Die Hauptsession hat dieselbe Regel auf ihn ausgedehnt, damit das Skript der Übergabe in jedem Fall eine Reihenfolge hat.
+- **Abschnitt 12 der Coding-Ablage** kennzeichnet die Punkte, die Axel einzeln entschieden hat. Neu ist dort der Punkt zu neuen Tests, die bis zum ersten Code-Commit lokal bleiben.
+- **PRD.** Die Zeile zu Codex in der Modelltabelle nennt jetzt die Dauerfreigabe. Die Änderung steht im PRD unter „Änderungen nach Schritt 2b“. „Nur lesend“ ist eine Lesart der Hauptsession, sie engt die Freigabe ein.
+- **Köpfe.** Zielstruktur und Coding-Ablage nennen die Abnahme vom 11.12.2026 mit der Liste offener Punkte.
+- **Plan und Notizen** führen die Entscheidungen, den Stand von Schritt 2b und die neuen Grenzen zum Push und zum Forge-Daemon.
+
+### Forge-Daemon
+
+Vor der Aktion war der Job `com.spartanforge.daemon` geladen und nicht deaktiviert. Die Hauptsession hat ihn mit `launchctl disable` und `launchctl bootout` deaktiviert und entladen, beide Befehle endeten ohne Fehler. Beleg nach dem PRD: Der Job erscheint nicht mehr unter den geladenen Jobs, und die Liste der deaktivierten Jobs führt ihn als deaktiviert. Die plist-Datei ist unverändert, gelöscht wurde nichts. Der Rückweg steht in den Notizen und braucht Axels Auftrag. Die Voraussetzung für Schritt 4 aus dem PRD ist damit erfüllt.
+
+### Prüfung vor dem öffentlichen Push
+
+Lokal und nur lesend geprüft, am Stand `3747025`: 20 Commits und 76 Dateien gegenüber `origin/main`. gitleaks meldet für die Historie des Branches keinen Treffer. Der Commit mit diesem Abschnitt kam danach dazu. Ihn prüft gitleaks vor dem Push gesondert. Das Ergebnis trägt die Hauptsession nach dem Push in die Ausführungsspur in den Notizen ein. In den neuen Zeilen stehen keine E-Mail-Adressen, keine Namen von Sitzungs- oder Projektordnern und als Domains nur öffentliche Anbieter. Eine Gegenprobe mit Suchbegriffen aus einer privaten Kundenliste ergab keinen Treffer.
+
+Öffentlich werden rund 760 Pfade und Dateinamen der produktiven Ablage mit Prüfsummen, Rechten und Zeitstempeln, der Benutzerordner, eine Ordnerkennung einer Profilsicherung, der Firmenname in 302 neuen Zeilen und die Arbeitsnotizen. Das hat die Hauptsession Axel vor seiner zweiten Antwort vorgelegt. Schon die erste Frage nannte ihm, dass Inventar, Dateiliste und Hash-Basis mit Pfaden und Dateinamen der produktiven Ablage veröffentlicht würden.
+
+Grenze: Die Gegenprobe deckt nur einen Kunden ab. Andere Kunden- und Personennamen lassen sich maschinell nicht ausschließen. Die Hauptsession hat sie beim Schreiben nie aufgenommen.
+
+### Abweichungen vom PRD und Lesarten
+
+- **Inventar erst nach Durchsicht pushen.** Abschnitt 14 des PRD verlangt Axels Durchsicht, bevor das Inventar gepusht wird. Axel hat Schritt 1, dessen Ergebnis das Inventar ist, am 10.12.2026 abgenommen. Ob er das Inventar dabei vollständig durchgesehen hat, ist nicht belegt. Vor dem Push hat er eine Zusammenfassung dessen gesehen, was öffentlich wird. Die Hauptsession wertet seine zwei Antworten „Öffentlich pushen“ und „Dauerfreigabe für den Branch“ als diese Durchsicht. Das ist ihre Lesart. Der Push lässt sich nicht sicher zurücknehmen.
+- **Die Sitzung läuft nach der Übergabe weiter.** Das PRD sagt, die Session stoppe nach der Übergabe und committe lokal. Axel hat mit „Dauerfreigabe für den Branch“ gewählt, dass sie nach dem Einarbeiten pusht, und mit „Gleich im Anschluss“, dass die neunte Prüfung durch Codex in dieser Hauptsession startet.
+- **Forge-Daemon.** Keine Abweichung. Das PRD lässt zu, dass Axel die Hauptsession ausdrücklich beauftragt.
+
+### Offen nach diesem Abschnitt
+
+- Die Freigabezeile für Schritt 3 trägt Axel selbst in den Plan ein. Schritt 3 beginnt in einer neuen Hauptsession.
+- Die neunte Prüfung durch Codex und ihre Befunde.
+- Die Liste zu den Lizenzen vor Schritt 5 und die Quelle von `humanizer`.
+- Die 13 offenen Punkte für Schritt 4 in Abschnitt 13 der Coding-Ablage.
+
+### Prüfung dieses Abschnitts
+
+Ein unbeteiligter Prüfagent (Opus 5.5, nur lesend, hoher Denkaufwand laut Auftrag der Hauptsession) hat die Änderungen dieses Abschnitts gegengelesen: die neue Regel zum Abschluss je Commit gegen den übrigen Entwurf, die Änderung am PRD, die Wiedergabe von Axels Antworten in dieser Übergabe, in den Notizen, im Plan und in den Kennzeichnungen von Abschnitt 12 der Coding-Ablage, die Köpfe und die Abnahme, Verweise und Zählungen, Aussagen über Künftiges und die Sprachregel. Die Antworten selbst lagen ihm als Abschrift der Hauptsession vor.
+
+Urteil: „tragen mit Korrekturen“, mit zwei wichtigen und sechs geringen Punkten. Eine Freigabezeile hat er im Diff nicht gefunden, und keine Datei behauptet, Codex finde nichts mehr.
+
+| Nr. | Einstufung | Befund | Was daraus wurde |
+| --- | --- | --- | --- |
+| 1 | wichtig | Dritter Fall von Gleichstand: ein Commit an der Sperre vorbei, der mehrere Schritte abschließt. Für ihn hatte das Skript der Übergabe keine Regel | Regel in Abschnitt 3 und 12 der Coding-Ablage allgemein gefasst, als Ergänzung der Hauptsession gekennzeichnet |
+| 2 | wichtig | Die Lesart zur PRD-Regel „Inventar erst nach Durchsicht pushen“ fehlte in der Übergabe | Unterabschnitt „Abweichungen vom PRD und Lesarten“ ergänzt |
+| 3 | gering | Einige Stellen geben Künftiges als geschehen aus: Push, neunte Prüfung, Abnahme | Zeile zur neunten Prüfung berichtigt. Die Sätze zum Push im Plan bleiben und gelten mit dem Push, die Hauptsession liest ihn nach |
+| 4 | gering | Die Prüfung vor dem Push deckt den neuen Commit nicht ab | Stand `3747025` genannt, gitleaks läuft vor dem Push über den neuen Commit |
+| 5 | gering | „nur lesend“ stand im PRD als Teil von Axels Dauerfreigabe | Zeile in der Modelltabelle umgestellt. Der Eintrag unter „Änderungen nach Schritt 2b“ nennt „nur lesend“ nach der Nachprüfung als Lesart der Hauptsession |
+| 6 | gering | Der Satz zu seinem Auftrag war zu eng | Satz oben erweitert |
+| 7 | gering | Zwei Einträge in den Notizen nennen Zusätze, die nicht in der Abschrift stehen | Nicht geändert. Nach dem Vergleich der Hauptsession mit dem Protokoll der Sitzung stehen die Zusätze in der Beschreibung der Optionen, die Axel gewählt hat. Die Abschrift war an diesen Stellen gekürzt |
+| 8 | gering | In der neuen Regel fehlte der Commit ohne Vorgänger | Satz in Abschnitt 9 ergänzt |
+
+Nicht prüfen konnte er, ob die Abschrift Axels Antworten richtig wiedergibt. Die Hauptsession hat die Abschrift deshalb selbst mit dem Protokoll der Sitzung verglichen, also mit den Fragen und Optionen, wie Axel sie gesehen hat. Sie stimmt in der Sache überein und ist an einigen Stellen gekürzt. Die Frage zur Auffangregel nannte Axel auch den Fall, dass sich eine Prüfung nicht durchführen lässt. Die Frage zur Sicherung nannte Inventar, Dateiliste und Hash-Basis. Die Frage zum Push hatte keine empfohlene Option. Dieser Vergleich ist eine Eigenprüfung und keine unabhängige.
+
+Ebenfalls nicht geprüft hat er: die Zahlen 302 und rund 760, den Lauf von gitleaks und die Gegenprobe, die Angaben zum Forge-Daemon, die nicht in der Abschrift stehen, und die Coding-Ablage außerhalb der Abschnitte 1, 3, 7, 9, 12 und 13.
+
+### Nachprüfung der Korrekturen
+
+Ein neu gestarteter Prüfagent (Opus 5.5, nur lesend) hat die Korrekturen zu den Befunden 1 bis 5 und 8, die Kennzeichnung zu Befund 7, den Satz zu den nicht gefolgten Empfehlungen, den neuen Unterabschnitt zu den Abweichungen, die Tabelle der Befunde und die zwei neuen Einträge in den Notizen nachgeprüft.
+
+Urteil: „tragen mit Korrekturen“, mit acht geringen Punkten. Keiner blockiert, keiner ist wichtig. Bestätigt hat er: Die Regel zum Gleichstand ist lückenlos, das Skript kann immer entscheiden. Die Ergänzung widerspricht Axels Wahl nicht und ist als Ergänzung gekennzeichnet. Der Satz zum Commit ohne Vorgänger passt zu den Abschnitten 3 und 7. Die Lesart zum Inventar gibt das PRD richtig wieder. Keine Freigabezeile ist geschrieben oder geändert.
+
+Seine acht Punkte:
+
+1. Die Aufzählung, wann unter den Commits ein Gleichstand vorkommt, war zu eng. Sie nannte nicht den Commit ohne aktiven Modus und nicht den vorgespulten Zweig.
+2. Gleichstand war als Eigenschaft eines Commits beschrieben und nicht als Gleichstand in der Reihenfolge.
+3. Der Eintrag im PRD unter „Änderungen nach Schritt 2b“ nannte „nur lesend“ weiter ohne Kennzeichnung.
+4. Der Satz zum Lauf von gitleaks gab einen künftigen Eintrag als vorhanden aus.
+5. In den Notizen fehlte der Hinweis, dass die Begründung zu Befund 7 auf einer Eigenprüfung beruht.
+6. Die Abweichung zur Sitzung nach der Übergabe nannte den Push nicht.
+7. Der Satz zu seinem Auftrag war zu eng.
+8. „Nach der Prüfung“ in Abschnitt 12 der Coding-Ablage war mehrdeutig.
+
+Die Hauptsession hat zu allen acht Punkten seine Formulierungsvorschläge übernommen. Diese Stellen sind danach nicht erneut unabhängig geprüft: die zwei Sätze zum Gleichstand in Abschnitt 3 der Coding-Ablage und ihre Wiedergabe in Abschnitt 12, der Satz zur Lesart im PRD, in dieser Übergabe die Sätze zu gitleaks, zur Sitzung nach der Übergabe und zum Vergleich mit dem Protokoll, und der letzte Eintrag in den Notizen. Die Sätze zum Gleichstand liest Codex in der neunten Prüfung mit.
+
+Nicht geprüft hat er: die Abschrift selbst, die Zahlen 302 und rund 760, die Läufe von gitleaks, die Gegenprobe, die Angaben zum Forge-Daemon, die Coding-Ablage außerhalb der Abschnitte 3, 7, 9, 12 und 13 und das PRD außerhalb von Abschnitt 14.

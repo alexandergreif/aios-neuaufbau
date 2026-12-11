@@ -8,7 +8,7 @@ Das AIOS wird zu einem modularen KI-Betriebssystem für Claude Code und Codex. S
 
 ## Aktueller Stand
 
-Schritt 1 (Bestand vergleichen) ist auf dem Branch `umbau/aios-coding` bearbeitet. Axel hat ihn am 10.12.2026 im Gespräch abgenommen. Die Ergebnisse liegen unter `pruefungen/umbau-aios-coding/`: [Inventar](../pruefungen/umbau-aios-coding/inventur.md), Dateiliste, Hash-Basis und [Übergabe](../pruefungen/umbau-aios-coding/schritt-1-uebergabe.md). Der Umbau-Branch ist nur lokal committet und nicht gepusht.
+Schritt 1 (Bestand vergleichen) ist auf dem Branch `umbau/aios-coding` bearbeitet. Axel hat ihn am 10.12.2026 im Gespräch abgenommen. Die Ergebnisse liegen unter `pruefungen/umbau-aios-coding/`: [Inventar](../pruefungen/umbau-aios-coding/inventur.md), Dateiliste, Hash-Basis und [Übergabe](../pruefungen/umbau-aios-coding/schritt-1-uebergabe.md). Der Umbau-Branch liegt seit dem 11.12.2026 auch auf GitHub, mit Axels Dauerfreigabe für diesen Branch.
 
 Am 07.12.2026 hat Axel drei Fragen entschieden: `~/aios-extras` ist das private Erweiterungsrepo, die lokalen Codex-Fassungen werden verworfen, der Forge-Daemon wird vor Schritt 4 entladen. Für den Daemon ist das PRD geändert (Abschnitt 14, „Änderungen nach Schritt 1“). Am 10.12.2026 hat Axel die Zuordnungen entschieden, die zwei Verlaufseinträge bestätigt und die Sicherung von `~/aios-extras` freigegeben. Sie liegt seitdem im privaten Repo `alexandergreif/aios-extras`. Das Kern-Repo bleibt mit Absicht öffentlich. Ebenfalls am 10.12.2026 entschieden: `~/.claude/x.tsv` ist gelöscht, die Kennung in `inventar/uebersicht.md` bleibt stehen. Die [Einzelliste](../pruefungen/umbau-aios-coding/altes-repo-einzelliste.md) für 72 Dateien des alten Repos liegt mit Vorschlägen vor. Am 10.12.2026 mittags hat Axel auch diese Punkte entschieden. Die Liste ist bestätigt, der Pilot wird nicht weiter gepflegt, der Blockbrain-Stil von `lernvideo` geht nach C. Commit `05efdea` ist auf `main` gepusht, `aios-privat` und `aios-blockbrain` sind angelegt, das alte `agentic-os` liegt im privaten Repo `alexandergreif/agentic-os-archiv`. Die Organisations-Domain und die Kennungen bleiben im privaten Sicherungsrepo. Ein [Abgleich](../pruefungen/umbau-aios-coding/profil-abgleich.md) alter Kontextdateien mit dem Profil liegt vor. Der Stand je Frage steht in den Nachträgen der Übergabe (Abschnitte 7 bis 10), die Repos stehen in den Notizen unter „Repos im Überblick“.
 
@@ -22,9 +22,9 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 | --- | --- | --- |
 | 1 | Bestand vergleichen | abgenommen von Axel am 10.12.2026 |
 | 2 | Allgemeinen Bestand auswählen | bearbeitet am 10.12.2026. Axel hat am selben Tag die Freigabezeile für Schritt 2b eingetragen, die Hauptsession liest das als Abnahme |
-| 2b | Zielstruktur und Modulvertrag | bearbeitet am 10.12.2026 und 11.12.2026 in derselben Hauptsession. Die Abnahme durch Axel steht aus |
+| 2b | Zielstruktur und Modulvertrag | bearbeitet am 10.12.2026 und 11.12.2026 in derselben Hauptsession. Von Axel am 11.12.2026 im Dialog abgenommen, mit der Liste offener Punkte aus Abschnitt 13 der Coding-Ablage |
 | 3 | Installer in Testprofilen | offen |
-| 4 | AIOS Coding übernehmen | offen, vorher Forge-Daemon entladen und deaktivieren |
+| 4 | AIOS Coding übernehmen | offen. Der Forge-Daemon ist seit dem 11.12.2026 entladen und deaktiviert. Vorher prüft Codex die Coding-Ablage weiter |
 | 5 | Persönliche und firmeninterne Module | offen |
 | 6 | Clients auf dem Mac | offen |
 | 7 | Kontrolliert umschalten | offen |
@@ -65,7 +65,9 @@ Codex hat die Fassung am 11.12.2026 zum siebten Mal geprüft und erneut abgelehn
 
 Codex hat die Fassung am 11.12.2026 zum achten Mal geprüft und erneut abgelehnt, mit vier blockierenden, zwei wichtigen und einem geringen Befund. Alle Befunde der siebten Prüfung nennt es geschlossen. Alle neuen sind eingearbeitet. Zwei unbeteiligte Prüfagenten haben diese Korrekturen nacheinander eng nachgeprüft und bestätigt. Drei kleine Formulierungen aus der zweiten Nachprüfung sind nicht erneut geprüft. Der Stand steht in der Übergabe, Abschnitt 17.
 
-Nächste Arbeit: Axel entscheidet, ob Codex in einem neunten Auftrag weiter prüft oder ob er Zielstruktur und Modulvertrag mit der Liste offener Punkte aus Abschnitt 13 der Coding-Ablage abnimmt. Die Zahl der blockierenden Befunde ist in acht Runden nicht gesunken. Die Hauptsession startet ohne Axels Wort keine neunte Prüfung. Schritt 3 beginnt erst mit seiner Freigabezeile.
+Axel ist am 11.12.2026 nachmittags alle offenen Punkte im Dialog durchgegangen. Er hat Schritt 2b mit der Liste offener Punkte aus Abschnitt 13 der Coding-Ablage abgenommen. Seine Antworten sind eingearbeitet, geändert ist dabei eine Regel: Ein Commit, der kein Merge-Commit ist, schließt höchstens einen Schritt ab. Die Modelltabelle des PRD nennt jetzt die Dauerfreigabe für Codex. Der Forge-Daemon ist entladen und deaktiviert. Der Stand steht in der Übergabe, Abschnitt 18.
+
+Nächste Arbeit: Codex prüft die Coding-Ablage in einem neunten Auftrag weiter, in dieser Hauptsession. Die Abnahme wartet nicht darauf, neue Befunde gehen an Axel. Schritt 3 beginnt in einer neuen Hauptsession, sobald Axel die Freigabezeile für Schritt 3 eingetragen hat. Vor Schritt 5 legt die Hauptsession Herkunft und Lizenz der zwölf Video-Skills und von `excalidraw-diagram` vor. Für `humanizer` sucht sie die Quelle der Vorlage und legt sie Axel zur Bestätigung vor.
 
 ## Grenzen
 
@@ -75,6 +77,6 @@ Nächste Arbeit: Axel entscheidet, ob Codex in einem neunten Auftrag weiter prü
 - Gebaut wird nur im Repo auf `umbau/aios-coding`. Kein Force-Push, keine geänderte Historie. Nach `main` nur per Pull Request mit Axels Freigabe.
 - Seit dem 11.12.2026 gilt Axels Dauerfreigabe für Pushes auf `umbau/verteilung` in `aios-privat` und `aios-blockbrain`, nie mit Force und nie auf `main`.
 - Seit dem 11.12.2026 gilt Axels Dauerfreigabe für Codex als Prüfer der Arbeit der Hauptsession, ohne Begrenzung der Zahl der Aufträge. Codex prüft nur lesend.
-- Das Kern-Repo ist auf GitHub öffentlich. Vor dem ersten Push von `umbau/aios-coding` entscheidet Axel ausdrücklich, ob die Prüfunterlagen öffentlich werden dürfen. Der Push von `05efdea` auf `main` am 10.12.2026 war eine einmalige Ausnahme auf Axels Auftrag.
-- Der Forge-Daemon wird vor Schritt 4 entladen und deaktiviert, durch Axel selbst oder auf seinen ausdrücklichen Auftrag. Ohne diesen Auftrag bleibt `~/Library/LaunchAgents` gesperrt.
+- Das Kern-Repo ist auf GitHub öffentlich. Seit dem 11.12.2026 gilt Axels Dauerfreigabe für Pushes von `umbau/aios-coding` nach `origin`, nie mit Force und nie auf `main`. Die Prüfunterlagen sind damit öffentlich. Der Push von `05efdea` auf `main` am 10.12.2026 war eine einmalige Ausnahme auf Axels Auftrag.
+- Der Forge-Daemon ist seit dem 11.12.2026 auf Axels ausdrücklichen Auftrag entladen und deaktiviert. Der Auftrag galt für diese eine Aktion. `~/Library/LaunchAgents` bleibt sonst gesperrt, auch der Rückweg braucht Axels Auftrag.
 - Offene Wahl oder mehrdeutiger Befund: Optionen mit Empfehlung vorlegen und warten.

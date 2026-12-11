@@ -1,6 +1,6 @@
 # Zielstruktur und Modulvertrag
 
-Stand: 11.12.2026. **Entwurf zu Schritt 2b, noch nicht abgenommen.** Axels Entscheidungen vom 11.12.2026 zu den acht offenen Wahlen und die Befunde aus den Prüfungen durch Codex vom selben Tag sind eingearbeitet. Die Befunde der vierten bis achten Prüfung betreffen vor allem [coding-ablage.md](coding-ablage.md). Der Stand dazu steht in den Abschnitten 13 bis 17 der [Übergabe](../pruefungen/umbau-aios-coding/schritt-2b-uebergabe.md). Axel entscheidet, ob Codex weiter prüft oder ob er mit der Liste offener Punkte abnimmt. Grundlage ist das [PRD](PRD.md), vor allem die Abschnitte 3 bis 5 und 14. Dieser Entwurf legt fest, wie die Quellen liegen und was ein Modul über sich erklärt. Die Ablage in Coding-Projekten (Contracts, Belege, Kennungen, Projektvorlage) steht in [coding-ablage.md](coding-ablage.md).
+Stand: 11.12.2026. **Von Axel am 11.12.2026 abgenommen, mit der Liste offener Punkte in [coding-ablage.md](coding-ablage.md), Abschnitt 13.** Axels Entscheidungen vom 11.12.2026 zu den acht offenen Wahlen und die Befunde aus den Prüfungen durch Codex vom selben Tag sind eingearbeitet. Die Befunde der vierten bis achten Prüfung betreffen vor allem [coding-ablage.md](coding-ablage.md). Der Stand dazu steht in den Abschnitten 13 bis 18 der [Übergabe](../pruefungen/umbau-aios-coding/schritt-2b-uebergabe.md). Codex prüft die Coding-Ablage vor Schritt 4 weiter, neue Befunde gehen an Axel. Grundlage ist das [PRD](PRD.md), vor allem die Abschnitte 3 bis 5 und 14. Dieser Entwurf legt fest, wie die Quellen liegen und was ein Modul über sich erklärt. Die Ablage in Coding-Projekten (Contracts, Belege, Kennungen, Projektvorlage) steht in [coding-ablage.md](coding-ablage.md).
 
 Wo das PRD eine Wahl offenließ, steht Axels Entscheidung in Abschnitt 9. Was über das PRD hinausgeht, steht in Abschnitt 10. Bis zur Abnahme ändert dieser Entwurf nichts am Paket.
 
@@ -464,7 +464,7 @@ Folge von Wahl 8: Die Regeln des Exportziels, die heute mit je einer Zeile in de
 
 ## 10. Ergänzungen zum PRD
 
-Diese Punkte stehen so nicht im PRD und gelten erst mit Axels Abnahme. Die Ergänzungen zur Ablage in Coding-Projekten stehen in [coding-ablage.md](coding-ablage.md), Abschnitt 12.
+Diese Punkte stehen so nicht im PRD und gelten seit Axels Abnahme vom 11.12.2026. Die Ergänzungen zur Ablage in Coding-Projekten stehen in [coding-ablage.md](coding-ablage.md), Abschnitt 12.
 
 - Der Kern ist selbst ein Modul mit Vertrag. Der umgebaute Kern beginnt mit der Version `0.3.0-dev`. Der Zusatz `-dev` zählt bei keinem Versionsvergleich im Vertrag.
 - Der Vertrag kennt über die Liste des PRD hinaus die Bestandteile `resources`, `rules`, `jobs`, `mcp` und `setup` und die Felder `extension_points` und `extends`.
