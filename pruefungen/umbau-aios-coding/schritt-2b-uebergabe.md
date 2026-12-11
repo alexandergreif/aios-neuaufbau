@@ -231,3 +231,12 @@ Diese acht Einträge hat ein dritter neu gestarteter Opus-Agent gegengelesen. Er
 Seine sechs geringen Befunde zum Wortlaut sind nach seinen Vorschlägen eingetragen und nicht erneut geprüft. Das betrifft in der Coding-Ablage vier Sätze: den Zeitpunkt der Testbefehle in Abschnitt 3, den committeten verkürzten Befehl in Abschnitt 7, den Schlusssatz der Merge-Regel in Abschnitt 9 und die Konfiguration während eines Schritts in Abschnitt 10. Dazu drei Formulierungen in diesem Nachtrag und zwei in der Antwort an Axel.
 
 Läufe der Hauptsession nach dem Nachtrag: 179 Tests grün. gitleaks über den Arbeitsbaum ohne Fund. Hash-Vergleich mit 0 Abweichungen in Klasse `fest`, 245 in Klasse `beweglich`.
+
+### Axels Antworten auf die zwei Fragen des Nachtrags
+
+| Frage | Antwort | Folge |
+| --- | --- | --- |
+| 1. Fingerprint und Arbeitsbaum | Option A | Es bleibt beim Entwurf. Die Grenze ist offen benannt. Ob das Skript die Abweichung erkennt und meldet, klärt Schritt 4. `coding-ablage.md`, Abschnitt 6, hält die Entscheidung fest. Empfohlen hatte die Hauptsession Option C |
+| 2. Dritter Lauf von Codex | Ja. Dazu eine Dauerfreigabe: Codex darf ohne Begrenzung eingesetzt werden, um die Arbeit der Hauptsession zu prüfen | Ein dritter Auftrag an Codex ist nach diesen Antworten gestartet. Die Zusage aus Frage 2, keine vierte Runde zu beginnen, entfällt damit. Weitere Läufe richten sich nach den Befunden |
+
+Die Modelltabelle des PRD nennt Codex nur für die Abnahmen von 2b, 3 und 7. Sie ist für die Dauerfreigabe nicht geändert. Ob sie nachgezogen wird, entscheidet Axel.

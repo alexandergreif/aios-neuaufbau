@@ -128,6 +128,9 @@ Verbindliche Grundlage ist `docs/PRD.md`, der Plan steht in `.aios/PLAN.md`. Die
 - 11.12.2026: Der Stil im bestehenden PRD wird bereinigt, ohne inhaltliche Änderung.
 - 11.12.2026: Der Wortlaut der PRD-Änderung aus Abschnitt 4 der Übergabe passt.
 - 11.12.2026: PRD-Änderung mit Axels Zustimmung aus diesen Antworten. In Abschnitt 14 lautet der Punkt „Sperrpunkte“ im Absatz „Durchsetzung präzisiert“ jetzt „Commit (Suite grün für den aktuellen Stand, keine Datei unter `prototyp/`)“ statt „Commit (Suite grün, kein Prüfstand veraltet, keine Datei unter `prototyp/`)“. Zehn Zeilen mit Semikolon als Satztrenner und eine Zeile mit Halbgeviertstrichen sind umgestellt, in den Abschnitten 7, 10, 11, 12, 13 und 14. Der Absatz „Änderungen nach Schritt 2b“ nennt beides.
+- 11.12.2026, nach dem Nachtrag zur Übergabe von Schritt 2b: Axel hat die zwei Fragen des Nachtrags beantwortet.
+- 11.12.2026: Fingerprint und Arbeitsbaum bleiben bei Option A. Axel im Wortlaut: „Ja dann option A.“ Die Grenze bleibt offen benannt. Ob das Skript eine Abweichung zwischen Arbeitsbaum und Git-Stand erkennt und meldet, klärt Schritt 4. Empfohlen hatte die Hauptsession Option C.
+- 11.12.2026: Dauerfreigabe für Codex als Prüfer. Axel im Wortlaut: „du kannst gerne immer wieder codex mit hinzuziehen sodass codex deine arbeit überprüft. das scheint gut zu funktionieren. Keine einschränkungen mehr es kann so viel Codex wie benötigt verwendet werden.“ Die Hauptsession darf Codex im Umbau ohne Einzelfreigabe so oft wie nötig einsetzen, damit es ihre Arbeit prüft. Anbieter ist OpenAI über den Codex-Zugang in T3, bisher mit dem Modell `gpt-6.2-sol` und hohem Denkaufwand. Lesart der Hauptsession: Die Freigabe gilt für Codex als Prüfer, also nur lesend, und für keinen anderen Dienst. Die Modelltabelle des PRD nennt Codex nur für die Abnahmen von 2b, 3 und 7. Sie ist dafür nicht geändert, die Frage liegt Axel vor.
 
 ### Befunde und bekannte Fehler
 

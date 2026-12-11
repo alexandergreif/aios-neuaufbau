@@ -51,7 +51,9 @@ Schritt 2b ist am 10.12.2026 und 11.12.2026 bearbeitet. Die Entwürfe [zielstruk
 
 Axel hat die fünf Fragen der Übergabe am 11.12.2026 beantwortet. Das PRD ist danach an einer Stelle angeglichen und im Stil bereinigt. Codex hat die korrigierte Fassung nachgeprüft und sie erneut abgelehnt, mit drei neuen blockierenden, vier wichtigen und einem geringen Befund. Sechs sind eingearbeitet, einer teilweise, einer ist offen benannt. Drei neu gestartete Opus-Agenten haben die Einarbeitung danach nacheinander geprüft. Der Stand steht im Nachtrag der Übergabe, Abschnitt 11.
 
-Nächste Arbeit: Axel beantwortet die zwei Fragen des Nachtrags, zum Fingerprint und zu einem dritten Lauf von Codex. Danach nimmt er Zielstruktur und Modulvertrag gemeinsam mit dem Agenten ab. Schritt 3 beginnt erst mit seiner Freigabezeile.
+Axel hat am 11.12.2026 auch die zwei Fragen des Nachtrags beantwortet: Der Fingerprint bleibt wie im Entwurf, und Codex darf ohne Begrenzung als Prüfer eingesetzt werden.
+
+Nächste Arbeit: Codex prüft die korrigierte Fassung zum dritten Mal, die Hauptsession arbeitet seine Befunde ein. Danach nimmt Axel Zielstruktur und Modulvertrag gemeinsam mit dem Agenten ab. Schritt 3 beginnt erst mit seiner Freigabezeile.
 
 ## Grenzen
 
@@ -60,6 +62,7 @@ Nächste Arbeit: Axel beantwortet die zwei Fragen des Nachtrags, zum Fingerprint
 - In allen Repos außer `aios-neuaufbau` nur `git status`, `git diff`, `git log` und `git ls-files`. Ausgenommen sind seit dem 10.12.2026 die zwei neuen Repos `aios-privat` und `aios-blockbrain`. Für sie gelten laut PRD dieselben Git-Regeln wie für `aios-neuaufbau`.
 - Gebaut wird nur im Repo auf `umbau/aios-coding`. Kein Force-Push, keine geänderte Historie. Nach `main` nur per Pull Request mit Axels Freigabe.
 - Seit dem 11.12.2026 gilt Axels Dauerfreigabe für Pushes auf `umbau/verteilung` in `aios-privat` und `aios-blockbrain`, nie mit Force und nie auf `main`.
+- Seit dem 11.12.2026 gilt Axels Dauerfreigabe für Codex als Prüfer der Arbeit der Hauptsession, ohne Begrenzung der Zahl der Aufträge. Codex prüft nur lesend.
 - Das Kern-Repo ist auf GitHub öffentlich. Vor dem ersten Push von `umbau/aios-coding` entscheidet Axel ausdrücklich, ob die Prüfunterlagen öffentlich werden dürfen. Der Push von `05efdea` auf `main` am 10.12.2026 war eine einmalige Ausnahme auf Axels Auftrag.
 - Der Forge-Daemon wird vor Schritt 4 entladen und deaktiviert, durch Axel selbst oder auf seinen ausdrücklichen Auftrag. Ohne diesen Auftrag bleibt `~/Library/LaunchAgents` gesperrt.
 - Offene Wahl oder mehrdeutiger Befund: Optionen mit Empfehlung vorlegen und warten.

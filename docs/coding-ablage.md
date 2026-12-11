@@ -192,7 +192,7 @@ Folgen:
 - Ein unveränderter Stand hat denselben Fingerprint. Gültige Ergebnisse werden wiederverwendet.
 - Die Teilsummen erlauben gezielte Fragen, etwa ob sich seit einem Beleg nur der Code geändert hat.
 - Verändert ein Testlauf selbst den Fingerprint, etwa durch Zwischendateien, meldet das Skript die betroffenen Dateien. Sie gehören in `.gitignore`.
-- Der Fingerprint beschreibt den Stand so, wie Git ihn committen würde. Was Git nicht führt, sieht er nicht. Das betrifft ein Ausführungsrecht im Arbeitsbaum, wenn `core.fileMode` ausgeschaltet ist, und Zeilenenden oder andere Inhalte, die Git beim Aufnehmen umwandelt. In diesen Fällen kann der Arbeitsbaum, auf dem die Tests liefen, vom committeten Stand abweichen, ohne dass sich der Fingerprint ändert. Der Weg steht in der Tabelle in Abschnitt 9. Ob das Skript eine solche Abweichung erkennt und meldet, klärt Schritt 4.
+- Der Fingerprint beschreibt den Stand so, wie Git ihn committen würde. Was Git nicht führt, sieht er nicht. Das betrifft ein Ausführungsrecht im Arbeitsbaum, wenn `core.fileMode` ausgeschaltet ist, und Zeilenenden oder andere Inhalte, die Git beim Aufnehmen umwandelt. In diesen Fällen kann der Arbeitsbaum, auf dem die Tests liefen, vom committeten Stand abweichen, ohne dass sich der Fingerprint ändert. Der Weg steht in der Tabelle in Abschnitt 9. Ob das Skript eine solche Abweichung erkennt und meldet, klärt Schritt 4. Axel hat am 11.12.2026 entschieden, dass es bei dieser offen benannten Grenze bleibt.
 
 ## 7. Belege
 
