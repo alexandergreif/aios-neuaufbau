@@ -4,6 +4,8 @@ Stand: 11.12.2026. Grundlage ist [docs/PRD.md](../../docs/PRD.md), Abschnitt 12 
 
 Schritt 2b ist bearbeitet und wartet auf Axels Abnahme. Beide Entwürfe gelten erst mit der Abnahme. Gebaut ist nichts: Paket, Installer und Tests sind unverändert. Die Zweitmeinung von Codex hielt die Entwürfe für nicht abnahmefähig. Neun ihrer zehn Befunde sind eingearbeitet oder offen benannt. Der zehnte betrifft den Stil des bestehenden PRD und liegt Axel als Frage vor. Codex hat die korrigierte Fassung nicht mehr gesehen, siehe Abschnitt 5 und Frage 1 in Abschnitt 7.
 
+Nachtrag vom 11.12.2026: Der Absatz oben beschreibt den Stand vor den Nachträgen. Axel hat Schritt 2b am 11.12.2026 abgenommen, siehe Abschnitt 18. Den heutigen Stand beschreiben die Abschnitte 18 bis 20.
+
 ## 1. Was erledigt ist
 
 1. **Start.** Axel hat die Freigabezeile am 10.12.2026 eingetragen. Der Vergleich gegen die Hash-Basis meldete zum Start 0 Abweichungen in Klasse `fest` und 245 in Klasse `beweglich`.
@@ -796,3 +798,87 @@ Gering waren fünf Stellen: die unvollständige Liste der Festlegungen oben, ein
 Alle zehn sind eingearbeitet, bis auf zwei Stellen nach seinem Wortlaut. Der Vermerk der Übergabe in Abschnitt 7 der Coding-Ablage trägt eine eigene Formulierung der Hauptsession, die das Feld `reopen_commit` auch bei einem nicht erneut begonnenen Schritt prüft. Bei der Merge-Ausnahme schlug er vor, die Worte zu streichen. Die Hauptsession hat zusätzlich ausgeschrieben, dass die Regel für Merge-Commits gilt und der erste Elternteil als Vorgänger zählt, und die zwei Stellen zum Merge-Commit in Abschnitt 9 daran angepasst.
 
 Diese Korrekturen sind nicht erneut unabhängig geprüft. Das betrifft vor allem die Suche nach der jüngsten Wiederöffnung, die Regel für Merge-Commits, die erweiterte Fassung im Arbeitsbaum und die Liste der Festlegungen. Die Nachprüfung übernimmt die zehnte Prüfung durch Codex, die den ganzen Stand liest. Axels Antworten hat der Prüfagent gegen die Abschrift der Hauptsession gelesen, nicht gegen das Protokoll.
+
+## 20. Zehnte und letzte Prüfung durch Codex und Axels Entscheidungen dazu
+
+### Zehnte Prüfung
+
+Codex hat die Coding-Ablage am 11.12.2026 am Stand `0a76948` zum zehnten Mal geprüft, nur lesend. Urteil: „Vor Schritt 4 zu klären“. Axels Abnahme von Schritt 2b bleibt bestehen, das sagt auch der Bericht. Die Prüfung war zugleich die Nachprüfung der Korrekturen, die Abschnitt 19 unter „Prüfung dieses Abschnitts“ als nicht erneut geprüft nennt.
+
+Von den sechs Befunden der neunten Prüfung nennt Codex drei geschlossen (1, 3, 6) und zwei offen benannt (4, 5). Den zweiten nennt es nicht geschlossen, siehe B1.
+
+| Nr. | Einstufung | Befund | Laut Codex betrifft er eine Entscheidung von Axel | Was daraus wird |
+| --- | --- | --- | --- | --- |
+| B1 | blockierend | Wird ein erledigter Schritt erst auf `entfällt` oder `offen` und dann auf `in Arbeit` gesetzt, greift die Sperre gegen die Wiederöffnung mit Code nicht, und ein früherer Rot-Beleg kann wieder zählen | ja | Axels Wahl „Als Vorgabe für Schritt 4“. Vorgabe in Abschnitt 13 der Coding-Ablage |
+| B2 | blockierend | Der Vermerk der Übergabe zum Rot-Beleg kann bei einer Wiederöffnung, die nicht committet ist, einen alten Beleg als passend lesen | ja | Korrektur in Abschnitt 13, ohne Frage an Axel. Die Stelle ist eine Formulierung der Hauptsession aus den Korrekturen nach Abschnitt 19 |
+| B3 | blockierend | Ein Commit ohne Code kann einen wartenden Schritt auf `in Arbeit` setzen | ja | Axels Wahl „Als Vorgabe für Schritt 4“. Vorgabe in Abschnitt 13 |
+| B4 | blockierend | Die Contract-Prüfung hat bei einem Einrichtungsschritt ohne Änderung einer Code-Datei keinen Prüfpunkt | ja | Axels Wahl „Als Vorgabe für Schritt 4“. Vorgabe in Abschnitt 13 |
+| W1 | wichtig | Der Ablauf für einen Zweig, in dem ein auf der Ziellinie erledigter Schritt noch `in Arbeit` ist, ist gangbar, aber nicht beschrieben | nein | Korrektur in Abschnitt 13. Die Lücke hatte Abschnitt 19 selbst genannt |
+| W2 | wichtig | Die Zeile zum Seitenzweig in der Tabelle der Wege verspricht einen Vermerk zum fehlenden Rot-Beleg, den die Übergabe nicht immer meldet | nein | Korrektur in Abschnitt 13. Der Satz stammt aus den Korrekturen nach Abschnitt 19 |
+| G1 | gering | Die Liste der Festlegungen in Abschnitt 19 ist unvollständig | nein | Unten ergänzt |
+| G2 | gering | Abschnitt 12 der Coding-Ablage kürzt drei Detailregeln zu stark | nein | Korrektur in Abschnitt 13 |
+
+### Axels Entscheidungen
+
+Die Hauptsession hat Axel die acht Befunde als Übersicht gezeigt. Ihr Wortlaut steht in der Abschrift der Hauptsession, die nicht im Repo liegt. Dem ersten Prüfagenten lag die Übersicht nicht vor, dem zweiten lag sie vor. Zu B1, B3 und B4 hat sie je drei Optionen vorgelegt: „Als Vorgabe für Schritt 4“, „Als offenen Weg führen“ und „In Schritt 4 entscheiden“. Die Antworten kamen nicht als Ergebnis des Abfragewerkzeugs, sondern als Nachricht von Axel mit dem Wortlaut der drei Fragen und je der gewählten Option. Bei allen drei hat er „Als Vorgabe für Schritt 4“ gewählt. Die Beschreibung dieser Option lautete bei B1: „Der Vorschlag gilt als entschieden und steht als Vorgabe auf der Liste. Der Regeltext bleibt bis Schritt 4 so, wie Codex ihn geprüft hat. Schritt 4 arbeitet die Regel ein und belegt sie mit Prüffällen.“
+
+Die Fragen gaben die Vorschläge von Codex verkürzt wieder. Bei B1 fehlten die fehlende Planzeile, die Wiederherstellung von `erledigt` vor der Wiederöffnung und der Code-Commit zum erneuten Abschluss. Bei B4 fehlten die Angaben Arbeitsbaum und Index und der Satz zu den Pfadklassen. Die gewählte Option nennt den Vorschlag als entschieden, der volle Wortlaut steht in Abschnitt 13 der Coding-Ablage. Diese Einzelheiten hat Axel damit nicht einzeln gesehen.
+
+B2 hat die Hauptsession nicht als Frage vorgelegt, obwohl Codex den Befund mit „betrifft eine Entscheidung von Axel“ kennzeichnet. Die ersten drei Sätze der Korrektur folgen aus der Bedingung Schritt in Abschnitt 7 der Coding-Ablage. Der letzte Satz folgt erst zusammen mit der Vorgabe zu B1, die Axel entschieden hat. Axels Entscheidung bleibt bestehen. In der Übersicht stand, dass B2, W1, W2, G1 und G2 ohne Rückfrage als Korrekturen eingetragen werden. Axel hat dem nicht widersprochen. Eine ausdrückliche Zustimmung dazu gibt es nicht.
+
+### Was geändert ist
+
+Der Wortlaut der Abschnitte 1 bis 12 der Coding-Ablage ist seit dem Stand `0a76948` unverändert. Geändert sind ihr Kopf und Abschnitt 13. Dort stehen unter den 13 offenen Punkten jetzt sieben Punkte aus der zehnten Prüfung: drei Vorgaben und vier Korrekturen, je mit dem Vorschlag von Codex im Wortlaut. Im letzten der 13 Punkte ist ein Halbsatz zu den Merge-Fällen ergänzt. Dazu kommen der Kopf der Zielstruktur, die Notizen und der Plan.
+
+Bekannte Folge: Bis Schritt 4 die sieben Punkte einarbeitet, weichen einzelne Stellen der Abschnitte 3, 5, 7, 8, 9 und 12 der Coding-Ablage von ihnen ab oder lassen den Fall offen. Wer in Schritt 4 baut, liest Abschnitt 13 zuerst. Die Vorschläge von Codex sind von keinem weiteren Prüfer inhaltlich geprüft.
+
+### Ergänzung der Festlegungen aus Abschnitt 19
+
+Die Liste in Abschnitt 19 nennt vier Einzelheiten nicht, die die Coding-Ablage über Axels Antworten hinaus regelt. Nach dem Wortlaut von Codex, mit einem Verweis der Hauptsession im letzten Punkt:
+
+- **Endpunkt der Suche.** Die Suche liefert den Beginn der gefundenen Arbeitsphase als Wiederöffnung, wenn dessen erster Elternteil den Schritt als `erledigt` führt. Sonst liefert sie keine.
+- **Vorläufiger Abschluss.** Ein Abschluss im Arbeitsbaum ist vorläufig, wenn der letzte Commit den Schritt noch nicht als `erledigt` führt.
+- **Zuordnung des Contracts.** Der Contract wird nur mit im Plan vorhandenen Kennungen oder Schrittnummern zugeordnet.
+- **Anzeige beim Seitenzweig.** Die Anzeige bei einem Seitenzweig folgt der in Abschnitt 7 festgelegten Auswertung des übernommenen Belegs. Der Satz dazu in der Tabelle der Wege ist zu weit gefasst, siehe W2.
+
+### Nachprüfung der Korrekturen aus Abschnitt 19
+
+Ohne Befund durchgespielt hat Codex: die maßgebliche Fassung beim Schreiben und beim Code-Commit (zum Commit ohne Code siehe B3) und das Vorspulen bei verschiedenen Planständen, die reguläre Wiederöffnung mit der neuen Suche (auch beim nie wieder geöffneten Schritt, beim ersten Commit des Repos mit einem Schritt `in Arbeit` und bei zwei Wiederöffnungen), die drei Stellen zur Wiederöffnung mit Code samt Merge-Commit und die Zuordnung der Contracts in beiden Sprachen. Bestätigt hat es die Zählungen: 19 Wege, sechs Prüfpunkte, 13 offene Punkte.
+
+Beanstandet hat es drei der Korrekturen: den Vermerk der Übergabe (B2), den Satz in der Tabelle der Wege (W2) und die Liste der Festlegungen (G1). Dazu trägt die neue Suche bei einem Zwischenstatus nicht (B1). Ohne Befund angemerkt hat es: Ein Schritt, der nur im Index `in Arbeit` ist, löst das Verbot des Vorspulens nach dem Wortlaut nicht aus.
+
+### Verlauf und Ausblick
+
+Verlauf der zehn Prüfungen nach blockierenden, wichtigen und geringen Befunden: 3, 5, 2. Dann 3, 4, 1. Dann 3, 5, 3. Dann 3, 3, 1. Dann 3, 2, 1. Dann 3, 2, 1. Dann 3, 3, 1. Dann 4, 2, 1. Dann 4, 1, 1. Dann 4, 2, 2.
+
+Die meisten weiteren Unstimmigkeiten erwartet Codex in den Abschnitten 3, 7 und 9 der Coding-Ablage: wenn Arbeitsbaum und Index verschiedene Status zeigen und zugleich Rot-Belege aus der Historie gelten, und bei Merge-Fällen, in denen der erste Elternteil und der Elternteil auf der Linie zur Basis auseinanderfallen. Der Punkt zu Prüffällen in Abschnitt 13 nennt beides.
+
+Nach Axels Entscheidung vom 11.12.2026 („Noch eine Runde, dann Schluss“) gibt es vor Schritt 4 keine weitere Prüfrunde durch Codex.
+
+### Nicht geprüft
+
+Codex hat die Abläufe am Text geprüft. Hooks, Skripte und Testsuite hat es nicht ausgeführt. Axels Antworten hat es an den Einträgen im Repo geprüft, nicht am Protokoll des Dialogs. Die Lizenzrecherche und der Zustand des Daemons waren nicht Gegenstand.
+
+### Prüfung dieses Abschnitts
+
+Ein neu gestarteter, unbeteiligter Prüfagent (Opus 5.5, nur lesend) hat geprüft, ob Abschnitt 13 der Coding-Ablage und dieser Abschnitt den Bericht von Codex und Axels drei Antworten richtig wiedergeben, ob der Wortlaut der Abschnitte 1 bis 12 unverändert ist und ob Zählungen, Notizen und Plan dazu passen. Der Bericht von Codex lag ihm im Wortlaut vor, Axels Antworten als Abschrift der Hauptsession aus dem Protokoll. Die Übersicht der Hauptsession an Axel lag ihm nicht vor.
+
+Ergebnis: „Trägt mit Korrekturen“, ohne blockierenden Befund, mit zwei wichtigen und elf geringen. Bestätigt hat er: Die sieben Zitate in Abschnitt 13 stimmen mit dem Bericht überein, bei zweien sind nur die inneren Anführungszeichen einfach gesetzt. Einordnung, Tabelle, Stand der neunten Prüfung, Verlauf und Zählungen stimmen. Der Wortlaut der Abschnitte 1 bis 12 der Coding-Ablage ist unverändert. Keine Freigabezeile ist berührt.
+
+Wichtig waren zwei Stellen. Die Fragen an Axel gaben die Vorschläge zu B1 und B4 verkürzt wieder, Abschnitt 13 schrieb ihm aber den vollen Wortlaut zu. Das steht jetzt offen oben und in Abschnitt 13. Dazu war die Übersicht an Axel in den Unterlagen nicht belegt. Sie steht jetzt in der Abschrift.
+
+Die elf geringen betrafen die Genauigkeit der Wiedergabe: eine fehlende Bedingung bei B1, die Zusage aus Abschnitt 5 bei B4, das zu weite Wort „widersprechen“, die mehrdeutige Wendung „auf der eigenen Linie“, die Köpfe, die alle acht Befunde in Abschnitt 13 verorteten, die Begründung zu B2 und einzelne Formulierungen in diesem Abschnitt, im Plan und in den Notizen. Alle sind eingearbeitet, bis auf einen nach seinen Vorschlägen. Die Notiz zu B1 gibt weiter die Frage wieder und nennt danach, was der volle Wortlaut von Codex zusätzlich enthält. Nebenbei hat er den überholten Absatz im Kopf dieser Übergabe genannt, dort steht jetzt ein Nachtrag.
+
+Nicht geprüft hat er die Regeln der Coding-Ablage selbst und den Inhalt der Vorschläge von Codex. Das war nicht sein Auftrag.
+
+### Nachprüfung der Korrekturen
+
+Ein weiterer neu gestarteter Prüfagent (Opus 5.5, nur lesend) hat die Korrekturen aus dieser Prüfung nachgelesen, mit der ergänzten Abschrift.
+
+Ergebnis: „Trägt mit Korrekturen“. Alle dreizehn Befunde nennt er behoben, Rückschritte hat er nicht gefunden. Die Zitate in Abschnitt 13 sind weiter wörtlich, der Wortlaut der Abschnitte 1 bis 12 der Coding-Ablage ist unverändert, und die Übersicht in der Abschrift trägt die zwei Aussagen dazu oben. Die Frage zu B3 gab den Vorschlag von Codex vollständig wieder.
+
+Bei B4 nennt die Aufzählung oben zwei Verkürzungen nicht. In der Frage fehlte das Wort „vollständigen“. Und sie sprach nur vom Einrichtungsschritt, während der Vorschlag jeden Schritt mit Contract `ja` meint, der keine Datei der Klasse Code ändert. Der Prüfagent hält dafür keine Korrektur für nötig, weil die Beschreibung der gewählten Option von Schritten ohne Code-Datei spricht.
+
+Zwei geringe neue Punkte und ein Hinweis sind nach seinem Wortlaut eingearbeitet und danach nicht erneut geprüft: der Satz zu den elf geringen Befunden, die Angabe, dass die Abschrift nicht im Repo liegt, und ein Satz in den Notizen. Dieser Absatz und der davor sind ebenfalls nicht geprüft.
+
+Nicht geprüft hat er, ob die Abschrift das Sitzungsprotokoll richtig wiedergibt. Die Hauptsession hat sie per Skript aus dem Protokoll erzeugt und selbst gegengelesen.

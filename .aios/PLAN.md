@@ -24,7 +24,7 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 | 2 | Allgemeinen Bestand auswählen | bearbeitet am 10.12.2026. Axel hat am selben Tag die Freigabezeile für Schritt 2b eingetragen, die Hauptsession liest das als Abnahme |
 | 2b | Zielstruktur und Modulvertrag | bearbeitet am 10.12.2026 und 11.12.2026 in derselben Hauptsession. Von Axel am 11.12.2026 im Dialog abgenommen, mit der Liste offener Punkte aus Abschnitt 13 der Coding-Ablage |
 | 3 | Installer in Testprofilen | offen |
-| 4 | AIOS Coding übernehmen | offen. Der Forge-Daemon ist seit dem 11.12.2026 entladen und deaktiviert. Codex prüft die Coding-Ablage vorher noch ein zehntes und letztes Mal |
+| 4 | AIOS Coding übernehmen | offen. Der Forge-Daemon ist seit dem 11.12.2026 entladen und deaktiviert. Vor dem Bau des betroffenen Teils arbeitet Schritt 4 die sieben Punkte aus der zehnten Prüfung durch Codex ein, siehe Abschnitt 13 der Coding-Ablage |
 | 5 | Persönliche und firmeninterne Module | offen |
 | 6 | Clients auf dem Mac | offen |
 | 7 | Kontrolliert umschalten | offen |
@@ -71,7 +71,9 @@ Codex hat die Fassung am 11.12.2026 zum neunten Mal geprüft, mit dem Urteil „
 
 Herkunft und Lizenzen sind am 11.12.2026 geklärt: `humanizer` stammt aus `blader/humanizer` (MIT), die zwölf Video-Skills aus `heygen-com/hyperframes` (Apache-2.0, Lizenztext liegt in `aios-privat`), `excalidraw-diagram` hat keine Lizenz und gilt als ungeklärt. Einzelheiten stehen in der Übergabe, Abschnitt 19.
 
-Nächste Arbeit: Codex prüft die Coding-Ablage ein zehntes Mal, in dieser Hauptsession. Die Befunde gehen an Axel. Danach gibt es vor Schritt 4 keine weitere Runde. Schritt 3 beginnt in einer neuen Hauptsession, sobald Axel die Freigabezeile für Schritt 3 eingetragen hat. Vor der Aufnahme von `humanizer` in den Kern wird der heutige Stand der Quelle neu gelesen und geprüft. Über `excalidraw-diagram` entscheidet Axel beim Modulschnitt in Schritt 5.
+Codex hat die Fassung am 11.12.2026 zum zehnten und letzten Mal geprüft, mit dem Urteil „Vor Schritt 4 zu klären“ und vier blockierenden, zwei wichtigen und zwei geringen Befunden. Axels Abnahme bleibt bestehen. Die Befunde sind nicht in den Regeltext eingearbeitet. Drei hat Axel als Vorgabe für Schritt 4 entschieden, vier stehen als Korrekturen daneben, einer ist in der Übergabe ergänzt. Der Stand steht in der Übergabe, Abschnitt 20.
+
+Nächste Arbeit: Schritt 3 beginnt in einer neuen Hauptsession, sobald Axel die Freigabezeile für Schritt 3 eingetragen hat. Eine weitere Prüfrunde von Codex zur Coding-Ablage gibt es vor Schritt 4 nicht. Schritt 4 arbeitet die sieben Punkte aus der zehnten Prüfung vor dem Bau des betroffenen Teils ein, siehe Abschnitt 13 der Coding-Ablage. Vor der Aufnahme von `humanizer` in den Kern wird der heutige Stand der Quelle neu gelesen und geprüft. Über `excalidraw-diagram` entscheidet Axel beim Modulschnitt in Schritt 5.
 
 ## Grenzen
 
