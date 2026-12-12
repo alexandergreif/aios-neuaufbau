@@ -2,7 +2,7 @@
 
 ## Kurzbericht für Axel
 
-**Die fünf Entscheidungen für Schritt 3 liegen vor.** Axel hat die [Grenzen für die Testprofile](#grenzen-und-entscheidungen-für-den-morgen) festgelegt und die Unterstützung mehrzeiliger und strukturierter Skill-Felder vor der Abnahme beauftragt. Die echte Agentenzuordnung bleibt als Teil von REQ-03 bis zur Klärung vor Schritt 4 offen. Nur Axel nimmt Schritt 3 ab.
+**Axel hat Schritt 3 am 12.12.2026 für isolierte Mac-Testprofile abgenommen.** Grundlage ist Commit `38fa7cd` auf `umbau/aios-coding` einschließlich der mehrzeiligen und strukturierten Skill-Felder. Die [fünf Entscheidungen](#grenzen-und-entscheidungen-für-den-morgen) gelten weiter. Die echte Agentenzuordnung bleibt als Teil von REQ-03 bis zur Klärung vor Schritt 4 offen.
 
 **Fremde Skills.** Die [Kopfzeilen](../../docs/installer.md#kopfzeilen-von-skills) dürfen jetzt unter anderem mehrzeilige Beschreibungen, Listen und verschachtelte Metadaten enthalten. Ein Eintrag unter `metadata` kann die Aufrufregel nicht ersetzen. Bei doppelten Schlüsseln stoppt das Update. Im Test blieben die installierten Dateien und der bisherige Zustand erhalten. Beide Clientpfade lieferten die ursprünglichen Bytes samt Zeilenenden.
 
@@ -65,7 +65,7 @@ Vom ersten Vergleich um 11:30 Uhr bis zum Abschluss der vierten Mac-Testrunde ve
 - **Zurückgestellt.** Axel hat die Korrektur der [Betriebssperre](#betriebssperre) am 12.12.2026 zurückgestellt. Pro Testprofil nur einen schreibenden Vorgang gleichzeitig ausführen und `betrieb.lock` währenddessen unverändert lassen.
 - **Gegenprobe am Morgen.** Alle [19 Tests der elf gezielten Aufrufe](../../.aios/belege/schritt-3/zweitmeinung.md#eigene-gegenprüfung-am-12122026) bestanden erneut. Vor und nach jedem Prüfblock stimmten die 896 erfassten Einträge überein. Für 14 Dateien mit Zugangsdaten umfasst das ausschließlich Metadaten. [Zwischen zwei Prüfblöcken](../../.aios/belege/schritt-3/zweitmeinung.md#vergleich-zu-den-ergänzenden-proben) änderte sich die Claude-Pluginliste. Die Ursache bleibt offen.
 - **Code-Review durch Anthropic.** Der Prüfer empfahl eine Abnahme für isolierte Testprofile unter Auflagen. Die Hauptsession bestätigte zwei [Einschränkungen des Modulvertrags](../../.aios/belege/schritt-3/zweitmeinung.md#code-review-und-aussagekraft-des-berichts). Ein fehlender Variablenname sperrt die Installation, ein leerer Wert reicht aus. Ein mehrzeiliges Feld im Kopf einer `SKILL.md` konnte damals die Installation des ganzen Moduls verhindern. Diesen Punkt behandelt die [Nacharbeit für die Skill-Kopfzeilen](#nacharbeit-für-die-skill-kopfzeilen).
-- **Offen.** Die echte Agentenzuordnung bleibt auf Axels Wunsch leer. Eine gesonderte Vorgabe für Betriebssysteme ist unentschieden. Axel entscheidet nach der Zweitmeinung über die Abnahme. Schritt 4 ist nicht begonnen.
+- **Zum Zeitpunkt der Zweitmeinung** waren die Betriebssystemvorgabe und die Abnahme noch offen. Die [späteren Entscheidungen](#grenzen-und-entscheidungen-für-den-morgen) sehen vorerst kein Betriebssystemfeld vor. Die echte Agentenzuordnung bleibt auf Axels Wunsch leer.
 
 ## Aufwand und Prüfstand vor der Nacharbeit
 
@@ -105,11 +105,15 @@ sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh --ruecknahmematrix
 
 Erwartet wird jeweils `OK` mit mindestens einem ausgeführten Test. Die optionale [Abbruchmatrix](../../tests/abbruchmatrix.py) zählt die tatsächlich ausgeführten exklusiven Verschiebungen in einem kleinen Testpaket. Pro Position erzeugt sie ein neues Profil, beendet den ausführenden Prozess unmittelbar nach der Verschiebung, prüft die Fortsetzung und vergleicht nach Rücknahme Dateien, Rechte, Linkziele, Objektkennungen und Register mit dem Ausgangszustand. Mit `--ruecknahmematrix` beginnt der Versuch nach einem vollständig ausgeführten Vorgang und unterbricht die anschließende Rücknahme. Eine einfache Fortsetzung muss dann den Rückweg beibehalten, den Status `rolled_back` erreichen und denselben Vergleich mit dem ursprünglichen Stand bestehen. Der Abbruch mit Rückgabewert 73 ist Teil der Testanordnung. Bei einem Konflikt muss der aufgerufene Installer mit 1 stoppen und der Test den unveränderten Stand bestätigen. Für den normalen Betrieb im isolierten Profil enthält die [Anleitung](../../docs/installer.md) Vorschau, Bestätigung, Status, Sicherung und Rücknahme mit einem vollständigen kleinen Modulbeispiel. Ein weiterer Versuch durch Axel ist für den Nachweis der Dateifunktionen nicht erforderlich.
 
-Für einen späteren Linux-Vergleich denselben Commit in einem sauberen, vollständigen Checkout in einem isolierten Container verwenden. Keine produktiven Verzeichnisse oder Zugangsdaten einbinden. Das Testskript richtet den Container nicht selbst ein. Die Suite ohne Filter und die beiden Matrizen mit dem dortigen Python ausführen. Die Variante mit dem System-Python des Mac entfällt. Ein solcher Linux-Lauf ist für die Abnahme von Schritt 3 keine Voraussetzung.
-
 Die beiden Matrizen prüfen das kleine [Kern-Testpaket](../../tests/module_fixture.py#L10). Ihr [Vergleich](../../tests/abbruchmatrix.py#L43) erfasst reguläre Dateien und Links einschließlich Register. Verzeichnisse selbst und die übrigen technischen Belege sind ausgenommen. Die Fallzahlen beziehen sich ausschließlich auf die gezählten exklusiven Verschiebungen. Zusatzmodule, Teilentfernung, Erweiterungen, Aktivierungen und vorbereitende Schreibvorgänge sind damit nicht systematisch abgedeckt.
 
 Am Morgen gelangen [fünf zusätzliche Abbrüche beim ersten Austausch eines vorhandenen Journals](../../.aios/belege/schritt-3/zweitmeinung.md#zusätzliche-abbrüche-beim-journaltausch) mit Fortsetzung in der vorgesehenen Richtung und Rücknahme. Der Fall eines weiterlaufenden Einrichtungsprozesses nach Abbruch des Elternprozesses ist offen.
+
+### Linux-Vergleich nach der Abnahme
+
+Axel will über OpenBot genau den abgenommenen Stand `38fa7cd6f6bcc96c28e09aad004b1e3ee5dc68c1` prüfen lassen. Den Branch `umbau/aios-coding` vollständig mit Git-Historie klonen, den Commit direkt auschecken und die vollständige Kennung vor und nach dem Test prüfen. Die alten Stände `48dc0d0` und `e9c9133` müssen lokal verfügbar sein.
+
+Nur im isolierten Linux-Container ohne Netz während der Tests, ohne produktive Verzeichnisse, Zugangsdaten oder Zugriff auf den Containerdienst arbeiten. Das [Testskript](schritt-3/testprofil.sh) richtet den Container nicht selbst ein. Die Suite ohne Filter und beide Matrizen nacheinander mit dem Python des Containers ausführen. Die Mac-Ergebnisse dienen als Vergleich. Aus einem solchen Test folgt weder eine Freigabe für Schritt 4 noch eine Freigabe für die Installation auf dem Server. Der Linux-Bericht steht aus.
 
 ## Umfang und technische Entscheidungen
 
@@ -136,11 +140,11 @@ Der Lauf bleibt bei Schritt 3. Axel hat zwei eng begrenzte Ausnahmen ausdrückli
 
 Die fünf bestätigten Altfehler betreffen Neuinstallation, Python 3.9, Projektwurzeln, Profiltransfer und Bereinigung. Frühere Journalstände und ungeklärte Arbeitsverzeichnisse können zusätzlichen Speicher belegen. Bei einem Konflikt nichts unter dem betreffenden Namen automatisch entfernen. [Sicherung und Rückweg](../../docs/installer.md#abbruch-konflikt-und-rücknahme) und [Grenzen des separaten Profiltransfers](../../docs/profiltransfer.md) sind dokumentiert.
 
-Eine gesonderte Kontrollprobe mit einer künstlichen Datei außerhalb des Testordners bestätigte, dass macOS einen Schreibzugriff des Testprozesses dort verweigert. Für Vorher und Nachher gilt der [genaue Umfang der Messung](schritt-3/produktiv.md). Bei der produktiven Codex-Konfiguration ist ausschließlich eine neue Änderungszeit belegt. Zur Wahl stehen das Festhalten dieser Grenze oder eine spätere separate Ursachenklärung anhand ausdrücklich freigegebener Metadaten. Empfohlen ist, den Befund unverändert zu dokumentieren und keine Inhalte der Konfiguration auszulesen.
+Eine gesonderte Kontrollprobe mit einer künstlichen Datei außerhalb des Testordners bestätigte, dass macOS einen Schreibzugriff des Testprozesses dort verweigert. Für Vorher und Nachher gilt der [genaue Umfang der Messung](schritt-3/produktiv.md). Bei der produktiven Codex-Konfiguration ist ausschließlich eine neue Änderungszeit belegt. Axel hat diese Messgrenze für Testprofile akzeptiert. Die Ursache bleibt offen.
 
 ## Grenzen und Entscheidungen für den Morgen
 
-Axel hat am 12.12.2026 alle fünf Rückfragen beantwortet. Die formelle Abnahme bleibt ein eigener Schritt.
+Axel hat am 12.12.2026 alle fünf Rückfragen beantwortet und nach der Nacharbeit am selben Tag Schritt 3 für isolierte Mac-Testprofile abgenommen.
 
 | Thema | Entscheidung | Folge |
 | --- | --- | --- |
@@ -179,4 +183,4 @@ Bei einem Fehler im Testprofil zählt der letzte gesicherte Vorgang. Zuerst `rec
 
 ## Was als Nächstes ansteht
 
-Der erste Schritt der nächsten Session ist der lesende Abgleich von Git-Stand, PRD, Plan, Notizen, dieser Übergabe und der [Zweitmeinung](../../.aios/belege/schritt-3/zweitmeinung.md). Für die Abnahme die [fünf Entscheidungen](#grenzen-und-entscheidungen-für-den-morgen) und den [Produktivvergleich](schritt-3/produktiv.md) heranziehen. Nach jeder Codeänderung sind die Tests und beide vollständigen Codex-Prüfungen mit frischen Prüfern zu wiederholen. Die Freigabe für Anthropic war auf die beiden abgeschlossenen Prüfungen begrenzt. Nur Axel nimmt Schritt 3 ab. Vor Schritt 4 ist die Feld- und Modellzuordnung zu klären. Schritt 4 erfordert eine neue Hauptsession, seine eigene Freigabezeile und eine separate Startbestätigung.
+Zunächst den [Linux-Vergleich](#linux-vergleich-nach-der-abnahme) auswerten. Vor Schritt 4 ist die Feld- und Modellzuordnung mit Axel zu klären. Schritt 4 erfordert eine neue Hauptsession, seine eigene Freigabezeile und eine separate Startbestätigung. Die nächste Session beginnt mit dem lesenden Abgleich von Git-Stand, PRD, Plan, Notizen, dieser Übergabe und der [Zweitmeinung](../../.aios/belege/schritt-3/zweitmeinung.md). Nach jeder weiteren Codeänderung an Schritt 3 sind die Tests und beide vollständigen Codex-Prüfungen mit frischen Prüfern zu wiederholen. Die Freigabe für Anthropic war auf die beiden abgeschlossenen Prüfungen begrenzt.

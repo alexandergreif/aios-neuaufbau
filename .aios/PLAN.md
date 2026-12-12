@@ -14,7 +14,7 @@ Im isolierten Mac-Profil bestanden auf beiden Python-Versionen je [292 Tests](be
 
 Der [Bug-Scan](belege/schritt-3/skill-kopfzeilen/bug-scan.md) und das getrennte [Code-Review](belege/schritt-3/skill-kopfzeilen/code-review.md) meldeten nach der Korrektur der Aufrufprüfung keinen neuen blockierenden Fehler. Beim [Schlussvergleich](../pruefungen/umbau-aios-coding/schritt-3/produktiv.md#skill-kopfzeilen-auf-dem-mac) wich nur die Claude-Pluginliste von der Ausgangsmessung der Erweiterung ab. Die Ursache bleibt offen.
 
-Schritt 2b bleibt der letzte abgenommene Schritt. Schritt 4 beginnt erst nach einer eigenen Freigabe.
+Axel hat Schritt 3 am 12.12.2026 für isolierte Mac-Testprofile abgenommen. Der abgenommene Stand ist `38fa7cd`. Schritt 4 ist noch nicht freigegeben.
 
 Schritt 1 (Bestand vergleichen) ist auf dem Branch `umbau/aios-coding` bearbeitet. Axel hat ihn am 10.12.2026 im Gespräch abgenommen. Die Ergebnisse liegen unter `pruefungen/umbau-aios-coding/`: [Inventar](../pruefungen/umbau-aios-coding/inventur.md), Dateiliste, Hash-Basis und [Übergabe](../pruefungen/umbau-aios-coding/schritt-1-uebergabe.md). Der Umbau-Branch liegt seit dem 11.12.2026 auch auf GitHub, mit Axels Dauerfreigabe für diesen Branch.
 
@@ -31,7 +31,7 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 | 1 | Bestand vergleichen | abgenommen von Axel am 10.12.2026 |
 | 2 | Allgemeinen Bestand auswählen | bearbeitet am 10.12.2026. Axel hat am selben Tag die Freigabezeile für Schritt 2b eingetragen, die Hauptsession liest das als Abnahme |
 | 2b | Zielstruktur und Modulvertrag | bearbeitet am 10.12.2026 und 11.12.2026 in derselben Hauptsession. Von Axel am 11.12.2026 im Dialog abgenommen, mit der Liste offener Punkte aus Abschnitt 13 der Coding-Ablage |
-| 3 | Installer in Testprofilen | Axel hat am 12.12.2026 die fünf Fragen nach der [Zweitmeinung](belege/schritt-3/zweitmeinung.md) entschieden. Abnahme offen. Die [Korrektur der Betriebssperre](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#betriebssperre) bleibt zurückgestellt. |
+| 3 | Installer in Testprofilen | Am 12.12.2026 von Axel für isolierte Mac-Testprofile abgenommen. Die [Korrektur der Betriebssperre](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#betriebssperre) bleibt zurückgestellt. |
 | 4 | AIOS Coding übernehmen | offen. Der Forge-Daemon ist seit dem 11.12.2026 entladen und deaktiviert. Vor dem Bau des betroffenen Teils arbeitet Schritt 4 die sieben Punkte aus der zehnten Prüfung durch Codex ein, siehe Abschnitt 13 der Coding-Ablage |
 | 5 | Persönliche und firmeninterne Module | offen |
 | 6 | Clients auf dem Mac | offen |
@@ -53,7 +53,7 @@ Freigabe Schritt 3: Axel hat das am 12.12.2026 freigegeben.
 
 ## Nächster Schritt
 
-Axel entscheidet über die Abnahme von Schritt 3 für isolierte Mac-Testprofile. Die [fünf Entscheidungen vom 12.12.2026](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#grenzen-und-entscheidungen-für-den-morgen) liegen vor. Vor Schritt 4 ist mit Axel die echte Agentenzuordnung zu klären. Der geprüfte Stand ist für den Push auf den Umbau-Branch des Kern-Repos freigegeben. Keine weitere Übermittlung an Anthropic ist freigegeben.
+Als Nächstes will Axel den abgenommenen Stand über OpenBot in einem [isolierten Linux-Container prüfen lassen](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#linux-vergleich-nach-der-abnahme). Die [fünf Entscheidungen vom 12.12.2026](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#grenzen-und-entscheidungen-für-den-morgen) gelten weiter. Vor Schritt 4 ist mit Axel die echte Agentenzuordnung zu klären. Keine weitere Übermittlung an Anthropic ist freigegeben.
 
 ### Bisheriger Ablauf
 
@@ -87,7 +87,7 @@ Herkunft und Lizenzen sind am 11.12.2026 geklärt: `humanizer` stammt aus `blade
 
 Codex hat die Fassung am 11.12.2026 zum zehnten und letzten Mal geprüft, mit dem Urteil „Vor Schritt 4 zu klären“ und vier blockierenden, zwei wichtigen und zwei geringen Befunden. Axels Abnahme bleibt bestehen. Die Befunde sind nicht in den Regeltext eingearbeitet. Drei hat Axel als Vorgabe für Schritt 4 entschieden, vier stehen als Korrekturen daneben, einer ist in der Übergabe ergänzt. Der Stand steht in der Übergabe, Abschnitt 20.
 
-Für den [Nachtlauf](../docs/PRD.md#erster-nachtlauf-für-schritt-3) gilt die [Arbeitsliste](../docs/zielstruktur.md#8-eingaben-für-schritt-3). Der Kern ist umgezogen. Die [isolierten Prüfungen](belege/schritt-3/tests.txt) sind unter Python 3.13.16 und 3.9.6 mit je 253 Tests grün. Die [Abbruchmatrix](belege/schritt-3/abbruchmatrix.txt) belegt 115 Unterbrechungen mit Fortsetzung und anschließender Rücknahme. Bei [114 weiteren Abbrüchen](belege/schritt-3/ruecknahmematrix.txt) während der Rücknahme blieb die Richtung erhalten. Die [Nacharbeit](belege/schritt-3/korrekturen.md) ist festgehalten. Zwei neue Codex-Prüfer haben den gesamten Stand einzeln im [Bug-Scan](belege/schritt-3/bug-scan.md) und im [Code-Review](belege/schritt-3/code-review.md) geprüft. Der [Hash-Vergleich](../pruefungen/umbau-aios-coding/schritt-3/produktiv.md) zeigt keine Änderung der 319 festen Einträge und getrennt ausgewiesene bewegliche Abweichungen. Die Abnahme durch Axel steht aus.
+Für den [Nachtlauf](../docs/PRD.md#erster-nachtlauf-für-schritt-3) gilt die [Arbeitsliste](../docs/zielstruktur.md#8-eingaben-für-schritt-3). Der Kern ist umgezogen. Die [isolierten Prüfungen](belege/schritt-3/tests.txt) sind unter Python 3.13.16 und 3.9.6 mit je 253 Tests grün. Die [Abbruchmatrix](belege/schritt-3/abbruchmatrix.txt) belegt 115 Unterbrechungen mit Fortsetzung und anschließender Rücknahme. Bei [114 weiteren Abbrüchen](belege/schritt-3/ruecknahmematrix.txt) während der Rücknahme blieb die Richtung erhalten. Die [Nacharbeit](belege/schritt-3/korrekturen.md) ist festgehalten. Zwei neue Codex-Prüfer haben den gesamten Stand einzeln im [Bug-Scan](belege/schritt-3/bug-scan.md) und im [Code-Review](belege/schritt-3/code-review.md) geprüft. Der [Hash-Vergleich](../pruefungen/umbau-aios-coding/schritt-3/produktiv.md) zeigt keine Änderung der 319 festen Einträge und getrennt ausgewiesene bewegliche Abweichungen. Die Abnahme erfolgte nach der Zweitmeinung und der Nacharbeit auf dem Mac.
 
 ### Schritt 3 im Testprofil
 
