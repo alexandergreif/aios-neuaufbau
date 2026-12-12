@@ -1,4 +1,4 @@
-"""Separate, named opt-in for one installed entry. No native client or scheduler edits."""
+"""Separate consent per entry. Only AIOS Coding gates own native client files."""
 
 from contextlib import ExitStack
 import copy
@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tempfile
 
-from client_mapping import host_mapping, mapping, prerequisites, runtime_program
+from client_mapping import hook_route, host_mapping, mapping, prerequisites, runtime_program
 from module_contract import command_args, python_operands, python_program, require, script_argument
 import package_inventory as inventory
 
@@ -49,7 +49,7 @@ def proposal(old, selection, action):
             require(all(status["setup"].values()), f"{module}: finish setup before enabling {group}/{name}")
         if group == "hooks":
             for client in set(old["clients"]) & set(contract["clients"]):
-                require(mapping(client)["events"].get(item["event"]), f"Unsupported hook event in {client}")
+                require(hook_route(mapping(client), module, item["event"]), f"Unsupported hook event in {client}")
         if group == "jobs":
             require(item["client"] in old["clients"], "Job client not installed")
     elif group == "setup":
@@ -69,6 +69,9 @@ def describe(state, selection):
         if python_program(args[0]):
             print("Isolated Python (-I -B). No automatic imports from the working directory.")
         print("Review and trust the command first. Undo covers AIOS files, not external command effects.")
+    elif module == "aios-coding" and group == "hooks":
+        print("Install or remove native PreToolUse settings. No Git configuration changes.")
+        print("Only dedicated, previously vacant settings files. Verify trust and coverage in each client.")
     else:
         print("Local registry only. No client, scheduler, job, hook or MCP server will be started.")
 

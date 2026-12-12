@@ -1,8 +1,10 @@
 # Zielstruktur und Modulvertrag
 
-Stand: 11.12.2026. **Von Axel am 11.12.2026 abgenommen, mit der Liste offener Punkte in [coding-ablage.md](coding-ablage.md), Abschnitt 13.** Axels Entscheidungen vom 11.12.2026 zu den acht offenen Wahlen und die Befunde aus den Prüfungen durch Codex vom selben Tag sind eingearbeitet. Die Befunde der vierten bis zehnten Prüfung betreffen vor allem [coding-ablage.md](coding-ablage.md). Der Stand dazu steht in den Abschnitten 13 bis 20 der [Übergabe](../pruefungen/umbau-aios-coding/schritt-2b-uebergabe.md). Die Befunde der zehnten und letzten Prüfung sind nicht eingearbeitet. Sieben stehen als Vorgaben und Korrekturen für Schritt 4 in Abschnitt 13 der Coding-Ablage, der achte betraf die Übergabe und ist dort ergänzt. Eine weitere Runde vor Schritt 4 gibt es nach Axels Entscheidung nicht. Grundlage ist das [PRD](PRD.md), vor allem die Abschnitte 3 bis 5 und 14. Dieser Entwurf legt fest, wie die Quellen liegen und was ein Modul über sich erklärt. Die Ablage in Coding-Projekten (Contracts, Belege, Kennungen, Projektvorlage) steht in [coding-ablage.md](coding-ablage.md).
+**Ergänzung vom 12.12.2026.** Die folgende Einordnung beschreibt den Abschluss von Schritt 2b. Inzwischen sind die [sieben Vorgaben der zehnten Prüfung](coding-ablage.md#aus-der-zehnten-prüfung-durch-codex) in die Detailregeln eingeflossen. Der [Modulvertrag von AIOS Coding](../module/aios-coding/modul.json) und die [Übergabe zu Schritt 4](../pruefungen/umbau-aios-coding/schritt-4-uebergabe.md) dokumentieren den Umsetzungsstand.
 
-Wo das PRD eine Wahl offenließ, steht Axels Entscheidung in Abschnitt 9. Was über das PRD hinausgeht, steht in Abschnitt 10. Bis zur Abnahme ändert dieser Entwurf nichts am Paket.
+**Historischer Stand vom 11.12.2026.** Axel hat Schritt 2b an diesem Tag mit der Liste offener Punkte in [coding-ablage.md](coding-ablage.md), Abschnitt 13, abgenommen. Der damalige Entwurf berücksichtigte seine Entscheidungen zu den acht offenen Wahlen. Die Befunde der vierten bis zehnten Prüfung durch Codex betrafen vor allem die Coding-Ablage. Die Abschnitte 13 bis 20 der [damaligen Übergabe](../pruefungen/umbau-aios-coding/schritt-2b-uebergabe.md) dokumentieren sie. Sieben Punkte aus der zehnten Prüfung gingen als Vorgaben und Korrekturen in Schritt 4. Der achte betraf die Übergabe und wurde dort ergänzt. Axel beendete damit die Prüfungen zu Schritt 2b. Grundlage ist das [PRD](PRD.md), vor allem die Abschnitte 3 bis 5 und 14. Dieses Dokument legt fest, wo die Quellen liegen und was ein Modul über sich erklärt. Die Ablage in Coding-Projekten steht in [coding-ablage.md](coding-ablage.md).
+
+Wo das PRD eine Wahl offenließ, steht Axels Entscheidung in Abschnitt 9. Was über das PRD hinausgeht, steht in Abschnitt 10.
 
 ## 1. Grundsätze
 
@@ -136,7 +138,7 @@ Die Tabelle nennt die Felder und ihren Inhalt. Das vollständige Schema mit dem 
 
 ### Beispiel: AIOS Coding
 
-Namen, Pfade und Versionen sind vorläufig und werden in Schritt 4 festgelegt.
+Das Beispiel entspricht dem [Modulvertrag](../module/aios-coding/modul.json) aus Schritt 4. Die [Anleitung](installer.md#aios-coding-hinzufügen-und-aktivieren) erklärt das Hinzufügen und die beiden gesonderten Freigaben.
 
 ```json
 {
@@ -145,7 +147,7 @@ Namen, Pfade und Versionen sind vorläufig und werden in Schritt 4 festgelegt.
   "version": "0.1.0-dev",
   "core": { "min": "0.3.0" },
   "class": "A",
-  "origin": { "type": "ported", "source": "alexandergreif/spartan-forge@df6e151" },
+  "origin": { "type": "ported", "source": "alexandergreif/spartan-forge@df6e1511b795b0ac6d25ffda2ee9e64328ad10c9" },
   "license": { "status": "own" },
   "languages": ["de", "en"],
   "clients": ["claude-code", "codex"],
@@ -157,7 +159,7 @@ Namen, Pfade und Versionen sind vorläufig und werden in Schritt 4 festgelegt.
     { "id": "reviewer", "source": { "de": "de/agenten/reviewer.md", "en": "en/agents/reviewer.md" } }
   ],
   "tools": [{ "id": "coding-checks", "source": "scripts" }],
-  "requires": { "runtime": [{ "name": "python3", "min": "3.9" }] },
+  "requires": { "runtime": [{ "name": "python3", "min": "3.9" }, { "name": "git" }] },
   "resources": [
     { "id": "defaults", "source": "config" },
     { "id": "plan-template", "source": { "de": "de/vorlagen", "en": "en/templates" } }
@@ -323,7 +325,7 @@ Vorgeschlagene Punkte:
 | Vorlagen | Profil, Projektregister, Projekt mit `PLAN.md` und `NOTIZEN.md`, Wissen |
 | Konfiguration | Pfadvorlage, Umgebungsvorlage ohne Firmenbezug |
 | Skills | Die 19 heutigen Skills, dazu `humanizer` (Entscheidung vom 10.12.2026). `pr-review` nimmt `external-pr-review` auf |
-| Werkzeuge | Renderer für Unterlagen, HTML-Prüfer für Präsentationen |
+| Werkzeuge | Renderer für Unterlagen, HTML-Prüfer für Präsentationen und Quellgenerator für den Skill-Builder |
 | Fähigkeiten | Katalog, lokaler Wissensspeicher |
 | Installer | `scripts/` mit den Mapping-Dateien. Er gehört zum Repo, nicht zum Modulinhalt |
 

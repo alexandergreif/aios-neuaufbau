@@ -55,7 +55,7 @@ class PackageBuildTests(unittest.TestCase):
         source_general = {"modules/kern/de/" + p.relative_to(PACKAGE / "module/kern/de").as_posix() for p in (PACKAGE / "module/kern/de").rglob("*") if p.is_file() and "__pycache__" not in p.parts}
         expected = source_general | {f"scripts/{name}" for name in SCRIPT_NAMES + MAPPING_FILES} | {
             "AGENTS.md", "CLAUDE.md", "paket.json", "modules/kern/modul.json",
-            "modules/kern/capabilities.json"}
+            "modules/kern/capabilities.json", "modules/kern/tools/skill_builder.py"}
         self.assertEqual(actual, expected)
         manifest = json.loads((self.destination / "paket.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["schema_version"], 2)

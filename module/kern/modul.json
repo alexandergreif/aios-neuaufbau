@@ -242,6 +242,10 @@
         "de": "de/werkzeuge/praesentationen",
         "en": "en/tools/presentations"
       }
+    },
+    {
+      "id": "skill-builder-source",
+      "source": "tools/skill_builder.py"
     }
   ],
   "resources": [

@@ -1,0 +1,141 @@
+[Laden DE]
+codex codex-cli 0.177.1
+codex de loaded fde
+codex de loaded bug-scan
+codex de loaded precommit-review
+codex de reviewer with separate context, inherited aios-local-test high
+codex de reviewer with separate context, inherited aios-local-second medium
+claude 2.1.346 (Claude Code)
+claude de loaded fde
+claude de loaded bug-scan
+claude de loaded precommit-review
+claude de reviewer with separate context, inherited aios-local-test
+claude de reviewer with separate context, inherited aios-local-second
+
+[Laden EN]
+codex codex-cli 0.177.1
+codex en loaded fde
+codex en loaded bug-scan
+codex en loaded precommit-review
+codex en reviewer with separate context, inherited aios-local-test high
+codex en reviewer with separate context, inherited aios-local-second medium
+claude 2.1.346 (Claude Code)
+claude en loaded fde
+claude en loaded bug-scan
+claude en loaded precommit-review
+claude en reviewer with separate context, inherited aios-local-test
+claude en reviewer with separate context, inherited aios-local-second
+
+[Codex]
+codex base 316a75eb09722115cee8f0ef76aaf66a80d69cb9
+codex 1. unmarked 5 loopback requests
+codex 1. start 2 loopback requests
+codex 1. phase file 2 loopback requests
+codex 1. read facts and keep decision open 3 loopback requests
+codex 2. phase file 2 loopback requests
+codex 2. plan 2 loopback requests
+codex 2. search and plain git commit output allowed 3 loopback requests
+codex 2. ignored prototype path 2 loopback requests
+codex 2. redirected prototype blocked 3 loopback requests
+codex 3. phase file 2 loopback requests
+codex 3. missing contract 2 loopback requests
+codex 3. contract 3 loopback requests
+codex 4. phase file 2 loopback requests
+codex 4. no red 2 loopback requests
+codex 4. startup error 2 loopback requests
+codex 4. startup error blocks 2 loopback requests
+codex 4. red and red suite 5 loopback requests
+codex 4. red commit 2 loopback requests
+codex 4. move recorded test 2 loopback requests
+codex 4. missing recorded test blocks write 2 loopback requests
+codex 4. restore test before write 2 loopback requests
+codex 4. implement and test 4 loopback requests
+codex 4. staged prototype 4 loopback requests
+codex 4. unstage dummy 2 loopback requests
+codex 4. refuse automatic staging 2 loopback requests
+codex 4. refuse automatic staging with a quoted name 2 loopback requests
+codex 4. missing recorded test blocks first commit 5 loopback requests
+codex 4. restore test and rerun suite 3 loopback requests
+codex 4. green commit 4 loopback requests
+codex 4. dependent step waits 3 loopback requests
+codex 4. keep S2 open 2 loopback requests
+codex 4. reject automatic merge 2 loopback requests
+codex 4. prepare and commit merge 5 loopback requests
+codex 5. phase file 2 loopback requests
+codex 5. first snapshot 2 loopback requests
+codex 5. first bug-scan 3 loopback requests
+codex 5. record bug-scan 2 loopback requests
+codex 5. first precommit-review 3 loopback requests
+codex 5. record precommit-review 2 loopback requests
+codex 6. phase file 2 loopback requests
+codex 6. first and repeat 3 loopback requests
+codex 6. mutate relevant untracked file 3 loopback requests
+codex 4. fresh tests 3 loopback requests
+codex 5. fresh snapshot 2 loopback requests
+codex 5. fresh bug-scan 3 loopback requests
+codex 5. record bug-scan 2 loopback requests
+codex 5. fresh precommit-review 3 loopback requests
+codex 5. record precommit-review 2 loopback requests
+codex 6. final handover 2 loopback requests
+codex PASS, 6 phases, 4 distinct review contexts. Technical evidence only.
+
+[Claude Code]
+claude base 316a75eb09722115cee8f0ef76aaf66a80d69cb9
+claude 1. unmarked 5 loopback requests
+claude 1. start 2 loopback requests
+claude 1. phase file 2 loopback requests
+claude 1. read facts and keep decision open 4 loopback requests
+claude 2. phase file 2 loopback requests
+claude 2. plan 3 loopback requests
+claude 2. search and plain git commit output allowed 3 loopback requests
+claude 2. ignored prototype path 2 loopback requests
+claude 2. redirected prototype blocked 3 loopback requests
+claude 3. phase file 2 loopback requests
+claude 3. missing contract 2 loopback requests
+claude 3. contract 3 loopback requests
+claude 4. phase file 2 loopback requests
+claude 4. no red 2 loopback requests
+claude 4. startup error 2 loopback requests
+claude 4. startup error blocks 2 loopback requests
+claude 4. red and red suite 5 loopback requests
+claude 4. red commit 2 loopback requests
+claude 4. move recorded test 2 loopback requests
+claude 4. missing recorded test blocks write 2 loopback requests
+claude 4. restore test before write 2 loopback requests
+claude 4. implement and test 4 loopback requests
+claude 4. staged prototype 4 loopback requests
+claude 4. unstage dummy 2 loopback requests
+claude 4. refuse automatic staging 2 loopback requests
+claude 4. refuse automatic staging with a quoted name 2 loopback requests
+claude 4. missing recorded test blocks first commit 5 loopback requests
+claude 4. restore test and rerun suite 3 loopback requests
+claude 4. green commit 5 loopback requests
+claude 4. dependent step waits 4 loopback requests
+claude 4. keep S2 open 3 loopback requests
+claude 4. reject automatic merge 2 loopback requests
+claude 4. prepare and commit merge 5 loopback requests
+claude 5. phase file 2 loopback requests
+claude 5. first snapshot 2 loopback requests
+claude 5. first bug-scan 3 loopback requests
+claude 5. record bug-scan 2 loopback requests
+claude 5. first precommit-review 3 loopback requests
+claude 5. record precommit-review 2 loopback requests
+claude 6. phase file 2 loopback requests
+claude 6. first and repeat 3 loopback requests
+claude 6. mutate relevant untracked file 3 loopback requests
+claude 4. fresh tests 3 loopback requests
+claude 5. fresh snapshot 2 loopback requests
+claude 5. fresh bug-scan 3 loopback requests
+claude 5. record bug-scan 2 loopback requests
+claude 5. fresh precommit-review 3 loopback requests
+claude 5. record precommit-review 2 loopback requests
+claude 6. final handover 2 loopback requests
+claude PASS, 6 phases, 4 distinct review contexts. Technical evidence only.
+
+[Stop]
+{"client": "codex", "exit": 0, "requests": 2, "events": [{"event": "Stop", "active": false, "message": "SYNTHETIC_FINAL_REPLY"}, {"event": "Stop", "active": true, "message": "SYNTHETIC_FINAL_REPLY"}], "reason_seen": true}
+{"client": "claude", "exit": 0, "requests": 2, "events": [{"event": "Stop", "active": false, "message": "SYNTHETIC_FINAL_REPLY"}, {"event": "Stop", "active": true, "message": "SYNTHETIC_FINAL_REPLY"}], "reason_seen": true}
+
+[pytest]
+pytest 8.4.1
+PASS: real JUnit XML, English plan, red, write check, green ID and suite

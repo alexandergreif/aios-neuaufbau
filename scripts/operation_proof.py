@@ -51,7 +51,7 @@ def bind_restored(step, side, stamp):
            "Invalid restoration endpoint")
     item = step["after" if side == "prepared" else "before"]
     expected = step[side]
-    ensure(item and item["role"] in ("client_rule", "client_agent", "runtime_file") and expected
+    ensure(item and item["role"] in ("client_rule", "client_agent", "client_hooks", "runtime_file") and expected
            and isinstance(stamp, list) and len(stamp) == 9 and all(type(v) is int for v in stamp)
            and stat.S_ISREG(stamp[4]) and stamp[7] == 1
            and stamp[0] == expected[0] and stamp[3:8] == expected[3:8],
@@ -136,6 +136,7 @@ def read_plan(context, journal):
         import copy
         expected = copy.deepcopy(old)
         expected["activation"][module][kind][name] = journal["action"] == "activate"
+        inventory.project_hooks(expected)
         ensure(new == expected, "Unexpected activation change")
         if kind == "setup" and journal["action"] == "activate" and journal["status"] == "completed":
             ensure(journal["setup"] == "succeeded", "Missing successful setup evidence")

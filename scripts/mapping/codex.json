@@ -5,8 +5,14 @@
   "agents": "agents",
   "agent_suffix": ".toml",
   "format": "toml",
-  "agent_fields": {},
-  "models": {},
+  "agent_fields": {
+    "name": "name",
+    "description": "description",
+    "body": "developer_instructions"
+  },
+  "models": {
+    "inherit": {}
+  },
   "events": {
     "before-edit": {
       "event": "PreToolUse",
@@ -25,6 +31,17 @@
       "read": "read",
       "prepare": "prepare",
       "write": "write"
+    }
+  },
+  "coding_hooks": {
+    "file": "hooks.json",
+    "before-edit": {
+      "event": "PreToolUse",
+      "matcher": "^apply_patch$"
+    },
+    "before-commit": {
+      "event": "PreToolUse",
+      "matcher": "^(Bash|exec_command)$"
     }
   }
 }

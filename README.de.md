@@ -17,7 +17,11 @@ Voraussetzungen sind ein vollständiger Git-Checkout mit Historie, Python 3 ab 3
 sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh
 ```
 
-Die Tests prüfen den Dateibestand, unter anderem nach einem Prozessabbruch und nach einer Rücknahme. Sie starten keine Modelle, Scheduler oder MCP-Server. Native Client- und Dienstprüfungen stehen aus. Die reale Agentenzuordnung ist offen.
+Die Tests prüfen unter anderem den Dateibestand nach Prozessabbrüchen und bei der Rücknahme. Sie starten keine Modelle, Scheduler oder MCP-Server. Die [separaten Clientproben](.aios/belege/schritt-4/clients.md) verwenden feste Antworten eines lokalen Testservers.
+
+## AIOS Coding
+
+Der Kern funktioniert eigenständig. Das [optionale Modul](module/aios-coding/modul.json) ergänzt ihn um `fde`, `bug-scan`, den gemeinsamen Prüfer und zwei einzeln zu aktivierende Hooks. Das Review bleibt im Kern. Nach der [Installation im Testprofil](docs/installer.md#aios-coding-hinzufügen-und-aktivieren) startet nur ein ausdrückliches `/fde` in Claude Code oder `$fde` in Codex mit einem Ziel die sechs Phasen. Der [Ablauf](module/aios-coding/de/skills/fde/SKILL.md) führt von der Klärung bis zur geprüften Übergabe. Die [Übergabe zu Schritt 4](pruefungen/umbau-aios-coding/schritt-4-uebergabe.md) nennt die noch offenen Prüfungen.
 
 ## Bedienung
 

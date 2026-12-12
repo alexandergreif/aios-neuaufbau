@@ -9,6 +9,7 @@ __pycache__/
 .aios-test/
 .aios-test-*/
 .aios-release/
+/prototyp/
 .venv/
 node_modules/
 

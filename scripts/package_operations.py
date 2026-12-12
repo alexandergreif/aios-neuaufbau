@@ -122,6 +122,8 @@ def plan(action, config_path, home, codex=None, claude=None, *, sources=(), modu
         new, writes = module_plan.remove(old, modules)
     else:
         new, writes = activation_steps.proposal(old, activation, action), {}
+    if new["schema_version"] == 3:
+        writes.update(bestand.project_hooks(new))
     bestand.validate(new, config, home, codex, claude)
     steps = [transaction.describe(step) for step in proof.differences(old, new)]
     directories = transaction.describe_directories(steps, paths["output"])

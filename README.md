@@ -17,7 +17,11 @@ Use a complete Git checkout with history, Python 3.9 or newer and a filesystem s
 sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh
 ```
 
-The [test runner](pruefungen/umbau-aios-coding/schritt-3/testprofil.sh) copies the source into a temporary directory, sets an isolated home and uses synthetic profiles. Tests cover installation, updates from earlier layouts, conflict handling and recovery across processes. They do not start models, services or scheduled jobs. Live agent mappings and native client acceptance remain open.
+The [test runner](pruefungen/umbau-aios-coding/schritt-3/testprofil.sh) copies the source into a temporary directory, sets an isolated home and uses synthetic profiles. Tests cover installation, updates from earlier layouts, conflict handling and recovery across processes. They do not start models, services or scheduled jobs. Separate [client probes](.aios/belege/schritt-4/clients.md) use fixed responses from a local test server.
+
+## AIOS Coding
+
+The [optional module](module/aios-coding/modul.json) adds `fde`, `bug-scan`, a shared reviewer and two individually enabled hooks. The core retains `precommit-review`. For an existing isolated installation preview `python3 -B scripts/update.py --config "$CONFIG" --home "$TEST_HOME" --module aios-coding` and review the [separate activation steps](docs/installer.md#aios-coding-hinzufügen-und-aktivieren). Start the [six phases](module/aios-coding/en/skills/fde/SKILL.md) explicitly with `/fde` in Claude Code or `$fde` in Codex followed by your goal. See the [step 4 handover](pruefungen/umbau-aios-coding/schritt-4-uebergabe.md) for verified behavior and open checks.
 
 ## Install into a disposable profile
 

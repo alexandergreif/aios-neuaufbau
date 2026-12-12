@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "id": "aios-coding",
+  "version": "0.1.0-dev",
+  "core": {
+    "min": "0.3.0"
+  },
+  "class": "A",
+  "origin": {
+    "type": "ported",
+    "source": "alexandergreif/spartan-forge@df6e1511b795b0ac6d25ffda2ee9e64328ad10c9"
+  },
+  "license": {
+    "status": "own"
+  },
+  "languages": [
+    "de",
+    "en"
+  ],
+  "clients": [
+    "claude-code",
+    "codex"
+  ],
+  "skills": [
+    {
+      "id": "fde",
+      "source": {
+        "de": "de/skills/fde",
+        "en": "en/skills/fde"
+      }
+    },
+    {
+      "id": "bug-scan",
+      "source": {
+        "de": "de/skills/bug-scan",
+        "en": "en/skills/bug-scan"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "reviewer",
+      "source": {
+        "de": "de/agenten/reviewer.md",
+        "en": "en/agents/reviewer.md"
+      }
+    }
+  ],
+  "tools": [
+    {
+      "id": "coding-checks",
+      "source": "scripts"
+    }
+  ],
+  "requires": {
+    "runtime": [
+      {
+        "name": "python3",
+        "min": "3.9"
+      },
+      {
+        "name": "git"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "id": "defaults",
+      "source": "config"
+    },
+    {
+      "id": "plan-template",
+      "source": {
+        "de": "de/vorlagen",
+        "en": "en/templates"
+      }
+    }
+  ],
+  "hooks": [
+    {
+      "id": "implementation-gate",
+      "event": "before-edit",
+      "script": "hooks/implementation_gate.py",
+      "timeout_seconds": 20,
+      "on_error": "block"
+    },
+    {
+      "id": "commit-gate",
+      "event": "before-commit",
+      "script": "hooks/commit_gate.py",
+      "timeout_seconds": 60,
+      "on_error": "block"
+    }
+  ]
+}

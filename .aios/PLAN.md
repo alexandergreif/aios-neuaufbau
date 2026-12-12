@@ -8,13 +8,17 @@ Das AIOS wird zu einem modularen KI-Betriebssystem für Claude Code und Codex. S
 
 ## Aktueller Stand
 
+**Schritt 4 ist in isolierten Mac-Profilen technisch umgesetzt. Die Abnahme durch Axel steht aus.** Er hat den Beginn am 12.12.2026 nach der Startmeldung separat bestätigt. Ausgangsstand ist `8a604f5` mit Axels persönlicher Ergänzung unter „Freigaben“. Die [Übergabe](../pruefungen/umbau-aios-coding/schritt-4-uebergabe.md) ordnet die [Abnahmebedingungen](contracts/schritt-4.md) den Ergebnissen zu. Der [Vergleich der produktiven Ablage](belege/schritt-4/produktiv.md) zeigt 319 unveränderte feste Einträge. In der beweglichen Gruppe wich die Claude-Pluginliste ab und bei mehreren Messungen fehlten die Namen zweier Codex-Begleitdateien.
+
+### Abgeschlossener Installer
+
 Der Installer liest [mehrzeilige und strukturierte Skill-Felder](../docs/installer.md#kopfzeilen-von-skills) in der Quelle. Die [Zusatzproben](belege/schritt-3/skill-kopfzeilen/zusatzproben.md) belegen den Übergang von `366cb6a`, den Erhalt der bisherigen Kern-Skills und den Schutz fremder Änderungen bei Abbruch und Rücknahme. Die [frühere Nacharbeit](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#was-die-unabhängigen-prüfungen-geändert-haben) löste die Sperre bei wiederhergestellten Dateien durch eine ausdrückliche Übernahme nach Prüfung und Sicherung.
 
 Im isolierten Mac-Profil bestanden auf beiden Python-Versionen je [292 Tests](belege/schritt-3/skill-kopfzeilen/tests.txt). Dazu kamen [229 Abbruchfälle](belege/schritt-3/skill-kopfzeilen/matrizen.txt) mit Python 3.13. Der [Kurzbericht](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md) enthält die Ergebnisse und die Anleitung zum Nachstellen.
 
 Der [Bug-Scan](belege/schritt-3/skill-kopfzeilen/bug-scan.md) und das getrennte [Code-Review](belege/schritt-3/skill-kopfzeilen/code-review.md) meldeten nach der Korrektur der Aufrufprüfung keinen neuen blockierenden Fehler. Beim [Schlussvergleich](../pruefungen/umbau-aios-coding/schritt-3/produktiv.md#skill-kopfzeilen-auf-dem-mac) wich nur die Claude-Pluginliste von der Ausgangsmessung der Erweiterung ab. Die Ursache bleibt offen.
 
-Axel hat Schritt 3 am 12.12.2026 nach der Mac-Abnahme und dem [Linux-Vergleich](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#linux-vergleich-nach-der-abnahme) offiziell abgeschlossen. Derselbe Stand `38fa7cd` bestand auf beiden Systemen alle 292 regulären Tests und 229 Abbruchfälle. Die [ausdrückliche Freigabe für Schritt 4](../docs/PRD.md#abschluss-von-schritt-3-und-freigabe-für-schritt-4) ist im PRD dokumentiert. Die Umsetzung hat noch nicht begonnen.
+Axel hat Schritt 3 am 12.12.2026 nach der Mac-Abnahme und dem [Linux-Vergleich](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#linux-vergleich-nach-der-abnahme) offiziell abgeschlossen. Derselbe Stand `38fa7cd` bestand auf beiden Systemen alle 292 regulären Tests und 229 Abbruchfälle. Die [ausdrückliche Freigabe für Schritt 4](../docs/PRD.md#abschluss-von-schritt-3-und-freigabe-für-schritt-4) ist im PRD dokumentiert.
 
 Schritt 1 (Bestand vergleichen) ist auf dem Branch `umbau/aios-coding` bearbeitet. Axel hat ihn am 10.12.2026 im Gespräch abgenommen. Die Ergebnisse liegen unter `pruefungen/umbau-aios-coding/`: [Inventar](../pruefungen/umbau-aios-coding/inventur.md), Dateiliste, Hash-Basis und [Übergabe](../pruefungen/umbau-aios-coding/schritt-1-uebergabe.md). Der Umbau-Branch liegt seit dem 11.12.2026 auch auf GitHub, mit Axels Dauerfreigabe für diesen Branch.
 
@@ -32,7 +36,7 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 | 2 | Allgemeinen Bestand auswählen | bearbeitet am 10.12.2026. Axel hat am selben Tag die Freigabezeile für Schritt 2b eingetragen, die Hauptsession liest das als Abnahme |
 | 2b | Zielstruktur und Modulvertrag | bearbeitet am 10.12.2026 und 11.12.2026 in derselben Hauptsession. Von Axel am 11.12.2026 im Dialog abgenommen, mit der Liste offener Punkte aus Abschnitt 13 der Coding-Ablage |
 | 3 | Installer in Testprofilen | Am 12.12.2026 von Axel nach den Prüfungen auf macOS und Linux abgeschlossen. Die [Korrektur der Betriebssperre](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#betriebssperre) bleibt zurückgestellt. |
-| 4 | AIOS Coding übernehmen | Am 12.12.2026 im Gespräch freigegeben. Start in neuer Hauptsession nach den Vorgaben aus Abschnitt 14. Der Forge-Daemon ist seit dem 11.12.2026 entladen und deaktiviert. Die sieben Punkte aus der zehnten Prüfung durch Codex sind vor dem Bau des betroffenen Teils einzuarbeiten, siehe Abschnitt 13 der Coding-Ablage. |
+| 4 | AIOS Coding übernehmen | Am 12.12.2026 freigegeben und separat gestartet. In isolierten Profilen umgesetzt. Abnahme durch Axel offen. Der Forge-Daemon ist entladen und deaktiviert. |
 | 5 | Persönliche und firmeninterne Module | offen |
 | 6 | Clients auf dem Mac | offen |
 | 7 | Kontrolliert umschalten | offen |
@@ -51,11 +55,26 @@ Freigabe Schritt 2b: Axel hat das am 10.12.2026 persönlich freigegeben.
 
 Freigabe Schritt 3: Axel hat das am 12.12.2026 freigegeben.
 
+Freigabe Schritt 4: Axel, 12.12.2026
+
 ## Nächster Schritt
 
-Axel hat die [Feld- und Modellzuordnung des Prüfers](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#agentenzuordnung-nach-der-abnahme) entschieden. Die Umsetzung und die Prüfung in beiden Clients stehen noch aus. Die optionale Gegenprüfung durch eine andere Modellfamilie oder einen anderen Anbieter ist als Erweiterung für die Zeit nach dem AIOS-Umbau vorgemerkt. Keine weitere Übermittlung an Anthropic ist freigegeben.
+Axel entscheidet über die [Abnahme von Schritt 4](../pruefungen/umbau-aios-coding/schritt-4-uebergabe.md#offene-nachweise-und-risiken). Die [sieben Festlegungen](belege/schritt-4/tests.md#sieben-vorgaben-der-zehnten-prüfung) sind mit Tests belegt. Beide [Clientläufe](belege/schritt-4/clients.md) und die [Wiederaufnahme](belege/schritt-4/wiederaufnahme.md) sind technisch nachgewiesen. Die fachlichen Tests mit einem Claude-Modell bleiben ohne Anbieteranfrage offen. Die reguläre Codex-Freigabe über `/hooks` ist für Schritt 6 vorgemerkt. Für den Skill-Builder zählen laut Axel in Schritt 4 der Phasen-Skill und die Prüferquelle. Der zusätzliche Befehlsnachweis ist vor der Entfernung von Leonidas in Schritt 7 erforderlich und bleibt offen. Die automatische Gegenprüfung über eine andere Modellfamilie bleibt zurückgestellt. Schritt 5 hat keine Freigabe.
 
-Für Schritt 4 startet Axel eine neue Codex-Hauptsession mit GPT-6.3 Astra und `Persistent`. Sie prüft zuerst lesend, ob Axels eigene Freigabezeile im Abschnitt „Freigaben“ vorliegt. Nach der Startmeldung wartet sie auf seine separate Startbestätigung. Der [Startauftrag](../pruefungen/umbau-aios-coding/schritt-4-startprompt.md) fasst Umfang, Grenzen und Abnahme zusammen.
+### Abnahme von Schritt 4
+
+| Kennung | Prüfbares Ziel |
+| --- | --- |
+| REQ-10 | Kern allein, optionales Modul in Deutsch und Englisch, Hinzufügen, Update, Konflikt und Entfernen |
+| REQ-11 | Ein gemeinsamer Prüfer je Sprache, Skill-Builder, gleiche Texte, native Ladung und Modellübernahme |
+| REQ-12 | Ausdrücklicher Start, sechs Phasen, Projektvorlage, Entscheidungen, Abhängigkeiten und Contracts |
+| REQ-13 | Stand nach Git, Pfadklassen, Konfiguration, laufende und geänderte Testbefehle |
+| REQ-14 | Fachlicher Rot-Beleg, Testname, Fehlerfälle und Schutz verankerter Belege |
+| REQ-15 | Schreib- und Commit-Sperre mit Ausnahmen, Index, Wiederöffnung und Merge |
+| REQ-16 | Zwei unabhängige Prüfungen, Aktualität, Übergabe je Kennung, Wiederaufnahme mit Sollvergleich |
+| REQ-17 | Derselbe synthetische Auftrag über beide Clients, tatsächliche Reichweite der Hooks und Grenzen |
+
+Der [Startauftrag](../pruefungen/umbau-aios-coding/schritt-4-startprompt.md) begrenzt die Arbeit auf Schritt 4. Pro isoliertem Profil nur ein schreibender Vorgang. Die Betriebssperre bleibt unverändert. Vor Schritt 5 auf Axels Abnahme warten.
 
 ### Bisheriger Ablauf
 

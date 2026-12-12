@@ -84,7 +84,8 @@ def allowed_file(raw, language=languages.DEFAULT, legacy_scripts=False):
     lang = languages.get(language)
     if not valid_relative(raw):
         return False
-    if raw in ("AGENTS.md", "CLAUDE.md", "modules/kern/modul.json", "modules/kern/capabilities.json"):
+    if raw in ("AGENTS.md", "CLAUDE.md", "modules/kern/modul.json", "modules/kern/capabilities.json",
+               "modules/kern/tools/skill_builder.py"):
         return True
     if raw.startswith("scripts/"):
         name = raw[len("scripts/"):]

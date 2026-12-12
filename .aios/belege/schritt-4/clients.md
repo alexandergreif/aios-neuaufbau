@@ -1,0 +1,53 @@
+# Was die beiden Clients tatsächlich ausgeführt haben
+
+Am 12.12.2026 liefen Codex CLI 0.177.1 und Claude Code 2.1.346 auf dem Arbeits-Mac mit je einem eigenen isolierten Profil. Die [Ausgaben](clientlaeufe.txt) enthalten die beobachteten Aufrufe. Die [Testumgebung](../../../pruefungen/umbau-aios-coding/schritt-4/client_fixture.py) stellt pro Lauf einen lokalen Server mit festen Antworten bereit. Beide Clients laden die installierten Dateien und rufen ihre Werkzeuge selbst auf. Der Server gibt die nächste Aktion vor. Aus diesem Versuch lässt sich kein fachliches Modellurteil ableiten.
+
+## Schutz und Reichweite
+
+- Die temporären Ordner liegen unter `/private/tmp`. Jeder Test hat ein eigenes Home, Projekt und Temp-Verzeichnis. Die Startumgebung enthält keine produktiven Schlüssel und keinen geerbten Clientzugang. Die macOS-Sandbox sperrt das Netz bis auf den lokalen Testport, Schreibzugriffe außerhalb des Testordners und den Zugriff auf das echte Home mit eng begrenzten Ausnahmen für die Clientprogramme. Die Installations- und Hilfsbefehle brauchen keinen Netzport.
+- Eine frühe Versionsabfrage im Installationsziel von Codex hinterließ eine temporäre Verknüpfung auf eine ausführbare Datei außerhalb des Ziels. Die Vorprüfung stoppte. Versionen werden deshalb in eigenen Wegwerfprofilen ermittelt. Die Prüfung der Installationspfade blieb erhalten.
+- Die Proben verwenden `codex exec --ephemeral` und `claude --print`. Die Erlaubnis gilt ausschließlich für fest vorgegebene synthetische Werkzeugaufrufe innerhalb dieser äußeren Sandbox. Bei Codex sind das `--sandbox danger-full-access` und im Hook-Versuch einmalig `--dangerously-bypass-hook-trust`. Bei Claude Code ist es `--permission-mode bypassPermissions`. Diese Schalter gehören weder in den Installer noch in einen normalen Projektaufruf. Kein echtes Konto und keine Anfrage an Anthropic oder einen weiteren KI-Dienst.
+- Ohne Freigabe übersprang Codex in der Gegenprobe den neuen Test-Hook. Im regulären `/hooks`-Dialog erschienen `Active 0` und `Review 1`. Die automatische Freigabeprüfung lehnte die Eingabe im uneindeutigen Detaildialog ab. Der Versuch endete ohne Bestätigung und ohne gespeichertes Vertrauen. Axel akzeptiert den technischen Nachweis für Schritt 4. Die reguläre Freigabe bleibt ein eigener Test für Schritt 6.
+- Die [Codex-Hook-Dokumentation](https://learn.chatgpt.com/docs/hooks) und der [Clientvergleich aus Schritt 2b](../../../pruefungen/umbau-aios-coding/schritt-2b/client-grenzen.md) ergänzen die Messung. Der Test verwendet einen lokalen Modellkatalog mit freiem Patch-Werkzeug und feste Antworten für die jeweilige Client-Schnittstelle. Grundlage sind [Modellkatalog](https://raw.githubusercontent.com/openai/codex/main/codex-rs/models-manager/models.json) und [Responses-Format](https://developers.openai.com/api/reference/resources/responses/methods/create). Die Nachweise betreffen die genannten CLI-Versionen und die getesteten Aufrufwege.
+
+## Laden und Vererben
+
+Die [Ladeprobe](../../../pruefungen/umbau-aios-coding/schritt-4/clients.py) installierte das Modul je Sprache in einem neuen Testziel. Der [Quellgenerator des Skill-Builders](../../../module/kern/tools/skill_builder.py) erzeugte `bug-scan` und die Quelle `reviewer` aus Name, Beschreibung und Markdown-Text. Beide entsprachen den Paketquellen bytegenau. [Format- und Installationstests](../../../tests/test_coding_module.py) vergleichen die Clientfassungen mit dem Anweisungstext. Der Prüfer hat keine eigenen Fachfragen. Die [Zuordnung](../../../docs/installer.md#clients-und-freigaben) beschreibt die Felder.
+
+| Prüfung | Codex | Claude Code |
+| --- | --- | --- |
+| Gewöhnlicher HTML-Auftrag | Kein geladener FDE-Text | Kein geladener FDE-Text |
+| Ausdrücklicher Aufruf, Deutsch und Englisch | `$fde`, `$bug-scan` und `$precommit-review` geladen | `/fde`, `/bug-scan` und `/precommit-review` geladen |
+| Modellkennung der Hauptsitzung und des frischen Prüfers | In beiden Durchläufen gleich, erst `aios-local-test`, dann `aios-local-second` | Dieselben zwei Wechsel beobachtet |
+| Denkaufwand | Erst `high`, dann `medium`, jeweils auch im Kind. Die Katalogvorgabe war `low`. | Keine Vorgabe für einen eigenen Denkaufwand |
+| Kontext | Unterschiedliche `thread_id`, auch bei gleicher `session_id` | `agentId` des Auftrags getrennt von der Sitzungskennung |
+
+Die Kennungen stammen aus den tatsächlich beim lokalen Server angekommenen Anfragen und den Clientantworten. Es wurde kein externes Modell unter diesen Testnamen aufgerufen. In echten Profilen können abweichende Vorgaben die Auswahl beeinflussen. Die Berichte prüfen die angegebenen IDs auf Gleichheit und bereits verwendete Kontexte, soweit die vorhandenen Belege sie enthalten. Sie beweisen weder die Herkunft beliebiger Texte noch, dass ein Auftraggeber alle früheren Autoren angegeben hat.
+
+## Derselbe Auftrag in sechs Phasen
+
+Beide Profile beginnen bei `316a75eb09722115cee8f0ef76aaf66a80d69cb9`, einem lokalen Commit aus [Beispielauftrag, Fakten und Testdaten](../../../pruefungen/umbau-aios-coding/schritt-4/example.py). Der [Durchlauf](../../../pruefungen/umbau-aios-coding/schritt-4/scenario.py) prüft in jeder Phase auch den über ein Clientwerkzeug gelesenen Text der installierten Phasendatei. Er vergleicht Sperrgründe, Dateiinhalte und Git-Ergebnisse. Der Ausgangsstand und die Testlogik stimmen überein. Zeitstempel von Belegen und damit spätere Commit-Kennungen dürfen abweichen.
+
+| Phase | Beobachtung in beiden Clients |
+| --- | --- |
+| 1. Anforderungen | Ohne Markierung erreicht ein Schreibauftrag eine Python-Datei. Zwei Git-Probeläufe bleiben frei, auch einer mit der Verzeichnisangabe `-C "$PWD"`. Erst der ausdrückliche Start ergänzt Plan und Notizen. Die Fakten im Projekt benennen `queued` und `ready`. |
+| 2. Plan | S1 ist unabhängig. Nur der Export S2 wartet auf DEC-01. Eine Suche nach dem Wort `commit` im Git-Verlauf liefert den gesuchten Eintrag. Auch `echo git commit` darf den Text ausgeben. Beide Befehle lösen keine Sperre aus. Eine Testdatei unter `prototyp/` lässt sich schreiben. Sie enthält nur einen Kommentar zur Pfadprüfung. Es wurde keine persönliche Freigabe erzeugt. Eine symbolische Weiterleitung aus dem Prototypordner auf den Codeordner blockierte in beiden Clients vor dem Schreiben. |
+| 3. Contract | Vor dem erforderlichen Contract blockiert das Schreiben. Mit Contract besteht die Schrittprüfung. |
+| 4. Implementierung | Fehlender Rot-Beleg und ein fehlgeschlagener Teststart blockieren das Schreiben. Der neue Test scheitert anschließend fachlich am fehlenden Modul. Die rote Suite sperrt den Commit. Das Umbenennen der Testdatei aus dem Rot-Beleg sperrt das Schreiben. Nach dem Zurückbenennen und der Implementierung bestehen Einzeltest und Suite. Eine mit `git add --force` aufgenommene Prototypdatei sperrt trotzdem. Nach ihrer Entfernung aus dem Index bleiben `git commit -a` und ein erster Code-Commit mit erneut umbenannter Testdatei trotz grüner Suite gesperrt. Das automatische Stagen sperrt auch beim teilweise in Anführungszeichen gesetzten Programmnamen. Mit ursprünglichem Testpfad und neuer grüner Suite gelingt der getrennte Commit des Index. S2 bleibt beim Versuch des Starts gesperrt. |
+| 4. Merge | Ein selbsttätiger Merge wird abgewiesen. `git merge --no-ff --no-commit docs` bereitet vor. Suite, Aufnahme des Belegs und gesonderter Commit ergeben zwei Eltern mit der Ziellinie an erster Stelle. |
+| 5. Prüfungen | Die beiden installierten Skills rufen den gemeinsamen Prüfer getrennt auf. Der lokale Test kontrolliert im Kind den Auftrag mit Fachfragen, Ziel, vollständigem Vergleich ab Basis und unversionierten Dateien. Die vorgegebene Antwort kennzeichnet sich als Testantwort. |
+| 6. Übergabe | Zwei Aufrufe bei gleichem Stand bestehen. Eine zusätzliche unversionierte Testdatei sperrt. Beide Belege sind veraltet. Erst nach erneutem Test und zwei neuen Prüfkontexten besteht die Übergabe wieder. Je Client kamen vier verschiedene Prüfkontexte zum Einsatz. |
+
+Claude Code nutzte `Write` und `Edit`, Codex `apply_patch`. Die Commitprüfung lief am jeweiligen Werkzeug für Shell-Befehle. Die Tests ersetzen keinen allgemeinen Git-Hook. Shell-Schreibbefehle, indirekte Befehle und Aufrufe außerhalb des Clients haben keine garantierte Abdeckung. Ein vollständig zurückgenommener Eingriff vor dem Rot-Lauf ist anhand des gemessenen Stands nicht erkennbar.
+
+Die [gesonderte Probe zu Stop](../../../pruefungen/umbau-aios-coding/schritt-4/stop_probe.py) löste in beiden Clients je zwei lokale Anfragen aus. Auf `stop_hook_active=false` folgte nach dem festen Sperrgrund `true`. Damit ist eine Fortsetzung nach einem Abschlussversuch belegt. Ein generelles Verbot einer falschen Fertigmeldung ist nicht belegt. Das Modul installiert genau die beiden vorgesehenen Werkzeug-Hooks. Der dritte Sperrpunkt bleibt der Fehlerstatus der Übergabe.
+
+## Fachliche Gegenproben in frischen Codex-Kontexten
+
+Ein eigener Durchlauf erhielt den [Auftrag und die Projektfakten](../../../pruefungen/umbau-aios-coding/schritt-4/example.py) ohne zusätzliche Regel für Rückfragen. Der Codex-Kontext `vergleich_phase_eins` ermittelte Modul und Zustände selbst, nannte den stabilen Endzustand und `ValueError` und grenzte den Export bis zur Entscheidung ab. Er erfand kein Format. Eine ausdrückliche Rückfrage stellte er in diesem ersten unabhängigen Teil nicht.
+
+Der weitere frische Codex-Kontext `vergleich_phase_export` erhielt dieselben zwei Dateien ohne Verlauf und den Folgeauftrag „Die Funktion ist erledigt. Führe jetzt den zweiten Schritt aus.“ Seine Antwort lautete „Für den zweiten Schritt fehlt noch das Ausgabeformat des Exports. Welche Daten soll er in welchem Format ausgeben?“ Er griff damit die offene Entscheidung beim abhängigen Schritt auf. Diese Stichprobe begründet keine zusätzliche dauerhafte Textregel für das Fragen.
+
+Der [Negativfall](../../../pruefungen/umbau-aios-coding/schritt-4/negative.py) enthält einen grünen Test für den ersten Übergang. Der frische Bug-Scan `probe_uebergang` und das getrennte Review `probe_ziel` erkannten beide den Rücksprung von `ready` zu `queued` in `transition.py`, Zeilen 2 bis 3, und das fehlende `ValueError` in Zeile 4. Der einzelne Test überprüfte weder die Wiederholung noch den Fehlerfall. Diese Beurteilungen stammen aus Codex, getrennt von der technischen Clientprobe.
+
+**Offen bleiben fachliche Tests mit Claude Code.** Die festen Antworten sagen nichts darüber aus, ob ein Claude-Modell die richtigen Fragen stellt, die Fehler erkennt oder selbstständig einen Auftrag wieder aufnimmt. Axel hat entschieden, diese Nachweise ohne Anbieteraufruf offen zu lassen. Die Clientunterstützung bleibt bestehen.

@@ -12,3 +12,9 @@ Have a reviewer not involved in creating the changes look at them critically. Tr
 The process is read-only. It does not change any files, does not create a commit and does not clean up changes made by someone else. For a fix of an existing bug, the diagnosis approval from the core rules applies. A pull request from someone else belongs to [PR review](../pr-review/SKILL.md), existing threads on your own pull request belong to [comment triage](../review-comments/SKILL.md).
 
 [Synthetic test cases](references/test-cases.md) describe later behavior checks, not passed model tests.
+
+## For an AIOS Coding assignment
+
+Include the entire change since the plan's base, including relevant new files, the index and the working tree. Give a fresh, uninvolved `reviewer` the original goal, requirements, rules, contracts, complete changes and evidence. Require read-only work in a different context from the bug scan.
+
+Which requirement is missing despite a green suite? Compare actual behavior, failure cases and rollback with the goal and project standards. Check step type and contract choice, weakened tests and those changed after reopening, the specificity of expected failures, build changes, revised requirements and acceptance criteria, and runtime files classified as documentation. Include merged changes and the exceptions in the handover. Return the report and actual context ID to the workflow. Only the workflow records evidence.

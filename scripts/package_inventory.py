@@ -17,7 +17,7 @@ from setup_profile import reject_symlink_components
 from package_rules import allowed_old_file, MAPPING_FILES, SCRIPT_NAMES
 import module_contract
 import module_layout
-from client_mapping import mapping
+from client_mapping import coding_hooks, mapping
 
 
 class BestandError(ValueError):
@@ -273,6 +273,27 @@ def inactive(modules):
                    for group in ("setup", "hooks", "mcp", "jobs")} for name, contract in modules.items()}
 
 
+def hook_targets(state):
+    owned, writes = {}, {}
+    for client, path, config in coding_hooks(state):
+        writes[path] = encoded(config)
+        owned[path] = {"role": "client_hooks", "owner": "aios-coding",
+                       "client": client, "sha256": digest(writes[path])}
+    return owned, writes
+
+
+def project_hooks(state):
+    """Derive hook files from the same registry transition as all other targets."""
+    owned = state["owned"]
+    for path in list(owned):
+        if owned[path]["role"] == "client_hooks":
+            del owned[path]
+    targets, writes = hook_targets(state)
+    module_layout.unique_paths([*owned, *targets])
+    owned.update(targets)
+    return writes
+
+
 def validate_module_state(state, paths, bound):
     manifest = state["manifest"]
     modules = module_contracts(manifest)
@@ -331,6 +352,7 @@ def _validate(state, config, home, codex=None, claude=None):
     expected = targets(paths, config["clients"], bound, state["manifest"])
     if current:
         validate_module_state(state, paths, bound)
+        expected.update(hook_targets(state)[0])
         if state["manifest_sha256"] != digest(encoded(state["manifest"])):
             raise BestandError("Manifest digest does not match declared ownership")
     if not isinstance(state["manifest_sha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", state["manifest_sha256"]):

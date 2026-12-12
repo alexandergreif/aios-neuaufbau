@@ -5,8 +5,16 @@
   "agents": "agents",
   "agent_suffix": ".md",
   "format": "markdown",
-  "agent_fields": {},
-  "models": {},
+  "agent_fields": {
+    "name": "name",
+    "description": "description",
+    "body": "body"
+  },
+  "models": {
+    "inherit": {
+      "model": "inherit"
+    }
+  },
   "events": {
     "before-edit": {
       "event": "PreToolUse",
@@ -25,6 +33,17 @@
       "read": "read",
       "prepare": "prepare",
       "write": "write"
+    }
+  },
+  "coding_hooks": {
+    "file": "settings.json",
+    "before-edit": {
+      "event": "PreToolUse",
+      "matcher": "^(Edit|Write|NotebookEdit)$"
+    },
+    "before-commit": {
+      "event": "PreToolUse",
+      "matcher": "^Bash$"
     }
   }
 }

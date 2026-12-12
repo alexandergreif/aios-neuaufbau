@@ -181,10 +181,11 @@ class ModuleSelection(ModuleCase):
             settings = module_contract.mapping(name)
             self.assertIsNone(settings["events"]["before-commit"])
             self.assertEqual(set(settings["capabilities"]["operations"]), {"read", "write", "prepare"})
-            self.assertFalse(settings["agent_fields"])
-            self.assertFalse(settings["models"])
+            body = "developer_instructions" if name == "codex" else "body"
+            self.assertEqual(settings["agent_fields"], {"name": "name", "description": "description", "body": body})
+            self.assertEqual(settings["models"], {"inherit": {} if name == "codex" else {"model": "inherit"}})
 
-    def test_REQ_03_agent_mapping_open_then_explicit_synthetic_mapping(self):
+    def test_REQ_03_unknown_model_requires_explicit_synthetic_mapping(self):
         folder = self.module(agents=[{"id": "example", "source": {"en": "en/agents/example.md"}}])
         path = folder / "en/agents/example.md"
         path.parent.mkdir()

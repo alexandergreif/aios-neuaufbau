@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -117,6 +118,37 @@ def scheduler_entry(expression, host):
     return {"StartCalendarInterval": {key: int(part) for key, part in zip(keys, parts) if part != "*"}}
 
 
+def hook_route(settings, module, event):
+    if module == "aios-coding":
+        return settings["coding_hooks"].get(event)
+    return settings["events"].get(event)
+
+
+def coding_hooks(state):
+    """Project the explicitly enabled gates into otherwise vacant client files."""
+    module = "aios-coding"
+    enabled = state.get("activation", {}).get(module, {}).get("hooks", {})
+    if not any(enabled.values()) or state["status"] != "installed":
+        return
+    contract = state["manifest"]["modules"][module]["contract"]
+    base = Path(state["paths"]["runtime"]) / "modules" / module
+    for client in sorted(set(state["clients"]) & set(contract["clients"])):
+        settings = mapping(client)
+        hooks = {}
+        for item in contract["hooks"]:
+            if not enabled[item["id"]]:
+                continue
+            route = hook_route(settings, module, item["event"])
+            require(route and item["on_error"] == "block", "Unsupported coding hook")
+            command = shlex.join(["python3", "-IBS", str(base / item["script"])])
+            entry = {"type": "command", "command": command, "timeout": item["timeout_seconds"]}
+            hooks.setdefault(route["event"], []).append({"matcher": route["matcher"], "hooks": [entry]})
+        leaf = settings["coding_hooks"]["file"]
+        require(leaf == {"claude-code": "settings.json", "codex": "hooks.json"}[client],
+                "Unexpected coding hook destination")
+        yield client, str(Path(state["bindings"][client]) / leaf), {"hooks": hooks}
+
+
 def prerequisites(modules, clients, warnings, host=None):
     host = host or host_mapping()
     for name, contract in modules.items():
@@ -128,7 +160,7 @@ def prerequisites(modules, clients, warnings, host=None):
         for client in sorted(set(clients) & set(contract["clients"])):
             adapter = mapping(client)
             for hook in contract.get("hooks", []):
-                if not adapter["events"].get(hook["event"]):
+                if not hook_route(adapter, name, hook["event"]):
                     warnings.append(f"{name}: {hook['event']} unsupported in {client}, hook remains off")
         for job in contract.get("jobs", []):
             schedule_info = scheduler_entry(job["schedule"], host)

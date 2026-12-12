@@ -18,3 +18,9 @@ Lass den Skill durch einen unabhängigen Prüfagenten anhand des Auftrags, der Q
 Berichte getrennt, was entworfen, formal geprüft, nativ geladen und im Verhalten nachgewiesen ist. Fehlende Modelltests, Zugänge oder Integrationsprüfungen bleiben ausdrücklich offen. Installiere oder veröffentliche nur im konkret beauftragten Umfang.
 
 [Prüffälle](references/prueffaelle.md) sind Prüfvorgaben, keine bereits bestandenen Modelltests.
+
+## Phasen-Skills und Prüfer
+
+Verwende bei einem neuen Phasen-Skill oder einem gemeinsamen Prüfer den [Quellgenerator](../../../tools/skill_builder.py) im Kern. Übergib den vereinbarten Markdown-Text ohne Kopfteil auf der Standardeingabe an `python3 -IBS <Generator> skill <Name> "<Beschreibung>"`. Für eine Prüferquelle ersetze `skill` durch `agent`. Prüfe die Ausgabe vor dem Ablegen als `SKILL.md` oder als eine Agentenquelle pro Sprache. Der Generator schreibt nur auf die Standardausgabe.
+
+Ergänze die Quellen im Modulvertrag. Ein Prüfer erhält nur kurze gemeinsame Grundanweisungen und übernimmt die Modellwahl. Fachliche Fragen bleiben im Skill. Vergleiche beide erzeugten Clientfassungen mit der Quelle und prüfe das Laden samt Modellwahl und Denkaufwand im isolierten Profil. Ein bestandener Formatvergleich allein belegt kein Verhalten.

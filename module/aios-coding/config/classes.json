@@ -1,0 +1,81 @@
+{
+  "contracts": ".aios/contracts",
+  "evidence": {
+    "de": ".aios/belege",
+    "en": ".aios/evidence"
+  },
+  "paths": {
+    "work": [
+      ".aios/PLAN.md",
+      ".aios/NOTIZEN.md",
+      ".aios/NOTES.md",
+      ".aios/config.json"
+    ],
+    "evidence": [
+      ".aios/belege/**",
+      ".aios/evidence/**"
+    ],
+    "prototype": [
+      "prototyp/**"
+    ],
+    "contract": [
+      ".aios/contracts/**"
+    ],
+    "test": [
+      "tests/**",
+      "test/**",
+      "spec/**",
+      "**/tests/**",
+      "**/test/**",
+      "**/__tests__/**",
+      "**/*.test.*",
+      "**/*.spec.*",
+      "**/*_spec.*",
+      "**/test_*.py",
+      "**/*_test.*",
+      "**/*Test.java",
+      "**/*Test.kt",
+      "**/*Tests.cs",
+      "**/*Tests.swift"
+    ],
+    "build": [
+      "**/package.json",
+      "**/package-lock.json",
+      "**/npm-shrinkwrap.json",
+      "**/pnpm-lock.yaml",
+      "**/pnpm-workspace.yaml",
+      "**/bun.lockb",
+      "**/*.lock",
+      "**/pyproject.toml",
+      "**/requirements.txt",
+      "**/requirements-*.txt",
+      "**/Pipfile",
+      "**/setup.cfg",
+      "**/Cargo.toml",
+      "**/go.mod",
+      "**/go.sum",
+      "**/composer.json",
+      "**/pom.xml",
+      "**/gradle.properties",
+      "**/gradle-wrapper.properties",
+      "**/Package.resolved",
+      "**/*.csproj",
+      "**/*.fsproj",
+      "**/Directory.Packages.props",
+      "**/packages.lock.json",
+      "**/pubspec.yaml",
+      "**/.gitignore",
+      "**/.gitattributes",
+      ".github/workflows/**",
+      ".github/dependabot.yml",
+      ".github/dependabot.yaml",
+      ".gitlab-ci.yml",
+      "azure-pipelines.yml",
+      ".circleci/config.yml"
+    ],
+    "docs": [
+      "**/*.md",
+      "LICENSE*"
+    ]
+  }
+}
