@@ -1,6 +1,38 @@
 # Produktive Ablage vor und nach den Testläufen
 
-**Alle 319 festen Einträge sind unverändert.** Bei den ursprünglich 577 beweglichen Einträgen zeigt der direkte Vergleich vier Abweichungen. Die vollständige Unverändertheit aller 896 Einträge lässt sich daher nicht bestätigen.
+**Alle 319 festen Einträge stimmen in beiden Zeiträumen mit der Basis aus Schritt 1 überein.** In der Nacht wichen vier bewegliche Einträge ab. Bei der Mac-Nacharbeit wichen nach der ersten und vierten Runde jeweils drei Einträge ab, nach der zweiten und dritten jeweils einer. Beim Schlussvergleich wich nur die Claude-Pluginliste ab. Der Vergleich belegt keine pauschale Unverändertheit der gesamten produktiven Ablage.
+
+## Nacharbeit auf dem Mac
+
+Aufnahmen vom 12.12.2026 um 11:30:28 Uhr vor der ersten Änderung, um 11:52:59 Uhr nach der ersten und um 12:11:15 Uhr nach der zweiten Testrunde. Die beiden weiteren Messungen folgten um 12:29:17 Uhr nach der dritten und um 12:46:33 Uhr nach der [vierten Testrunde](../../../.aios/belege/schritt-3/nacharbeit-mac/tests.txt). Nach den beiden unabhängigen Leseprüfungen folgte die Schlussmessung um 12:49:16 Uhr. Die Tests liefen in getrennten Testprofilen unter macOS. Die Messung selbst lief mit dem unveränderten [Skript](../hash_basis.py) außerhalb der Testprofile und las nur im vorgesehenen Umfang. Keine unlesbaren Einträge. Zeiten in Berlin.
+
+| Messung | Feste Einträge | Bewegliche Einträge | Abweichungen gegenüber Schritt 1 |
+| --- | ---: | ---: | ---: |
+| Vor der Nacharbeit | 319 | 577 | 250 bewegliche |
+| Nach der ersten Runde | 319 | 575 | 252 bewegliche |
+| Nach der zweiten Runde | 319 | 577 | 250 bewegliche |
+| Nach der dritten Runde | 319 | 577 | 250 bewegliche |
+| Nach der vierten Runde | 319 | 575 | 252 bewegliche |
+| Schlussmessung | 319 | 577 | 250 bewegliche |
+
+Bei der Claude-Pluginliste `~/.claude/plugins/known_marketplaces.json` änderten sich Hash und Änderungszeit. Die Änderungszeit lag anfangs bei 11:27:46 Uhr, nach der ersten und zweiten Runde bei 11:51:46 Uhr, nach der dritten bei 12:27:40 Uhr und nach der vierten bei 12:39:42 Uhr. Bei der Schlussmessung lautete sie 12:48:40 Uhr. Die Größe von 1.291 Bytes und die Rechte `0644` blieben gleich.
+
+Bei der ersten und vierten Messung nach den Tests fehlten die beiden Namen `~/.codex/goals_1.sqlite-shm` und `~/.codex/goals_1.sqlite-wal`. Bei der zweiten und dritten Messung sowie bei der Schlussmessung waren beide wieder vorhanden. Für diese SQLite-Begleitdateien zählen nur Name und Typ. Im Nachtlauf betraf die Abweichung zwei andere Begleitdateien. Weder Datenbanken noch ihre Begleitdateien wurden inhaltlich gelesen. Der Vergleich benennt keinen Verursacher.
+
+Die Metadaten aller 14 Zugangsdateien einschließlich der Codex-Konfiguration blieben während der Nacharbeit gleich. Das ist keine Aussage über ihre Inhalte. Die frühere Abweichung aus der Nacht bleibt separat dokumentiert.
+
+| SHA-256 der Datenzeilen wie unten beschrieben | Wert |
+| --- | --- |
+| Vor der Nacharbeit, 896 Einträge | `a986c32412a15e364b5d0fe6a8e9ccee01b816b32d1641c7eff6158a6baa6605` |
+| Nach der ersten Runde, 894 Einträge | `e672cc6a1c0b0ce5eff01ede7cbaf87866e3dcd698b331b4b805e0ffa116de3b` |
+| Nach der zweiten Runde, 896 Einträge | `6179ea1b87689f911e0d5ef22f4d76d4ea04da51e95c9f3b90626afdf56bc4ec` |
+| Nach der dritten Runde, 896 Einträge | `a1930504215d29febf290ad258ecab82b0d7c81921d1d38e72ae264895715663` |
+| Nach der vierten Runde, 894 Einträge | `33c1542c740451c20f7f64a03dbdce0c42f8f821691c7fc4bafb2366b7904df2` |
+| Schlussmessung, 896 Einträge | `19b1fcc9e46578a0ac3c4aae52ba48ac8a6179e45c66a1699728bbf4af850e4c` |
+| Feste Einträge in allen sechs Aufnahmen und in Schritt 1 | `29fb2d7f524c45ee79c6d13eb30fd0a94b319a6443e182943b70ebbb9b182f1f` |
+| Metadaten der Zugangsdateien in allen sechs Aufnahmen | `c6ce2c4308086c72a920355ce161b4c204429701a249c5f3ee24c5b910f13b73` |
+
+## Erster Nachtlauf
 
 | Vergleich | Fest | Beweglich |
 | --- | ---: | ---: |

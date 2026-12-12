@@ -1,6 +1,7 @@
 """One read-only operation proof for the installer, recovery and bundled status command."""
 
 from pathlib import Path
+import stat
 import uuid
 
 import package_inventory as inventory
@@ -42,6 +43,52 @@ def verified_bytes(path, signature):
 def setup_receipt(journal, controls):
     return inventory.encoded({"plan": journal["plan_sha256"], "entry": controls["activation"],
                               "operation": journal["id"], "returncode": 0})
+
+
+def bind_restored(step, side, stamp):
+    """Only the identity and times of an ordinary, singly linked file may change."""
+    ensure(side in ("identity", "prepared") and (step["kind"] != "keep" or side == "prepared"),
+           "Invalid restoration endpoint")
+    item = step["after" if side == "prepared" else "before"]
+    expected = step[side]
+    ensure(item and item["role"] in ("client_rule", "client_agent", "runtime_file") and expected
+           and isinstance(stamp, list) and len(stamp) == 9 and all(type(v) is int for v in stamp)
+           and stat.S_ISREG(stamp[4]) and stamp[7] == 1
+           and stamp[0] == expected[0] and stamp[3:8] == expected[3:8],
+           f"Restored file type, size, permissions, owner or link count differ: {step['path']}")
+    step[side] = stamp
+    if step["kind"] == "keep":
+        step["identity"] = stamp
+    return item
+
+
+def restoration_receipt(journal, path, side, reference):
+    return inventory.encoded({"operation": journal["id"], "plan": journal["plan_sha256"],
+                              "path": path, "side": side, "reference": reference})
+
+
+def restoration_paths(base, ident, index):
+    prefix = f"restored-{ident}-{index}"
+    return base / (prefix + ".file"), base / (prefix + ".json")
+
+
+def read_restorations(base, journal, index, step, restored):
+    """Derive backup names locally. A journal entry alone cannot authorize an object."""
+    ensure(isinstance(restored, dict) and restored and
+           (journal["status"] == "completed" or journal["direction"] == "backward"),
+           "Unexpected restoration record")
+    for side, reference in restored.items():
+        inventory.fields(reference, ("id", "stamp"))
+        ident = reference["id"]
+        ensure(isinstance(ident, str) and str(uuid.UUID(ident)) == ident, "Invalid restoration ID")
+        ensure(side != "identity" or journal["status"] == "rolled_back", "Unexpected original restoration")
+        item = bind_restored(step, side, reference["stamp"])
+        file_path, receipt_path = restoration_paths(base, ident, index)
+        receipt = inventory.read_snapshot(receipt_path, private=True)[0]
+        ensure(receipt == restoration_receipt(journal, step["path"], side, reference),
+               "Restoration receipt changed")
+        data = inventory.read_snapshot(file_path, None, private=True)[0]
+        ensure(inventory.digest(data) == item["sha256"], "Restoration backup changed")
 
 
 def read_plan(context, journal):
@@ -106,7 +153,8 @@ def read_plan(context, journal):
            and len(changes) == len(journal["steps"]) == len(controls["identities"]), "Invalid operation length")
     for index, step in enumerate(changes):
         record = journal["steps"][index]
-        ensure(isinstance(record, dict) and record.keys() in ({"path", "status"}, {"path", "status", "capture"}),
+        ensure(isinstance(record, dict) and {"path", "status"} <= record.keys() <=
+               {"path", "status", "capture", "restored"},
                "Invalid step record")
         ensure(record["path"] == step["path"] and record["status"] in ("pending", "intent", "done", "undone"),
                "Invalid step path or status")
@@ -118,6 +166,8 @@ def read_plan(context, journal):
                     and all(type(value) is int for value in stamp)), "Invalid identity")
         if step["kind"] != "keep":
             step["stage"] = base / str(index)
+        if "restored" in record:
+            read_restorations(base, journal, index, step, record["restored"])
     return old, new, controls, changes
 
 
@@ -170,6 +220,24 @@ def validate_directories(controls, journal):
         ensure(stamp and stamp == known.get(raw), "Journal cannot retire foreign directories")
 
 
+class DirectoryConflict(inventory.BestandError):
+    def __init__(self, path, missing):
+        self.missing = missing
+        super().__init__(f"Owned directory changed: {path}")
+
+
+def check_owned_directories(controls, state):
+    """Check only directories still required by the installed inventory."""
+    if not active(state):
+        return
+    needed = ancestors([{"path": path} for path in active(state)], state["paths"]["output"])
+    owned = owners(controls)
+    for path in sorted(needed & owned.keys()):
+        stamp = inventory.token(path)
+        if stamp is None or not stat.S_ISDIR(stamp[4]) or stamp[:2] != owned[path]:
+            raise DirectoryConflict(path, stamp is None)
+
+
 def terminal(ctx, journal, old):
     """Match the register and every step against the same immutable plan."""
     ensure(journal["status"] in ("completed", "rolled_back"), "Open operation. Use recover.py")
@@ -187,4 +255,5 @@ def terminal(ctx, journal, old):
     registry = ctx["state_snapshot"]
     ensure((inventory.digest(registry[0]) if registry else None) == controls["after" if forward else "before"],
            "Completed registry bytes changed")
+    check_owned_directories(controls, old)
     return forward, controls, steps

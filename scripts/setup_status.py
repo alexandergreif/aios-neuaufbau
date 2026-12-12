@@ -339,9 +339,13 @@ def inspect_confirmed(result, config, config_path, home, codex, claude):
         output_fd = sicher.directory(paths["output"])
         os.close(output_fd)
     except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError, StatusError) as error:
-        status = MISSING if isinstance(error, FileNotFoundError) else LIMITED
+        if isinstance(error, proof.DirectoryConflict):
+            status = MISSING if error.missing else LIMITED
+            result["problems"].append("Managed directory missing or replaced. Check the original directory before retrying.")
+        else:
+            status = MISSING if isinstance(error, FileNotFoundError) else LIMITED
+            result["problems"].append("Completed package inventory or runtime is invalid, changed or missing.")
         result.update(status=status, file_integration=status)
-        result["problems"].append("Completed package inventory or runtime is invalid, changed or missing.")
         for item in result["clients"]:
             item.update(status=status, integrity=status)
         return result

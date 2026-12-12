@@ -1,0 +1,162 @@
+REQ-04 und REQ-07, 12.12.2026 auf macOS mit Python 3.13.16
+Produktcode eed9da2, vor der ersten Änderung in scripts/.
+Befehl: sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh test_restored_files
+Neue Testdatei vor weiteren Fällen, SHA-256 5c6d899348f678908b9f16a3108a6f8e577d856aa0dc7776c8fed4df01a48c65
+Fenster von 2026-12-12 11:35:17 +0100 bis 2026-12-12 11:35:24 +0100.
+
+Gekürzte Ausgabe ohne temporäre Pfade
+test_REQ_04_replaced_owned_directory_blocks_status_and_planning (test_restored_files.RestoredFiles.test_REQ_04_replaced_owned_directory_blocks_status_and_planning) ... FAIL
+test_REQ_07_adopt_after_in_place_restore_then_update_and_uninstall (test_restored_files.RestoredFiles.test_REQ_07_adopt_after_in_place_restore_then_update_and_uninstall) ... FAIL
+test_REQ_07_adopt_restored_file_after_preview_and_rollback (test_restored_files.RestoredFiles.test_REQ_07_adopt_restored_file_after_preview_and_rollback) ... FAIL
+Ran 3 tests in 6.489s
+FAILED (failures=3)
+
+REQ-04. Der neu angelegte Ordner hat eine andere Objektkennung.
+Der Status meldet trotz blockierter Deinstallation weiterhin Erfolg.
+AssertionError: 0 != 1
+"status": "present"
+"file_integration": "checked"
+"problems": []
+
+REQ-07. Beide Varianten stoppen beim neuen Aufruf. Der vorherige Konflikt
+ist auch mit den alten Befehlen in ../gegenproben-morgen.txt belegt.
+AssertionError: 2 != 0
+recover.py: error: one of the arguments --resume --rollback is required
+
+Ursachen in eed9da2
+scripts/setup_status.py ab Zeile 321 prüft die Dateiobjekte. Beim Ausgabeordner
+genügt das Öffnen des Verzeichnisses. scripts/package_operations.py ab Zeile 127
+vergleicht dagegen bei der Planung auch die Identität verwalteter Ordner.
+Ab Zeile 84 bleibt selbst eine inhaltlich wiederhergestellte Datei gesperrt.
+Die Befehle zur Wiederaufnahme und Rücknahme setzen das gebundene Objekt voraus.
+Axel hat die gesonderte Übernahme und die Korrektur des Status bestätigt.
+
+REQ-07, Gegenprobe zur ersten Umsetzung von 11:39:43 bis 11:39:45 Uhr
+sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh REQ_07_stale_adoption
+SHA-256 von scripts/restored_files.py zum Fehlerzeitpunkt
+3bc320473e90187377322620ae8ebee819caa458bfbeb70112d7abe65ad1987d
+SHA-256 von scripts/package_operations.py zum Fehlerzeitpunkt
+0cffd8db6b3f9955177aa2af6467a27b102be11defed2086f7285d6673fd5a0c
+
+test_REQ_07_stale_adoption_does_not_create_or_populate_a_replaced_state_directory
+existing=False
+AssertionError: True != False
+Ran 1 test in 2.224s
+FAILED (failures=1)
+
+Nach der Vorschau war der Zustandsordner beiseitegelegt worden. Die neue
+Übernahme prüfte erst unter der Sperre erneut. Bis dahin hatte der vorhandene
+Sperraufruf bereits einen neuen Ordner angelegt. Der erste Korrekturversuch
+prüft die Ordner vor der Sperre und erneut vor und nach der Veröffentlichung.
+Die bestehende Betriebssperre bleibt unverändert.
+
+REQ-07, erster unabhängiger Bug-Scan der Mac-Nacharbeit, 11:55 bis 11:57 Uhr
+Produktcode des ersten vollständigen Prüflaufs, SHA-256 der damaligen
+Prüfstandsliste d496bd7732289eae6b09b22c4256d75c59ad95c100dabcf4c3d0ad25681f237f
+Der erste Scan meldete ein weiteres Zeitfenster nach der Vorprüfung.
+Die Hauptsession stellte es nach und untersuchte zusätzlich die Schreibziele
+für Kopie, Bestätigung und Journal. In allen vier Versuchen blieb die
+vorhandene Markierung erhalten. Zusätzliche Dateien im fremden Ordner
+sind dennoch unzulässig.
+
+Isolated profile. Only synthetic modules and local history.
+lock BestandError marker preserved True extra files 1 extra directories 0
+base BestandError marker preserved True extra files 3 extra directories 1
+folder unexpected success marker preserved True extra files 2 extra directories 0
+publish BestandError marker preserved True extra files 1 extra directories 0
+
+lock: Austausch unmittelbar vor dem Sperraufruf.
+base: Austausch der Sicherung vor Anlage des bisherigen Unterordners.
+folder: Austausch des neuen Unterordners vor der ersten Sicherungskopie.
+publish: Austausch der Sicherung vor Vorbereitung des Journals.
+
+Zwei zusätzliche reguläre Tests, jeweils vor der Korrektur ausgeführt.
+sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh REQ_07_adoption_checks_actual
+test_REQ_07_adoption_checks_actual_directory_at_each_write
+Die Sperrdatei, das vorbereitete Journal bzw. der Beleg landeten im
+Ersatzordner. Beim Austausch vor der Kopie gelang die Übernahme sogar.
+Ran 1 test in 4.102s
+FAILED (failures=4)
+
+sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh REQ_07_adoption_keeps_previous
+test_REQ_07_adoption_keeps_previous_journal_when_candidate_swapped
+Das nach der ausführlichen Prüfung ausgetauschte neue Journal gelangte
+an den Zielnamen. Der Fehler wurde erst nach dem Tausch erkannt.
+Ran 1 test in 3.292s
+FAILED (failures=1)
+
+Ansatz zur Korrektur dieser neuen Fälle
+Bei der Übernahme die vorhandene Sperrdatei im geprüften, geöffneten
+Zustandsordner verwenden. Keine neue Sperre des Verzeichnisses. Die
+Sicherungsdateien direkt im geprüften Vorgangsordner anlegen. Den
+geöffneten Ordner vor jedem Schreibzugriff mit der Vorschau vergleichen.
+Das vorbereitete Journal nach der Prüfung und vor dem Tausch erneut lesen.
+
+REQ-07, zweiter unabhängiger Bug-Scan der Mac-Nacharbeit, 12:14 bis 12:15 Uhr
+Prüfstand vor der Korrektur des Tauschs
+e105aec04c5feeb1e4a1efb597eb1105940d549f6a8cf479a1795ff800593ae1
+
+Der Prüfer wies auf das verbleibende Zeitfenster direkt im Aufruf des
+Journaltauschs hin. Die Hauptsession ersetzte gezielt eine Seite unmittelbar
+nach der letzten Kontrolle. Der bisherige Ablauf erkannte den Konflikt erst
+am vertauschten Stand. Die beiden Objekte blieben erhalten, aber am
+falschen Namen.
+
+Isolated profile. Only synthetic modules and local history.
+slot BestandError active foreign content backup previous journal parked new journal
+symlink OSError active foreign link backup previous journal parked new journal
+target BestandError active new journal backup foreign content parked previous journal
+
+Zusätzlicher Testlauf vor der Korrektur von 12:15:30 bis 12:15:40 Uhr
+sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh REQ_07_journal_exchange
+test_REQ_07_journal_exchange_restores_previous_after_foreign_file
+test_REQ_07_journal_exchange_restores_previous_after_identical_file
+test_REQ_07_journal_exchange_restores_previous_after_link
+test_REQ_07_journal_exchange_returns_foreign_live_object
+Ran 4 tests in 9.317s
+FAILED (failures=4)
+
+Die Prüfung vor dem Tausch hielt einen Wechsel während der längeren
+Vorbereitung auf. Für den späteren Austausch im Aufruf selbst ist zusätzlich
+eine Gegenprüfung der tatsächlich getauschten Objekte nötig. Die Übernahme
+soll bei nachgewiesenem Gegenstück und stabilen Objekten einmal zurücktauschen,
+den Konflikt melden und keine beteiligte Datei löschen.
+
+REQ-07, dritter unabhängiger Bug-Scan der Mac-Nacharbeit, 12.12.2026
+Kein Inhalt in einer verschobenen Sicherungsdatei bei erkanntem Pfadwechsel.
+Prüfstand vor der Korrektur der Kontrolle direkt vor dem Schreiben
+0ea1070072804424dee0025b79bf078586155c3d27585dfd35200f0b5aab6d71
+SHA-256 von scripts/safe_files.py vor der Korrektur
+cc4f45f01807ff2412756f2f38a4540f05c0571d2a2881a746aa1827180184fe
+
+Die Gegenprobe verschob den geöffneten Ordner direkt vor der Dateianlage.
+Sie ersetzte ihn an seinem bisherigen Pfad durch einen Ordner mit Testdatei.
+Die Übernahme stoppte, nachdem sie Daten im verschobenen Originalordner
+hinterlassen hatte. Der fremde Ersatzordner war in allen Fällen unberührt.
+Die Probe bestätigte die Wiederholbarkeit mit dem zurückgebrachten Original.
+
+Isolated profile. Only synthetic modules and local history.
+copy ESTALE, extra file in confirmed directory only, mode 0600, replacement directory clean, active journal and rule unchanged
+receipt ESTALE, extra file in confirmed directory only, mode 0600, replacement directory clean, active journal and rule unchanged
+journal ESTALE, extra file in confirmed directory only, mode 0600, replacement directory clean, active journal and rule unchanged
+All three cases permit a fresh adoption after the original directory is put back.
+
+sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh REQ_07_adoption_rechecks_
+test_REQ_07_adoption_rechecks_directory_before_creating_a_backup
+Der unmittelbar nach der Identitätsprüfung verschobene Ordner enthielt
+eine zusätzliche Datei. Die Prüfung am bisherigen Pfad kam zu spät.
+test_REQ_07_adoption_rechecks_open_file_before_writing_data
+Nach der Dateianlage, aber vor dem ersten Schreiben, verschob die Probe
+den Ordner oder die leere Datei. Die anschließende Größenprüfung scheiterte.
+Kopie 10393 statt 0 Bytes
+Beleg 477 statt 0 Bytes
+Journal 32761 statt 0 Bytes
+Verschobene Datei 10393 statt 0 Bytes
+
+Ran 3 tests in 10.055s
+FAILED (failures=5)
+
+Der Filter enthält einen bereits bestandenen Test. Erfasst sind zwei neue
+Fälle, der zweite mit vier Unterfällen. Der Installer soll den Ordner vor
+der Anlage und den geöffneten Namen vor der ersten Datenübergabe prüfen.
+Kein automatisches Löschen eines inzwischen austauschbaren Namens.

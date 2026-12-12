@@ -57,9 +57,19 @@ def assert_directory_at_path(path, opened_fd):
         os.close(fresh_fd)
 
 
-def exclusive_file(path, data, created=None):
+def check_directory_id(fd, expected):
+    """Bind a write to the directory actually opened, even if its path was exchanged."""
+    info = os.fstat(fd)
+    if [info.st_dev, info.st_ino] != expected:
+        raise OSError(errno.ESTALE, "Directory differs from the preview")
+
+
+def exclusive_file(path, data, created=None, *, expected_parent=None):
     parent_fd, name = parent(path)
     try:
+        if expected_parent is not None:
+            check_directory_id(parent_fd, expected_parent)
+            assert_directory_at_path(Path(path).parent, parent_fd)
         fd = os.open(name, os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=parent_fd)
         try:
             info = os.fstat(fd)
@@ -68,6 +78,15 @@ def exclusive_file(path, data, created=None):
                 owned = created(info)
             try:
                 with os.fdopen(os.dup(fd), "wb") as stream:
+                    if expected_parent is not None:
+                        # The directory or the reserved name may have moved during open.
+                        # Leave an uncertain reservation empty. Never unlink by name.
+                        current = os.stat(name, dir_fd=parent_fd, follow_symlinks=False)
+                        if ((current.st_dev, current.st_ino) != (info.st_dev, info.st_ino)
+                                or current.st_nlink != 1 or current.st_size != 0
+                                or current.st_mode & 0o077):
+                            raise OSError(errno.ESTALE, "Reserved backup file changed")
+                        assert_directory_at_path(Path(path).parent, parent_fd)
                     stream.write(data)
                     stream.flush()
                     os.fsync(stream.fileno())

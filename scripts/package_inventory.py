@@ -394,11 +394,17 @@ def check_target(path, item):
 
 
 @contextmanager
-def operation_lock(state_dir):
+def operation_lock(state_dir, *, expected_directory=None):
     """Cooperative lock in the confirmed technical profile area."""
-    parent = sicher.directory(state_dir, create=True)
+    parent = sicher.directory(state_dir, create=expected_directory is None)
     try:
-        fd = os.open("betrieb.lock", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600, dir_fd=parent)
+        flags = os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK
+        if expected_directory is None:
+            flags |= os.O_CREAT
+        else:
+            # Restoration requires an existing installation. Never create objects to acquire its lock.
+            sicher.check_directory_id(parent, expected_directory)
+        fd = os.open("betrieb.lock", flags, 0o600, dir_fd=parent)
     except BaseException:
         os.close(parent)
         raise
@@ -419,17 +425,55 @@ def operation_lock(state_dir):
         os.close(parent)
 
 
-def publish(path, value, previous=None, *, prepared=None):
+def check_restoration_exchange(parent, path, archive, slot, previous, prepared):
+    """A swap preserves both objects but does not condition the move on their identities."""
+    def observe():
+        return (fingerprint(os.stat(path.name, dir_fd=parent, follow_symlinks=False)),
+                fingerprint(os.stat(slot.name, dir_fd=archive, follow_symlinks=False)))
+
+    def matches(location, stamp, expected):
+        # Never open an unexpected object, including a symlink substituted at the last instant.
+        return (stat.S_ISREG(stamp[4]) and stamp[7] == 1 and tuple(stamp[:4]) == expected[1]
+                and read_snapshot(location, private=True) == expected)
+
+    live, held = observe()
+    published = matches(path, live, prepared)
+    captured = matches(slot, held, previous)
+    if published and captured:
+        return
+    if not (published or captured):
+        raise BestandError(f"Unrecognized journal objects. Check both {path} and {slot}")
+
+    # One verified counterpart anchors a single compensating swap. Do not retry
+    # if another writer has changed either name or directory in the meantime.
+    sicher.assert_directory_at_path(path.parent, parent)
+    sicher.assert_directory_at_path(slot.parent, archive)
+    if observe() != (live, held):
+        raise BestandError(f"Journal objects changed again. Check both {path} and {slot}")
+    sicher.exchange_move_at(parent, path.name, archive, slot.name)
+    os.fsync(archive)
+    os.fsync(parent)
+    if observe() != (held, live):
+        raise BestandError(f"Journal reversal uncertain. Check both {path} and {slot}")
+    raise BestandError(f"Journal conflict. Exchange reversed, both objects retained at {path} and {slot}")
+
+
+def publish(path, value, previous=None, *, prepared=None, directories=None):
     """Publish a journal atomically, retaining its predecessor inside this operation's backup."""
     path = Path(path)
     base = path.parent / "sicherungen" / str(uuid.UUID(value["id"]))
     slot = base / ("journal-" + uuid.uuid4().hex + ".json")
     parent, name = sicher.parent(path)
     try:
+        if directories is not None:
+            sicher.check_directory_id(parent, directories[path.parent])
         archive = sicher.directory(base)
         try:
+            expected = directories[base] if directories is not None else None
+            if expected is not None:
+                sicher.check_directory_id(archive, expected)
             data = encoded(value)
-            created = sicher.exclusive_file(slot, data)
+            created = sicher.exclusive_file(slot, data, expected_parent=expected)
             snapshot = read_snapshot(slot, private=True)
             if snapshot[0] != data or snapshot[1][:2] != (created.st_dev, created.st_ino):
                 raise BestandError("Prepared metadata was changed")
@@ -442,10 +486,15 @@ def publish(path, value, previous=None, *, prepared=None):
             else:
                 if read_snapshot(path, private=True) != previous:
                     raise BestandError("Journal was changed")
+                if directories is not None and read_snapshot(slot, private=True) != snapshot:
+                    raise BestandError("Prepared restoration journal was changed")
                 sicher.exchange_move_at(archive, slot.name, parent, name)
-                captured = os.stat(slot.name, dir_fd=archive, follow_symlinks=False)
-                if identity(captured) != previous[1] or read_snapshot(slot, private=True) != previous:
-                    raise BestandError(f"Unexpected metadata object retained at {slot}")
+                if directories is not None:
+                    check_restoration_exchange(parent, path, archive, slot, previous, snapshot)
+                else:
+                    captured = os.stat(slot.name, dir_fd=archive, follow_symlinks=False)
+                    if identity(captured) != previous[1] or read_snapshot(slot, private=True) != previous:
+                        raise BestandError(f"Unexpected metadata object retained at {slot}")
             if read_snapshot(path, private=True) != snapshot:
                 raise BestandError("Published metadata was replaced")
             os.fsync(archive)

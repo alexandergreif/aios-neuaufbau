@@ -8,7 +8,9 @@ Das AIOS wird zu einem modularen KI-Betriebssystem für Claude Code und Codex. S
 
 ## Aktueller Stand
 
-Schritt 3 ist ein lokaler Zwischenstand. Beide unabhängigen Prüfungen durch Anthropic liegen vor. Die Hauptsession empfiehlt, die vollständige Abnahme bis zur Klärung der [Konflikte nach einer Wiederherstellung](belege/schritt-3/zweitmeinung.md#wenn-der-originalinhalt-wiederhergestellt-ist) zurückzustellen. Installation und Tests liefen ausschließlich in isolierten Testprofilen. Der [Kurzbericht mit Nachstellanleitung](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md) sammelt die Ergebnisse. Schritt 2b bleibt der letzte abgenommene Schritt. Schritt 4 beginnt erst nach einer eigenen Freigabe.
+Mit dem korrigierten Installer bestanden unter Python 3.13 und 3.9 je [273 Tests](belege/schritt-3/nacharbeit-mac/tests.txt) in isolierten Mac-Profilen. Die [229 gesonderten Abbruchfälle](belege/schritt-3/nacharbeit-mac/matrizen.txt) liefen einmal mit Python 3.13. Die Nacharbeit schließt die in der [Zweitmeinung](belege/schritt-3/zweitmeinung.md) angesprochene Lücke bei wiederhergestellten Dateien. Die Statusanzeige erkennt ausgetauschte verwaltete Ordner. Der [Kurzbericht mit Nachstellanleitung](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md) sammelt die Ergebnisse und die [Korrekturen aus den unabhängigen Prüfungen](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#was-die-unabhängigen-prüfungen-geändert-haben). Der [Bug-Scan](belege/schritt-3/nacharbeit-mac/bug-scan.md) und das getrennte [Code-Review](belege/schritt-3/nacharbeit-mac/code-review.md) am korrigierten Stand ergaben keinen neuen blockierenden Befund. Bei der [Schlussmessung](../pruefungen/umbau-aios-coding/schritt-3/produktiv.md#nacharbeit-auf-dem-mac) wich nur die Claude-Pluginliste vom Beginn der Nacharbeit ab.
+
+Schritt 2b bleibt der letzte abgenommene Schritt. Schritt 4 beginnt erst nach einer eigenen Freigabe.
 
 Schritt 1 (Bestand vergleichen) ist auf dem Branch `umbau/aios-coding` bearbeitet. Axel hat ihn am 10.12.2026 im Gespräch abgenommen. Die Ergebnisse liegen unter `pruefungen/umbau-aios-coding/`: [Inventar](../pruefungen/umbau-aios-coding/inventur.md), Dateiliste, Hash-Basis und [Übergabe](../pruefungen/umbau-aios-coding/schritt-1-uebergabe.md). Der Umbau-Branch liegt seit dem 11.12.2026 auch auf GitHub, mit Axels Dauerfreigabe für diesen Branch.
 
@@ -25,7 +27,7 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 | 1 | Bestand vergleichen | abgenommen von Axel am 10.12.2026 |
 | 2 | Allgemeinen Bestand auswählen | bearbeitet am 10.12.2026. Axel hat am selben Tag die Freigabezeile für Schritt 2b eingetragen, die Hauptsession liest das als Abnahme |
 | 2b | Zielstruktur und Modulvertrag | bearbeitet am 10.12.2026 und 11.12.2026 in derselben Hauptsession. Von Axel am 11.12.2026 im Dialog abgenommen, mit der Liste offener Punkte aus Abschnitt 13 der Coding-Ablage |
-| 3 | Installer in Testprofilen | Zwischenstand vom 12.12.2026 nach [Zweitmeinung](belege/schritt-3/zweitmeinung.md) und [Gegenproben](belege/schritt-3/gegenproben-morgen.txt). Abnahme offen. Axel hat die [Korrektur der Betriebssperre](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#betriebssperre) zurückgestellt. |
+| 3 | Installer in Testprofilen | Mac-Nacharbeit vom 12.12.2026 nach der [Zweitmeinung](belege/schritt-3/zweitmeinung.md). Abnahme offen. Axel hat die [Korrektur der Betriebssperre](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#betriebssperre) zurückgestellt. |
 | 4 | AIOS Coding übernehmen | offen. Der Forge-Daemon ist seit dem 11.12.2026 entladen und deaktiviert. Vor dem Bau des betroffenen Teils arbeitet Schritt 4 die sieben Punkte aus der zehnten Prüfung durch Codex ein, siehe Abschnitt 13 der Coding-Ablage |
 | 5 | Persönliche und firmeninterne Module | offen |
 | 6 | Clients auf dem Mac | offen |
@@ -47,7 +49,7 @@ Freigabe Schritt 3: Axel hat das am 12.12.2026 freigegeben.
 
 ## Nächster Schritt
 
-Zuerst den Umgang mit bytegleichen Ersatzdateien und ausgetauschten Ordnern klären. Der Status kann trotz blockierter Deinstallation `present` melden. Die [offenen Entscheidungen](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#grenzen-und-entscheidungen-für-den-morgen) betreffen außerdem die Agentenzuordnung, die Betriebssystemvorgaben, die Umgebungsvariablen, das Format fremder Skills und die Grenzen des Produktivvergleichs. Axel entscheidet über die Abnahme von Schritt 3. Keine weitere Übermittlung an Anthropic ist freigegeben.
+Vor der Abnahme die [Ergebnisse der Nacharbeit](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#kurzbericht-für-axel) und die verbleibenden Grenzen im Testprofil durchgehen. Der geprüfte Stand ist für den Push auf den Umbau-Branch des Kern-Repos freigegeben. Die [offenen Entscheidungen](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#grenzen-und-entscheidungen-für-den-morgen) betreffen die Agentenzuordnung, die Betriebssystemvorgaben, die Umgebungsvariablen, das Format fremder Skills und die Grenzen des Produktivvergleichs. Axel entscheidet über die Abnahme von Schritt 3. Keine weitere Übermittlung an Anthropic ist freigegeben.
 
 ### Bisheriger Ablauf
 
@@ -92,10 +94,10 @@ Für den [Nachtlauf](../docs/PRD.md#erster-nachtlauf-für-schritt-3) gilt die [A
 | REQ-01 | Kernumzug, Version aus dem Vertrag, vollständige und sichere Quellen in beiden Sprachen |
 | REQ-02 | Schema, Fähigkeiten, Lizenzen, Host, Voraussetzungen und Kontextgrenzen |
 | REQ-03 | Bestätigte Vorschau, mehrere Modulquellen, eindeutige Pfade und Befehle, deterministische Clientdateien |
-| REQ-04 | Update einschließlich alter Verweise, Konflikte, Schutz von Symlinks und fremden Änderungen |
+| REQ-04 | Update einschließlich alter Verweise, Konfliktanzeige bei Ordnerwechsel, Schutz von Symlinks und fremden Änderungen |
 | REQ-05 | Einzelne Module hinzufügen und entfernen, Abhängigkeiten und Erweiterungen prüfen, Aktivierungen trennen |
 | REQ-06 | Abbruch und Fortsetzung im neuen Prozess mit überprüftem Journal |
-| REQ-07 | Gesicherten Stand nach Abbruch und Abschluss zurückholen, zwischenzeitliche Änderungen schützen |
+| REQ-07 | Gesicherten Stand zurückholen, zwischenzeitliche Änderungen schützen, wiederhergestellte Dateien nach Abschluss einzeln bestätigen |
 | REQ-08 | Neuinstallation nach belegter Deinstallation, privates Profil, Projekte und Ausgaben erhalten |
 | REQ-09 | Firmenbezüge neutralisieren, Zeitvorschlag nur bei Beitrag, persönliche Unterlagen ins lokale Archiv |
 

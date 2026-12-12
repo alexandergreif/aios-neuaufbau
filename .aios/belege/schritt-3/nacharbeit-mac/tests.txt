@@ -1,0 +1,57 @@
+Schritt 3, Nacharbeit für den Mac am 12.12.2026
+Nur isolierte Testprofile. Zeiten in Berlin. Beide Läufe überlappten sich.
+SHA-256 von pruefstand.tsv
+dcda72d0a2ef5b6d6e92f7c408320f8b51909e65c35ba5127f9793f7ee40cbea
+
+Python 3.13.16, 12:34:02 bis 12:44:03 Uhr
+sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh
+Ran 273 tests in 600.580s
+OK
+
+Python 3.9.6, 12:34:03 bis 12:46:32 Uhr
+PATH=/usr/bin:/bin:/usr/sbin:/sbin sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh
+Ran 273 tests in 748.247s
+OK
+
+Identische Testnamen, alle erfolgreich, keine Auslassungen. In tests.tsv
+steht jeder Name einmal mit beiden Ergebnissen. Alle 253 bisherigen Tests
+sind enthalten. Hinzu kommen 20 Fälle in tests/test_restored_files.py.
+Bestand bezeichnet die Tests ohne REQ-Kennung.
+
+Bestand  178
+REQ-01     2
+REQ-02    13
+REQ-03     6
+REQ-04     9
+REQ-05    17
+REQ-06     6
+REQ-07    33
+REQ-08     6
+REQ-09     3
+
+REQ-04, REQ-06, REQ-07
+Vor der Umsetzung scheiterten die drei ersten Fälle wie in rot.txt belegt.
+In der ersten Umsetzung fiel die zusätzliche Probe mit verschwundenem
+Zustandsordner auf. Die Vorprüfung deckte diesen Fall ab. Nach dem ersten Bug-Scan kamen zwei
+Tests für spätere Wechsel von Ordnern und Journaldatei hinzu. Die Prüfung
+am geöffneten Verzeichnis und der erneute Vergleich vor dem Tausch
+bestanden diese Gegenproben. Der zweite Bug-Scan betraf einen Wechsel
+unmittelbar im Tauschaufruf. Vier Fälle dazu scheiterten zunächst.
+Nach der Korrektur bestanden sie. Der fünfte Fall prüft den Stopp bei einer
+weiteren Änderung vor dem Rücktausch. Einzelheiten in pruefrunde-2.md.
+Nach der dritten Prüfung kamen zwei Tests für einen Pfadwechsel vor
+der Anlage und während des Öffnens einer Sicherungsdatei hinzu. Sie
+prüfen auch den Austausch der leeren Datei. Einzelheiten in pruefrunde-3.md.
+
+Der erste Aufbau des Aktivierungstests scheiterte außerdem
+an einem im Testmodul nicht deklarierten Python-Interpreter. Nach Ergänzung
+des künstlichen Vertrags gelang der Versuch ohne Änderung des Installers.
+
+Die Abbruchmatrizen in matrizen.txt, die Handproben in zusatzproben.txt
+und der Durchlauf aus ablauf.txt liefen separat. Sie sind in den 273 Tests
+pro Interpreter nicht enthalten. Die gezielten Wiederholungen einzelner
+Tests während der Korrekturen werden nicht doppelt gezählt.
+Die Liste pruefstand.tsv erfasst install.sh, scripts/, tests/, module/
+und den isolierten Testaufruf. Jede Zeile enthält SHA-256, oktale Rechte
+und den relativen Pfad. Vor Beginn und nach den Läufen wurde der Stand
+erneut ermittelt und verglichen.

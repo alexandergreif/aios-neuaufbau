@@ -1,0 +1,42 @@
+REQ-04 bis REQ-07, durchgehende Probe am 12.12.2026 auf dem Mac
+12:34:09 bis 12:34:40 Uhr in Berlin. Python 3.13.16.
+SHA-256 von pruefstand.tsv
+dcda72d0a2ef5b6d6e92f7c408320f8b51909e65c35ba5127f9793f7ee40cbea
+
+Die Hauptsession verwendete wie in zusatzproben.txt eine isolierte Kopie
+des gesamten aktuellen Kerns und die Hilfen von RestoredFiles und Recovery.
+Ein neues Testprofil mit beiden Clients. Keine echten Dienste.
+Die Probe ist zusätzlich zu den einzelnen Tests und den Matrizen gelaufen.
+
+Zum Nachstellen in derselben Testumgebung
+
+1. Installer im Kindprozess nach Veröffentlichung der Codex-Regel mit 73
+   beenden. Im neuen Prozess fortsetzen und die Inode der Regel vergleichen.
+   Der Status muss present sein. Dateien unter modules/kern erfassen.
+2. Synthetisches Modul demo hinzufügen. Die Regel lokal bearbeiten. Update
+   und Übernahme müssen scheitern, das Test-Home bleibt unverändert.
+   Die Bearbeitung getrennt aufbewahren. Originalinhalt und Rechte in einem
+   neuen Dateiobjekt wiederherstellen. Der Status muss limited bleiben.
+   Update weiter gesperrt. Vorschau und bestätigte Übernahme der neuen Datei.
+   Ihre Inode bleibt gleich. Die installierte Statusabfrage meldet present.
+3. Skill im Quellmodul ändern. Update unmittelbar nach der Verschiebung des
+   alten Skills in die Sicherung abbrechen. Am Ziel eine fremde Datei ablegen.
+   Fortsetzung, Rücknahme und Übernahme müssen ohne Schreibänderung stoppen.
+   Fremde Datei separat aufbewahren. Rücknahme starten und die Dateien im
+   Test-Home einschließlich Register gegen den Stand vor dem Update prüfen.
+   Außer dem Register ist der technische Zustandsordner davon ausgenommen.
+4. Nur demo entfernen. Der Befehl und die Skilldatei des Moduls entfallen.
+   Die beiden separat aufbewahrten Änderungen, das Profil, Projekte, Ausgabe
+   und fremder Skill müssen erhalten bleiben. Erneut den Kern vergleichen.
+
+Der Kernvergleich erfasst nach relativem Pfad sortiert die Rechte regulärer
+Dateien und SHA-256 ihres Inhalts, für Verknüpfungen das Linkziel. Die
+angegebene Summe bezieht sich auf die JSON-Liste dieser 64 Einträge.
+
+Ausgabe der Probe
+Isolated profile. Only synthetic modules and local history.
+REQ-06: exit 73 when publishing Codex rule, resume retains its inode. Core 64 6e9b1473330514c76adf52149aa1ba20302c84ae62794531e440058ac8adc468
+REQ-04: changed rule blocks update and adoption. Explicit adoption after restoration retains new object.
+REQ-07: exit 73 after capture. Foreign file blocks resume, rollback and adoption without changes. After preserving it separately, rollback restores files, links and inventory.
+REQ-05: demo removed. Both edits kept separately. Core 64 6e9b1473330514c76adf52149aa1ba20302c84ae62794531e440058ac8adc468
+Protected profile, projects, output and external skill unchanged.

@@ -13,6 +13,7 @@ import activation as activation_steps
 import module_plan
 import operation_proof as proof
 import package_inventory as bestand
+import restored_files
 import safe_files as sicher
 import transaction
 from operation_proof import ensure, optional
@@ -306,10 +307,14 @@ def run(planned, journal):
 
 
 def execute(planned, config_path, home, codex=None, claude=None):
-    # Do not even create the lock directory after a stale first-install preview.
+    # Do not let the lock call populate an already stale state directory.
     if planned["action"] == "install":
         recheck(planned, config_path, home, codex, claude)
-    with bestand.operation_lock(planned["state_dir"]):
+    state_dir = planned["state_dir"]
+    expected = planned["directories"][state_dir] if planned["action"] == "adopt" else None
+    with bestand.operation_lock(state_dir, expected_directory=expected):
+        if planned["action"] == "adopt":
+            return restored_files.apply(planned, lambda: context(config_path, home, codex, claude))
         if planned["action"] == "recover":
             fresh = recovery_plan(config_path, home, codex, claude, rollback=planned["rollback"])
             ensure(fresh == planned, "Recovery inputs changed since preview")
@@ -342,6 +347,8 @@ def display_step(step, reverse, phase=None):
 
 
 def display(planned):
+    if planned["action"] == "adopt":
+        return restored_files.display(planned)
     reverse = planned.get("direction") == "backward"
     if planned["action"] == "recover":
         print("Rollback" if reverse else "Resume", planned["journal"]["action"], planned["journal"]["id"])
@@ -401,10 +408,14 @@ def main(action, argv=None):
         group = parser.add_mutually_exclusive_group(required=True)
         group.add_argument("--resume", action="store_true")
         group.add_argument("--rollback", action="store_true")
+        group.add_argument("--adopt-restored", action="append", metavar="ABSOLUTE_PATH",
+                           help="Confirm a restored managed file after completion. Repeat for each file.")
     args = parser.parse_args(argv)
     common = args.config, args.home, args.codex_home, args.claude_config_dir
     try:
-        if action == "recover":
+        if action == "recover" and args.adopt_restored:
+            planned = restored_files.plan(context(*common), args.adopt_restored)
+        elif action == "recover":
             planned = recovery_plan(*common, rollback=args.rollback)
         elif action == "activate":
             kind, _, name = args.entry.partition("/")
@@ -417,6 +428,8 @@ def main(action, argv=None):
             print("Preview. No files or folders created.")
             return 0
         question = "Run the first installation?" if action == "install" else "Run the operation?"
+        if planned["action"] == "adopt":
+            question = "Back up and adopt these restored files?"
         try:
             answer = input(question + " Type exactly 'yes': ").strip()
         except (KeyboardInterrupt, EOFError):

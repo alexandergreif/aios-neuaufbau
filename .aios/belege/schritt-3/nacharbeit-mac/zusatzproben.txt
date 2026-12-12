@@ -1,0 +1,39 @@
+REQ-04, REQ-06 und REQ-07, Übergang vom vorherigen Mac-Stand
+12.12.2026 von 12:34:05 bis 12:35:22 Uhr in Berlin.
+SHA-256 von pruefstand.tsv
+dcda72d0a2ef5b6d6e92f7c408320f8b51909e65c35ba5127f9793f7ee40cbea
+
+Vier zusätzliche Handproben außerhalb der regulären Suite und der Matrizen.
+Die Hauptsession verwendete die isolierte Umgebung von testprofil.sh unverändert
+bis zur Testauswahl. Statt unittest lief ein separater lokaler Python-Aufruf mit
+den Hilfen aus tests/test_restored_files.py und tests/test_recovery.py.
+Das Testskript im Repo blieb unverändert. Kein Client oder Dienst wurde gestartet.
+
+1. Alte Installation. Nur scripts, module/kern und install.sh aus eed9da2 per
+   git archive in die isolierte Quelle holen, Testprofil anlegen und installieren.
+   Dann scripts und module in dieser Quelle gegen den Prüfstand austauschen.
+   Verwaltete Codex-Regel durch eine neue Datei mit denselben Bytes und Rechten
+   ersetzen. Update muss stoppen. Die aktuelle Quelle darf die Regel nach
+   Bestätigung übernehmen. Die alte Statusabfrage in der Runtime versteht den
+   zusätzlichen Nachweis noch nicht. Nach dem Update muss auch sie present
+   melden. Update zurücknehmen, beide Statusabfragen prüfen und deinstallieren.
+
+2. und 3. Jeweils in einem neuen Profil installieren und die Codex-Regel wie
+   oben ersetzen. Mit dem anderen Python die Übernahme ausführen, den Status
+   in der Runtime prüfen und die Rücknahme unmittelbar nach der Verschiebung
+   dieser Regel abbrechen. Erwartet ist Rückgabewert 73. Mit dem ersten Python
+   fortsetzen. Regel und Register fehlen anschließend. Die Runtime enthält
+   keine regulären Dateien oder Links mehr. Die Interpreter tauschen die Rollen.
+
+4. Abweichender Codex-Ordner. Regel darin ersetzen. Bei Angabe eines Projekts
+   als Codex-Ordner muss die Übernahme den gesamten verglichenen Dateistand
+   erhalten und stoppen. Mit dem bestätigten Pfad übernehmen, den Status der
+   Runtime prüfen und die Installation zurücknehmen.
+
+Ausgabe des separaten Aufrufs
+Isolated profile. Only synthetic modules and local history.
+eed9da2: confirmed restoration accepted by source, previous runtime reports limited until update, updated runtime present, rollback present, removal OK
+install Python 3.13.16 adopt and interrupt rollback Python 3.9.6 resume using first interpreter, register and files OK
+install Python 3.9.6 adopt and interrupt rollback Python 3.13.16 resume using first interpreter, register and files OK
+custom root: invalid project binding refused without change, confirmed binding OK, rollback OK
+All four cases preserved the profile, projects, output and foreign skill.
