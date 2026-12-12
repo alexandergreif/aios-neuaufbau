@@ -55,7 +55,7 @@ Freigabe Schritt 3: Axel hat das am 12.12.2026 freigegeben.
 
 Axel hat die [Feld- und Modellzuordnung des Prüfers](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#agentenzuordnung-nach-der-abnahme) entschieden. Die Umsetzung und die Prüfung in beiden Clients stehen noch aus. Die optionale Gegenprüfung durch eine andere Modellfamilie oder einen anderen Anbieter ist als Erweiterung für die Zeit nach dem AIOS-Umbau vorgemerkt. Keine weitere Übermittlung an Anthropic ist freigegeben.
 
-Für Schritt 4 prüft die neue Hauptsession zuerst lesend, ob Axels eigene Freigabezeile im Abschnitt „Freigaben“ vorliegt. Nach der Startmeldung wartet sie auf seine separate Startbestätigung. Der [Startauftrag](../pruefungen/umbau-aios-coding/schritt-4-startprompt.md) fasst Umfang, Grenzen und Abnahme zusammen.
+Für Schritt 4 startet Axel eine neue Codex-Hauptsession mit GPT-6.3 Astra und `Persistent`. Sie prüft zuerst lesend, ob Axels eigene Freigabezeile im Abschnitt „Freigaben“ vorliegt. Nach der Startmeldung wartet sie auf seine separate Startbestätigung. Der [Startauftrag](../pruefungen/umbau-aios-coding/schritt-4-startprompt.md) fasst Umfang, Grenzen und Abnahme zusammen.
 
 ### Bisheriger Ablauf
 
@@ -116,7 +116,7 @@ Eine weitere Prüfrunde von Codex zur Coding-Ablage gibt es vor Schritt 4 nicht.
 - In allen Repos außer `aios-neuaufbau` nur `git status`, `git diff`, `git log` und `git ls-files`. Ausgenommen sind seit dem 10.12.2026 die zwei neuen Repos `aios-privat` und `aios-blockbrain`. Für sie gelten laut PRD dieselben Git-Regeln wie für `aios-neuaufbau`.
 - Gebaut wird nur im Repo auf `umbau/aios-coding`. Kein Force-Push, keine geänderte Historie. Nach `main` nur per Pull Request mit Axels Freigabe.
 - Seit dem 11.12.2026 gilt Axels Dauerfreigabe für Pushes auf `umbau/verteilung` in `aios-privat` und `aios-blockbrain`, nie mit Force und nie auf `main`.
-- Seit dem 11.12.2026 gilt Axels Dauerfreigabe für Codex als rein lesenden Prüfer ohne Begrenzung der Zahl der Aufträge. Für den ersten Nachtlauf von Schritt 3 übernimmt Astra zusätzlich die Hauptsession und die Umsetzung. Die beiden Codex-Prüfer bleiben davon getrennt.
+- Ab Schritt 4 läuft der weitere Umbau [ausschließlich mit Codex](../docs/PRD.md#modelle-und-sessions-während-des-umbaus). Zwei frische, unbeteiligte Codex-Prüfer übernehmen Bug-Scan und Code-Review getrennt und nur lesend. Die Unterstützung und die Abnahmekriterien für beide Clients bleiben bestehen. Fehlende Nachweise sind offen auszuweisen.
 - Das Kern-Repo ist auf GitHub öffentlich. Seit dem 11.12.2026 gilt Axels Dauerfreigabe für Pushes von `umbau/aios-coding` nach `origin`, nie mit Force und nie auf `main`. Die Prüfunterlagen sind damit öffentlich. Der Push von `05efdea` auf `main` am 10.12.2026 war eine einmalige Ausnahme auf Axels Auftrag.
 - Der Forge-Daemon ist seit dem 11.12.2026 auf Axels ausdrücklichen Auftrag entladen und deaktiviert. Der Auftrag galt für diese eine Aktion. `~/Library/LaunchAgents` bleibt sonst gesperrt, auch der Rückweg braucht Axels Auftrag.
 - Bei einer offenen Wahl oder einem mehrdeutigen Befund Optionen mit Empfehlung vorlegen und warten. Im ersten Nachtlauf von Schritt 3 dürfen unabhängige Arbeiten nach Abschnitt 14 des PRD weiterlaufen.

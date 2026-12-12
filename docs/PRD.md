@@ -394,21 +394,15 @@ B und C liegen in zwei getrennten Repos, weil sie verschiedene Eigentümer haben
 - **Der Coding-Teil des Plans ist eine eigene Vorlagendatei im Modul AIOS Coding (Entscheidung Axel, 11.12.2026).** Bisher sollte die Projektvorlage des Kerns um die Coding-Felder erweitert werden. Dann trüge jeder neue Plan leere Tabellen, auch ohne Coding. Jetzt fügt der Ablauf-Skill den Coding-Teil beim Start in `PLAN.md` ein. Geändert ist dafür der dritte Punkt im Absatz „Umfang von Schritt 2b“. Die Einzelheiten stehen in `docs/coding-ablage.md`, Abschnitt 11.
 - **Forge-Befehle werden keine eigenen Skills (Entscheidung Axel, 11.12.2026).** Bisher sollten allgemein nutzbare Entwicklungsbefehle als Skills neu gefasst werden. Schritt 2b hat gezeigt, dass `review` schon vom Kern-Skill `precommit-review` abgedeckt ist und die übrigen vier Befehle keinen eigenen Skill tragen. Geändert ist dafür die Zeile „Allgemein nutzbare Entwicklungsbefehle“ in der Tabelle von Abschnitt 10. Die Gründe je Befehl stehen in `docs/zielstruktur.md`, Abschnitt 9.
 - **Die Bedingung des Commits steht an beiden Stellen gleich (Entscheidung Axel, 11.12.2026).** Bisher verlangte der Absatz „Durchsetzung präzisiert“ beim Commit „kein Prüfstand veraltet“, der Absatz „Sperrpunkte genauer“ dagegen nur die grüne Suite und keine Datei unter `prototyp/`. Jetzt verlangen beide die grüne Suite und keine Datei unter `prototyp/`. Der Absatz „Durchsetzung präzisiert“ sagt dabei ausdrücklich „für den aktuellen Stand“. Aktuelle Belege von Bug-Scan und Review verlangt erst die Übergabe. Geändert ist dafür der Punkt „Sperrpunkte“ im Absatz „Durchsetzung präzisiert“.
-- **Codex prüft ohne Begrenzung der Zahl der Aufträge (Entscheidung Axel, 11.12.2026).** Bisher nannte die Modelltabelle Codex nur als Zweitmeinung bei den Abnahmen von 2b, 3 und 7. Axel hat am 11.12.2026 erlaubt, Codex darüber hinaus so oft wie nötig als Prüfer einzusetzen. Dass Codex dabei nur lesend prüft, ist eine Lesart der Hauptsession, siehe Übergabe von Schritt 2b, Abschnitt 18. Geändert ist die Zeile zu Codex im Absatz „Modelle und Sessions während des Umbaus“.
+- **Codex prüft ohne Begrenzung der Zahl der Aufträge (Entscheidung Axel, 11.12.2026).** Axel hat die ursprünglich auf die Abnahmen von 2b, 3 und 7 begrenzte Prüfung durch Codex auf beliebig viele Prüfaufträge erweitert. Die jeweiligen Prüfer arbeiten nur lesend. Die Rollen ab Schritt 4 stehen im folgenden Abschnitt.
 - **Stil bereinigt (Entscheidung Axel, 11.12.2026).** Zehn Zeilen mit Semikolon als Satztrenner und eine Zeile mit Halbgeviertstrichen sind umgestellt, ohne inhaltliche Änderung. Sie stehen in den Abschnitten 7, 10, 11, 12, 13 und 14.
 
 ### Modelle und Sessions während des Umbaus
 
-Für den ersten Nachtlauf von Schritt 3 und die zugehörige Abnahme gelten die Rollen im Abschnitt „Erster Nachtlauf für Schritt 3“ anstelle der folgenden Tabelle. Für alle anderen Schritte bleibt die Tabelle unverändert.
+**Entscheidung von Axel am 12.12.2026.** Ab Schritt 4 laufen Planung, Umsetzung und Prüfung des weiteren Umbaus ausschließlich mit Codex. Für Schritt 4 wählt Axel in der neuen Codex-Hauptsession GPT-6.3 Astra mit `Persistent`. Die Hauptsession plant, koordiniert die Umsetzung und führt die Ergebnisse in der Übergabe zusammen. Zusätzliche Agenten für Teilaufgaben laufen ebenfalls in Codex. Die Freigabe und die Modellwahl für Schritt 4 starten keinen späteren Schritt.
 
-| Modell | Rolle | Thinking |
-| --- | --- | --- |
-| Fable 5.2 | Hauptsession: plant, entscheidet, entwirft, schreibt Inventar und Übergaben | Maximum |
-| Opus 5.5 | Subagenten für Umsetzung, Bewertung, Code-Review und Bug-Scan in frischem Kontext | hoch |
-| Sonnet 5.5 | Parallele Subagenten für Datensammlung und mechanische Arbeit | mittel |
-| Codex | Zweitmeinung eines anderen Anbieters bei den Abnahmen von 2b, 3 und 7. Darüber hinaus als Prüfer so oft wie nötig (Dauerfreigabe Axel, 11.12.2026), dabei nur lesend | hoch |
-
-- Fable bewertet nie die eigene Arbeit. Wer baut, prüft nicht.
+- Bug-Scan und Code-Review übernehmen zwei verschiedene, unbeteiligte Codex-Prüfer in frischen Kontexten. Beide arbeiten nur lesend und erhalten den gesamten aktuellen Änderungsstand einschließlich relevanter lokaler Änderungen. Wer an der Umsetzung beteiligt war, übernimmt keine der beiden unabhängigen Prüfungen. Bei erneuter Prüfung gelten die Regeln aus Abschnitt 7.
+- Die Unterstützung von Claude Code und Codex im AIOS und die Abnahmekriterien für beide Clients bleiben bestehen. Die Tests dürfen keine Daten an Anthropic oder andere zusätzliche KI-Anbieter übertragen. Ist ein vorgeschriebener Nachweis ohne einen solchen Aufruf nicht möglich, bleibt er offen. Die Hauptsession meldet die Grenze und legt Axel die Entscheidung vor. Die für Schritt 3 gesondert freigegebene Zweitmeinung ist abgeschlossen.
 - Subagenten liefern Zusammenfassungen, keine Rohdaten. Jeder Subagent erhält die harten Grenzen dieses PRD ausdrücklich in seinem Auftrag.
 - **Pro Migrationsschritt eine neue Hauptsession.** Der Stand wird nie im Gesprächsverlauf gehalten, sondern nur in Dateien.
 

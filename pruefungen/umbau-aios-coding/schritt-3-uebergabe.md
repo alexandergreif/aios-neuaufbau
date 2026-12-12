@@ -197,6 +197,6 @@ Bei einem Fehler im Testprofil zählt der letzte gesicherte Vorgang. Zuerst `rec
 
 ## Was als Nächstes ansteht
 
-Axels [Freigabe für Schritt 4](../../docs/PRD.md#abschluss-von-schritt-3-und-freigabe-für-schritt-4) ist im PRD dokumentiert. Der [Startauftrag](schritt-4-startprompt.md) ist für eine neue Hauptsession vorgesehen. Sie prüft Axels persönliche Freigabezeile im Plan und wartet nach ihrer Startmeldung auf die separate Startbestätigung.
+Axels [Freigabe für Schritt 4](../../docs/PRD.md#abschluss-von-schritt-3-und-freigabe-für-schritt-4) ist im PRD dokumentiert. Der [Startauftrag](schritt-4-startprompt.md) ist für eine neue Codex-Hauptsession mit GPT-6.3 Astra und `Persistent` vorgesehen. Sie prüft Axels persönliche Freigabezeile im Plan und wartet nach ihrer Startmeldung auf die separate Startbestätigung. Ab Schritt 4 gilt die [neue Rollenverteilung](../../docs/PRD.md#modelle-und-sessions-während-des-umbaus) ausschließlich mit Codex.
 
 Die nächste Session beginnt mit dem lesenden Abgleich von Git-Stand, PRD, Plan, Notizen, dieser Übergabe und der [Zweitmeinung](../../.aios/belege/schritt-3/zweitmeinung.md). Sie berücksichtigt die [entschiedene Agentenzuordnung](#agentenzuordnung-nach-der-abnahme) und die sieben [Punkte aus der zehnten Prüfung](../../docs/coding-ablage.md#aus-der-zehnten-prüfung-durch-codex). Nach jeder weiteren Codeänderung an Schritt 3 sind die Tests und beide vollständigen Codex-Prüfungen mit frischen Prüfern zu wiederholen. Die Freigabe für Anthropic war auf die beiden abgeschlossenen Prüfungen begrenzt.
