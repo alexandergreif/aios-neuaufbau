@@ -8,7 +8,7 @@ Das AIOS wird zu einem modularen KI-Betriebssystem für Claude Code und Codex. S
 
 ## Aktueller Stand
 
-Schritt 3 ist ein lokaler Zwischenstand. Installation und Tests liefen ausschließlich in isolierten Testprofilen. Der [Kurzbericht mit Nachstellanleitung](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md) sammelt die Ergebnisse. Schritt 2b bleibt der letzte abgenommene Schritt. Schritt 4 beginnt erst nach einer eigenen Freigabe.
+Schritt 3 ist ein lokaler Zwischenstand. Beide unabhängigen Prüfungen durch Anthropic liegen vor. Die Hauptsession empfiehlt, die vollständige Abnahme bis zur Klärung der [Konflikte nach einer Wiederherstellung](belege/schritt-3/zweitmeinung.md#wenn-der-originalinhalt-wiederhergestellt-ist) zurückzustellen. Installation und Tests liefen ausschließlich in isolierten Testprofilen. Der [Kurzbericht mit Nachstellanleitung](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md) sammelt die Ergebnisse. Schritt 2b bleibt der letzte abgenommene Schritt. Schritt 4 beginnt erst nach einer eigenen Freigabe.
 
 Schritt 1 (Bestand vergleichen) ist auf dem Branch `umbau/aios-coding` bearbeitet. Axel hat ihn am 10.12.2026 im Gespräch abgenommen. Die Ergebnisse liegen unter `pruefungen/umbau-aios-coding/`: [Inventar](../pruefungen/umbau-aios-coding/inventur.md), Dateiliste, Hash-Basis und [Übergabe](../pruefungen/umbau-aios-coding/schritt-1-uebergabe.md). Der Umbau-Branch liegt seit dem 11.12.2026 auch auf GitHub, mit Axels Dauerfreigabe für diesen Branch.
 
@@ -25,7 +25,7 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 | 1 | Bestand vergleichen | abgenommen von Axel am 10.12.2026 |
 | 2 | Allgemeinen Bestand auswählen | bearbeitet am 10.12.2026. Axel hat am selben Tag die Freigabezeile für Schritt 2b eingetragen, die Hauptsession liest das als Abnahme |
 | 2b | Zielstruktur und Modulvertrag | bearbeitet am 10.12.2026 und 11.12.2026 in derselben Hauptsession. Von Axel am 11.12.2026 im Dialog abgenommen, mit der Liste offener Punkte aus Abschnitt 13 der Coding-Ablage |
-| 3 | Installer in Testprofilen | Zwischenstand vom 12.12.2026 nach separater Startbestätigung. Agentenzuordnung, Betriebssystemvorgaben, Zweitmeinung und Abnahme sind offen. Axel hat die [Korrektur der Betriebssperre](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#betriebssperre) zurückgestellt. |
+| 3 | Installer in Testprofilen | Zwischenstand vom 12.12.2026 nach [Zweitmeinung](belege/schritt-3/zweitmeinung.md) und [Gegenproben](belege/schritt-3/gegenproben-morgen.txt). Abnahme offen. Axel hat die [Korrektur der Betriebssperre](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#betriebssperre) zurückgestellt. |
 | 4 | AIOS Coding übernehmen | offen. Der Forge-Daemon ist seit dem 11.12.2026 entladen und deaktiviert. Vor dem Bau des betroffenen Teils arbeitet Schritt 4 die sieben Punkte aus der zehnten Prüfung durch Codex ein, siehe Abschnitt 13 der Coding-Ablage |
 | 5 | Persönliche und firmeninterne Module | offen |
 | 6 | Clients auf dem Mac | offen |
@@ -47,7 +47,7 @@ Freigabe Schritt 3: Axel hat das am 12.12.2026 freigegeben.
 
 ## Nächster Schritt
 
-Der Nachtlauf endet mit dem lokalen Zwischenstand zu Schritt 3. Zuerst die [offenen Entscheidungen](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#grenzen-und-entscheidungen-für-den-morgen) klären. Die unabhängige Zweitmeinung von Anthropic braucht vor jeder Übermittlung Axels gesonderte Freigabe für Anbieter, Inhalte und mögliche Kosten. Anschließend entscheidet Axel über die Abnahme. Die reale Agentenzuordnung bleibt offen.
+Zuerst den Umgang mit bytegleichen Ersatzdateien und ausgetauschten Ordnern klären. Der Status kann trotz blockierter Deinstallation `present` melden. Die [offenen Entscheidungen](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#grenzen-und-entscheidungen-für-den-morgen) betreffen außerdem die Agentenzuordnung, die Betriebssystemvorgaben, die Umgebungsvariablen, das Format fremder Skills und die Grenzen des Produktivvergleichs. Axel entscheidet über die Abnahme von Schritt 3. Keine weitere Übermittlung an Anthropic ist freigegeben.
 
 ### Bisheriger Ablauf
 

@@ -1,0 +1,105 @@
+Schritt 3 am 12.12.2026. Gegenproben der Hauptsession nach den Prüfaufträgen
+Stand 1509615 auf macOS. Ausführung mit Python 3.13.16.
+Für den Interpreterwechsel kam zusätzlich Python 3.9.6 zum Einsatz.
+Die Zeitangaben beziehen sich auf die Messungen vor und nach jeder Probe
+in Berliner Ortszeit. Alle fünf Paare haben jeweils 319 unveränderte
+feste und 577 unveränderte bewegliche Einträge.
+
+Die folgenden Ausgaben stammen aus separaten lokalen Prüfaufrufen in der
+Testumgebung von testprofil.sh. Keine Änderung der Quell- oder Testdateien.
+Die Prüfaufrufe geben gekürzte Meldungen ohne Profilpfade aus. Zeitangaben
+und Überschriften sind ergänzt. Die 19 erneut ausgeführten regulären Tests
+stehen getrennt in zweitmeinung.md. Diese Proben erhöhen die Zahl 253 nicht.
+
+Bei Installer-Aufrufen bezeichnet 0 einen Erfolg und 1 einen Stopp.
+Ein erwarteter Konflikt ist in diesen Versuchen ein bestandenes Prüfkriterium.
+73 ist der gezielt ausgelöste Prozessabbruch. Die Handproben gehören weder
+zur regulären Suite noch zu den zwei Abbruchmatrizen des Nachtlaufs.
+
+Modulvertrag und Skill-Kopf, 11:00:56 bis 11:01:01 Uhr
+
+ENV 1: missing variable blocks preview and install, original files identical
+ENV 2: empty, declared variable lets install proceed
+ENV 3: absent variable blocks setup activation
+ENV 4: with synthetic marker in caller, setup succeeded with variable absent in its own process
+SKILL: class B metadata blocked without writes: Empty or invalid client field
+SKILL: class B description blocked without writes: Invalid client field
+SKILL: class B single-line extra field accepted, source unchanged
+
+Wechsel der Python-Version, 11:01:31 bis 11:01:41 Uhr
+
+3.13.16 -> 3.9.6 -> 3.13.16 : exit 73, resume, same client object, present, rollback, profile/project/output/foreign markers OK
+3.9.6 -> 3.13.16 -> 3.9.6 : exit 73, resume, same client object, present, rollback, profile/project/output/foreign markers OK
+
+Verwaltete Datei und Ausgabeordner, 11:04:38 bis 11:04:50 Uhr
+
+FILE new_object
+setup_status 0 present
+update 1 Conflict: changed or replaced target
+uninstall 1 Conflict: changed or replaced target
+Bytes and mode restored. Same inode False
+setup_status 1 limited
+update 1 Conflict: changed or replaced target
+uninstall 1 Conflict: changed or replaced target
+activate 1 Conflict: changed or replaced target
+recover --rollback 1 Conflict: target or backup changed
+Control: original file object back at target
+setup_status 0 present
+update 0 preview OK
+uninstall 0 preview OK
+activate 0 preview OK
+recover --rollback 0 preview OK
+recover --rollback 0 applied
+FILE same_object
+setup_status 0 present
+update 1 Conflict: changed or replaced target
+uninstall 1 Conflict: changed or replaced target
+Bytes and mode restored. Same inode True
+setup_status 1 limited
+update 1 Conflict: changed or replaced target
+uninstall 1 Conflict: changed or replaced target
+activate 1 Conflict: changed or replaced target
+recover --rollback 1 Conflict: target or backup changed
+DIR installer-created output
+Missing
+update 1 Owned directory changed
+uninstall 1 Owned directory changed
+recover --rollback 1 Directory replaced during operation
+New directory, different inode
+setup_status 0 present
+update 1 Owned directory changed
+uninstall 1 Owned directory changed
+recover --rollback 1 Directory replaced during operation
+Control: original directory back at target
+uninstall 0 preview OK
+
+Codex-Override, Neuinstallation und Profiltransfer, 11:04:56 bis 11:05:08 Uhr
+
+OVERRIDE client folder existed before: True
+uninstall 1 Occupied Codex override
+update 1 Occupied Codex override
+recover --rollback 0 preview OK
+recover --rollback 0 applied
+rollback completed? True registered? False
+OVERRIDE client folder existed before: False
+uninstall 1 Occupied Codex override
+update 1 Occupied Codex override
+recover --rollback 0 preview OK
+recover --rollback 0 applied
+rollback completed? True registered? False
+REINSTALL after changing installed clients / configured output
+install 0 preview OK
+install 1 Inventory and confirmed areas contradict each other
+install 1 Inventory and confirmed areas contradict each other
+install 0 preview OK
+PROFILE error after fchmod
+same object and content, mode 0640 to 0o600
+
+Fremde Datei und erster Austausch des Journals, 11:05:29 bis 11:05:40 Uhr
+
+Foreign regular file: preserved and moved aside by test, both directions first blocked, original symlink restored after rollback
+After first journal exchange update forward exit 73, resume, rollback, private markers and original entries OK
+After first journal exchange uninstall forward exit 73, resume, rollback, private markers and original entries OK
+After first journal exchange install backward exit 73, resume, rollback, private markers and original entries OK
+After first journal exchange update backward exit 73, resume, rollback, private markers and original entries OK
+After first journal exchange uninstall backward exit 73, resume, rollback, private markers and original entries OK
