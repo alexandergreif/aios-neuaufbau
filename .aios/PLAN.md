@@ -14,7 +14,7 @@ Im isolierten Mac-Profil bestanden auf beiden Python-Versionen je [292 Tests](be
 
 Der [Bug-Scan](belege/schritt-3/skill-kopfzeilen/bug-scan.md) und das getrennte [Code-Review](belege/schritt-3/skill-kopfzeilen/code-review.md) meldeten nach der Korrektur der Aufrufprüfung keinen neuen blockierenden Fehler. Beim [Schlussvergleich](../pruefungen/umbau-aios-coding/schritt-3/produktiv.md#skill-kopfzeilen-auf-dem-mac) wich nur die Claude-Pluginliste von der Ausgangsmessung der Erweiterung ab. Die Ursache bleibt offen.
 
-Axel hat Schritt 3 am 12.12.2026 für isolierte Mac-Testprofile abgenommen. Der abgenommene Stand ist `38fa7cd`. Schritt 4 ist noch nicht freigegeben.
+Axel hat Schritt 3 am 12.12.2026 nach der Mac-Abnahme und dem [Linux-Vergleich](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#linux-vergleich-nach-der-abnahme) offiziell abgeschlossen. Derselbe Stand `38fa7cd` bestand auf beiden Systemen alle 292 regulären Tests und 229 Abbruchfälle. Die [ausdrückliche Freigabe für Schritt 4](../docs/PRD.md#abschluss-von-schritt-3-und-freigabe-für-schritt-4) ist im PRD dokumentiert. Die Umsetzung hat noch nicht begonnen.
 
 Schritt 1 (Bestand vergleichen) ist auf dem Branch `umbau/aios-coding` bearbeitet. Axel hat ihn am 10.12.2026 im Gespräch abgenommen. Die Ergebnisse liegen unter `pruefungen/umbau-aios-coding/`: [Inventar](../pruefungen/umbau-aios-coding/inventur.md), Dateiliste, Hash-Basis und [Übergabe](../pruefungen/umbau-aios-coding/schritt-1-uebergabe.md). Der Umbau-Branch liegt seit dem 11.12.2026 auch auf GitHub, mit Axels Dauerfreigabe für diesen Branch.
 
@@ -31,8 +31,8 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 | 1 | Bestand vergleichen | abgenommen von Axel am 10.12.2026 |
 | 2 | Allgemeinen Bestand auswählen | bearbeitet am 10.12.2026. Axel hat am selben Tag die Freigabezeile für Schritt 2b eingetragen, die Hauptsession liest das als Abnahme |
 | 2b | Zielstruktur und Modulvertrag | bearbeitet am 10.12.2026 und 11.12.2026 in derselben Hauptsession. Von Axel am 11.12.2026 im Dialog abgenommen, mit der Liste offener Punkte aus Abschnitt 13 der Coding-Ablage |
-| 3 | Installer in Testprofilen | Am 12.12.2026 von Axel für isolierte Mac-Testprofile abgenommen. Die [Korrektur der Betriebssperre](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#betriebssperre) bleibt zurückgestellt. |
-| 4 | AIOS Coding übernehmen | offen. Der Forge-Daemon ist seit dem 11.12.2026 entladen und deaktiviert. Vor dem Bau des betroffenen Teils arbeitet Schritt 4 die sieben Punkte aus der zehnten Prüfung durch Codex ein, siehe Abschnitt 13 der Coding-Ablage |
+| 3 | Installer in Testprofilen | Am 12.12.2026 von Axel nach den Prüfungen auf macOS und Linux abgeschlossen. Die [Korrektur der Betriebssperre](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#betriebssperre) bleibt zurückgestellt. |
+| 4 | AIOS Coding übernehmen | Am 12.12.2026 im Gespräch freigegeben. Start in neuer Hauptsession nach den Vorgaben aus Abschnitt 14. Der Forge-Daemon ist seit dem 11.12.2026 entladen und deaktiviert. Die sieben Punkte aus der zehnten Prüfung durch Codex sind vor dem Bau des betroffenen Teils einzuarbeiten, siehe Abschnitt 13 der Coding-Ablage. |
 | 5 | Persönliche und firmeninterne Module | offen |
 | 6 | Clients auf dem Mac | offen |
 | 7 | Kontrolliert umschalten | offen |
@@ -53,7 +53,9 @@ Freigabe Schritt 3: Axel hat das am 12.12.2026 freigegeben.
 
 ## Nächster Schritt
 
-Als Nächstes will Axel den abgenommenen Stand über OpenBot in einem [isolierten Linux-Container prüfen lassen](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#linux-vergleich-nach-der-abnahme). Die [fünf Entscheidungen vom 12.12.2026](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#grenzen-und-entscheidungen-für-den-morgen) gelten weiter. Vor Schritt 4 ist mit Axel die echte Agentenzuordnung zu klären. Keine weitere Übermittlung an Anthropic ist freigegeben.
+Axel hat die [Feld- und Modellzuordnung des Prüfers](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#agentenzuordnung-nach-der-abnahme) entschieden. Die Umsetzung und die Prüfung in beiden Clients stehen noch aus. Die optionale Gegenprüfung durch eine andere Modellfamilie oder einen anderen Anbieter ist als Erweiterung für die Zeit nach dem AIOS-Umbau vorgemerkt. Keine weitere Übermittlung an Anthropic ist freigegeben.
+
+Für Schritt 4 prüft die neue Hauptsession zuerst lesend, ob Axels eigene Freigabezeile im Abschnitt „Freigaben“ vorliegt. Nach der Startmeldung wartet sie auf seine separate Startbestätigung. Der [Startauftrag](../pruefungen/umbau-aios-coding/schritt-4-startprompt.md) fasst Umfang, Grenzen und Abnahme zusammen.
 
 ### Bisheriger Ablauf
 

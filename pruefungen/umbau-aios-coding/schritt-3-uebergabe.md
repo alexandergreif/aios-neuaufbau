@@ -2,7 +2,7 @@
 
 ## Kurzbericht für Axel
 
-**Axel hat Schritt 3 am 12.12.2026 für isolierte Mac-Testprofile abgenommen.** Grundlage ist Commit `38fa7cd` auf `umbau/aios-coding` einschließlich der mehrzeiligen und strukturierten Skill-Felder. Die [fünf Entscheidungen](#grenzen-und-entscheidungen-für-den-morgen) gelten weiter. Die echte Agentenzuordnung bleibt als Teil von REQ-03 bis zur Klärung vor Schritt 4 offen.
+**Axel hat Schritt 3 am 12.12.2026 offiziell abgeschlossen.** Grundlage ist Commit `38fa7cd` auf `umbau/aios-coding` einschließlich der mehrzeiligen und strukturierten Skill-Felder. Nach der Abnahme für isolierte Mac-Testprofile bestand derselbe Stand den [Linux-Vergleich](#linux-vergleich-nach-der-abnahme). Axel hat die [Agentenzuordnung](#agentenzuordnung-nach-der-abnahme) für REQ-03 entschieden. Ihre Umsetzung und die Prüfung in den Clients stehen aus.
 
 **Fremde Skills.** Die [Kopfzeilen](../../docs/installer.md#kopfzeilen-von-skills) dürfen jetzt unter anderem mehrzeilige Beschreibungen, Listen und verschachtelte Metadaten enthalten. Ein Eintrag unter `metadata` kann die Aufrufregel nicht ersetzen. Bei doppelten Schlüsseln stoppt das Update. Im Test blieben die installierten Dateien und der bisherige Zustand erhalten. Beide Clientpfade lieferten die ursprünglichen Bytes samt Zeilenenden.
 
@@ -12,7 +12,7 @@
 
 **Produktive Ablage.** Beim [Schlussvergleich um 13:50:33 Uhr](schritt-3/produktiv.md#skill-kopfzeilen-auf-dem-mac) stimmten alle 319 festen Einträge und die erfassten Metadaten der 14 Zugangsdateien mit der Ausgangsmessung um 13:08:47 Uhr überein. Nur bei der Claude-Pluginliste wichen Inhalt und Änderungszeit ab. Die Ursache ist offen. Für die Erweiterung der Skill-Felder vergingen zwischen diesen beiden Messungen knapp 42 Minuten einschließlich Nacharbeit und erneuter Prüfung.
 
-**Betriebsgrenze.** Pro Testprofil darf nur ein Vorgang schreiben. Die Korrektur der [Betriebssperre](#betriebssperre) ist zurückgestellt. Produktive Umstellung, Linux-Lauf und native Clientabnahme sind hier nicht enthalten.
+**Betriebsgrenze.** Pro Testprofil darf nur ein Vorgang schreiben. Die Korrektur der [Betriebssperre](#betriebssperre) ist zurückgestellt. Die produktive Umstellung und die native Clientabnahme stehen aus.
 
 Die [Anleitung zur Übernahme](../../docs/installer.md#wiederhergestellte-dateien-übernehmen) und die [Befehle zum Nachstellen](#bei-bedarf-nachstellen) sind für Testprofile bestimmt. Bei einer Installation vom Nachtstand bis zum Update die Statusabfrage der aktuellen Quelle verwenden. Schritt 4 hat nicht begonnen.
 
@@ -65,7 +65,7 @@ Vom ersten Vergleich um 11:30 Uhr bis zum Abschluss der vierten Mac-Testrunde ve
 - **Zurückgestellt.** Axel hat die Korrektur der [Betriebssperre](#betriebssperre) am 12.12.2026 zurückgestellt. Pro Testprofil nur einen schreibenden Vorgang gleichzeitig ausführen und `betrieb.lock` währenddessen unverändert lassen.
 - **Gegenprobe am Morgen.** Alle [19 Tests der elf gezielten Aufrufe](../../.aios/belege/schritt-3/zweitmeinung.md#eigene-gegenprüfung-am-12122026) bestanden erneut. Vor und nach jedem Prüfblock stimmten die 896 erfassten Einträge überein. Für 14 Dateien mit Zugangsdaten umfasst das ausschließlich Metadaten. [Zwischen zwei Prüfblöcken](../../.aios/belege/schritt-3/zweitmeinung.md#vergleich-zu-den-ergänzenden-proben) änderte sich die Claude-Pluginliste. Die Ursache bleibt offen.
 - **Code-Review durch Anthropic.** Der Prüfer empfahl eine Abnahme für isolierte Testprofile unter Auflagen. Die Hauptsession bestätigte zwei [Einschränkungen des Modulvertrags](../../.aios/belege/schritt-3/zweitmeinung.md#code-review-und-aussagekraft-des-berichts). Ein fehlender Variablenname sperrt die Installation, ein leerer Wert reicht aus. Ein mehrzeiliges Feld im Kopf einer `SKILL.md` konnte damals die Installation des ganzen Moduls verhindern. Diesen Punkt behandelt die [Nacharbeit für die Skill-Kopfzeilen](#nacharbeit-für-die-skill-kopfzeilen).
-- **Zum Zeitpunkt der Zweitmeinung** waren die Betriebssystemvorgabe und die Abnahme noch offen. Die [späteren Entscheidungen](#grenzen-und-entscheidungen-für-den-morgen) sehen vorerst kein Betriebssystemfeld vor. Die echte Agentenzuordnung bleibt auf Axels Wunsch leer.
+- **Zum Zeitpunkt der Zweitmeinung** waren die Betriebssystemvorgabe und die Abnahme noch offen. Die [späteren Entscheidungen](#grenzen-und-entscheidungen-für-den-morgen) sehen vorerst kein Betriebssystemfeld vor. Die Agentenzuordnung blieb bis nach der Abnahme offen.
 
 ## Aufwand und Prüfstand vor der Nacharbeit
 
@@ -111,9 +111,23 @@ Am Morgen gelangen [fünf zusätzliche Abbrüche beim ersten Austausch eines vor
 
 ### Linux-Vergleich nach der Abnahme
 
-Axel will über OpenBot genau den abgenommenen Stand `38fa7cd6f6bcc96c28e09aad004b1e3ee5dc68c1` prüfen lassen. Den Branch `umbau/aios-coding` vollständig mit Git-Historie klonen, den Commit direkt auschecken und die vollständige Kennung vor und nach dem Test prüfen. Die alten Stände `48dc0d0` und `e9c9133` müssen lokal verfügbar sein.
+Am 12.12.2026 konnte OpenBot in seinem eigenen Container die geforderte Isolation nicht herstellen. Auf dem VPS lief der abgenommene Stand `38fa7cd6f6bcc96c28e09aad004b1e3ee5dc68c1` anschließend in einem gesonderten Linux-Container mit Python 3.13.18. Die Tests liefen ohne Netz, ohne produktive Verzeichnisse, ohne Zugangsdaten und ohne Zugriff auf den Containerdienst.
 
-Nur im isolierten Linux-Container ohne Netz während der Tests, ohne produktive Verzeichnisse, Zugangsdaten oder Zugriff auf den Containerdienst arbeiten. Das [Testskript](schritt-3/testprofil.sh) richtet den Container nicht selbst ein. Die Suite ohne Filter und beide Matrizen nacheinander mit dem Python des Containers ausführen. Die Mac-Ergebnisse dienen als Vergleich. Aus einem solchen Test folgt weder eine Freigabe für Schritt 4 noch eine Freigabe für die Installation auf dem Server. Der Linux-Bericht steht aus.
+Im ersten Lauf bestanden die 115 Abbruchfälle mit Wiederaufnahme und die 114 Abbrüche während der Rücknahme. Das [Testskript](schritt-3/testprofil.sh) meldete auch für die reguläre Suite Exitcode 0. Die gemeinsame Auswertung von Testbericht und Vorschautexten blieb jedoch uneindeutig. Die erste Rohausgabe liegt nicht vor. Die Wiederholung mit getrennten Ausgaben bestätigte genau die [292 Testnamen vom Mac](../../.aios/belege/schritt-3/skill-kopfzeilen/tests.tsv) ohne Auslassungen. Alle sechs Vergleiche mit der [Liste der 194 Dateien](../../.aios/belege/schritt-3/skill-kopfzeilen/pruefstand.tsv) ergaben denselben Inhalt und Dateimodus. Alle Testcontainer wurden entfernt.
+
+Zum Nachstellen den Branch `umbau/aios-coding` mit vollständiger Git-Historie holen, den genannten Commit auschecken und seine Kennung vor und nach dem Test prüfen. Die alten Stände `48dc0d0` und `e9c9133` müssen lokal verfügbar sein. Der Container muss vor dem Aufruf des Testskripts isoliert sein. Darin die Suite ohne Filter und beide Matrizen wie oben ausführen.
+
+### Agentenzuordnung nach der Abnahme
+
+Axel hat am 12.12.2026 drei Entscheidungen für den unabhängigen Prüfer von AIOS Coding getroffen.
+
+1. Name, Beschreibung und knappe Grundanweisungen sind in beiden Clients gleich. Der Anweisungstext steht bei Claude Code im Markdown-Rumpf, bei Codex in `developer_instructions`. Die fachlichen Prüffragen bleiben in den jeweiligen Skills.
+2. In Claude Code übernimmt der Prüfer das Modell der Hauptsession.
+3. In Codex übernimmt er Modell und Denkaufwand der Hauptsession.
+
+Die Auswahl bleibt damit unabhängig von festen Modellnamen. Im geprüften Stand sind die Zuordnungstabellen für [Claude Code](../../scripts/mapping/claude-code.json) und [Codex](../../scripts/mapping/codex.json) noch leer. Der [Formattest](../../tests/test_module_selection.py) verwendet Testdaten. Die tatsächliche Übernahme der Einstellungen muss in beiden Clients geprüft werden.
+
+Eine optionale Gegenprüfung durch eine andere Modellfamilie oder einen anderen Anbieter ist für die Zeit nach dem AIOS-Umbau vorgemerkt. Eine weitere Übermittlung an Anthropic ist nicht freigegeben.
 
 ## Umfang und technische Entscheidungen
 
@@ -123,7 +137,7 @@ Maßgeblich sind [PRD, Abschnitt 14](../../docs/PRD.md#erster-nachtlauf-für-sch
 | --- | --- | --- |
 | REQ-01 | [Kern](../../module/kern/modul.json) unter `module/kern`, Version `0.3.0-dev` aus dem Vertrag. Je 20 Skills. Sprache und Herkunft je Modul im Manifest. | [Kernvertrag](../../tests/test_core_contract.py), [Bau](../../tests/test_build_package.py) |
 | REQ-02 | [Vollständiges Schema](../../scripts/mapping/modul.schema.json), getrennte Zuordnungen für Hosts und Clients, [Fähigkeiten](../../module/kern/capabilities.json), Abhängigkeiten, Sprachabgleich, Lizenzen, strukturierte Skill-Felder und Kontextgrenzen. | [Auswahl und Grenzfälle](../../tests/test_module_selection.py), [Kopfzeilen und Zeichenzählung](../../tests/test_skill_frontmatter.py) |
-| REQ-03 | Der Kern und jedes weitere Modul haben in der Runtime einen eigenen Ordner `modules/<id>`. Das Register weist Pfade und Aufrufnamen zu. Beide Clients erhalten die Skills einschließlich ihrer Metadaten bytegleich. Die Agentenformate sind nur mit Testdaten belegt. Die reale Zuordnung bleibt offen. | [Installation und Vorschau](../../tests/test_module_lifecycle.py), [Skill-Update und Entfernung](../../tests/test_skill_frontmatter.py), [Agentenformate](../../tests/test_module_selection.py) |
+| REQ-03 | Der Kern und jedes weitere Modul haben in der Runtime einen eigenen Ordner `modules/<id>`. Das Register weist Pfade und Aufrufnamen zu. Beide Clients erhalten die Skills einschließlich ihrer Metadaten bytegleich. Die [Agentenzuordnung](#agentenzuordnung-nach-der-abnahme) ist entschieden, die Formate sind nur mit Testdaten belegt. | [Installation und Vorschau](../../tests/test_module_lifecycle.py), [Skill-Update und Entfernung](../../tests/test_skill_frontmatter.py), [Agentenformate](../../tests/test_module_selection.py) |
 | REQ-04 | Nur eigene, unveränderte oder nach Wiederherstellung ausdrücklich bestätigte Ziele wechseln. Der Status erkennt ersetzte verwaltete Ordner. Abweichende Clientordner dürfen weder Programmier- noch Kundenprojekte berühren. | [Altstand 0.1.7](../../tests/test_update_compatibility.py), [Altstand 0.2.0](../../tests/test_legacy020.py), [Eigentum](../../tests/test_package_inventory.py), [Ordner und Übernahme](../../tests/test_restored_files.py) |
 | REQ-05 | Entfernung anhand des geprüften Registers funktioniert auch bei nicht erreichbarer Zusatzquelle. Ein neuer, geänderter oder entfallender Beitrag hebt die Freigaben des beitragenden Moduls auf. Die Rücknahme stellt sie wieder her. Einrichtung und Aktivierungen sind einzeln bestätigt. | [Modullebenslauf](../../tests/test_module_lifecycle.py), [Erweiterungen und Einrichtung](../../tests/test_module_selection.py) |
 | REQ-06, REQ-07 | Das [Journal](../../scripts/transaction.py) bindet vor dem ersten Eingriff alte und neue Objekte. [Ordner](../../scripts/directory_moves.py) werden ebenfalls vorab vorbereitet. Ein Prozesswechsel braucht keinen alten Gesprächsstand oder unveränderte Quellen. | [Harte Abbrüche, Rücknahme und fremde Änderungen](../../tests/test_recovery.py), [gleichzeitige Eingriffe](../../tests/test_package_inventory.py), [Übernahme vor und nach dem Journaltausch](../../tests/test_restored_files.py) |
@@ -149,7 +163,7 @@ Axel hat am 12.12.2026 alle fünf Rückfragen beantwortet und nach der Nacharbei
 | Thema | Entscheidung | Folge |
 | --- | --- | --- |
 | [Produktivvergleich](schritt-3/produktiv.md) | Die dokumentierten Messgrenzen sind für isolierte Testprofile akzeptiert. | Die beobachteten Abweichungen bleiben mit offener Ursache dokumentiert. Keine Aussage über die vollständige Unverändertheit aller produktiven Dateien. |
-| Agenten | Die reale Feld- und Modellzuordnung bleibt als Teil von REQ-03 offen. Vor Schritt 4 mit Axel klären. | Der synthetische Formattest belegt die Erzeugung und den unveränderten Text. Module mit echten Agenten bleiben bis zur gesonderten Freigabe der Zuordnung gesperrt. |
+| Agenten | Bei der Abnahme noch offen, anschließend [von Axel entschieden](#agentenzuordnung-nach-der-abnahme). | Der Formattest belegt die Erzeugung und den unveränderten Text mit Testdaten. Bis zur Umsetzung der Zuordnung sperrt der Installer weiterhin Module mit echten Agenten. |
 | Betriebssystem | Der Installer prüft die vom Modul benannten Werkzeuge über die zentrale Hostzuordnung. Vorerst kein zusätzliches Betriebssystemfeld. | Ein auf beiden Systemen verfügbares Werkzeug erfordert keine Bindung an einen bestimmten Host. |
 | [Umgebungsvariablen](../../.aios/belege/schritt-3/zweitmeinung.md#umgebungsvariablen) | Für Schritt 3 bleibt die Sperre bei fehlendem Variablennamen bestehen. Bei reinen Laufzeitvoraussetzungen soll die Installation künftig warnen und erst die betroffene Nutzung blockieren. | Heute blockiert ein fehlender Name bereits die Vorschau. Ein leerer Wert genügt und belegt keinen Zugang. Das Setup erhält die Testvariable nicht. Keine echten Schlüssel verwenden. |
 | [Kopfzeilen von Skills](#nacharbeit-für-die-skill-kopfzeilen) | Mehrzeilige und strukturierte Felder vor der Abnahme unterstützen und prüfen. | Der Installer prüft [die unterstützten Schreibweisen](../../docs/installer.md#kopfzeilen-von-skills), lässt die Quelldatei unverändert und hält die Einzeilenregel für Agenten getrennt. |
@@ -161,7 +175,7 @@ Weitere bereits bekannte Grenzen bleiben bestehen.
 | [Dateien und Ordner](../../.aios/belege/schritt-3/zweitmeinung.md#wenn-der-originalinhalt-wiederhergestellt-ist) | Axel hat die ausdrückliche Übernahme bytegleicher Dateien nach Abschluss und die Korrektur der Ordneranzeige bestätigt. Ersatzordner lassen sich nicht übernehmen. | Vor der Bestätigung Pfad und Herkunft prüfen. Bei offenem Vorgang das unveränderte Ausgangsobjekt erhalten. |
 | [Weitere Befunde](../../.aios/belege/schritt-3/zweitmeinung.md#weitere-aussagen-des-bug-scans) | Eine neue Codex-Override-Datei blockierte Update und Deinstallation. Die Rücknahme der Installation gelang. Nach einer Deinstallation sperrten eine andere Clientauswahl oder ein anderer Ausgabepfad die Neuinstallation. Ein gescheiterter separater Profilimport konnte die bisherigen Rechte auf `0600` einschränken. | Die ursprünglichen Bindungen im Testprofil beibehalten, fremde Dateien schützen und nach einem gescheiterten Profiltransfer die Rechte mitprüfen. |
 
-Die Zuordnungen für macOS und Linux wurden mit Testdaten geprüft. Der lokale Docker-Zugang antwortete beim Abruf der vorhandenen Images nicht rechtzeitig. Es wurde kein Dienst gestartet und kein Image geladen. Einen Linux-Containerlauf und die native Clientabnahme verlangt Schritt 6. Für Schritt 3 sind nur Dateioperationen, Testeinrichtungen und Freigabezustände nachgewiesen. Weder echte Jobs noch Hooks, MCP-Server oder Modelle wurden durch den Installer gestartet.
+Beim Mac-Lauf wurden die Zuordnungen für macOS und Linux mit Testdaten geprüft. Der lokale Docker-Zugang antwortete beim Abruf der vorhandenen Images nicht rechtzeitig. Der spätere [Linux-Vergleich auf dem VPS](#linux-vergleich-nach-der-abnahme) gilt für den abgenommenen Installer. Für Schritt 6 bleiben der Linux-Test am dann aktuellen Stand und die native Clientabnahme vorgesehen. Für Schritt 3 sind nur Dateioperationen, Testeinrichtungen und Freigabezustände nachgewiesen. Weder echte Jobs noch Hooks, MCP-Server oder Modelle wurden durch den Installer gestartet.
 
 Der bestätigte Einrichtungsbefehl startet direkt benannte Skripte mit den geprüften Bytes. Eine indirekte Python-Einrichtung über `-m` bleibt gesperrt, weil der spätere Import eine zwischenzeitlich ausgetauschte Datei auswählen könnte. Die [Anleitung](../../docs/installer.md#clients-und-freigaben) beschreibt die unterstützten Varianten.
 
@@ -183,4 +197,6 @@ Bei einem Fehler im Testprofil zählt der letzte gesicherte Vorgang. Zuerst `rec
 
 ## Was als Nächstes ansteht
 
-Zunächst den [Linux-Vergleich](#linux-vergleich-nach-der-abnahme) auswerten. Vor Schritt 4 ist die Feld- und Modellzuordnung mit Axel zu klären. Schritt 4 erfordert eine neue Hauptsession, seine eigene Freigabezeile und eine separate Startbestätigung. Die nächste Session beginnt mit dem lesenden Abgleich von Git-Stand, PRD, Plan, Notizen, dieser Übergabe und der [Zweitmeinung](../../.aios/belege/schritt-3/zweitmeinung.md). Nach jeder weiteren Codeänderung an Schritt 3 sind die Tests und beide vollständigen Codex-Prüfungen mit frischen Prüfern zu wiederholen. Die Freigabe für Anthropic war auf die beiden abgeschlossenen Prüfungen begrenzt.
+Axels [Freigabe für Schritt 4](../../docs/PRD.md#abschluss-von-schritt-3-und-freigabe-für-schritt-4) ist im PRD dokumentiert. Der [Startauftrag](schritt-4-startprompt.md) ist für eine neue Hauptsession vorgesehen. Sie prüft Axels persönliche Freigabezeile im Plan und wartet nach ihrer Startmeldung auf die separate Startbestätigung.
+
+Die nächste Session beginnt mit dem lesenden Abgleich von Git-Stand, PRD, Plan, Notizen, dieser Übergabe und der [Zweitmeinung](../../.aios/belege/schritt-3/zweitmeinung.md). Sie berücksichtigt die [entschiedene Agentenzuordnung](#agentenzuordnung-nach-der-abnahme) und die sieben [Punkte aus der zehnten Prüfung](../../docs/coding-ablage.md#aus-der-zehnten-prüfung-durch-codex). Nach jeder weiteren Codeänderung an Schritt 3 sind die Tests und beide vollständigen Codex-Prüfungen mit frischen Prüfern zu wiederholen. Die Freigabe für Anthropic war auf die beiden abgeschlossenen Prüfungen begrenzt.

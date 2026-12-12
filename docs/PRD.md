@@ -1,6 +1,6 @@
 # PRD: AIOS mit Modul AIOS Coding
 
-Stand: 7. Dezember 2026. Grundlage ist das Entscheidungsprotokoll „AIOS, Spartan Forge und OpenBot: Planungsstand“. Dieses PRD enthält nur den gültigen Stand. Bei Widersprüchen zum Protokoll gilt dieses PRD. Innerhalb des PRD hat Abschnitt 14 Vorrang vor den Abschnitten 1 bis 13.
+Stand: 12. Dezember 2026. Grundlage ist das Entscheidungsprotokoll „AIOS, Spartan Forge und OpenBot: Planungsstand“. Dieses PRD enthält nur den gültigen Stand. Bei Widersprüchen zum Protokoll gilt dieses PRD. Innerhalb des PRD hat Abschnitt 14 Vorrang vor den Abschnitten 1 bis 13.
 
 ## 1. Ziel
 
@@ -443,3 +443,11 @@ Axels Entscheidung vom 12.12.2026 gilt für einen Versuch mit dem Installer in i
 **Morgendliche Übergabe und Abnahme.** Axel erhält zuerst einen Kurzbericht mit Belegen zum geprüften Stand und einer Anleitung zum Nachstellen. Er probiert nur bei Bedarf selbst. Der Bericht nennt den nutzbaren Stand, das beobachtete Verhalten im Normalfall und bei Abbruch, die geprüfte Rücknahme, den Erhalt lokaler Änderungen und offene Entscheidungen. Dauer, Nacharbeit und Verbrauch werden angegeben, soweit messbar. Die vollständige Übergabe und der Hash-Vergleich der produktiven Ablage bleiben erforderlich.
 
 Bis zur unabhängigen Zweitmeinung von Anthropic am Morgen bleibt das Ergebnis ein Zwischenstand. Vor der ersten Übermittlung sind Anbieter, vorgesehene Inhalte und mögliche Kosten mit Axel zu klären und von ihm gesondert freizugeben. Ohne diese Freigabe findet keine Übermittlung statt. Axel entscheidet nach der Zweitmeinung über die Abnahme.
+
+### Abschluss von Schritt 3 und Freigabe für Schritt 4
+
+**Axel hat am 12.12.2026 Schritt 3 nach den Prüfungen in isolierten Testprofilen auf macOS und Linux offiziell abgeschlossen und Schritt 4 „AIOS Coding übernehmen“ ausdrücklich freigegeben.** Er hat diese Freigabe im Gespräch erteilt und ihren Eintrag ins PRD beauftragt. Sie gilt ausschließlich für Schritt 4 in einer neuen Hauptsession. Für den Start gelten weiterhin die persönliche Freigabezeile im [Plan](../.aios/PLAN.md#freigaben) und Axels separate Bestätigung nach der Startmeldung.
+
+Für den unabhängigen Prüfer von AIOS Coding gilt die [entschiedene Zuordnung](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#agentenzuordnung-nach-der-abnahme). Name, Beschreibung und knappe Grundanweisungen stimmen in beiden Clients überein. Die fachlichen Prüffragen stehen in den Skills. Der Prüfer übernimmt in Claude Code das Modell der Hauptsession, in Codex deren Modell und Denkaufwand. Diese Vorgabe betrifft den zu bauenden Prüfer. Die Rollen für den Umbau selbst richten sich weiter nach „Modelle und Sessions während des Umbaus“.
+
+Eine optionale Gegenprüfung durch eine andere Modellfamilie oder einen anderen Anbieter im fertigen AIOS ist für die Zeit nach dem Umbau vorgemerkt. Die Freigabe für Schritt 4 umfasst keine weitere Übermittlung an Anthropic und keine produktive Umstellung.
