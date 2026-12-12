@@ -1,4 +1,5 @@
 import hashlib
+import module_fixture
 import importlib.util
 import json
 from pathlib import Path
@@ -11,8 +12,11 @@ from unittest.mock import patch
 
 PACKAGE = Path(__file__).resolve().parents[1]
 SCRIPT = PACKAGE / "scripts/build_package.py"
-SCRIPT_NAMES = {"languages.py", "setup_profile.py", "profile_transfer.py", "check_config.py", "check_register.py",
-                "setup_status.py", "safe_files.py", "package_rules.py", "package_inventory.py"}
+SCRIPT_NAMES = ("languages.py", "setup_profile.py", "profile_transfer.py", "check_config.py", "check_register.py",
+                "setup_status.py", "safe_files.py", "package_rules.py", "package_inventory.py",
+                "module_contract.py", "module_layout.py", "client_mapping.py", "operation_proof.py")
+MAPPING_FILES = ("mapping/claude-code.json", "mapping/codex.json", "mapping/darwin.json",
+                 "mapping/linux.json", "mapping/modul.schema.json")
 
 
 class PackageBuildTests(unittest.TestCase):
@@ -34,12 +38,7 @@ class PackageBuildTests(unittest.TestCase):
 
     def fake_package(self):
         fake = self.root / "fake-package"
-        (fake / "de/regeln").mkdir(parents=True)
-        (fake / "de/regeln/kern.md").write_text("# Kern\n", encoding="utf-8")
-        (fake / "scripts").mkdir()
-        for name in SCRIPT_NAMES:
-            (fake / "scripts" / name).write_text("# synthetic\n", encoding="utf-8")
-        return fake
+        return module_fixture.fixture(fake, names=("demo",))
 
     def test_preview_and_cancel_do_not_write(self):
         preview = self.run_cli("--destination", self.destination)
@@ -53,12 +52,14 @@ class PackageBuildTests(unittest.TestCase):
         result = self.run_cli("--destination", self.destination, "--apply", answer="yes\n")
         self.assertEqual(result.returncode, 0, result.stderr)
         actual = {p.relative_to(self.destination).as_posix() for p in self.destination.rglob("*") if p.is_file()}
-        source_general = {"allgemein/" + p.relative_to(PACKAGE / "de").as_posix() for p in (PACKAGE / "de").rglob("*") if p.is_file() and "__pycache__" not in p.parts}
-        expected = source_general | {f"scripts/{name}" for name in SCRIPT_NAMES} | {"AGENTS.md", "CLAUDE.md", "paket.json"}
+        source_general = {"modules/kern/de/" + p.relative_to(PACKAGE / "module/kern/de").as_posix() for p in (PACKAGE / "module/kern/de").rglob("*") if p.is_file() and "__pycache__" not in p.parts}
+        expected = source_general | {f"scripts/{name}" for name in SCRIPT_NAMES + MAPPING_FILES} | {
+            "AGENTS.md", "CLAUDE.md", "paket.json", "modules/kern/modul.json",
+            "modules/kern/capabilities.json"}
         self.assertEqual(actual, expected)
         manifest = json.loads((self.destination / "paket.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["schema_version"], 1)
-        self.assertEqual(manifest["version"], "0.2.0-dev")
+        self.assertEqual(manifest["schema_version"], 2)
+        self.assertEqual(manifest["version"], "0.3.0-dev")
         self.assertEqual(manifest["language"], "de")
         self.assertEqual({entry["path"] for entry in manifest["files"]}, actual - {"paket.json"})
         for entry in manifest["files"]:
@@ -66,8 +67,8 @@ class PackageBuildTests(unittest.TestCase):
             self.assertFalse(Path(entry["path"]).is_absolute())
         generated = (self.destination / "AGENTS.md").read_text(encoding="utf-8")
         self.assertEqual(generated, (self.destination / "CLAUDE.md").read_text(encoding="utf-8"))
-        self.assertIn("(allgemein/referenzen/externes-schreiben.md)", generated)
-        self.assertTrue(generated.startswith("<!-- Generiert aus allgemein/regeln/kern.md. SHA256: "))
+        self.assertIn("(modules/kern/de/referenzen/externes-schreiben.md)", generated)
+        self.assertTrue(generated.startswith("<!-- Generiert aus modules/kern/de/regeln/kern.md. SHA256: "))
         self.assertNotIn(str(PACKAGE), generated)
         for name in SCRIPT_NAMES:
             help_result = subprocess.run([sys.executable, str(self.destination / "scripts" / name), "--help"], capture_output=True, text=True)
@@ -81,7 +82,7 @@ class PackageBuildTests(unittest.TestCase):
         self.assertNotIn("scripts/check_client_loader.py", names)
         self.assertFalse(any(name.startswith("tests/") or name.startswith("docs/") or "__pycache__" in name for name in names))
         self.assertFalse(any(Path(name).name.startswith(".env") and Path(name).name != ".env.example" for name in names))
-        self.assertFalse(any("profil.md" == Path(name).name and not name.startswith("allgemein/vorlagen/") for name in names))
+        self.assertFalse(any("profil.md" == Path(name).name and not name.startswith("modules/kern/de/vorlagen/") for name in names))
 
     def test_existing_destination_remains_unchanged(self):
         self.destination.mkdir()
@@ -99,12 +100,13 @@ class PackageBuildTests(unittest.TestCase):
         outside = self.root / "outside"
         outside.mkdir()
         (outside / "marker.md").write_text("do not read", encoding="utf-8")
-        (fake / "de/referenzen").symlink_to(outside, target_is_directory=True)
-        with patch.object(builder, "PACKAGE", fake), patch.object(Path, "read_bytes", side_effect=AssertionError("outside read")):
+        (fake / "module/kern/de/referenzen").symlink_to(outside, target_is_directory=True)
+        with patch.object(builder, "PACKAGE", fake), patch.object(
+                builder, "read_relative", side_effect=AssertionError("read before symlink check")):
             with self.assertRaises(builder.BuildError):
                 builder.source_snapshot()
-        (fake / "de/referenzen").unlink()
-        (fake / "de/.env").write_text("SECRET=synthetic", encoding="utf-8")
+        (fake / "module/kern/de/referenzen").unlink()
+        (fake / "module/kern/de/.env").write_text("SECRET=synthetic", encoding="utf-8")
         with patch.object(builder, "PACKAGE", fake):
             with self.assertRaises(builder.BuildError):
                 builder.source_snapshot()
@@ -125,7 +127,7 @@ class PackageBuildTests(unittest.TestCase):
         )
         for name in misplaced:
             with self.subTest(name=name):
-                path = fake / name
+                path = fake / "module/kern" / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("SYNTHETIC_PRIVATE_MARKER", encoding="utf-8")
                 with patch.object(builder, "PACKAGE", fake), patch.object(builder, "read_relative", side_effect=AssertionError("content read")):
@@ -133,18 +135,23 @@ class PackageBuildTests(unittest.TestCase):
                         builder.source_snapshot()
                 path.unlink()
                 if name.split("/")[1] in ("zustand", "wissen", "secrets", "credentials", "journals"):
-                    (fake / "de" / name.split("/")[1]).rmdir()
-        (fake / "de/.env.example").write_text("PLACEHOLDER=\n", encoding="utf-8")
+                    (fake / "module/kern/de" / name.split("/")[1]).rmdir()
+        contract_file = fake / "module/kern/modul.json"
+        contract = json.loads(contract_file.read_text())
+        contract["resources"].append({"id": "example", "source": {"de": "de/.env.example", "en": "en/.env.example"}})
+        contract_file.write_text(json.dumps(contract))
+        (fake / "module/kern/en/.env.example").write_text("PLACEHOLDER=\n")
+        (fake / "module/kern/de/.env.example").write_text("PLACEHOLDER=\n", encoding="utf-8")
         with patch.object(builder, "PACKAGE", fake):
-            self.assertIn(Path("allgemein/.env.example"), builder.source_snapshot())
+            self.assertIn(Path("modules/kern/de/.env.example"), builder.source_snapshot())
 
     def test_transient_source_symlink_is_rejected(self):
         builder = self.load_builder()
         fake = self.fake_package()
         marker = self.root / "outside-marker.md"
         marker.write_text("FOREIGN_MARKER", encoding="utf-8")
-        source = fake / "de/regeln/kern.md"
-        parked = fake / "de/regeln/kern.parked"
+        source = fake / "module/kern/de/regeln/kern.md"
+        parked = fake / "module/kern/de/regeln/kern.parked"
         original_read = builder.read_relative
 
         def swap_during_read(package_fd, relative, expected):
@@ -168,7 +175,7 @@ class PackageBuildTests(unittest.TestCase):
         fake = self.fake_package()
 
         def change_after_preview(_prompt):
-            (fake / "de/regeln/kern.md").write_text("# Changed\n", encoding="utf-8")
+            (fake / "module/kern/de/regeln/kern.md").write_text("# Changed\n", encoding="utf-8")
             return "yes"
 
         with patch.object(builder, "PACKAGE", fake), patch("builtins.input", side_effect=change_after_preview):
@@ -177,7 +184,7 @@ class PackageBuildTests(unittest.TestCase):
         self.assertFalse(self.destination.exists())
 
     def fake_english_package(self):
-        fake = self.fake_package()
+        fake = module_fixture.fixture(self.root / "fake-package", names=("demo",), references=True, template=True)
         for relative, text in (("en/rules/core.md", "# Core\n\nSee [storage](../references/storage.md).\n"),
                                ("en/references/storage.md", "# Storage\n"),
                                ("en/skills/demo/SKILL.md", "---\nname: demo\ndescription: Demo.\n---\nBody\n"),
@@ -185,8 +192,8 @@ class PackageBuildTests(unittest.TestCase):
                                ("en/templates/knowledge/INDEX.md", "# Knowledge index\n"),
                                ("en/templates/project/NOTES.md", "# Project notes\n"),
                                ("en/configuration/paths.template.json", "{}\n"),
-                               ("en/configuration/.env.example", "BLOCKBRAIN_API_KEY=\n")):
-            path = fake / relative
+                               ("en/configuration/.env.example", "EXAMPLE_OPTION=\n")):
+            path = fake / "module/kern" / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
         return fake
@@ -197,17 +204,17 @@ class PackageBuildTests(unittest.TestCase):
         with patch.object(builder, "PACKAGE", fake), patch("builtins.input", return_value="yes"):
             self.assertEqual(builder.main(["--destination", str(self.destination), "--language", "en", "--apply"]), 0)
         actual = {p.relative_to(self.destination).as_posix() for p in self.destination.rglob("*") if p.is_file()}
-        self.assertIn("general/rules/core.md", actual)
-        self.assertIn("general/skills/demo/SKILL.md", actual)
-        self.assertIn("general/templates/knowledge/INDEX.md", actual)
-        self.assertIn("general/configuration/.env.example", actual)
-        self.assertFalse(any(name.startswith(("allgemein/", "de/", "en/")) for name in actual))
+        self.assertIn("modules/kern/en/rules/core.md", actual)
+        self.assertIn("modules/kern/en/skills/demo/SKILL.md", actual)
+        self.assertIn("modules/kern/en/templates/knowledge/INDEX.md", actual)
+        self.assertIn("modules/kern/en/configuration/.env.example", actual)
+        self.assertFalse(any(name.startswith(("modules/kern/de/", "de/", "en/")) for name in actual))
         manifest = json.loads((self.destination / "paket.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["language"], "en")
-        self.assertEqual(manifest["version"], "0.2.0-dev")
+        self.assertEqual(manifest["version"], "8.0.0-dev")
         generated = (self.destination / "AGENTS.md").read_text(encoding="utf-8")
-        self.assertTrue(generated.startswith("<!-- Generated from general/rules/core.md. SHA256: "))
-        self.assertIn("(general/references/storage.md)", generated)
+        self.assertTrue(generated.startswith("<!-- Generated from modules/kern/en/rules/core.md. SHA256: "))
+        self.assertIn("(modules/kern/en/references/storage.md)", generated)
 
     def test_english_private_files_rejected_before_read(self):
         builder = self.load_builder()
@@ -215,7 +222,7 @@ class PackageBuildTests(unittest.TestCase):
         for name in ("en/profile.md", "en/paths.json", "en/projects.md", "en/state/x.json",
                      "en/knowledge/INDEX.md", "en/templates/knowledge/private-note.md"):
             with self.subTest(name=name):
-                path = fake / name
+                path = fake / "module/kern" / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("SYNTHETIC_PRIVATE_MARKER", encoding="utf-8")
                 with patch.object(builder, "PACKAGE", fake), patch.object(builder, "read_relative", side_effect=AssertionError("content read")):

@@ -1,0 +1,37 @@
+REQ-02 und REQ-05. Isolierte Fehltests nach der vierten Leseprüfung.
+Der Einrichtungsbefehl enthält wörtlichen Code. Beim zweiten Fehler
+ändert sich allein der Beitrag des Moduls am Erweiterungspunkt.
+Es wurden keine nativen Einträge, Jobs, Modelle oder Dienste gestartet.
+
+Zwei zusätzliche Proben vor dem Eingriff
+install rejected 1 != 0 : Package operation stopped: Invalid module package: Missing installed command path in demo/setup: print('a/b'). No automatic retry.
+
+initial installed contribution b'first' enabled ['hooks', 'jobs', 'mcp', 'setup']
+update installed contribution b'second' enabled ['hooks', 'jobs', 'mcp', 'setup']
+removed provider installed contribution absent enabled ['hooks', 'jobs', 'mcp', 'setup']
+
+test_module_selection.py  SHA-256 9af236d28a58be076100a93abc45a8a33798b3523b2b96bd3b8feee9ec45ccc8
+FAIL: test_REQ_05_contribution_change_requires_new_activation_and_rollback_restores_it
+AssertionError: True is not false
+FAIL: test_REQ_05_inline_python_text_is_not_a_command_path
+AssertionError: 1 != 0 : Package operation stopped: Invalid module package: Missing installed command path in demo/setup: print('a/b'). No automatic retry.
+FAIL: test_REQ_05_provider_install_and_removal_reset_contributor_setup (provider='added')
+AssertionError: True is not false
+FAIL: test_REQ_05_provider_install_and_removal_reset_contributor_setup (provider='removed')
+AssertionError: True is not false
+Ran 4 tests in 14.214s
+FAILED (failures=4)
+
+test_module_selection.py  SHA-256 053d5d5f98ff01d44f9f8047b84e560767072750ea83d46b5a08db323b6f33fd
+FAIL: test_REQ_05_literal_python_matching_a_declared_filename_stays_text
+AssertionError: 1 != 0 : Package operation stopped: Setup failed: demo/check. Dependent entries remain off. No automatic retry.
+Ran 1 test in 2.579s
+FAILED (failures=1)
+
+Ergebnis der beiden Proben und der gezielten Tests nach dem ersten Eingriff
+module installed, activation True
+initial installed contribution b'first' enabled ['hooks', 'jobs', 'mcp', 'setup']
+update installed contribution b'second' enabled []
+removed provider installed contribution absent enabled []
+Ran 8 tests in 35.156s
+OK

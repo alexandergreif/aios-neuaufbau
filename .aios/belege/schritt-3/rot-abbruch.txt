@@ -1,0 +1,6 @@
+HEAD 48dc0d002724b85aee7cb9f2d4af82353fd9ef47 vor Umbau
+tests/test_recovery.py SHA256 196a1269acb13933062f36b0d0270f5f9341e51eea8974b6c2e157e62287a86d
+FAIL: test_REQ_06_hard_exit_after_publication_resume_new_process (test_recovery.Recovery.test_REQ_06_hard_exit_after_publication_resume_new_process)
+AssertionError: False is not true : No operation journal after first client write
+Ran 1 test in 0.130s
+FAILED (failures=1)

@@ -1,0 +1,19 @@
+# Schritt 3 im isolierten Profil
+
+Stand 12.12.2026. Maßgeblich sind [PRD, insbesondere Abschnitt 14](../../docs/PRD.md) und die [Arbeitsliste](../../docs/zielstruktur.md#8-eingaben-für-schritt-3). Die Kennungen beziehen sich auf den [Umbauplan](../PLAN.md).
+
+## Eingaben und Voraussetzungen
+
+REQ-01, REQ-02. Der Installer verwendet ausschließlich bestätigte Pfade eines Testprofils, dessen Sprache, Clientauswahl und explizit ausgewählte Module aus lokalen Quellen. Der Kern liegt in der Quelle unter `module/kern`. Pro Modul gibt es einen vollständigen Vertrag. Die Version des Kerns stammt aus diesem Vertrag. Für alle Bestandteile müssen Pfade, Eigentümer, Version, Sprache, Herkunft und Lizenz feststellbar sein. Programmbedarf und Umgebungsvariablen werden über Namen deklariert. Werte von Zugangsdaten sind keine Eingaben.
+
+## Beobachtbares Ergebnis
+
+REQ-03, REQ-05, REQ-09. Vorschau und Ablehnung schreiben keine Installation. Erst nach ausdrücklicher Bestätigung werden der Kern und ausgewählte Testmodule unter `modules/<id>` innerhalb der Runtime abgelegt. Das Register weist jeden Zielpfad und Befehlsnamen genau einem Modul zu. Die Skills bleiben bytegleich. Die Clientregeln verweisen auf die bestätigten Pfade. Agententext bleibt in der jeweils erzeugten Fassung erhalten. Die reale Agentenzuordnung bleibt offen. Synthetische Daten prüfen die Formate ohne Modellaufruf. Getrennte Freigaben sind für Einrichtung, Hooks, Jobs und MCP erforderlich. Im Nachtlauf werden keine echten Dienste oder Jobs gestartet. Ein Beitrag zur Zeiterfassung ist optional. Nach Entfernung eines Testmoduls bleiben Profil, Projekte, Ausgaben, fremde Dateien und der Kern erhalten. Die private Ablage des Entscheidungsprotokolls und der drei Inventardateien wird vor dem Entfernen der öffentlichen Kopien byteweise geprüft.
+
+## Fehler und Grenzen
+
+REQ-02, REQ-04, REQ-05. Ungültige Quellen, unzulässige Abhängigkeiten, unklare Lizenzen, Kollisionen, belegte Ziele, unsichere Symlinks und lokale Änderungen führen zu einer Meldung und verhindern die betroffenen Schreibvorgänge. Der Installer rät keine Zuordnung. Updates ersetzen nur nachweislich eigene, unveränderte Dateien und Verweise, auch beim Wechsel vom bisherigen Layout. Änderungen zwischen Vorschau und Ausführung dürfen nicht überschrieben werden. Ein fehlender Anbieter eines Erweiterungspunkts stellt nur den Beitrag zurück.
+
+## Erhalt und Rücknahme
+
+REQ-06, REQ-07, REQ-08. Vor dem ersten Eingriff in verwaltete Ziele liegt eine Sicherung vor. Nach einem Prozessabbruch beschreibt das Journal, welche Schritte sicher fortgesetzt oder umgekehrt werden können. Ein neuer Prozess prüft die tatsächlichen Ziele und die Sicherung. Er darf zwischenzeitlich entstandene Dateien, veränderte Inhalte, ausgetauschte Links und fremde Ersatzobjekte nicht überschreiben oder löschen. Ein unklarer Zustand bleibt als Konflikt stehen. Nach Rücknahme werden Dateien, Links und Register mit dem Ausgangszustand verglichen. Technische Belege bleiben erhalten. Die erneute Installation mit bestehenden Zustandsdateien ist nur nach belegter abgeschlossener Deinstallation, Sicherung und bei leerer oder fehlender Runtime zulässig. Keine Umschaltung einer produktiven Umgebung.

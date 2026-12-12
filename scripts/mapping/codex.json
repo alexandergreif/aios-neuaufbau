@@ -1,0 +1,30 @@
+{
+  "root": ".codex",
+  "rule": "AGENTS.md",
+  "skills": ".agents/skills",
+  "agents": "agents",
+  "agent_suffix": ".toml",
+  "format": "toml",
+  "agent_fields": {},
+  "models": {},
+  "events": {
+    "before-edit": {
+      "event": "PreToolUse",
+      "matcher": "apply_patch"
+    },
+    "before-commit": null
+  },
+  "capabilities": {
+    "discovery": "available_tools",
+    "check": [
+      "connection",
+      "permission",
+      "operation"
+    ],
+    "operations": {
+      "read": "read",
+      "prepare": "prepare",
+      "write": "write"
+    }
+  }
+}

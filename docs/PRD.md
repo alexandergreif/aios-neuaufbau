@@ -113,7 +113,7 @@ Jede Regel hängt an einer Phase und wird bevorzugt als Test oder Skript umgeset
 
 ## 8. Planungsstand, Gedächtnis und Wissensspeicher
 
-**Planungsstand.** Ein Coding-Auftrag nutzt die AIOS-Projektvorlage (`de/vorlagen/projekt`) mit `PLAN.md` für den gültigen Plan und `NOTIZEN.md` für Entscheidungen und Learnings. Eine eigene Aufgabenliste oder Dateistruktur von AIOS Coding entsteht nicht.
+**Planungsstand.** Ein Coding-Auftrag nutzt die AIOS-Projektvorlage (`module/kern/de/vorlagen/projekt`) mit `PLAN.md` für den gültigen Plan und `NOTIZEN.md` für Entscheidungen und Learnings. Eine eigene Aufgabenliste oder Dateistruktur von AIOS Coding entsteht nicht.
 
 **Gedächtnis.** Das fünfstufige Forge-Gedächtnis mit Archivist, Destillation, Anti-Drift und Daemon wird nicht übernommen, weil es nie erprobt wurde. Wiederholte Fehler werden zu Regressionstests (Abschnitt 7), alles andere steht in `NOTIZEN.md`. Eine dritte Datei für Learnings gibt es nicht.
 
@@ -222,7 +222,7 @@ Zwei unabhängige Prüfläufe haben dieses PRD gegen das Entscheidungsprotokoll 
 
 - **Produktive Ablagen sind gesperrt.** Bis zur Freigabe von Schritt 7 schreibt der Agent nie in `~/.claude`, `~/.codex`, `~/.agents`, das echte AIOS-Profil oder eine laufende Installation. Alle Installationen und Tests laufen ausschließlich in isolierten Testzielen. Gesperrt sind auch \~/Library/LaunchAgents und die crontab. Einzige Ausnahme ist das Entladen und Deaktivieren des alten Forge-Daemons vor Schritt 4 samt Rückweg, durch Axel selbst oder auf seinen ausdrücklichen Auftrag, siehe „Änderungen nach Schritt 1“. Jobs werden erst in Schritt 7 nach Axels Freigabe aktiviert. Als produktive Ablage gelten die vom alten AIOS und von Spartan Forge installierten Dateien: Regeln, Skills, Agenten, Hooks, settings und config, Runtime, Profil und Jobs. Sitzungslogs, Caches und Verlauf, die Claude Code und Codex selbst schreiben, sind ausgenommen.
 - **Secrets.** Die Secrets-Datei wird nur nach Pfad und Dateirechten erfasst. Ihr Inhalt wird nie gelesen, ausgegeben, kopiert oder protokolliert. Auf den VPS überträgt Axel sie selbst.
-- **Entscheidungen bleiben bei Axel.** Wo dieses PRD eine Wahl offenlässt oder ein Befund mehrdeutig ist, legt der Agent die Optionen mit Empfehlung vor und wartet. Er entscheidet nicht selbst. Jeder Migrationsschritt beginnt erst nach Axels ausdrücklicher Freigabe.
+- **Entscheidungen bleiben bei Axel.** Wo dieses PRD eine Wahl offenlässt oder ein Befund mehrdeutig ist, legt der Agent die Optionen mit Empfehlung vor und wartet. Er entscheidet nicht selbst. Für unabhängige Arbeiten im ersten Nachtlauf von Schritt 3 gilt die unten beschriebene Ausnahme. Jeder Migrationsschritt beginnt erst nach Axels ausdrücklicher Freigabe.
 - **Kein Löschen ohne Freigabe.** Dateien, Jobs, Regelkopien und Installationen werden nur nach Zuordnung im Bestandsabgleich und ausdrücklicher Freigabe entfernt.
 
 ### Das installierte alte AIOS während des Umbaus
@@ -399,6 +399,8 @@ B und C liegen in zwei getrennten Repos, weil sie verschiedene Eigentümer haben
 
 ### Modelle und Sessions während des Umbaus
 
+Für den ersten Nachtlauf von Schritt 3 und die zugehörige Abnahme gelten die Rollen im Abschnitt „Erster Nachtlauf für Schritt 3“ anstelle der folgenden Tabelle. Für alle anderen Schritte bleibt die Tabelle unverändert.
+
 | Modell | Rolle | Thinking |
 | --- | --- | --- |
 | Fable 5.2 | Hauptsession: plant, entscheidet, entwirft, schreibt Inventar und Übergaben | Maximum |
@@ -423,3 +425,21 @@ Danach stoppt die Session und committet lokal.
 **Start jeder neuen Session.** Die Session liest `docs/PRD.md`, `.aios/PLAN.md`, `.aios/NOTIZEN.md` und die letzte Übergabe. Bevor sie etwas verändert, nennt sie Axel in wenigen Zeilen: den zuletzt abgeschlossenen Schritt, den freigegebenen Schritt, den sie jetzt ausführt, offene Fragen aus der Übergabe und die für diesen Schritt geltenden Grenzen. Sie wartet auf Axels Bestätigung. Fehlt die Freigabezeile oder widersprechen sich die Dateien, stoppt sie und meldet das.
 
 **Änderungen am PRD.** Neue Entscheidungen, die das PRD ändern, trägt die Session nach Axels Zustimmung in `docs/PRD.md` ein und vermerkt sie in `.aios/NOTIZEN.md`. Das PRD bleibt die einzige verbindliche Grundlage.
+
+### Erster Nachtlauf für Schritt 3
+
+Axels Entscheidung vom 12.12.2026 gilt für einen Versuch mit dem Installer in isolierten Testprofilen. Umfang, Abnahme und Rückfallweg aus den Abschnitten 5, 12 und 14 bleiben bestehen. Der Lauf endet mit der Übergabe zu Schritt 3. Schritt 4 beginnt nicht automatisch.
+
+**Start.** Die neue Hauptsession prüft Axels Freigabezeile im Plan. Für diesen einen Lauf ist die von Axel selbst eingetragene Satzform mit Schritt 3, seinem Namen und dem Datum 12.12.2026 dem obigen Muster gleichwertig, wenn er das im Startauftrag ausdrücklich bestätigt. Die Zeile bleibt unverändert. Die Hauptsession wartet nach der Startmeldung auf Axels separate Startbestätigung.
+
+**Umsetzung und Prüfung.** Nachts arbeitet nur Codex. GPT-6.3 Astra mit dem Denkaufwand `Persistent` führt die Hauptsession und setzt Schritt 3 um. Zwei unbeteiligte Codex-Agenten prüfen nur lesend in getrennten, frischen Kontexten. Einer untersucht im Bug-Scan die Zustandsübergänge, der andere prüft im Code-Review die Umsetzung und die Aussagekraft der Tests gegen den Auftrag. Beide erhalten den gesamten aktuellen Änderungsstand einschließlich relevanter lokaler Änderungen. Nach jeder weiteren Codeänderung laufen die Tests und beide vollständigen Prüfungen erneut, jeweils mit neuen Prüfagenten.
+
+**Offene Fragen.** Fehlt eine fachliche Entscheidung oder ist ein Befund mehrdeutig, pausiert die betroffene Arbeit. Astra darf innerhalb von Schritt 3 nur dort weiterarbeiten, wo jede mögliche Antwort zum gleichen Ergebnis führt. Morgens legt Astra die offenen Fragen mit Optionen, Folgen und Empfehlung vor. Alle Schutzgrenzen und ausdrücklichen Regeln für einen vollständigen Stopp gelten weiter, insbesondere bei Keys oder Tenant-Angaben in einem Repo oder dessen Historie.
+
+**Installation.** Im Testprofil hat jedes Modul einschließlich des Kerns unterhalb der Runtime einen eigenen Ordner `modules/<id>/`. Die Quellordner im Repo und die festen Ablageorte der Clients richten sich weiter nach der Zielstruktur und Abschnitt 5. Beim Update prüft der Installer bisherige Verweise und passt nur die von ihm verwalteten, lokal unveränderten Verweise an. Fremde oder lokal geänderte Dateien bleiben bei Konflikten erhalten. Ein Modul nennt die benötigten Werkzeuge. Der Installer prüft ihre Verfügbarkeit und berücksichtigt die Unterschiede zwischen macOS und Linux zentral.
+
+**Fehler.** Bei einem nachweislich im Lauf selbst verursachten Fehler mit eindeutigem Soll belegt Astra das Fehlverhalten zuerst mit einem Regressionstest und korrigiert es selbst. Nach drei erfolglosen Korrekturen desselben Fehlers pausiert die betroffene Arbeit. Reine Testwiederholungen zählen nicht. Astra dokumentiert den Befund und die Versuche. Bei einem bereits bestehenden Fehler belegt Astra die Ursache mit Datei und Zeile, schlägt den kleinsten passenden Fix vor und wartet vor der Umsetzung auf Axels Bestätigung der Diagnose. Bei unklarer Ursache gilt die Regel für offene Fragen.
+
+**Morgendliche Übergabe und Abnahme.** Axel erhält zuerst einen Kurzbericht mit Belegen zum geprüften Stand und einer Anleitung zum Nachstellen. Er probiert nur bei Bedarf selbst. Der Bericht nennt den nutzbaren Stand, das beobachtete Verhalten im Normalfall und bei Abbruch, die geprüfte Rücknahme, den Erhalt lokaler Änderungen und offene Entscheidungen. Dauer, Nacharbeit und Verbrauch werden angegeben, soweit messbar. Die vollständige Übergabe und der Hash-Vergleich der produktiven Ablage bleiben erforderlich.
+
+Bis zur unabhängigen Zweitmeinung von Anthropic am Morgen bleibt das Ergebnis ein Zwischenstand. Vor der ersten Übermittlung sind Anbieter, vorgesehene Inhalte und mögliche Kosten mit Axel zu klären und von ihm gesondert freizugeben. Ohne diese Freigabe findet keine Übermittlung statt. Axel entscheidet nach der Zweitmeinung über die Abnahme.

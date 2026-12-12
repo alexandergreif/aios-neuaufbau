@@ -1,0 +1,25 @@
+{
+  "scheduler": "cron",
+  "scheduler_tool": "crontab",
+  "versions": {
+    "node": [
+      "--version"
+    ],
+    "npm": [
+      "--version"
+    ],
+    "git": [
+      "--version"
+    ],
+    "python3": [
+      "--version"
+    ],
+    "ruby": [
+      "--version"
+    ]
+  },
+  "tools": {
+    "clipboard": "xclip",
+    "open-url": "xdg-open"
+  }
+}

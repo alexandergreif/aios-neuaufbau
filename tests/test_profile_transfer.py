@@ -15,7 +15,7 @@ from unittest.mock import patch
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "profile_transfer.py"
 FIELDS = {
-    "name_anrede": "Alex",
+    "name_anrede": "Sam",
     "rolle": "Entwickler",
     "sprache": "Deutsch",
     "zeitzone": "Europe/Berlin",
@@ -93,7 +93,7 @@ class TransferTests(unittest.TestCase):
                               "--apply", answer="yes\n")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(stat.S_IMODE(dest.stat().st_mode), 0o700)
-        self.assertIn("Alex", (dest / "profil.md").read_text())
+        self.assertIn("Sam", (dest / "profil.md").read_text())
         self.assertFalse((dest / "pfade.json").exists())
         self.assertFalse((dest / "projekte.md").exists())
         self.assertFalse((dest / ".env").exists())
@@ -106,7 +106,7 @@ class TransferTests(unittest.TestCase):
         (dest / "profil.md").write_text(existing)
         (dest / "pfade.json").write_text("local-only")
         preview = self.run_cli("import", "--input", self.export_file, "--profile-dir", dest)
-        self.assertIn("Alt -> Alex", preview.stdout)
+        self.assertIn("Alt -> Sam", preview.stdout)
         self.assertEqual((dest / "profil.md").read_text(), existing)
         result = self.run_cli("import", "--input", self.export_file, "--profile-dir", dest, "--apply", answer="yes\n")
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -156,6 +156,71 @@ class TransferTests(unittest.TestCase):
             with self.assertRaises(module.TransferError):
                 module.export(args)
         self.assertFalse(self.export_file.exists())
+
+    def test_REQ_08_import_preserves_concurrent_replacement_at_last_check(self):
+        module = load_module("transfer_concurrent")
+        self.export_file.write_bytes(module.render_export(module.parse_profile((self.source / "profil.md").read_bytes())))
+        for language, filename in (("de", "profil.md"), ("en", "profile.md")):
+            with self.subTest(language=language):
+                dest = self.root / language
+                dest.mkdir()
+                target = dest / filename
+                target.write_text(profile_text() if language == "de" else english_profile_text())
+                other = dest / "incoming"
+                other.write_bytes(b"foreign replacement")
+                check = module.unchanged
+                checks = []
+
+                def replace_after_check(path, *args):
+                    result = check(path, *args)
+                    if path == target:
+                        checks.append(True)
+                        if len(checks) == 2:
+                            other.replace(target)
+                    return result
+
+                args = SimpleNamespace(input=self.export_file, profile_dir=dest, apply=True, language=language)
+                with patch.object(module, "unchanged", side_effect=replace_after_check), \
+                        patch("builtins.input", return_value="yes"), redirect_stdout(StringIO()):
+                    with self.assertRaises((module.TransferError, OSError)):
+                        module.import_profile(args)
+                self.assertFalse(other.exists())
+                self.assertEqual(target.read_bytes(), b"foreign replacement")
+
+    def test_REQ_08_write_failure_never_unlinks_a_replacement(self):
+        module = load_module("transfer_interrupted")
+        other = self.root / "incoming"
+        other.write_bytes(b"foreign replacement")
+
+        def failed_write(fd):
+            other.replace(self.export_file)
+            raise OSError("deliberate interruption")
+
+        with patch.object(module.os, "fsync", side_effect=failed_write), self.assertRaises(OSError):
+            module.write_new(self.export_file, b"synthetic")
+        self.assertTrue(self.export_file.is_file())
+        self.assertEqual(self.export_file.read_bytes(), b"foreign replacement")
+
+    def test_REQ_08_new_file_created_during_profile_capture_blocks_publication(self):
+        module = load_module("transfer_late")
+        target = self.source / "profil.md"
+        old = target.read_bytes()
+        original = module.safe_files.exclusive_rename_at
+        touched = []
+
+        def after_capture(parent, source, destination):
+            result = original(parent, source, destination)
+            if source == target.name:
+                target.write_bytes(b"occupied")
+                touched.append(target.stat().st_ino)
+            return result
+
+        with patch.object(module.safe_files, "exclusive_rename_at", side_effect=after_capture):
+            with self.assertRaises(module.TransferError):
+                module.replace_profile(target, old, module.fingerprint(target), b"new")
+        self.assertEqual(touched, [target.stat().st_ino])
+        self.assertEqual(target.read_bytes(), b"occupied")
+        self.assertEqual([path.read_bytes() for path in self.source.glob("profil.md.backup-*")], [old])
 
     def test_existing_pid_temp_file_is_preserved(self):
         self.run_cli("export", "--profile-dir", self.source, "--output", self.export_file, "--apply", answer="yes\n")
@@ -222,7 +287,7 @@ class TransferTests(unittest.TestCase):
         result = self.run_cli("import", "--input", self.export_file, "--profile-dir", german, "--language", "de",
                               "--apply", answer="yes\n")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("| Name und Anrede | Alex |", (german / "profil.md").read_text())
+        self.assertIn("| Name und Anrede | Sam |", (german / "profil.md").read_text())
         english = self.root / "en-dest"
         english.mkdir()
         (english / "paths.json").write_text("local-only", encoding="utf-8")
@@ -230,7 +295,7 @@ class TransferTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         text = (english / "profile.md").read_text()
         self.assertIn("# Personal profile", text)
-        self.assertIn("| Name and form of address | Alex |", text)
+        self.assertIn("| Name and form of address | Sam |", text)
         self.assertIn("## Small preferences", text)
         self.assertEqual((english / "paths.json").read_text(), "local-only")
         self.assertFalse((english / "profil.md").exists())

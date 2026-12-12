@@ -1,0 +1,29 @@
+REQ-06 und REQ-07. Zusätzliche Abbrüche während der Rücknahme
+Isolierte Gegenprobe am Stand a1c48bd6a3b54d3cca937ac137e54e58f9199c45c70d81f2c1ab60bf55264afd
+
+sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh --ruecknahmematrix
+
+Isolated profile. Only synthetic modules and local history.
+REQ-06 / REQ-07 darwin 3.13.16
+install  45/45  exit 73 during rollback, resume backward, rolled_back, original files and register OK
+update  23/23  exit 73 during rollback, resume backward, rolled_back, original files and register OK
+uninstall  46/46  exit 73 during rollback, resume backward, rolled_back, original files and register OK
+OK  114  296.814s
+
+Diese Probe beginnt nach einer vollständig ausgeführten Installation, einem
+Update oder einer Deinstallation. Sie ermittelt die Zahl der exklusiven
+Verschiebungen in der Rücknahme. Dann erzeugt sie je Position ein neues
+Profil. Genau wie in der Matrix für den Hinweg endet der Kindprozess direkt
+nach der gewählten Verschiebung mit os._exit(73). Hier führt der Kindprozess
+recovery_plan(..., rollback=True) und execute aus.
+
+Danach fordert der zweite Prozess mit rollback=False eine Fortsetzung an.
+Die zurückgegebene Richtung muss backward sein. Nach der Ausführung verlangt
+der Vergleich den Journalstatus rolled_back und dieselben regulären Dateien,
+Linkziele, Inhalte, Geräte, Inodes, Rechte und das Register wie vor dem Hinweg.
+Technische Belege im Zustandsordner sind ausgenommen. Profil, Projekte und
+Ausgaben werden auch beim Abbruch kontrolliert.
+
+Diese Probe ist unabhängig von den 115 Unterbrechungen auf dem Hinweg.
+Sie kontrolliert exklusive Verschiebungen, nicht beliebige Systemaufrufe.
+Die Zahl der Schritte wurde jeweils gemessen und nicht als Soll vorgegeben.

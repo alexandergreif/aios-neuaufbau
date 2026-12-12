@@ -14,7 +14,10 @@ import check_config as pruefer
 import languages
 import safe_files as sicher
 from setup_profile import reject_symlink_components
-from package_rules import allowed_file
+from package_rules import allowed_old_file, MAPPING_FILES, SCRIPT_NAMES
+import module_contract
+import module_layout
+from client_mapping import mapping
 
 
 class BestandError(ValueError):
@@ -33,7 +36,27 @@ def identity(info):
     return info.st_dev, info.st_ino, info.st_mtime_ns, info.st_size
 
 
-def read_snapshot(path, limit=4 * 1024 * 1024):
+def fingerprint(info):
+    return [*identity(info), info.st_mode, info.st_uid, info.st_gid, info.st_nlink,
+            getattr(info, "st_birthtime_ns", 0)]
+
+
+def token(path):
+    """Metadata only. Never open an unexpected file or follow even a temporary parent link."""
+    try:
+        fd, name = sicher.parent(Path(path))
+    except FileNotFoundError:
+        return None
+    try:
+        try:
+            return fingerprint(os.stat(name, dir_fd=fd, follow_symlinks=False))
+        except FileNotFoundError:
+            return None
+    finally:
+        os.close(fd)
+
+
+def read_snapshot(path, limit=4 * 1024 * 1024, *, private=False):
     parent, name = sicher.parent(path)
     try:
         fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
@@ -41,6 +64,8 @@ def read_snapshot(path, limit=4 * 1024 * 1024):
             before = os.fstat(fd)
             if not stat.S_ISREG(before.st_mode):
                 raise BestandError("Not a regular file")
+            if private and before.st_nlink != 1:
+                raise BestandError("Shared state file")
             chunks = []
             size = 0
             while chunk := os.read(fd, 65536):
@@ -49,7 +74,8 @@ def read_snapshot(path, limit=4 * 1024 * 1024):
                     raise BestandError("Metadata file too large")
                 chunks.append(chunk)
             current = os.stat(name, dir_fd=parent, follow_symlinks=False)
-            if identity(before) != identity(os.fstat(fd)) or identity(before) != identity(current):
+            if (identity(before) != identity(os.fstat(fd)) or identity(before) != identity(current)
+                    or private and current.st_nlink != 1):
                 raise BestandError("File changed during the check")
             sicher.assert_directory_at_path(Path(path).parent, parent)
             return b"".join(chunks), identity(before)
@@ -75,7 +101,10 @@ def manifest_language(manifest):
     """Language of a package manifest. Manifests up to 0.1.7-dev have no field and mean de."""
     if isinstance(manifest, dict) and set(manifest) == {"schema_version", "version", "files"}:
         return languages.DEFAULT
-    fields(manifest, ("schema_version", "version", "language", "files"))
+    names = {"schema_version", "version", "language", "files"}
+    if isinstance(manifest, dict) and manifest.get("schema_version") == 2:
+        names.add("modules")
+    fields(manifest, names)
     if not isinstance(manifest["language"], str) or manifest["language"] not in languages.CODES:
         raise BestandError("Invalid manifest language")
     return manifest["language"]
@@ -83,6 +112,8 @@ def manifest_language(manifest):
 
 def manifest_entries(manifest):
     language = manifest_language(manifest)
+    if manifest["schema_version"] == 2:
+        return module_entries(manifest)
     # Old German script names only in manifests without a language field (0.1.7-dev and older).
     legacy = "language" not in manifest
     if type(manifest["schema_version"]) is not int or manifest["schema_version"] != 1 or not isinstance(manifest["version"], str) or not manifest["version"]:
@@ -94,14 +125,15 @@ def manifest_entries(manifest):
     for item in manifest["files"]:
         fields(item, ("path", "sha256"))
         raw, sha = item["path"], item["sha256"]
-        if not allowed_file(raw, language, legacy_scripts=legacy) or not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{64}", sha):
+        if not allowed_old_file(raw, language, legacy) or not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{64}", sha):
             raise BestandError("Invalid manifest path or hash")
         key = pruefer.comparable_parts(Path(raw))
         if key in comparable:
             raise BestandError("Duplicate manifest path")
         comparable.add(key)
         entries[raw] = sha
-    if languages.get(language).core_path not in entries:
+    lang = languages.get(language)
+    if f"{lang.old_root}/{lang.core}" not in entries:
         raise BestandError("Core rules missing")
     return entries
 
@@ -117,9 +149,11 @@ def areas(config, home):
 
 
 def bindings(config, home, paths, codex=None, claude=None, saved=None):
-    defaults = {"codex": str(home / ".codex"), "claude-code": str(home / ".claude"),
-                "codex_skills": str(home / ".agents/skills")}
+    defaults = {name: str(home / mapping(name)["root"]) for name in ("codex", "claude-code")}
+    defaults["codex_skills"] = str(home / mapping("codex")["skills"])
     wanted = set(config["clients"]) | ({"codex_skills"} if "codex" in config["clients"] else set())
+    if saved is not None and not isinstance(saved, dict):
+        raise BestandError("Invalid bindings")
     result = {key: defaults[key] for key in sorted(wanted)} if saved is None else saved.copy()
     fields(result, wanted)
     for key, override in (("codex", codex), ("claude-code", claude)):
@@ -127,8 +161,10 @@ def bindings(config, home, paths, codex=None, claude=None, saved=None):
             if saved is not None and override != result[key]:
                 raise BestandError("Client binding differs. No automatic migration")
             result[key] = override
-    if "codex_skills" in result and result["codex_skills"] != str(home / ".agents/skills"):
+    if "codex_skills" in result and result["codex_skills"] != defaults["codex_skills"]:
         raise BestandError("Codex skill base must be inside the confirmed home folder")
+    project_roots = [pruefer.parse_path(raw, group, home)
+                     for group in pruefer.ROOT_FIELDS for raw in config["paths"][group]]
     checked = []
     for key, raw in result.items():
         if not isinstance(raw, str) or not raw.startswith("/"):
@@ -139,6 +175,8 @@ def bindings(config, home, paths, codex=None, claude=None, saved=None):
             raise BestandError("Client binding is not canonical")
         if any(pruefer.overlaps(path, Path(value)) for value in paths.values()):
             raise BestandError("Client binding overlaps a protected area")
+        if any(pruefer.overlaps(path, root) for root in project_roots):
+            raise BestandError("Client binding overlaps a project root")
         if any(pruefer.overlaps(path, prior) for prior in checked):
             raise BestandError("Client bindings overlap")
         checked.append(path)
@@ -151,23 +189,33 @@ def targets(paths, clients, bound, manifest):
     lang = languages.get(language)
     runtime = Path(paths["runtime"])
     result = {str(runtime / raw): {"role": "runtime_file", "sha256": sha} for raw, sha in entries.items()}
-    pattern = re.escape(lang.skills_path) + r"/([a-z0-9]+(?:-[a-z0-9]+)*)/SKILL\.md"
+    if manifest["schema_version"] == 2:
+        modules = module_contracts(manifest)
+        result = {str(runtime / entry["path"]): {"role": "runtime_file", "sha256": entry["sha256"],
+                  "owner": entry["owner"]} for entry in manifest["files"]}
+        client_files, _ = module_layout.client_layout(modules, runtime, clients, bound, language, entries)
+        result.update(client_files)
+        result[str(runtime / "paket.json")] = {"role": "runtime_file", "owner": "kern"}
+        module_layout.unique_paths(result)
+        return result
+    pattern = re.escape(f"{lang.old_root}/{lang.skills}") + r"/([a-z0-9]+(?:-[a-z0-9]+)*)/SKILL\.md"
     names = sorted({match.group(1) for raw in entries for match in [re.fullmatch(pattern, raw)] if match})
     if not names:
         raise BestandError("Skill sources missing")
-    result.update(client_targets(runtime, clients, names, bound, language))
+    result.update(client_targets(runtime, clients, names, bound, language, legacy=True))
     result[str(runtime / "paket.json")] = {"role": "runtime_file"}
     return result
 
 
-def client_targets(runtime, clients, names, bound, language=languages.DEFAULT):
+def client_targets(runtime, clients, names, bound, language=languages.DEFAULT, legacy=False):
     """Compute only the own global rules and skill links."""
     runtime = Path(runtime)
-    skills = runtime / languages.get(language).skills_path
+    lang = languages.get(language)
+    skills = runtime / (lang.old_root if legacy else lang.root) / lang.skills
     result = {}
     for client in clients:
         root = Path(bound[client])
-        rule = root / ("AGENTS.md" if client == "codex" else "CLAUDE.md")
+        rule = root / mapping(client)["rule"]
         result[str(rule)] = {"role": "client_rule", "client": client}
         base = Path(bound["codex_skills"]) if client == "codex" else root / "skills"
         for name in names:
@@ -176,27 +224,101 @@ def client_targets(runtime, clients, names, bound, language=languages.DEFAULT):
     return result
 
 
-def make(config, home, bound, contents, generated):
-    paths = areas(config, home)
-    bound = bindings(config, home, paths, saved=bound)
-    manifest = decode(contents[Path("paket.json")])
-    if manifest_language(manifest) != languages.code_of_config(config):
-        raise BestandError("Package language does not match the configuration language")
-    owned = targets(paths, config["clients"], bound, manifest)
-    for path, item in owned.items():
-        if item["role"] == "client_rule":
-            item["sha256"] = digest(generated)
-        elif item["role"] == "runtime_file":
-            item["sha256"] = digest(contents[Path(path).relative_to(paths["runtime"])])
-    return {"schema_version": 2, "status": "installed", "home": str(home), "paths": paths,
-            "clients": config["clients"], "bindings": bound, "manifest": manifest,
-            "manifest_sha256": digest(contents[Path("paket.json")]), "owned": owned}
+def module_contracts(manifest):
+    return {name: entry["contract"] for name, entry in manifest["modules"].items()}
+
+
+def module_entries(manifest):
+    language = manifest["language"]
+    if (type(manifest["schema_version"]) is not int or not isinstance(manifest["modules"], dict)
+            or "kern" not in manifest["modules"] or not isinstance(manifest["files"], list)):
+        raise BestandError("Invalid module manifest")
+    schema = mapping("modul.schema")
+    for name, entry in manifest["modules"].items():
+        fields(entry, ("language", "contract"))
+        module_contract.validate(entry["contract"], name, schema)
+        if entry["language"] != module_layout.effective(entry["contract"], language):
+            raise BestandError("Invalid module language")
+    modules = module_contracts(manifest)
+    if manifest["version"] != modules["kern"]["version"]:
+        raise BestandError("Core version does not match the contract")
+    required = {f"modules/{name}/modul.json" for name in modules}
+    required.update({"modules/kern/capabilities.json", languages.get(language).core_path})
+    shared = {"scripts/" + name for name in SCRIPT_NAMES + MAPPING_FILES} | {"AGENTS.md", "CLAUDE.md"}
+    entries = {}
+    for entry in manifest["files"]:
+        fields(entry, ("path", "sha256", "owner"))
+        raw, owner, sha = entry["path"], entry["owner"], entry["sha256"]
+        if (not isinstance(raw, str) or not isinstance(owner, str) or raw in entries or
+                not isinstance(sha, str) or not re.fullmatch(r"[a-f0-9]{64}", sha)):
+            raise BestandError("Invalid manifest entry")
+        if not (raw in shared and owner == "kern" or module_layout.declared_target(raw, owner, modules, language)):
+            raise BestandError("Undeclared manifest path or owner")
+        entries[raw] = sha
+    module_layout.unique_paths(entries)
+    if not (required | shared) <= entries.keys():
+        raise BestandError("Missing essential module files")
+    return entries
+
+
+def commands_for(manifest, paths, clients, bound):
+    _, commands = module_layout.client_layout(module_contracts(manifest), Path(paths["runtime"]),
+                                               clients, bound, manifest["language"],
+                                               {entry["path"] for entry in manifest["files"]})
+    return commands
+
+
+def inactive(modules):
+    return {name: {group: {item["id"]: False for item in contract.get(group, [])}
+                   for group in ("setup", "hooks", "mcp", "jobs")} for name, contract in modules.items()}
+
+
+def validate_module_state(state, paths, bound):
+    manifest = state["manifest"]
+    modules = module_contracts(manifest)
+    roots = state["sources"]
+    fields(roots, modules)
+    if roots["kern"] != paths["source"]:
+        raise BestandError("Core source changed")
+    for name, raw in roots.items():
+        if (not isinstance(raw, str) or not raw.startswith("/") or raw.startswith("//") or
+                ".." in Path(raw).parts or str(Path(raw)) != raw or raw == "/"):
+            raise BestandError("Invalid module source binding")
+        if raw != paths["source"] and any(pruefer.overlaps(Path(raw), Path(area))
+                                          for area in [*paths.values(), *bound.values()]):
+            raise BestandError("Module source overlaps a protected area")
+    module_contract.validate_selection(modules, roots, state["clients"])
+    if state["commands"] != commands_for(manifest, paths, state["clients"], bound):
+        raise BestandError("Invalid command ownership")
+    expected = inactive(modules)
+    fields(state["activation"], expected)
+    for name, groups in expected.items():
+        status = state["activation"][name]
+        fields(status, groups)
+        for group, items in groups.items():
+            fields(status[group], items)
+            if not all(type(v) is bool for v in status[group].values()):
+                raise BestandError("Invalid activation state")
+        if not all(status["setup"].values()) and any(any(status[k].values()) for k in ("hooks", "jobs", "mcp")):
+            raise BestandError("Activation before successful setup")
 
 
 def validate(state, config, home, codex=None, claude=None):
-    fields(state, ("schema_version", "status", "home", "paths", "clients", "bindings", "manifest", "manifest_sha256", "owned"))
+    try:
+        return _validate(state, config, home, codex, claude)
+    except (module_contract.ContractError, TypeError, KeyError, AttributeError) as error:
+        raise BestandError(f"Invalid inventory: {error}") from error
+
+
+def _validate(state, config, home, codex=None, claude=None):
+    required = {"schema_version", "status", "home", "paths", "clients", "bindings", "manifest",
+                "manifest_sha256", "owned"}
+    current = isinstance(state, dict) and state.get("schema_version") == 3
+    if current:
+        required.update(("commands", "sources", "activation"))
+    fields(state, required)
     paths = areas(config, home)
-    if type(state["schema_version"]) is not int or state["schema_version"] != 2 or state["status"] not in ("installed", "uninstalled"):
+    if type(state["schema_version"]) is not int or state["schema_version"] not in (2, 3) or state["status"] not in ("installed", "uninstalled"):
         raise BestandError("Unsupported completed inventory")
     if state["home"] != str(home) or state["paths"] != paths or state["clients"] != config["clients"]:
         raise BestandError("Inventory and confirmed areas contradict each other")
@@ -204,7 +326,13 @@ def validate(state, config, home, codex=None, claude=None):
         raise BestandError("Installed package language does not match the configuration language. "
                            "An update cannot change the language")
     bound = bindings(config, home, paths, codex, claude, state["bindings"])
+    if current != (state["manifest"]["schema_version"] == 2):
+        raise BestandError("Inventory/manifest version mismatch")
     expected = targets(paths, config["clients"], bound, state["manifest"])
+    if current:
+        validate_module_state(state, paths, bound)
+        if state["manifest_sha256"] != digest(encoded(state["manifest"])):
+            raise BestandError("Manifest digest does not match declared ownership")
     if not isinstance(state["manifest_sha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", state["manifest_sha256"]):
         raise BestandError("Invalid manifest hash")
     fields(state["owned"], expected)
@@ -235,10 +363,18 @@ def verify_manifest(state):
 def check_target(path, item):
     path = Path(path)
     if item is None:
-        reject_symlink_components(path.parent)
-        if path.exists() or path.is_symlink():
-            raise BestandError(f"Unknown occupied target: {path}")
-        return None
+        try:
+            fd, name = sicher.parent(path)
+        except FileNotFoundError:
+            return None
+        try:
+            try:
+                os.stat(name, dir_fd=fd, follow_symlinks=False)
+            except FileNotFoundError:
+                return None
+        finally:
+            os.close(fd)
+        raise BestandError(f"Unknown occupied target: {path}")
     parent, name = sicher.parent(path)
     try:
         info = os.stat(name, dir_fd=parent, follow_symlinks=False)
@@ -283,50 +419,40 @@ def operation_lock(state_dir):
         os.close(parent)
 
 
-def publish(path, value, previous=None):
-    """Publish atomically. An unexpectedly swapped previous object is kept."""
+def publish(path, value, previous=None, *, prepared=None):
+    """Publish a journal atomically, retaining its predecessor inside this operation's backup."""
     path = Path(path)
+    base = path.parent / "sicherungen" / str(uuid.UUID(value["id"]))
+    slot = base / ("journal-" + uuid.uuid4().hex + ".json")
     parent, name = sicher.parent(path)
-    temp = ".aios-bestand-" + uuid.uuid4().hex
-    created = None
-    exchanged = False
     try:
-        data = encoded(value)
-        created = sicher.exclusive_file(path.parent / temp, data)
-        staged_data, staged_token = read_snapshot(path.parent / temp)
-        if staged_data != data or staged_token[:2] != (created.st_dev, created.st_ino):
-            raise BestandError("Prepared metadata was changed")
-        sicher.assert_directory_at_path(path.parent, parent)
-        if previous is None:
-            sicher.exclusive_rename_at(parent, temp, name)
-        else:
-            if read_snapshot(path) != previous:
-                raise BestandError("Completed inventory was changed")
-            sicher.exchange_at(parent, temp, name)
-            exchanged = True
-            captured = os.stat(temp, dir_fd=parent, follow_symlinks=False)
-            if identity(captured) != previous[1]:
-                raise BestandError(f"Unexpected metadata object kept at {path.parent / temp}")
-            if read_snapshot(path.parent / temp) != previous:
-                raise BestandError(f"Changed metadata object kept at {path.parent / temp}")
-        current = read_snapshot(path)
-        if current[0] != data or current[1][:2] != (created.st_dev, created.st_ino):
-            raise BestandError("Published metadata was replaced")
-        os.fsync(parent)
-        sicher.assert_directory_at_path(path.parent, parent)
-        if exchanged:
-            # Only the previously identified own old object under the random name.
-            captured = os.stat(temp, dir_fd=parent, follow_symlinks=False)
-            if identity(captured) != previous[1]:
-                raise BestandError(f"Metadata remainder changed, kept at {path.parent / temp}")
-            os.unlink(temp, dir_fd=parent)
+        archive = sicher.directory(base)
+        try:
+            data = encoded(value)
+            created = sicher.exclusive_file(slot, data)
+            snapshot = read_snapshot(slot, private=True)
+            if snapshot[0] != data or snapshot[1][:2] != (created.st_dev, created.st_ino):
+                raise BestandError("Prepared metadata was changed")
+            if prepared is not None:
+                prepared(snapshot)
+            sicher.assert_directory_at_path(path.parent, parent)
+            sicher.assert_directory_at_path(base, archive)
+            if previous is None:
+                sicher.exclusive_move_at(archive, slot.name, parent, name)
+            else:
+                if read_snapshot(path, private=True) != previous:
+                    raise BestandError("Journal was changed")
+                sicher.exchange_move_at(archive, slot.name, parent, name)
+                captured = os.stat(slot.name, dir_fd=archive, follow_symlinks=False)
+                if identity(captured) != previous[1] or read_snapshot(slot, private=True) != previous:
+                    raise BestandError(f"Unexpected metadata object retained at {slot}")
+            if read_snapshot(path, private=True) != snapshot:
+                raise BestandError("Published metadata was replaced")
+            os.fsync(archive)
             os.fsync(parent)
+            sicher.assert_directory_at_path(base, archive)
+            sicher.assert_directory_at_path(path.parent, parent)
+        finally:
+            os.close(archive)
     finally:
-        if not exchanged:
-            try:
-                current = os.stat(temp, dir_fd=parent, follow_symlinks=False)
-                if created is not None and (current.st_dev, current.st_ino) == (created.st_dev, created.st_ino):
-                    os.unlink(temp, dir_fd=parent)
-            except FileNotFoundError:
-                pass
         os.close(parent)

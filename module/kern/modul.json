@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "id": "kern",
+  "version": "0.3.0-dev",
+  "class": "A",
+  "origin": {
+    "type": "own"
+  },
+  "license": {
+    "status": "own"
+  },
+  "languages": [
+    "de",
+    "en"
+  ],
+  "clients": [
+    "claude-code",
+    "codex"
+  ],
+  "requires": {
+    "runtime": [
+      {
+        "name": "python3",
+        "min": "3.9"
+      }
+    ]
+  },
+  "rules": {
+    "de": "de/regeln/kern.md",
+    "en": "en/rules/core.md"
+  },
+  "skills": [
+    {
+      "id": "aios-audit",
+      "source": {
+        "de": "de/skills/aios-audit",
+        "en": "en/skills/aios-audit"
+      }
+    },
+    {
+      "id": "aufgabenassistenz",
+      "source": {
+        "de": "de/skills/aufgabenassistenz",
+        "en": "en/skills/task-assistant"
+      },
+      "uses": [
+        "tasks.read",
+        "tasks.prepare",
+        "tasks.write",
+        "messages.read",
+        "mail.read",
+        "calendar.read",
+        "calendar.prepare",
+        "calendar.write"
+      ]
+    },
+    {
+      "id": "auftrag-vorbereiten",
+      "source": {
+        "de": "de/skills/auftrag-vorbereiten",
+        "en": "en/skills/prepare-brief"
+      }
+    },
+    {
+      "id": "frontend-gestaltung",
+      "source": {
+        "de": "de/skills/frontend-gestaltung",
+        "en": "en/skills/ui-design"
+      }
+    },
+    {
+      "id": "humanizer",
+      "source": {
+        "de": "de/skills/humanizer",
+        "en": "en/skills/humanizer"
+      },
+      "origin": {
+        "type": "third-party",
+        "source": "blader/humanizer@a32f24407364c74c812b43c15926d638bee1e072"
+      },
+      "license": {
+        "status": "licensed",
+        "spdx": "MIT",
+        "files": [
+          "de/skills/humanizer/LICENSE",
+          "en/skills/humanizer/LICENSE"
+        ]
+      }
+    },
+    {
+      "id": "pr-review",
+      "source": {
+        "de": "de/skills/pr-review",
+        "en": "en/skills/pr-review"
+      }
+    },
+    {
+      "id": "precommit-review",
+      "source": {
+        "de": "de/skills/precommit-review",
+        "en": "en/skills/precommit-review"
+      }
+    },
+    {
+      "id": "prompt-berater",
+      "source": {
+        "de": "de/skills/prompt-berater",
+        "en": "en/skills/prompt-advisor"
+      }
+    },
+    {
+      "id": "prozessanalyse",
+      "source": {
+        "de": "de/skills/prozessanalyse",
+        "en": "en/skills/process-analysis"
+      }
+    },
+    {
+      "id": "recherche",
+      "source": {
+        "de": "de/skills/recherche",
+        "en": "en/skills/research"
+      }
+    },
+    {
+      "id": "review-kommentare",
+      "source": {
+        "de": "de/skills/review-kommentare",
+        "en": "en/skills/review-comments"
+      }
+    },
+    {
+      "id": "skill-builder",
+      "source": {
+        "de": "de/skills/skill-builder",
+        "en": "en/skills/skill-builder"
+      }
+    },
+    {
+      "id": "system-retro",
+      "source": {
+        "de": "de/skills/system-retro",
+        "en": "en/skills/system-retro"
+      }
+    },
+    {
+      "id": "tagesstart",
+      "source": {
+        "de": "de/skills/tagesstart",
+        "en": "en/skills/daily-briefing"
+      },
+      "uses": [
+        "calendar.read",
+        "tasks.read",
+        "tickets.read",
+        "messages.read",
+        "mail.read"
+      ]
+    },
+    {
+      "id": "terminnachbereitung",
+      "source": {
+        "de": "de/skills/terminnachbereitung",
+        "en": "en/skills/meeting-follow-up"
+      },
+      "uses": [
+        "meetings.read",
+        "tasks.prepare",
+        "mail.prepare",
+        "knowledge.read"
+      ]
+    },
+    {
+      "id": "terminvorbereitung",
+      "source": {
+        "de": "de/skills/terminvorbereitung",
+        "en": "en/skills/meeting-prep"
+      },
+      "uses": [
+        "calendar.read",
+        "tasks.read",
+        "messages.read",
+        "mail.read",
+        "meetings.read",
+        "knowledge.read"
+      ]
+    },
+    {
+      "id": "unterlagen",
+      "source": {
+        "de": "de/skills/unterlagen",
+        "en": "en/skills/presentation-materials"
+      }
+    },
+    {
+      "id": "use-case-konzept",
+      "source": {
+        "de": "de/skills/use-case-konzept",
+        "en": "en/skills/use-case-concept"
+      }
+    },
+    {
+      "id": "wochenplanung",
+      "source": {
+        "de": "de/skills/wochenplanung",
+        "en": "en/skills/weekly-planning"
+      },
+      "uses": [
+        "calendar.read",
+        "calendar.prepare",
+        "calendar.write",
+        "tasks.read",
+        "tasks.prepare",
+        "tasks.write",
+        "tickets.read"
+      ]
+    },
+    {
+      "id": "wochenreview",
+      "source": {
+        "de": "de/skills/wochenreview",
+        "en": "en/skills/weekly-review"
+      },
+      "uses": [
+        "calendar.read",
+        "tasks.read",
+        "timetracking.read"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "unterlagen",
+      "source": {
+        "de": "de/werkzeuge/unterlagen",
+        "en": "en/tools/materials"
+      }
+    },
+    {
+      "id": "praesentationen",
+      "source": {
+        "de": "de/werkzeuge/praesentationen",
+        "en": "en/tools/presentations"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "id": "capabilities",
+      "source": "capabilities.json"
+    },
+    {
+      "id": "referenzen",
+      "source": {
+        "de": "de/referenzen",
+        "en": "en/references"
+      }
+    },
+    {
+      "id": "vorlagen",
+      "source": {
+        "de": "de/vorlagen",
+        "en": "en/templates"
+      }
+    },
+    {
+      "id": "konfiguration",
+      "source": {
+        "de": "de/konfiguration",
+        "en": "en/configuration"
+      }
+    }
+  ],
+  "extension_points": [
+    "pr-review",
+    "timetracking",
+    "use-case-konzept"
+  ]
+}

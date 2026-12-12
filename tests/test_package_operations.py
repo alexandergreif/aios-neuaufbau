@@ -1,6 +1,7 @@
 """Only synthetic package sources, profiles and client folders."""
 from contextlib import ExitStack, redirect_stdout, redirect_stderr
 import io
+import module_fixture
 import json
 from urllib.parse import quote
 import os
@@ -28,9 +29,7 @@ class PackageOperationTests(unittest.TestCase):
         self.home = self.root / "home"
         self.home.mkdir()
         self.source = self.root / "source"
-        (self.source / "scripts").mkdir(parents=True)
-        for name in paket_bauen.SCRIPT_NAMES:
-            (self.source / "scripts" / name).write_bytes((PACKAGE / "scripts" / name).read_bytes())
+        module_fixture.fixture(self.source)
         self.put_source("de/regeln/kern.md", b"# Synthetic core\n")
         self.put_source("de/skills/alpha/SKILL.md", b"alpha")
         self.put_source("de/skills/alpha/old.txt", b"old")
@@ -55,9 +54,7 @@ class PackageOperationTests(unittest.TestCase):
         self.runtime = self.home / "runtime"
 
     def put_source(self, relative, value):
-        path = self.source / relative
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(value)
+        module_fixture.put(self.source, relative, value)
 
     def install(self, custom=False):
         args = ["--config", str(self.config_path), "--home", str(self.home), "--apply"]
@@ -70,8 +67,8 @@ class PackageOperationTests(unittest.TestCase):
     def changed_source(self):
         self.put_source("de/skills/alpha/SKILL.md", b"changed alpha")
         self.put_source("de/regeln/kern.md", b"# Changed synthetic core\n")
-        (self.source / "de/skills/alpha/old.txt").unlink()
-        self.put_source("de/skills/beta/SKILL.md", b"beta")
+        (self.source / "module/kern/de/skills/alpha/old.txt").unlink()
+        module_fixture.add_beta(self.source)
 
     def plan(self, action="update"):
         return betrieb.plan(action, self.config_path, self.home)
@@ -88,11 +85,9 @@ class PackageOperationTests(unittest.TestCase):
     def test_install_update_status_uninstall_with_private_read_guard(self):
         self.install(custom=True)
         self.changed_source()
-        foreign = self.runtime / "allgemein/skills/alpha/foreign.txt"
+        foreign = self.runtime / "modules/kern/de/skills/alpha/foreign.txt"
         foreign.write_bytes(b"foreign")
         before_manifest = bestand.read_snapshot(self.state_dir / "bestand.json")[0]
-        original_open = os.open
-        private_strings = {str(path) for path in self.markers}
         private_inodes = {path.stat().st_ino for path in self.markers}
         original_read = os.read
         def guarded_read(fd, size):
@@ -108,7 +103,8 @@ class PackageOperationTests(unittest.TestCase):
             self.assertIn("# Changed synthetic core", updated_rule)
             self.assertIn(f"Profil: [profil.md](<{quote(str(self.profile / 'profil.md'), safe='/')}>)", updated_rule)
             self.assertTrue((self.home / ".agents/skills/beta").is_symlink())
-            self.assertEqual(len(list((self.state_dir / "sicherungen").glob("*/*.md"))), 2)
+            backups = (self.state_dir / "sicherungen").glob("*/*/before")
+            self.assertEqual(sum(b"Lokale Konfiguration" in path.read_bytes() for path in backups), 2)
             self.run_operation("uninstall")
             self.assertEqual(einrichtungsstatus.inspect(self.config_path, self.home)["status"], "uninstalled")
         self.assertEqual(foreign.read_bytes(), b"foreign")
@@ -129,27 +125,29 @@ class PackageOperationTests(unittest.TestCase):
 
     def test_all_own_roles_modified_or_missing_block_before_mutation(self):
         self.install()
-        for target in (self.runtime / "allgemein/regeln/kern.md", self.home / ".codex/AGENTS.md"):
-            original = target.read_bytes()
+        for target in (self.runtime / "modules/kern/de/regeln/kern.md", self.home / ".codex/AGENTS.md"):
+            saved = target.with_name("parked")
+            target.rename(saved)
             target.write_bytes(b"local edit")
             with self.assertRaises(bestand.BestandError):
                 self.plan("uninstall")
             target.unlink()
-            with self.assertRaises(FileNotFoundError):
+            with self.assertRaises(bestand.BestandError):
                 self.plan()
-            target.write_bytes(original)
+            saved.rename(target)
         link = self.home / ".agents/skills/alpha"
         link.unlink()
         link.symlink_to(self.home / "output")
         with self.assertRaises(bestand.BestandError):
             self.plan("uninstall")
-        self.assertFalse((self.state_dir / "operation.json").exists())
+        journal = json.loads((self.state_dir / "operation.json").read_bytes())
+        self.assertEqual((journal["action"], journal["status"]), ("install", "completed"))
         self.assert_private_unchanged()
 
     def test_unknown_new_target_blocks(self):
         self.install()
         self.changed_source()
-        target = self.runtime / "allgemein/skills/beta/SKILL.md"
+        target = self.runtime / "modules/kern/de/skills/beta/SKILL.md"
         target.parent.mkdir()
         target.write_bytes(b"foreign")
         with self.assertRaises(bestand.BestandError):
@@ -164,22 +162,24 @@ class PackageOperationTests(unittest.TestCase):
         with redirect_stdout(io.StringIO()) as output:
             self.assertEqual(betrieb.main("update", args), 0)
         self.assertIn("manifest SHA256", output.getvalue())
-        self.assertIn(str(self.runtime / "allgemein/skills/beta/SKILL.md"), output.getvalue())
+        self.assertIn(str(self.runtime / "modules/kern/de/skills/beta/SKILL.md"), output.getvalue())
         with patch("builtins.input", return_value="no"), redirect_stdout(io.StringIO()):
             self.assertEqual(betrieb.main("update", args + ["--apply"]), 0)
         self.assertEqual((self.state_dir / "bestand.json").read_bytes(), before)
-        self.assertFalse((self.state_dir / "operation.json").exists())
+        journal = json.loads((self.state_dir / "operation.json").read_bytes())
+        self.assertEqual((journal["action"], journal["status"]), ("install", "completed"))
 
     def test_raced_target_after_preview_preserved(self):
         self.install()
         self.changed_source()
         planned = self.plan()
-        target = self.runtime / "allgemein/skills/alpha/SKILL.md"
+        target = self.runtime / "modules/kern/de/skills/alpha/SKILL.md"
         target.write_bytes(b"foreign replacement")
         with self.assertRaises(bestand.BestandError):
             betrieb.execute(planned, self.config_path, self.home)
         self.assertEqual(target.read_bytes(), b"foreign replacement")
-        self.assertFalse((self.state_dir / "operation.json").exists())
+        journal = json.loads((self.state_dir / "operation.json").read_bytes())
+        self.assertEqual((journal["action"], journal["status"]), ("install", "completed"))
 
     def test_mid_operation_failure_preserves_old_bestand_and_blocks_repeat(self):
         self.install()
@@ -209,12 +209,12 @@ class PackageOperationTests(unittest.TestCase):
         self.install()
         self.changed_source()
         before = (self.state_dir / "bestand.json").read_bytes()
-        original = bestand.publish
-        def failing(path, value, previous=None):
-            if Path(path).name == "bestand.json":
+        original = betrieb.sicher.exclusive_move_at
+        def failing(source_fd, first, target_fd, second):
+            if first == "bestand.json":
                 raise OSError("synthetic state commit failure")
-            return original(path, value, previous)
-        with patch.object(bestand, "publish", side_effect=failing):
+            return original(source_fd, first, target_fd, second)
+        with patch.object(betrieb.sicher, "exclusive_move_at", side_effect=failing):
             with self.assertRaises(OSError):
                 self.run_operation()
         self.assertEqual((self.state_dir / "bestand.json").read_bytes(), before)
@@ -232,11 +232,11 @@ class PackageOperationTests(unittest.TestCase):
         with self.assertRaises((bestand.BestandError, FileNotFoundError)):
             betrieb.plan("uninstall", self.config_path, wrong_home)
 
-    def test_legacy_state_is_readonly_and_not_migrated(self):
+    def test_incomplete_modular_inventory_is_not_treated_as_legacy(self):
         self.install()
         (self.state_dir / "bestand.json").unlink()
-        self.assertEqual(einrichtungsstatus.inspect(self.config_path, self.home)["status"], "present")
-        with self.assertRaises(FileNotFoundError):
+        self.assertEqual(einrichtungsstatus.inspect(self.config_path, self.home)["status"], "limited")
+        with self.assertRaises(bestand.BestandError):
             self.plan("uninstall")
         self.assertFalse((self.state_dir / "bestand.json").exists())
 
@@ -256,7 +256,8 @@ class PackageOperationTests(unittest.TestCase):
         self.changed_source()
         with self.assertRaises(bestand.BestandError):
             betrieb.execute(planned, self.config_path, self.home)
-        self.assertFalse((self.state_dir / "operation.json").exists())
+        journal = json.loads((self.state_dir / "operation.json").read_bytes())
+        self.assertEqual((journal["action"], journal["status"]), ("install", "completed"))
 
 
 if __name__ == "__main__":

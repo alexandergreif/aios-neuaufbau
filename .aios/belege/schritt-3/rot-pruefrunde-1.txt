@@ -1,0 +1,64 @@
+Schritt 3, Auszüge der ersten fehlgeschlagenen Gegenproben nach Prüfrunde 1.
+Nur künstliche Daten. Die Dateinamen sind die Testmethoden ohne lokale Pfade.
+Die Prüfsummen beziehen sich auf die damaligen Dateien in den isolierten Testkopien.
+
+test_recovery.py  SHA-256 9412d8cb97e32d547d2d077d7dd6e118ecd98a80db2b5832cfac66013a31ec2d
+FAIL: test_REQ_04_status_and_operations_reject_the_same_incomplete_evidence
+FAIL: test_REQ_04_status_and_operations_reject_the_same_incomplete_evidence
+FAIL: test_REQ_04_status_and_operations_reject_the_same_incomplete_evidence
+FAIL: test_REQ_04_status_and_operations_reject_the_same_incomplete_evidence
+Ran 1 test in 5.786s
+FAILED (failures=4)
+
+test_module_selection.py  SHA-256 491630d867f00db28ac7a55f6ac6497b852d58c24a24a1c5185b4ac3cd3086e2
+FAIL: test_REQ_05_completed_setup_requires_receipt_for_status_and_update
+FAIL: test_REQ_05_setup_uses_verified_bytes_when_parent_is_replaced
+FAIL: test_REQ_05_setup_uses_verified_bytes_when_script_is_edited_in_place
+FAIL: test_REQ_05_setup_uses_verified_bytes_when_script_is_replaced
+Ran 4 tests in 14.763s
+FAILED (failures=4)
+
+test_profile_transfer.py  SHA-256 ac7a32cdd3f97e6118e01feff21fac3a0d263dd1950aaec08fe562395482124e
+FAIL: test_REQ_08_import_preserves_concurrent_replacement_at_last_check
+FAIL: test_REQ_08_import_preserves_concurrent_replacement_at_last_check
+FAIL: test_REQ_08_write_failure_never_unlinks_a_replacement
+Ran 2 tests in 0.017s
+FAILED (failures=3)
+
+test_staging.py  SHA-256 3b05c771c597320073eb4476cbe931795eb27bfa5de263820f894f258f9123e5
+FAIL: test_REQ_07_build_leaves_reused_name_alone
+FAIL: test_REQ_07_client_preparation_leaves_reused_name_alone
+FAIL: test_REQ_07_failed_publication_keeps_new_content_in_staging
+FAIL: test_REQ_07_journal_keeps_old_object_in_backup_without_unlink
+FAIL: test_REQ_07_profile_setup_leaves_reused_name_alone
+Ran 5 tests in 0.008s
+FAILED (failures=5)
+
+test_package_inventory.py  SHA-256 ae3f5b8e44fdf1ff2b25a2ffc5227696638630d901144decba5dbd2926fdd744
+FAIL: test_REQ_07_journal_does_not_adopt_an_identical_substitute_during_publication
+Ran 1 test in 0.932s
+FAILED (failures=1)
+
+test_module_selection.py  SHA-256 6c28e03509f5231226faf8dcd8bbf6c6f3da0159999ad1e424594e1c6021ac46
+FAIL: test_REQ_02_setup_cannot_load_an_undeclared_extensionless_file_or_directory
+FAIL: test_REQ_02_setup_cannot_load_an_undeclared_extensionless_file_or_directory
+Ran 2 tests in 4.113s
+FAILED (failures=2)
+
+Vergleich zwischen 48dc0d0 und dem damaligen Umbau in Testkopien.
+profile_transfer_48dc0d0 foreign replacement remains after import: False
+profile_transfer_48dc0d0 foreign replacement remains after write failure: False
+profile_transfer foreign replacement remains after import: False
+profile_transfer foreign replacement remains after write failure: False
+
+Vergleich zwischen 48dc0d0 und dem damaligen Umbau in Testkopien.
+old build_package foreign replacement remains: False
+old prepare_client foreign replacement remains: False
+old setup_profile foreign replacement remains: False
+old safe_files foreign addition remains: False
+old journal foreign replacement remains: False
+current build_package foreign replacement remains: False
+current prepare_client foreign replacement remains: False
+current setup_profile foreign replacement remains: False
+current safe_files foreign addition remains: False
+current journal foreign replacement remains: False

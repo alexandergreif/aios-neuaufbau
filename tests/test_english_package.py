@@ -1,10 +1,10 @@
 """English package lifecycle with synthetic sources, profile and client folders only."""
 from contextlib import ExitStack, redirect_stderr, redirect_stdout
 import io
+import module_fixture
 import json
 import os
 from pathlib import Path
-import shlex
 import subprocess
 import sys
 import tempfile
@@ -18,7 +18,6 @@ import build_package
 import install
 import package_inventory as bestand
 import package_operations as operations
-import package_rules
 import setup_status
 
 
@@ -30,9 +29,7 @@ class EnglishLifecycleTests(unittest.TestCase):
         self.home = self.root / "home"
         self.home.mkdir()
         self.source = self.root / "source"
-        (self.source / "scripts").mkdir(parents=True)
-        for name in package_rules.SCRIPT_NAMES:
-            (self.source / "scripts" / name).write_bytes((PACKAGE / "scripts" / name).read_bytes())
+        module_fixture.fixture(self.source, references=True, template=True)
         self.put_source("en/rules/core.md", b"# Synthetic core\n\nSee [storage](../references/storage.md).\n")
         self.put_source("en/references/storage.md", b"# Storage\n")
         self.put_source("en/skills/alpha/SKILL.md", b"alpha")
@@ -59,9 +56,7 @@ class EnglishLifecycleTests(unittest.TestCase):
         self.runtime = self.home / "runtime"
 
     def put_source(self, relative, value):
-        path = self.source / relative
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(value)
+        module_fixture.put(self.source, relative, value)
 
     def install(self):
         args = ["--config", str(self.config_path), "--home", str(self.home), "--apply"]
@@ -75,27 +70,27 @@ class EnglishLifecycleTests(unittest.TestCase):
         output = self.install()
         self.assertIn("Language of rules and skills: en", output)
         self.assertFalse((self.profile / "zustand").exists())
-        self.assertTrue((self.state_dir / "installation.json").is_file())
+        self.assertTrue((self.state_dir / "operation.json").is_file())
         self.assertTrue((self.state_dir / "bestand.json").is_file())
         manifest = json.loads((self.runtime / "paket.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["language"], "en")
-        self.assertEqual(manifest["version"], build_package.VERSION)
-        self.assertTrue((self.runtime / "general/rules/core.md").is_file())
+        self.assertEqual(manifest["version"], "8.0.0-dev")
+        self.assertTrue((self.runtime / "modules/kern/en/rules/core.md").is_file())
         self.assertFalse((self.runtime / "allgemein").exists())
         self.assertTrue((self.runtime / "scripts/languages.py").is_file())
         config_link = quote(str(self.config_path), safe="/")
         profile_link = quote(str(self.profile / "profile.md"), safe="/")
-        reference = quote(str(self.runtime / "general/references/storage.md"), safe="/")
+        reference = quote(str(self.runtime / "modules/kern/en/references/storage.md"), safe="/")
         for rule in (self.home / ".claude/CLAUDE.md", self.home / ".codex/AGENTS.md"):
             text = rule.read_text(encoding="utf-8")
-            self.assertTrue(text.startswith("<!-- Generated from general/rules/core.md. SHA256: "), text[:80])
+            self.assertTrue(text.startswith("<!-- Generated from modules/kern/en/rules/core.md. SHA256: "), text[:80])
             self.assertIn(f"Local configuration: [paths.json](<{config_link}>)", text)
             self.assertIn(f"Profile: [profile.md](<{profile_link}>)", text)
             self.assertIn(f"[storage](<{reference}>)", text)
             self.assertNotIn("(../references/", text)
             self.assertNotIn("Profil:", text)
         for link in (self.home / ".claude/skills/alpha", self.home / ".agents/skills/alpha"):
-            self.assertEqual(os.readlink(link), str(self.runtime / "general/skills/alpha"))
+            self.assertEqual(os.readlink(link), str(self.runtime / "modules/kern/en/skills/alpha"))
 
         status = setup_status.inspect(self.config_path, self.home)
         self.assertEqual(status["status"], "present")
@@ -109,8 +104,8 @@ class EnglishLifecycleTests(unittest.TestCase):
         self.assertEqual(json.loads(bundled.stdout)["status"], "present")
 
         self.put_source("en/rules/core.md", b"# Changed synthetic core\n")
-        (self.source / "en/skills/alpha/old.txt").unlink()
-        self.put_source("en/skills/beta/SKILL.md", b"beta")
+        (self.source / "module/kern/en/skills/alpha/old.txt").unlink()
+        module_fixture.add_beta(self.source)
         planned = operations.plan("update", self.config_path, self.home)
         self.assertEqual({step["kind"] for step in planned["steps"]}, {"add", "replace", "remove", "keep"})
         operations.execute(planned, self.config_path, self.home)
@@ -118,8 +113,9 @@ class EnglishLifecycleTests(unittest.TestCase):
         rule = (self.home / ".codex/AGENTS.md").read_text(encoding="utf-8")
         self.assertIn("# Changed synthetic core", rule)
         self.assertIn(f"Profile: [profile.md](<{profile_link}>)", rule)
-        self.assertEqual(os.readlink(self.home / ".agents/skills/beta"), str(self.runtime / "general/skills/beta"))
-        self.assertEqual(len(list((self.state_dir / "sicherungen").glob("*/*.md"))), 2)
+        self.assertEqual(os.readlink(self.home / ".agents/skills/beta"), str(self.runtime / "modules/kern/en/skills/beta"))
+        backups = (self.state_dir / "sicherungen").glob("*/*/before")
+        self.assertEqual(sum(b"Local configuration" in path.read_bytes() for path in backups), 2)
 
         with redirect_stdout(io.StringIO()) as preview:
             self.assertEqual(operations.main("uninstall", ["--config", str(self.config_path), "--home", str(self.home)]), 0)
@@ -194,7 +190,7 @@ class EnglishGuidedSetupTests(unittest.TestCase):
     """End-to-end guided setup with the real English tree in a synthetic home."""
 
     def setUp(self):
-        if not (PACKAGE / "en/rules/core.md").is_file() or not any((PACKAGE / "en/skills").glob("*/SKILL.md")):
+        if not (PACKAGE / "module/kern/en/rules/core.md").is_file() or not any((PACKAGE / "module/kern/en/skills").glob("*/SKILL.md")):
             self.skipTest("English package content not present")
         temporary = tempfile.TemporaryDirectory(prefix=".aios-test-", dir=PACKAGE.parent)
         self.addCleanup(temporary.cleanup)
@@ -205,7 +201,7 @@ class EnglishGuidedSetupTests(unittest.TestCase):
         self.claude = self.root / "claude custom"
 
     def test_default_language_installs_english_package(self):
-        answers = ["", "both", "", "", "", "", "", "", *([""] * 7), "yes", "no", "yes"]
+        answers = ["", "both", "", "", "", "", "", "", *([""] * 7), "yes", "yes"]
         env = os.environ.copy()
         env.pop("CODEX_HOME", None)
         env.pop("CLAUDE_CONFIG_DIR", None)
@@ -221,10 +217,10 @@ class EnglishGuidedSetupTests(unittest.TestCase):
         self.assertEqual(json.loads((profile / "paths.json").read_text())["language"], "en")
         runtime = self.home / "aios-runtime"
         self.assertEqual(json.loads((runtime / "paket.json").read_text())["language"], "en")
-        self.assertEqual(os.readlink(self.claude / "skills/prepare-brief"), str(runtime / "general/skills/prepare-brief"))
+        self.assertEqual(os.readlink(self.claude / "skills/prepare-brief"), str(runtime / "modules/kern/en/skills/prepare-brief"))
         self.assertFalse((self.claude / "skills/auftrag-vorbereiten").exists())
         rule = (self.codex / "AGENTS.md").read_text(encoding="utf-8")
-        self.assertTrue(rule.startswith("<!-- Generated from general/rules/core.md. SHA256: "))
+        self.assertTrue(rule.startswith("<!-- Generated from modules/kern/en/rules/core.md. SHA256: "))
         self.assertIn("Profile: [profile.md](<", rule)
         status = subprocess.run([sys.executable, str(runtime / "scripts/setup_status.py"), "--config",
                                  str(profile / "paths.json"), "--home", str(self.home), "--codex-home", str(self.codex),
@@ -233,7 +229,7 @@ class EnglishGuidedSetupTests(unittest.TestCase):
         self.assertEqual(status.returncode, 0, status.stderr)
         value = json.loads(status.stdout)
         self.assertEqual(value["status"], "present")
-        self.assertTrue(all(item["skills"] == 19 for item in value["clients"]))
+        self.assertTrue(all(item["skills"] == 20 for item in value["clients"]))
 
 
 if __name__ == "__main__":

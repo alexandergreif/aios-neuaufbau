@@ -30,19 +30,20 @@ class OwnershipContractTests(unittest.TestCase):
         self.write_state(state)
         original = bestand.read_snapshot
         seen = []
-        def guarded(path, limit=4 * 1024 * 1024):
+        def guarded(path, limit=4 * 1024 * 1024, **options):
             seen.append(Path(path))
             self.assertNotIn(Path(path), self.case.markers)
-            return original(path, limit)
+            return original(path, limit, **options)
         with patch.object(bestand, "read_snapshot", side_effect=guarded):
             with self.assertRaises(bestand.BestandError):
                 self.case.plan("uninstall")
-        self.assertEqual(set(seen), {self.case.config_path, self.path})
+        self.assertEqual(set(seen), {self.case.config_path, self.path, self.case.state_dir / "operation.json",
+                                     self.case.state_dir / "installation.json"})
 
     def test_private_manifest_roles_and_mac_aliases_rejected_before_read(self):
-        for raw in ("allgemein/secrets/token.txt", "allgemein/credentials/token.txt", "allgemein/journals/private.json",
-                    "allgemein/.env.example/secret.txt", "../profile/profil.md", "ALLGEMEIN/regeln/kern.md",
-                    "allgemein/regeln/KERN.md"):
+        for raw in ("modules/kern/de/secrets/token.txt", "modules/kern/de/credentials/token.txt", "modules/kern/de/journals/private.json",
+                    "modules/kern/de/.env.example/secret.txt", "../profile/profil.md", "ALLGEMEIN/regeln/kern.md",
+                    "modules/kern/de/regeln/KERN.md"):
             with self.subTest(raw=raw):
                 state = copy.deepcopy(self.state)
                 state["manifest"]["files"].append({"path": raw, "sha256": "0" * 64})
@@ -98,7 +99,7 @@ class OwnershipContractTests(unittest.TestCase):
         with bestand.operation_lock(self.case.state_dir):
             with self.assertRaises(bestand.BestandError):
                 betrieb.execute(planned, self.case.config_path, self.case.home)
-        self.assertFalse((self.case.state_dir / "operation.json").exists())
+        self.assertEqual(json.loads((self.case.state_dir / "operation.json").read_bytes())["action"], "install")
 
     def test_state_changed_after_preview_stops(self):
         planned = self.case.plan("uninstall")
@@ -110,10 +111,10 @@ class OwnershipContractTests(unittest.TestCase):
     def test_publication_failure_after_commit_still_reports_interrupted(self):
         self.case.changed_source()
         original = bestand.publish
-        def fail_completion(path, value, previous=None):
+        def fail_completion(path, value, previous=None, **options):
             if Path(path).name == "operation.json" and value.get("status") == "completed":
                 raise OSError("synthetic final journal failure")
-            return original(path, value, previous)
+            return original(path, value, previous, **options)
         with patch.object(bestand, "publish", side_effect=fail_completion):
             with self.assertRaises(OSError):
                 self.case.run_operation()
@@ -123,34 +124,35 @@ class OwnershipContractTests(unittest.TestCase):
             self.case.plan()
 
     def test_created_directories_not_an_authority(self):
-        legacy = self.case.state_dir / "installation.json"
-        state = json.loads(legacy.read_bytes())
-        state["created_directories"] += [str(self.case.home), str(self.case.profile), str(self.case.home / "output")]
-        legacy.write_bytes(bestand.encoded(state))
-        self.case.run_operation("uninstall")
+        journal = self.case.state_dir / "operation.json"
+        state = json.loads(journal.read_bytes())
+        state["created"][str(self.case.profile)] = [self.case.profile.stat().st_dev, self.case.profile.stat().st_ino]
+        journal.write_bytes(bestand.encoded(state))
+        with self.assertRaises(bestand.BestandError):
+            self.case.run_operation("uninstall")
         self.case.assert_private_unchanged()
         self.assertTrue(self.case.profile.is_dir())
         self.assertTrue((self.case.home / "output").is_dir())
 
     def test_manifest_extension_cannot_claim_foreign_runtime_file(self):
-        marker = self.case.runtime / "allgemein/skills/alpha/foreign.txt"
+        marker = self.case.runtime / "modules/kern/de/skills/alpha/foreign.txt"
         marker.write_bytes(b"FOREIGN_RUNTIME_MARKER")
         state = copy.deepcopy(self.state)
         sha = bestand.digest(marker.read_bytes())
-        state["manifest"]["files"].append({"path": "allgemein/skills/alpha/foreign.txt", "sha256": sha})
+        state["manifest"]["files"].append({"path": "modules/kern/de/skills/alpha/foreign.txt", "sha256": sha})
         state["owned"][str(marker)] = {"role": "runtime_file", "sha256": sha}
         self.write_state(state)
         original = bestand.read_snapshot
-        def guarded(path, limit=4 * 1024 * 1024):
+        def guarded(path, limit=4 * 1024 * 1024, **options):
             self.assertNotEqual(Path(path), marker, "Foreign file read from manipulated inventory")
-            return original(path, limit)
+            return original(path, limit, **options)
         with patch.object(bestand, "read_snapshot", side_effect=guarded):
             result = fixture.einrichtungsstatus.inspect(self.case.config_path, self.case.home)
             self.assertEqual(result["status"], "limited")
             with self.assertRaises(bestand.BestandError):
                 self.case.plan("uninstall")
         self.assertEqual(marker.read_bytes(), b"FOREIGN_RUNTIME_MARKER")
-        self.assertFalse((self.case.state_dir / "operation.json").exists())
+        self.assertEqual(json.loads((self.case.state_dir / "operation.json").read_bytes())["action"], "install")
 
     def test_keep_edit_stops_before_first_file_mutation(self):
         self.case.changed_source()
@@ -175,7 +177,8 @@ class OwnershipContractTests(unittest.TestCase):
         self.assertFalse(list(self.case.home.rglob(".aios-aufnahme-*")))
         operation = json.loads((self.case.state_dir / "operation.json").read_bytes())
         self.assertEqual(operation["status"], "interrupted")
-        self.assertNotIn("done", {step["status"] for step in operation["steps"]})
+        self.assertNotIn("done", {record["status"] for record, step in zip(operation["steps"], planned["steps"])
+                                  if step["kind"] != "keep"})
 
     def test_foreign_link_swapped_at_capture_is_restored_and_operation_stops(self):
         victim = self.case.home / ".agents/skills/alpha"
@@ -199,7 +202,7 @@ class OwnershipContractTests(unittest.TestCase):
 
     def test_foreign_file_swapped_at_capture_is_restored_without_read(self):
         self.case.changed_source()
-        victim = self.case.runtime / "allgemein/regeln/kern.md"
+        victim = self.case.runtime / "modules/kern/de/regeln/kern.md"
         original = betrieb.sicher.exclusive_move_at
         original_read = os.read
         foreign_inode = None
@@ -248,31 +251,55 @@ class OwnershipContractTests(unittest.TestCase):
         self.assertEqual(Path(captures[0]["directory"]).stat().st_mode & 0o777, 0o700)
         self.assertEqual(operation["status"], "interrupted")
 
-    def test_foreign_metadata_at_exchange_survives_and_status_is_interrupted(self):
+    def test_foreign_metadata_at_capture_survives_and_status_is_interrupted(self):
         self.case.changed_source()
-        original = betrieb.sicher.exchange_at
+        original = betrieb.sicher.exclusive_move_at
         fired = False
-        def raced(parent_fd, first, second):
+
+        def raced(source_fd, first, target_fd, second):
             nonlocal fired
-            if not fired and second == "bestand.json":
+            if not fired and first == "bestand.json" and second == "object":
                 fired = True
-                os.unlink(second, dir_fd=parent_fd)
+                os.unlink(first, dir_fd=source_fd)
                 self.path.write_bytes(b"FOREIGN METADATA")
-            return original(parent_fd, first, second)
-        with patch.object(betrieb.sicher, "exchange_at", side_effect=raced):
+            return original(source_fd, first, target_fd, second)
+
+        with patch.object(betrieb.sicher, "exclusive_move_at", side_effect=raced):
             with self.assertRaises(bestand.BestandError):
                 self.case.run_operation()
         self.assertTrue(fired)
-        self.assertIn(b"FOREIGN METADATA", [path.read_bytes() for path in self.case.state_dir.glob(".aios-bestand-*")])
+        self.assertEqual(self.path.read_bytes(), b"FOREIGN METADATA")
         self.assertEqual(fixture.einrichtungsstatus.inspect(self.case.config_path, self.case.home)["status"], "limited")
         with self.assertRaises(bestand.BestandError):
             self.case.plan()
 
+    def test_REQ_07_journal_does_not_adopt_an_identical_substitute_during_publication(self):
+        self.case.changed_source()
+        original = bestand.publish
+        replaced = []
+        target = self.case.state_dir / "operation.json"
+
+        def change_object(path, value, *args, **kwargs):
+            result = original(path, value, *args, **kwargs)
+            if not replaced:
+                other = target.with_name("other")
+                other.write_bytes(target.read_bytes())
+                other.chmod(0o600)
+                other.replace(target)
+                replaced.append((target.stat().st_ino, target.read_bytes()))
+            return result
+
+        with patch.object(bestand, "publish", side_effect=change_object):
+            with self.assertRaises(bestand.BestandError):
+                self.case.run_operation()
+        self.assertEqual(replaced, [(target.stat().st_ino, target.read_bytes())])
+        self.assertEqual(json.loads(self.path.read_bytes()), self.state)
+
     def test_failure_after_completed_journal_publication_remains_interrupted(self):
         self.case.changed_source()
         original = bestand.publish
-        def fail_after_completion(path, value, previous=None):
-            result = original(path, value, previous)
+        def fail_after_completion(path, value, previous=None, **options):
+            result = original(path, value, previous, **options)
             if Path(path).name == "operation.json" and value.get("status") == "completed":
                 raise OSError("synthetic failure after completed publication")
             return result

@@ -1,0 +1,6 @@
+HEAD 48dc0d002724b85aee7cb9f2d4af82353fd9ef47 vor Umbau
+tests/test_module_lifecycle.py SHA256 2626ec043cc879c4363119d4919ed11d4489256e270650ecf59a3dfa965e90a1
+FAIL: test_REQ_08_reinstall_after_completed_uninstall_retains_profile (test_module_lifecycle.ModuleLifecycle.test_REQ_08_reinstall_after_completed_uninstall_retains_profile)
+AssertionError: 1 != 0 : Installation not started: Package inventory or package operation already exists
+Ran 1 test in 26.795s
+FAILED (failures=1)

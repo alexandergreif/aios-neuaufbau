@@ -1,0 +1,4 @@
+Quelle 48dc0d002724b85aee7cb9f2d4af82353fd9ef47
+README.de.md ab Zeile 62 und inventar/*.md
+4 von 4 Quelldateien bytegleich im lokalen Archiv. 87075 Bytes.
+Einzelnachweise privat in archiv/kern-48dc0d0/herkunft.tsv.

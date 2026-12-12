@@ -1,0 +1,39 @@
+REQ-06 und REQ-07. Zusätzliche Abbruchmatrix im isolierten Profil auf macOS
+SHA-256 der Liste pruefstand.tsv
+a1c48bd6a3b54d3cca937ac137e54e58f9199c45c70d81f2c1ab60bf55264afd
+
+sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh --abbruchmatrix
+
+Isolated profile. Only synthetic modules and local history.
+REQ-06 / REQ-07 darwin 3.13.16
+install  46/46  exit 73, resume, rollback, original files and register OK
+update  23/23  exit 73, resume, rollback, original files and register OK
+uninstall  46/46  exit 73, resume, rollback, original files and register OK
+OK  115  299.959s
+
+Je Position ein frisches Testprofil und ein harter Abbruch mit os._exit(73)
+direkt nach der gewählten exklusiven Verschiebung in safe_files.exclusive_move_at.
+Ein anderer Prozess übernimmt. Das Register nach Fortsetzung muss dem zuvor
+geplanten Register entsprechen. Der Dateistatus wird unabhängig abgefragt.
+Nach Rücknahme müssen sämtliche regulären Dateien und Links im Test-Home
+einschließlich Register wieder mit dem Ausgangszustand übereinstimmen.
+Geprüft sind Inhalt, Linkziel, Gerät, Inode und Modus. Ausgenommen sind die
+technischen Nachweise unter dem Zustandsordner. Die privaten Testmarker werden
+nach Abbruch, Fortsetzung und Rücknahme jeweils nochmals abgeglichen.
+
+Die 115 Fälle beziehen sich auf das kleine synthetische Paket. Sie decken die
+exklusiven Verschiebungen auf dem normalen Hinweg ab. Sie sind keine Aussage
+über jeden möglichen Systemaufruf. Eigene Tests decken unterbrochene Rücknahme,
+zwischenzeitliche Fremdänderungen und beschädigte Sicherungen ab.
+
+Zusatzprobe zum Wechsel des Interpreters, getrennt von den 115 Fällen
+3.13.16 to 3.9.6 hard exit 73, resume, same client object, present, rollback, private markers OK
+3.9.6 to 3.13.16 hard exit 73, resume, same client object, present, rollback, private markers OK
+
+Vorgehen wie in tests/test_recovery.py, Methode
+test_REQ_06_hard_exit_after_publication_resume_new_process. Nach der ersten
+Clientregel den Prozess beenden. recover --resume und setup_status laufen mit
+dem anderen Python. recover --rollback läuft wieder mit dem ersten Python.
+Erwartet sind dasselbe Regelobjekt nach der Fortsetzung und nach der Rücknahme
+keine installierte Clientregel, keine Runtime und kein installiertes Register.
+Die Testdateien von Profil, Projekten, Ausgabe und fremdem Skill bleiben gleich.

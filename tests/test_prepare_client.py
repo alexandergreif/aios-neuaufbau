@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 PACKAGE = Path(__file__).resolve().parents[1]
 SCRIPT = PACKAGE / "scripts/prepare_client.py"
-CORE = PACKAGE / "de/regeln/kern.md"
+CORE = PACKAGE / "module/kern/de/regeln/kern.md"
 
 
 class ClientPreparationTests(unittest.TestCase):
@@ -43,20 +43,20 @@ class ClientPreparationTests(unittest.TestCase):
         expected = {
             "AGENTS.md",
             "CLAUDE.md",
-            "allgemein/regeln/kern.md",
-            "allgemein/referenzen/externes-schreiben.md",
-            "allgemein/referenzen/profil-und-wissen.md",
+            "modules/kern/de/regeln/kern.md",
+            "modules/kern/de/referenzen/externes-schreiben.md",
+            "modules/kern/de/referenzen/profil-und-wissen.md",
         }
         actual = {str(p.relative_to(self.destination)) for p in self.destination.rglob("*") if p.is_file()}
         self.assertEqual(actual, expected)
         source = CORE.read_bytes()
-        self.assertEqual((self.destination / "allgemein/regeln/kern.md").read_bytes(), source)
+        self.assertEqual((self.destination / "modules/kern/de/regeln/kern.md").read_bytes(), source)
         generated = (self.destination / "AGENTS.md").read_text(encoding="utf-8")
         self.assertEqual(generated, (self.destination / "CLAUDE.md").read_text(encoding="utf-8"))
         self.assertIn(hashlib.sha256(source).hexdigest(), generated)
-        self.assertEqual(generated.split("\n\n", 1)[1], source.decode().replace("../referenzen/", "allgemein/referenzen/"))
-        self.assertIn("(allgemein/referenzen/externes-schreiben.md)", generated)
-        self.assertIn("(allgemein/referenzen/profil-und-wissen.md)", generated)
+        self.assertEqual(generated.split("\n\n", 1)[1], source.decode().replace("../referenzen/", "modules/kern/de/referenzen/"))
+        self.assertIn("(modules/kern/de/referenzen/externes-schreiben.md)", generated)
+        self.assertIn("(modules/kern/de/referenzen/profil-und-wissen.md)", generated)
         self.assertNotIn(str(PACKAGE), generated)
 
     def test_existing_destination_is_preserved(self):
@@ -94,22 +94,23 @@ class ClientPreparationTests(unittest.TestCase):
         external = self.root / "external-marker"
         (external / "regeln").mkdir(parents=True)
         (external / "regeln/kern.md").write_text("marker", encoding="utf-8")
-        (fake_package / "de").symlink_to(external, target_is_directory=True)
+        (fake_package / "module/kern").mkdir(parents=True)
+        (fake_package / "module/kern/de").symlink_to(external, target_is_directory=True)
         with patch.object(module, "PACKAGE", fake_package), patch.object(Path, "read_bytes", side_effect=AssertionError("must not read")):
             with self.assertRaises(module.ConfigurationError):
                 module.source_contents()
 
     def test_english_workspace_uses_general_root(self):
-        if not (PACKAGE / "en/rules/core.md").is_file():
+        if not (PACKAGE / "module/kern/en/rules/core.md").is_file():
             self.skipTest("English core rules not present")
         result = self.run_cli("--destination", self.destination, "--language", "en", "--apply", answer="yes\n")
         self.assertEqual(result.returncode, 0, result.stderr)
         actual = {str(p.relative_to(self.destination)) for p in self.destination.rglob("*") if p.is_file()}
-        self.assertEqual(actual, {"AGENTS.md", "CLAUDE.md", "general/rules/core.md",
-                                  "general/references/external-writes.md",
-                                  "general/references/profile-and-knowledge.md"})
+        self.assertEqual(actual, {"AGENTS.md", "CLAUDE.md", "modules/kern/en/rules/core.md",
+                                  "modules/kern/en/references/external-writes.md",
+                                  "modules/kern/en/references/profile-and-knowledge.md"})
         generated = (self.destination / "AGENTS.md").read_text(encoding="utf-8")
-        self.assertTrue(generated.startswith("<!-- Generated from general/rules/core.md. SHA256: "))
+        self.assertTrue(generated.startswith("<!-- Generated from modules/kern/en/rules/core.md. SHA256: "))
         self.assertNotIn("(../references/", generated)
 
 

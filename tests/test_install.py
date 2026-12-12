@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import uuid
 from unittest.mock import patch
 from contextlib import redirect_stderr, redirect_stdout
 from urllib.parse import quote
@@ -52,6 +53,14 @@ class FirstInstallationTests(unittest.TestCase):
             spec = importlib.util.spec_from_file_location("install_test", SCRIPT)
             module = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(module)
+            import package_operations
+            import build_package
+            import transaction
+            module.sicher = package_operations.sicher
+            module.bestand = package_operations.bestand
+            module.operations = package_operations
+            module.transaction = transaction
+            module.paket_bauen = build_package
         return module
 
     def test_preview_and_cancel_write_nothing(self):
@@ -80,7 +89,7 @@ class FirstInstallationTests(unittest.TestCase):
         manifest = json.loads((runtime / "paket.json").read_text(encoding="utf-8"))
         for entry in manifest["files"]:
             self.assertEqual(entry["sha256"], hashlib.sha256((runtime / entry["path"]).read_bytes()).hexdigest())
-        expected_ref = quote(str(runtime / "allgemein/referenzen/externes-schreiben.md"), safe="/")
+        expected_ref = quote(str(runtime / "modules/kern/de/referenzen/externes-schreiben.md"), safe="/")
         expected_config = quote(str(self.config_path), safe="/")
         expected_profile = quote(str(self.profile / "profil.md"), safe="/")
         for rule in (self.home / ".claude/CLAUDE.md", self.home / ".codex/AGENTS.md"):
@@ -88,18 +97,18 @@ class FirstInstallationTests(unittest.TestCase):
             self.assertIn(expected_ref, text)
             self.assertIn(expected_config, text)
             self.assertIn(f"Profil: [profil.md](<{expected_profile}>)", text)
-            self.assertTrue(text.startswith("<!-- Generiert aus allgemein/regeln/kern.md. SHA256: "))
+            self.assertTrue(text.startswith("<!-- Generiert aus modules/kern/de/regeln/kern.md. SHA256: "))
             self.assertIn(f"Lokale Konfiguration: [pfade.json](<{expected_config}>)", text)
             self.assertNotIn("(../referenzen/", text)
-        skill_names = {p.name for p in (runtime / "allgemein/skills").iterdir() if (p / "SKILL.md").is_file()}
+        skill_names = {p.name for p in (runtime / "modules/kern/de/skills").iterdir() if (p / "SKILL.md").is_file()}
         for name in skill_names:
             for link in (self.home / ".claude/skills" / name, self.home / ".agents/skills" / name):
                 self.assertTrue(link.is_symlink())
-                self.assertEqual(os.readlink(link), str(runtime / "allgemein/skills" / name))
-        state = json.loads((self.profile / "zustand/installation.json").read_text(encoding="utf-8"))
+                self.assertEqual(os.readlink(link), str(runtime / "modules/kern/de/skills" / name))
+        state = json.loads((self.profile / "zustand/bestand.json").read_text(encoding="utf-8"))
         self.assertEqual(state["status"], "installed")
         self.assertEqual(state["clients"], ["claude-code", "codex"])
-        self.assertTrue(any(item["type"] == "link" for item in state["created"]))
+        self.assertTrue(any(item["role"] == "client_link" for item in state["owned"].values()))
 
     def test_foreign_rule_and_runtime_block_before_writes(self):
         (self.home / ".claude").mkdir()
@@ -124,19 +133,19 @@ class FirstInstallationTests(unittest.TestCase):
             pass
 
         installer = self.load_installer()
-        original_publish = installer.bestand.publish
-        def stop_publish(path, value, *args, **kwargs):
-            if Path(path).name == "bestand.json":
+        original_move = installer.sicher.exclusive_move_at
+        def stop_publish(source_fd, source, target_fd, target):
+            if target == "bestand.json":
                 if after_publish:
-                    original_publish(path, value, *args, **kwargs)
+                    original_move(source_fd, source, target_fd, target)
                 raise HardStop()
-            return original_publish(path, value, *args, **kwargs)
+            return original_move(source_fd, source, target_fd, target)
 
-        with patch.dict(os.environ, {"CODEX_HOME": "", "CLAUDE_CONFIG_DIR": ""}), patch("builtins.input", return_value="yes"), patch.object(installer.bestand, "publish", side_effect=stop_publish), redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+        with patch.dict(os.environ, {"CODEX_HOME": "", "CLAUDE_CONFIG_DIR": ""}), patch("builtins.input", return_value="yes"), patch.object(installer.sicher, "exclusive_move_at", side_effect=stop_publish), redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
             with self.assertRaises(HardStop):
                 installer.main(["--config", str(self.config_path), "--home", str(self.home), "--apply"])
         state_dir = self.profile / "zustand"
-        self.assertEqual(json.loads((state_dir / "installation.json").read_text())["status"], "installing")
+        self.assertEqual(json.loads((state_dir / "operation.json").read_text())["status"], "interrupted")
         self.assertEqual((state_dir / "bestand.json").exists(), after_publish)
         env = os.environ.copy()
         env.pop("CODEX_HOME", None)
@@ -144,13 +153,13 @@ class FirstInstallationTests(unittest.TestCase):
         status = subprocess.run([sys.executable, str(PACKAGE / "scripts/setup_status.py"),
                                  "--config", str(self.config_path), "--home", str(self.home), "--json"],
                                 capture_output=True, text=True, env=env)
-        self.assertEqual(status.returncode, 0 if after_publish else 1, status.stderr)
-        self.assertEqual(json.loads(status.stdout)["status"], "present" if after_publish else "limited")
+        self.assertEqual(status.returncode, 1, status.stderr)
+        self.assertEqual(json.loads(status.stdout)["status"], "limited")
 
     def test_hard_stop_before_confirmed_publish_is_incomplete(self):
         self.check_hard_stop_at_confirmed_publish(False)
 
-    def test_hard_stop_after_confirmed_publish_has_valid_v2_state(self):
+    def test_hard_stop_after_registry_publish_stays_limited_until_journal_commit(self):
         self.check_hard_stop_at_confirmed_publish(True)
 
     def test_changed_config_or_package_after_preview_stops(self):
@@ -164,24 +173,25 @@ class FirstInstallationTests(unittest.TestCase):
         self.assertFalse((self.home / "runtime").exists())
         self.assertFalse((self.profile / "zustand").exists())
         original = installer.paket_bauen.source_snapshot()
-        changed = dict(original)
-        changed[Path("allgemein/regeln/kern.md")] = (b"changed", (0, 0, 0, 0))
+        import copy
+        changed = copy.deepcopy(original)
+        changed[Path("modules/kern/de/regeln/kern.md")] = (b"changed", (0, 0, 0, 0))
         with patch.dict(os.environ, {"CODEX_HOME": "", "CLAUDE_CONFIG_DIR": ""}), patch("builtins.input", return_value="yes"), patch.object(installer.paket_bauen, "source_snapshot", side_effect=[original, changed]):
             self.assertEqual(installer.main(args), 1)
         self.assertFalse((self.home / "runtime").exists())
 
     def test_failure_after_runtime_records_failed_status(self):
         installer = self.load_installer()
-        real_write = installer.write_exclusive
-        def fail_rule(path, data, created=None):
-            if Path(path).name == "CLAUDE.md":
+        real_write = installer.transaction.move
+        def fail_rule(source, path, *args):
+            if Path(path) == self.home / ".claude/CLAUDE.md":
                 raise OSError("synthetic rule failure")
-            return real_write(path, data, created=created)
-        with patch.dict(os.environ, {"CODEX_HOME": "", "CLAUDE_CONFIG_DIR": ""}), patch("builtins.input", return_value="yes"), patch.object(installer, "write_exclusive", side_effect=fail_rule):
+            return real_write(source, path, *args)
+        with patch.dict(os.environ, {"CODEX_HOME": "", "CLAUDE_CONFIG_DIR": ""}), patch("builtins.input", return_value="yes"), patch.object(installer.transaction, "move", side_effect=fail_rule):
             self.assertEqual(installer.main(["--config", str(self.config_path), "--home", str(self.home), "--apply"]), 1)
-        state = json.loads((self.profile / "zustand/installation.json").read_text(encoding="utf-8"))
-        self.assertEqual(state["status"], "failed")
-        self.assertTrue((self.home / "runtime/paket.json").exists())
+        state = json.loads((self.profile / "zustand/operation.json").read_text(encoding="utf-8"))
+        self.assertEqual(state["status"], "interrupted")
+        self.assertTrue((self.home / "runtime/modules/kern/de/regeln/kern.md").exists())
         self.assertFalse((self.home / ".claude/CLAUDE.md").exists())
 
     def test_deep_runtime_parent_is_created_and_owned(self):
@@ -190,42 +200,50 @@ class FirstInstallationTests(unittest.TestCase):
         result = self.run_cli("--apply", answer="yes\n")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue((self.home / "new/parent/runtime/paket.json").is_file())
-        state = json.loads((self.profile / "zustand/installation.json").read_text())
-        self.assertIn(str(self.home / "new/parent"), state["created_directories"])
+        state = json.loads((self.profile / "zustand/operation.json").read_text())
+        self.assertIn(str(self.home / "new/parent"), state["created"])
 
-    def test_rule_fsync_failure_records_owned_partial_file(self):
+    def test_rule_fsync_failure_during_publication_has_recovery_proof(self):
         installer = self.load_installer()
         original = installer.sicher.os.fsync
         rule = self.home / ".claude/CLAUDE.md"
+        fired = False
+
         def fail_once(fd):
-            if rule.exists() and os.fstat(fd).st_ino == rule.stat().st_ino:
+            nonlocal fired
+            if not fired and rule.exists() and os.fstat(fd).st_ino == rule.parent.stat().st_ino:
+                fired = True
                 raise OSError("synthetic fsync failure")
             return original(fd)
-        with patch.dict(os.environ, {"CODEX_HOME": "", "CLAUDE_CONFIG_DIR": ""}), patch("builtins.input", return_value="yes"), patch.object(installer.sicher.os, "fsync", side_effect=fail_once):
+
+        with patch.dict(os.environ, {"CODEX_HOME": "", "CLAUDE_CONFIG_DIR": ""}), \
+                patch("builtins.input", return_value="yes"), patch.object(installer.sicher.os, "fsync", side_effect=fail_once), \
+                redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
             self.assertEqual(installer.main(["--config", str(self.config_path), "--home", str(self.home), "--apply"]), 1)
-        state = json.loads((self.profile / "zustand/installation.json").read_text())
-        self.assertEqual(state["status"], "failed")
-        owned = next(item for item in state["created"] if item["path"] == str(rule))
-        self.assertEqual(owned["inode"], rule.stat().st_ino)
-        self.assertEqual(owned["sha256"], hashlib.sha256(rule.read_bytes()).hexdigest())
-        self.assertTrue(owned["incomplete"])
+        self.assertTrue(fired)
+        state = json.loads((self.profile / "zustand/operation.json").read_text())
+        self.assertEqual(state["status"], "interrupted")
+        plan = installer.operations.recovery_plan(self.config_path, self.home, rollback=False)
+        step = next(step for step in plan["steps"] if step["path"] == str(rule))
+        self.assertEqual(step["prepared"][1], rule.stat().st_ino)
+        self.assertEqual(step["after"]["sha256"], hashlib.sha256(rule.read_bytes()).hexdigest())
 
     def test_replaced_journal_is_never_overwritten(self):
         installer = self.load_installer()
-        actual_save = installer.Journal.save
+        actual_save = installer.operations.Journal.save
         calls = 0
         foreign = b"foreign journal"
-        def replace_before_save(journal, state):
+        def replace_before_save(journal):
             nonlocal calls
             calls += 1
             if calls == 2:
-                path = self.profile / "zustand/installation.json"
+                path = self.profile / "zustand/operation.json"
                 path.unlink()
                 path.write_bytes(foreign)
-            return actual_save(journal, state)
-        with patch.dict(os.environ, {"CODEX_HOME": "", "CLAUDE_CONFIG_DIR": ""}), patch("builtins.input", return_value="yes"), patch.object(installer.Journal, "save", replace_before_save), redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            return actual_save(journal)
+        with patch.dict(os.environ, {"CODEX_HOME": "", "CLAUDE_CONFIG_DIR": ""}), patch("builtins.input", return_value="yes"), patch.object(installer.operations.Journal, "save", replace_before_save), redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
             self.assertEqual(installer.main(["--config", str(self.config_path), "--home", str(self.home), "--apply"]), 1)
-        self.assertEqual((self.profile / "zustand/installation.json").read_bytes(), foreign)
+        self.assertEqual((self.profile / "zustand/operation.json").read_bytes(), foreign)
 
     def test_temporary_symlink_parent_swap_cannot_write_outside(self):
         installer = self.load_installer()
@@ -283,24 +301,24 @@ class FirstInstallationTests(unittest.TestCase):
 
     def test_moved_rule_parent_blocks_installed_status(self):
         installer = self.load_installer()
-        original_write = installer.write_exclusive
+        original_write = installer.transaction.move
         moved = False
-        def move_after_write(path, data, created=None):
+        def move_after_write(source, path, *args):
             nonlocal moved
-            result = original_write(path, data, created=created)
-            if Path(path).name == "CLAUDE.md" and not moved:
+            result = original_write(source, path, *args)
+            if Path(path) == self.home / ".claude/CLAUDE.md" and not moved:
                 moved = True
                 parent = Path(path).parent
                 parent.rename(parent.with_name(parent.name + "_moved"))
                 parent.mkdir()
             return result
-        with patch.dict(os.environ, {"CODEX_HOME": "", "CLAUDE_CONFIG_DIR": ""}), patch("builtins.input", return_value="yes"), patch.object(installer, "write_exclusive", side_effect=move_after_write), redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+        with patch.dict(os.environ, {"CODEX_HOME": "", "CLAUDE_CONFIG_DIR": ""}), patch("builtins.input", return_value="yes"), patch.object(installer.transaction, "move", side_effect=move_after_write), redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
             self.assertEqual(installer.main(["--config", str(self.config_path), "--home", str(self.home), "--apply"]), 1)
         self.assertTrue(moved)
         self.assertFalse((self.home / ".claude/CLAUDE.md").exists())
         self.assertTrue((self.home / ".claude_moved/CLAUDE.md").exists())
-        state = json.loads((self.profile / "zustand/installation.json").read_text())
-        self.assertEqual(state["status"], "failed")
+        state = json.loads((self.profile / "zustand/operation.json").read_text())
+        self.assertEqual(state["status"], "interrupted")
 
     def test_absolute_package_key_rejected_before_staging(self):
         installer = self.load_installer()
@@ -316,20 +334,19 @@ class FirstInstallationTests(unittest.TestCase):
     def test_moved_journal_parent_blocks_update(self):
         installer = self.load_installer()
         state_dir = self.profile / "zustand"
+        ident = str(uuid.uuid4())
+        (state_dir / "sicherungen" / ident).mkdir(parents=True)
+        journal = installer.operations.Journal({"state_dir": state_dir, "operation_snapshot": None},
+                                               {"id": ident, "status": "running"})
+        journal.save()
+        moved = self.profile / "zustand_moved"
+        state_dir.rename(moved)
         state_dir.mkdir()
-        path = state_dir / "installation.json"
-        journal = installer.Journal(path, {"status": "installing"})
-        try:
-            moved = self.profile / "zustand_moved"
-            state_dir.rename(moved)
-            state_dir.mkdir()
-            marker = state_dir / "installation.json"
-            marker.write_bytes(b"foreign")
-            with self.assertRaises(OSError):
-                journal.save({"status": "installed"})
-            self.assertEqual(marker.read_bytes(), b"foreign")
-        finally:
-            journal.close()
+        marker = state_dir / "operation.json"
+        marker.write_bytes(b"foreign")
+        with self.assertRaises(installer.bestand.BestandError):
+            journal.save()
+        self.assertEqual(marker.read_bytes(), b"foreign")
 
     def test_symlink_and_wrong_config_location_block(self):
         other = self.home / "other"

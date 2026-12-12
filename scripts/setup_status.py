@@ -14,7 +14,8 @@ import check_config as pruefer
 import languages
 import safe_files as sicher
 import package_inventory as bestand
-from package_rules import allowed_file
+import operation_proof as proof
+from package_rules import allowed_old_file
 
 
 HASH = re.compile(r"[0-9a-f]{64}\Z")
@@ -98,18 +99,19 @@ def manifest_entries(manifest):
         fields(entry, ("path", "sha256"))
         raw = entry["path"]
         digest = entry["sha256"]
-        if (not allowed_file(raw, language, legacy_scripts=legacy) or not isinstance(digest, str) or
+        if (not allowed_old_file(raw, language, legacy) or not isinstance(digest, str) or
                 not HASH.fullmatch(digest) or raw in entries):
             raise StatusError("Invalid manifest path or hash")
         entries[raw] = digest
-    if languages.get(language).core_path not in entries:
+    lang = languages.get(language)
+    if f"{lang.old_root}/{lang.core}" not in entries:
         raise StatusError("Core rules missing in the manifest")
     return entries
 
 
 def expected_targets(runtime, clients, names, home, codex, claude, language=languages.DEFAULT):
     bound = {"codex": str(codex), "claude-code": str(claude), "codex_skills": str(home / ".agents/skills")}
-    targets = bestand.client_targets(runtime, clients, names, bound, language)
+    targets = bestand.client_targets(runtime, clients, names, bound, language, legacy=True)
     rules = {path: item["client"] for path, item in targets.items() if item["role"] == "client_rule"}
     links = {path: (item["client"], item["target"]) for path, item in targets.items() if item["role"] == "client_link"}
     if len(rules) != len(clients) or len(links) != len(clients) * len(names):
@@ -179,7 +181,7 @@ def inspect(config_path, home, codex_raw=None, claude_raw=None):
                                   "integrity": CHECKED, "models_services": UNCHECKED})
     state_dir = profile / lang.state_dir
     try:
-        operation_raw = bestand.read_snapshot(state_dir / "operation.json")[0]
+        operation_raw = bestand.read_snapshot(state_dir / "operation.json", private=True)[0]
     except FileNotFoundError:
         operation_raw = None
     except (OSError, ValueError):
@@ -187,7 +189,9 @@ def inspect(config_path, home, codex_raw=None, claude_raw=None):
     if operation_raw is not None:
         try:
             operation = bestand.decode(operation_raw)
-            if not isinstance(operation, dict) or operation.get("status") != "completed":
+            if (not isinstance(operation, dict) or operation.get("status") not in ("completed", "rolled_back")
+                    or operation.get("status") == "rolled_back" and
+                    (operation.get("schema_version") != 2 or operation.get("direction") != "backward")):
                 raise StatusError("Open operation")
         except ValueError:
             result.update(status=LIMITED, file_integration=LIMITED)
@@ -199,11 +203,13 @@ def inspect(config_path, home, codex_raw=None, claude_raw=None):
         return inspect_confirmed(result, config, config_path, home, codex_raw, claude_raw)
     object_name = "runtime manifest paket.json"
     try:
+        # Read-only legacy status also respects the configured project boundaries.
+        bestand.bindings(config, home, bestand.areas(config, home), codex_raw, claude_raw)
         manifest = read_json(runtime / "paket.json")
         entries = manifest_entries(manifest)
         if manifest_language(manifest) != lang.code:
             raise StatusError("Package language does not match the configuration language")
-        prefix = lang.skills_path.split("/")
+        prefix = [lang.old_root, lang.skills]
         names = sorted({parts[2] for raw in entries for parts in [raw.split("/")]
                         if len(parts) == 4 and parts[:2] == prefix and parts[3] == "SKILL.md"})
         if not names or any(not SKILL.fullmatch(name) for name in names):
@@ -288,12 +294,37 @@ def inspect(config_path, home, codex_raw=None, claude_raw=None):
     return result
 
 
+def check_confirmed_target(path, item, stamps):
+    if stamps is not None and bestand.token(path) != stamps[path]:
+        if bestand.token(path) is None:
+            raise FileNotFoundError(path)
+        raise StatusError("Target was replaced")
+    bestand.check_target(path, item)
+
+
 def inspect_confirmed(result, config, config_path, home, codex, claude):
     try:
         paths = bestand.areas(config, home)
         state_dir = Path(paths["profile"]) / languages.of_config(config).state_dir
-        state = bestand.decode(bestand.read_snapshot(state_dir / "bestand.json")[0])
+        registry = bestand.read_snapshot(state_dir / "bestand.json", private=True)
+        state = bestand.decode(registry[0])
         bestand.validate(state, config, home, codex, claude)
+        stamps = None
+        if state["schema_version"] == 3:
+            config_snapshot = bestand.read_snapshot(config_path, private=True)
+            if bestand.decode(config_snapshot[0]) != config:
+                raise StatusError("Configuration changed")
+            ctx = {"state_dir": state_dir, "config": config, "config_snapshot": config_snapshot,
+                   "home": home, "codex": codex, "claude": claude, "state_snapshot": registry,
+                   "history_snapshot": proof.optional(state_dir / "installation.json")}
+            journal = bestand.decode(bestand.read_snapshot(state_dir / "operation.json", private=True)[0])
+            forward, _, steps = proof.terminal(ctx, journal, state)
+            stamps = {step["path"]: step["prepared" if forward else "identity"] for step in steps}
+            if bestand.token(state_dir / "bestand.json") != stamps.pop(str(state_dir / "bestand.json")):
+                raise StatusError("Inventory was replaced")
+            active = set(state["owned"]) if state["status"] == "installed" else set()
+            if {path for path, stamp in stamps.items() if stamp is not None} != active:
+                raise StatusError("Unexpected target identities")
         if state["status"] == "uninstalled":
             for path in state["owned"]:
                 bestand.check_target(path, None)
@@ -304,10 +335,10 @@ def inspect_confirmed(result, config, config_path, home, codex, claude):
         bestand.verify_manifest(state)
         for path, item in state["owned"].items():
             if item["role"] == "runtime_file":
-                bestand.check_target(path, item)
+                check_confirmed_target(path, item, stamps)
         output_fd = sicher.directory(paths["output"])
         os.close(output_fd)
-    except (OSError, ValueError, TypeError, KeyError) as error:
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError, StatusError) as error:
         status = MISSING if isinstance(error, FileNotFoundError) else LIMITED
         result.update(status=status, file_integration=status)
         result["problems"].append("Completed package inventory or runtime is invalid, changed or missing.")
@@ -319,7 +350,7 @@ def inspect_confirmed(result, config, config_path, home, codex, claude):
             if item.get("client") != client["client"]:
                 continue
             try:
-                bestand.check_target(path, item)
+                check_confirmed_target(path, item, stamps)
                 if item["role"] == "client_link":
                     client["skills"] += 1
             except (OSError, ValueError) as error:

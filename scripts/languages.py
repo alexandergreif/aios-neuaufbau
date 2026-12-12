@@ -63,6 +63,10 @@ class Language:
     manual_skill: str
 
     @property
+    def old_root(self):
+        return {"de": "allgemein", "en": "general"}[self.code]
+
+    @property
     def core_path(self):
         """Core rules relative to the runtime and as manifest path."""
         return f"{self.root}/{self.core}"
@@ -110,7 +114,7 @@ class Language:
 
 
 GERMAN = Language(
-    code="de", source="de", root="allgemein", core="regeln/kern.md", references="referenzen",
+    code="de", source="module/kern/de", root="modules/kern/de", core="regeln/kern.md", references="referenzen",
     skills="skills",
     profile_template="vorlagen/profil.md", register_template="vorlagen/projekte.md",
     knowledge_index_template="vorlagen/wissen/INDEX.md",
@@ -143,7 +147,7 @@ GERMAN = Language(
 )
 
 ENGLISH = Language(
-    code="en", source="en", root="general", core="rules/core.md", references="references",
+    code="en", source="module/kern/en", root="modules/kern/en", core="rules/core.md", references="references",
     skills="skills",
     profile_template="templates/profile.md", register_template="templates/projects.md",
     knowledge_index_template="templates/knowledge/INDEX.md",

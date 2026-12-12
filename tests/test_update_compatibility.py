@@ -65,10 +65,8 @@ class UpdateFrom017Tests(unittest.TestCase):
     def pull_current_tree(self):
         shutil.rmtree(self.source / "scripts")
         shutil.rmtree(self.source / "allgemein")
-        (self.source / "scripts").mkdir()
-        for script in (PACKAGE / "scripts").glob("*.py"):
-            shutil.copy2(script, self.source / "scripts" / script.name)
-        shutil.copytree(PACKAGE / "de", self.source / "de", ignore=shutil.ignore_patterns("__pycache__"))
+        for name in ("scripts", "module"):
+            shutil.copytree(PACKAGE / name, self.source / name, ignore=shutil.ignore_patterns("__pycache__"))
 
     def install_old(self):
         installed = self.run_script("installieren.py", "--apply", answer="ja\n")
@@ -115,30 +113,29 @@ class UpdateFrom017Tests(unittest.TestCase):
         self.assertFalse(scripts & OLD_SCRIPTS)
         self.assertIn("setup_status.py", scripts)
         self.assertIn("languages.py", scripts)
-        self.assertTrue((self.runtime / "allgemein/regeln/kern.md").is_file())
+        self.assertTrue((self.runtime / "modules/kern/de/regeln/kern.md").is_file())
         state = json.loads((self.profile / "zustand/bestand.json").read_text(encoding="utf-8"))
         self.assertEqual(state["manifest"]["language"], "de")
         operation = json.loads((self.profile / "zustand/operation.json").read_text(encoding="utf-8"))
         self.assertEqual(operation["status"], "completed")
         self.assertEqual(operation["action"], "update")
         self.assertNotEqual(operation["id"], previous_operation)
-        unchanged_core = (PACKAGE / "de/regeln/kern.md").read_bytes() == git(
-            "show", f"{OLD_COMMIT}:allgemein/regeln/kern.md").stdout
         for client_rule in (self.home / ".claude/CLAUDE.md", self.home / ".codex/AGENTS.md"):
             rule = client_rule.read_text(encoding="utf-8")
-            self.assertTrue(rule.startswith("<!-- Generiert aus allgemein/regeln/kern.md. SHA256: "))
+            self.assertTrue(rule.startswith("<!-- Generiert aus modules/kern/de/regeln/kern.md. SHA256: "))
             self.assertIn("Lokale Konfiguration: [pfade.json](<", rule)
             self.assertIn("Profil: [profil.md](<", rule)
             self.assertNotIn("Synthetische Zwischenfassung.", rule)
-            if unchanged_core:
-                self.assertEqual(rule.encode("utf-8"), old_rule)
-        skill_names = sorted(path.parent.name for path in (self.runtime / "allgemein/skills").glob("*/SKILL.md"))
-        self.assertEqual(len(skill_names), 19)
+            self.assertNotEqual(rule.encode("utf-8"), old_rule)
+            self.assertNotIn("/allgemein/", rule)
+            self.assertIn("/modules/kern/de/referenzen/", rule)
+        skill_names = sorted(path.parent.name for path in (self.runtime / "modules/kern/de/skills").glob("*/SKILL.md"))
+        self.assertEqual(len(skill_names), 20)
         for name in skill_names:
             for link in (self.home / ".claude/skills" / name, self.home / ".agents/skills" / name):
-                self.assertEqual(os.readlink(link), str(self.runtime / "allgemein/skills" / name))
+                self.assertEqual(os.readlink(link), str(self.runtime / "modules/kern/de/skills" / name))
         for name in REMOVED_SKILLS:
-            self.assertFalse((self.runtime / "allgemein/skills" / name).exists())
+            self.assertFalse((self.runtime / "modules/kern/de/skills" / name).exists())
             for link in (self.home / ".claude/skills" / name, self.home / ".agents/skills" / name):
                 self.assertFalse(os.path.lexists(link))
 
@@ -147,7 +144,7 @@ class UpdateFrom017Tests(unittest.TestCase):
         self.assertEqual(status.returncode, 0, status.stderr)
         value = json.loads(status.stdout)
         self.assertEqual(value["status"], "present")
-        self.assertTrue(all(item["skills"] == 19 for item in value["clients"]))
+        self.assertTrue(all(item["skills"] == 20 for item in value["clients"]))
         self.assertEqual((self.profile / "profil.md").read_bytes(), b"SYNTHETIC_PRIVATE_MARKER")
 
     def test_update_replaces_old_runtime_scripts_and_keeps_german_layout(self):
@@ -163,7 +160,10 @@ class UpdateFrom017Tests(unittest.TestCase):
         previous = self.update_with_old_code()
         self.update_and_check(old_rule, previous)
         backups = list((self.profile / "zustand/sicherungen").glob("*/*.md"))
-        self.assertEqual(len(backups), 4)
+        self.assertEqual(len(backups), 2)
+        captured = list((self.profile / "zustand/sicherungen").glob("*/*/before"))
+        backups.extend(path for path in captured if path.read_bytes().startswith(b"<!-- Generiert aus"))
+        self.assertGreaterEqual(len(backups), 4)
         self.assertTrue(any("Synthetische Zwischenfassung." in path.read_text(encoding="utf-8") for path in backups))
 
 

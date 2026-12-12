@@ -1,0 +1,30 @@
+{
+  "root": ".claude",
+  "rule": "CLAUDE.md",
+  "skills": ".claude/skills",
+  "agents": "agents",
+  "agent_suffix": ".md",
+  "format": "markdown",
+  "agent_fields": {},
+  "models": {},
+  "events": {
+    "before-edit": {
+      "event": "PreToolUse",
+      "matcher": "Edit|Write"
+    },
+    "before-commit": null
+  },
+  "capabilities": {
+    "discovery": "available_tools",
+    "check": [
+      "connection",
+      "permission",
+      "operation"
+    ],
+    "operations": {
+      "read": "read",
+      "prepare": "prepare",
+      "write": "write"
+    }
+  }
+}

@@ -1,0 +1,150 @@
+# Modularer Installer im Testprofil
+
+**Stand von Schritt 3, 12.12.2026.** Dieser Stand ist für isolierte Dateitests vorgesehen. Die Freigabe für eine produktive Umstellung steht aus. Der [Nachtauftrag](PRD.md#erster-nachtlauf-für-schritt-3) und die [Arbeitsliste](zielstruktur.md#8-eingaben-für-schritt-3) bestimmen den Umfang.
+
+## Den Stand nachstellen
+
+Vom Wurzelordner des vollständigen Git-Checkouts aus genügt ein Befehl.
+
+```sh
+sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh
+```
+
+Das [Skript](../pruefungen/umbau-aios-coding/schritt-3/testprofil.sh) braucht Python ab 3.9, Git, tar und die beiden lokalen Altstände `e9c9133` und `48dc0d0`. Es arbeitet mit einer temporären Kopie, eigenem Home- und Temp-Ordner, leerer Umgebung bis auf die aufgezählten Variablen und erfundenen Testdaten. Die Historie wird nur für die Altstände gelesen. Auf macOS sperrt `sandbox-exec` zusätzlich das Netz, die produktiven Standardordner und Schreibzugriffe außerhalb des Testordners bis auf die Ausgabegeräte. Unter Linux gehört der Aufruf in einen isolierten Container. Das Skript richtet selbst keinen Container ein. Nach dem Lauf wird nur sein eigener Testordner aufgeräumt.
+
+Als Filter ist ein Teil eines Testnamens möglich. `REQ_06` prüft die Fortsetzung, `REQ_07` die Rücknahme und Konflikte, `REQ_08` die Neuinstallation. Für einen vollständigen Nachweis ohne Filter laufen lassen. Die [Übergabe](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md) ordnet die Ergebnisse ein.
+
+Zusätzlich prüft `sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh --abbruchmatrix` den Prozessabbruch nach jeder einzelnen exklusiven Verschiebung in einem kleinen Testpaket. Für Installation, Update und Entfernung wird die tatsächliche Zahl der Verschiebungen zuerst ermittelt. Für Abbrüche während der Rücknahme lautet der Aufruf `sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh --ruecknahmematrix`. Der neue Prozess muss beim Fortsetzen in der Rückwärtsrichtung bleiben und den ursprünglichen Stand wiederherstellen. Jede der beiden Zusatzprüfungen benötigt mehrere Minuten.
+
+## Bedienung in einer getrennten Testumgebung
+
+Das Installationsziel muss ausdrücklich zum Test gehören. `--home` benennt das Home-Verzeichnis für das Profil und die Clientziele. Es ist keine Sandbox. Ein absoluter Pfad in der Konfiguration oder ein abweichender Clientordner kann außerhalb dieses Home-Verzeichnisses liegen. Verwende eine separate, vertrauenswürdige Quellkopie, ein eigenes Home-Verzeichnis und keine produktiven Umgebungsvariablen oder Zugangsdaten.
+
+1. Für ein neues Profil führt `sh install.sh --home "$TEST_HOME"` durch Sprache, Clients und Pfade. Vorlagen für Profil, Register und Wissen sowie eine leere `.env` entstehen erst nach Bestätigung. Der Installer fragt keine Schlüssel ab. Die Paketinstallation verlangt ein zweites `yes`. Bei Ablehnung bleibt das bestätigte Profil erhalten.
+2. Für ein bestehendes Profil bezeichnet `CONFIG` den absoluten Pfad der bestätigten `pfade.json` bzw. `paths.json`. Die Konfiguration nennt die Quellkopie, Runtime, Profil, Ausgabe, Projektwurzeln und Clients. Ohne Sprachfeld gilt Deutsch. Ein Sprachwechsel per Update ist gesperrt.
+3. Ohne `--apply` zeigen die folgenden Befehle nur eine Vorschau. Die Ausführung verlangt zusätzlich die wörtliche Bestätigung `yes`. Auch danach werden Quellen und Ziele erneut geprüft. Bei Konflikten den Befund klären und die Vorschau wiederholen.
+
+```sh
+python3 -B scripts/install.py --config "$CONFIG" --home "$TEST_HOME"
+python3 -B scripts/setup_status.py --config "$CONFIG" --home "$TEST_HOME" --json
+python3 -B scripts/update.py --config "$CONFIG" --home "$TEST_HOME" --source "$MODULE_SOURCE" --module demo
+python3 -B scripts/uninstall.py --config "$CONFIG" --home "$TEST_HOME" --module demo
+```
+
+`setup_status.py` ist immer rein lesend. Es prüft die Dateieinbindung. Der Wert `present` sagt nichts über Modellzugänge oder Dienste aus. `install_plan.py` ist die Vorprüfung für ein Kernprofil. Die verbindliche Vorschau für eine konkrete Auswahl liefert der jeweilige Installationsbefehl.
+
+`--source` bezeichnet einen lokalen Wurzelordner mit `module/<id>/modul.json`. Mehrere Quellen und mehrere `--module` sind möglich. Eine Quelle allein wählt kein Zusatzmodul. Beim Update bleiben die bisher ausgewählten Module und ihre Quellen gebunden. Ein Update mit einem weiteren Modul prüft auch den bisherigen Bestand. Die Entfernung eines Moduls arbeitet mit dem bestätigten Bestand und braucht die Zusatzquelle nicht. **Ohne `--module` entfernt `uninstall.py` die ganze verwaltete Installation.** Abhängige Module verhindern eine unvollständige Entfernung. Das Profil, die Ausgabe und Projekte bleiben bestehen.
+
+## Wo die Daten liegen
+
+| Inhalt | Ort |
+| --- | --- |
+| Modulquellen | `<quelle>/module/<id>/`. Der Kern liegt in [module/kern](../module/kern/modul.json). |
+| Installierte Module | `<runtime>/modules/<id>/`. Der relative Pfad innerhalb des Moduls bleibt erhalten. Der Installer wählt eine Sprachfassung. |
+| Kernreferenzen | `<runtime>/modules/kern/de/referenzen/` bzw. `<runtime>/modules/kern/en/references/`. Die Clientregeln verweisen mit absoluten Links auf diese Fassung. |
+| Gemeinsame Prüfung | `<runtime>/scripts/` und `<runtime>/scripts/mapping/`. Die Änderungsbefehle starten aus der bestätigten Quellkopie. |
+| Erweiterungen | `<runtime>/extensions/<anbieter>/<punkt>/<beitragendes-modul>/<datei>` |
+| Inhaltsverzeichnis | `<runtime>/paket.json` mit Vertrag, gewählter Sprache, Herkunft und SHA-256 je Nutzdatei |
+| Register | `<profil>/zustand/bestand.json` bzw. `<profil>/state/bestand.json`. Das Register enthält zusätzlich Zielpfade, Eigentümer, Befehlsnamen, Quellen und Aktivierungen. |
+| Journal und Sicherung | Neben dem Register liegen `operation.json`, `betrieb.lock` und `sicherungen/<vorgangs-id>/`. Diese technischen Namen bleiben in beiden Sprachen gleich. |
+
+Ein Modul ermittelt den Kern über die bestätigte Runtime und die stabile ID `kern`. Für Verweise außerhalb des eigenen Moduls verwendet es den Runtime-Pfad der gewählten Sprachfassung. Relative Querverweise in fremde Module sind nicht vorgesehen. Die neutralen Punkte des Kerns heißen `kern/pr-review`, `kern/timetracking` und `kern/use-case-konzept`. Ein fehlender oder leerer Ordner bedeutet, dass es keinen Beitrag gibt. Die Wochenreview weist nur bei einem Beitrag zur Zeiterfassung auf den Zeitvorschlag hin.
+
+Bei einem fehlenden Anbieter bleibt der Beitrag zurückgestellt. Fügt ein Update den Anbieter hinzu, wird die Datei aus der Quelle des beitragenden Moduls nachgeholt. Wird der Anbieter entfernt, verschwinden nur die zugehörigen verwalteten Beiträge. Ein fremder Inhalt bleibt erhalten.
+
+## Kleinste zusätzliche Testquelle
+
+Ein Beispiel für `$MODULE_SOURCE/module/demo/modul.json` mit einem englischen Skill und ohne Dienste.
+
+```json
+{
+  "schema": 1,
+  "id": "demo",
+  "version": "1.0.0",
+  "core": {"min": "0.3.0"},
+  "class": "B",
+  "origin": {"type": "own"},
+  "license": {"status": "own"},
+  "languages": ["en"],
+  "clients": ["codex", "claude-code"],
+  "skills": [{"id": "demo", "source": {"en": "en/skills/demo"}}]
+}
+```
+
+Dazu gehört `$MODULE_SOURCE/module/demo/en/skills/demo/SKILL.md`.
+
+```markdown
+---
+name: demo
+description: Report a synthetic example.
+---
+
+Summarize only the supplied example.
+```
+
+Eine deutsche Installation zeigt den Rückgriff auf Englisch an. Die Tests bauen vergleichbare Testquellen bei jedem Lauf neu auf.
+
+## Vertrag und Prüfung
+
+Das vollständige [JSON-Schema](../scripts/mapping/modul.schema.json) definiert die geschlossenen Objekte, Typen und Werte von `modul.json`. Die [Vertragsprüfung](../scripts/module_contract.py) prüft zusätzlich Beziehungen zwischen Feldern und Modulen. Die [Pfadprüfung](../scripts/module_layout.py) gleicht die Angaben mit der Quelle ab. Der Installer braucht keine Bibliothek außerhalb der Python-Standardbibliothek.
+
+- `schema` hat den ganzzahligen Wert 1. `id` entspricht dem Modulordner. Die Kennung besteht aus Kleinbuchstaben, Ziffern und trennenden Bindestrichen. `version` hat die Form `1.2.3` oder `1.2.3-dev`. Der Vergleich ignoriert `-dev`. Nur der Kern hat `rules` und keine `core`-Angabe. Für andere Module gilt `core.min` einschließlich und gegebenenfalls `core.below` ausschließlich.
+- `class` ist A, B oder C. Eine Quelle hat eine Klasse. A liegt bei der Kernquelle und hat immer `de` und `en`. B und C kommen aus separaten lokalen Quellen. Ein Eintrag unter `requires.modules` nennt ID und Mindestversion. Er darf auf die eigene Quelle oder den Kern bzw. AIOS Coding in der Kernquelle zeigen. Zyklen, Doppelbelegungen und unpassende Versionen sperren die Auswahl.
+- `origin.type` ist `own`, `ported` oder `third-party`. Bei fremder oder übernommener Herkunft gehört `source` in der Form `Quelle@Stand` dazu. `license.status` ist `own`, `licensed` oder `unclear`. `licensed` verlangt `spdx` und `files` mit Lizenz und Copyright. `unclear` blockiert die Installation. Die Prüfung kontrolliert vorhandene Dateien und Textmerkmale. Die inhaltliche Lizenzklärung bleibt nötig. Das Beispiel [Humanizer](../module/kern/de/skills/humanizer/SKILL.md) enthält die [unveränderte MIT-Lizenz](../module/kern/de/skills/humanizer/LICENSE) des [geprüften Quellstands](https://github.com/blader/humanizer/tree/a32f24407364c74c812b43c15926d638bee1e072).
+- `languages` nennt die vorhandenen Sprachfassungen, `clients` die unterstützten Clients. `skills` und `agents` haben je eine fachliche ID und Sprachpfade unter `source`. Der Skillname entspricht dem Ordnernamen und bei Klasse A in Deutsch der ID. Der Clientaufruf verwendet den installierten Namen. Agenten verwenden die ID als Namen. Die Quelle hat einen Markdown-Kopf mit `name`, `description` und `model_class`. Unterstützt sind einzelne Textzeilen je Feld, auch mit JSON-Anführungszeichen. Ein unbekanntes Agentenfeld führt zu einer Warnung.
+- `tools` und `resources` nennen Dateien oder Ordner, entweder einmal oder je Sprache. `extension_points` enthält die Namen eigener Punkte. `extends` nennt den vollen `point` und eine Datei als `source`. Pfade sind relativ zum Modul, ohne Sprünge nach oben oder symbolische Links. Für ein ausgewähltes Modul prüft der Installer auch die nicht installierte Sprachfassung. Tests sind kein Paketinhalt. Das gilt auch für private Daten. Angaben außerhalb der erklärten Bestandteile sperren den Bau, ausgenommen Lizenzen, README und Tests.
+- `requires.runtime` nennt Programme mit `name` und optionalem `min`. `requires.env` nennt nur Variablennamen. Das Modul benennt keinen Host. Die zentralen Zuordnungen für [macOS](../scripts/mapping/darwin.json) und [Linux](../scripts/mapping/linux.json) bestimmen Programmnamen, zulässige Versionsabfragen und Zeitplanformat. Ohne sichere Versionsprüfung wird eine geforderte Mindestversion abgelehnt. Die Linux-Zuordnung verwendet cron und braucht kein launchd.
+- `hooks` haben `event`, `script`, `timeout_seconds` von 1 bis 3600 und `on_error` mit `block` oder `warn`. Die Ereignisse heißen `before-edit` und `before-commit`. Die Dateien vermerken mögliche Zuordnungen für einzelne Werkzeugaufrufe. Ein universeller Sperrpunkt vor einem Commit ist in beiden Zuordnungen offen. Ein fehlendes Ereignis führt zu einer Warnung, der Eintrag bleibt ausgeschaltet.
+- `setup`, `jobs` und `mcp` nennen je Eintrag `id` und `command` als Argumentliste oder zerlegbare Zeichenkette. Das Programm muss deklariert sein. Ein Befehl läuft aus dem installierten Modulordner ohne implizite Shell. `jobs` nennt außerdem `client`, optional `needs` und einen `schedule` aus Minute, Stunde, Monatstag, Monat und Wochentag. Je Feld ist eine Zahl oder `*` möglich, Sonntag ist 0. Monatstag und Wochentag dürfen nicht gleichzeitig festgelegt sein. `mcp` nennt `provides`.
+- Der [Katalog](../module/kern/capabilities.json) trennt Lesen (`read`), Vorbereitung (`prepare`) und Schreiben (`write`). `needs` ist zwingend, `uses` optional. Die sechs Konnektor-Skills melden zur Laufzeit je Fähigkeit die tatsächlich angebotenen Werkzeuge, den Zugang und die Berechtigung. Bei fehlenden optionalen Quellen arbeiten sie mit den übrigen weiter. Eine Ankündigung in der Vorschau belegt keine Verbindung.
+
+## Clients und Freigaben
+
+| Client | Regel | Skill-Verzeichnis | Agentenformat |
+| --- | --- | --- | --- |
+| [Claude Code](../scripts/mapping/claude-code.json) | `.claude/CLAUDE.md` | `.claude/skills/` | Markdown mit YAML-Kopf in `.claude/agents/` |
+| [Codex](../scripts/mapping/codex.json) | `.codex/AGENTS.md` | `.agents/skills/` | TOML in `.codex/agents/` |
+
+Die Tabelle zeigt die Standardziele unter dem bestätigten Home. Die Optionen `--claude-config-dir` und `--codex-home` binden abweichende Clientordner. Codex-Skills bleiben in `.agents/skills/`. Weder die festen Ziele noch neue oder gespeicherte Clientordner dürfen sich mit einer bestätigten Projekt- oder Kundenwurzel überschneiden. Jede Skillverknüpfung zeigt auf die unveränderte installierte Quelle. Die [Codex-Dokumentation zu Skills](https://developers.openai.com/codex/skills/) beschreibt `allow_implicit_invocation`. Die Tests vergleichen diese Einstellung mit `disable-model-invocation`. Für Claude Code gilt der [vorliegende Abgleich aus Schritt 2b](../pruefungen/umbau-aios-coding/schritt-2b/client-grenzen.md).
+
+Die [OpenAI-Dokumentation zu Subagenten](https://learn.chatgpt.com/docs/agent-configuration/subagents) nennt `name`, `description` und `developer_instructions` als Pflichtfelder. `model` und `model_reasoning_effort` sind optional. **Axels Freigabe zur konkreten Zuordnung steht aus.** Die echten Tabellen `agent_fields` und `models` bleiben leer. Ein Modul mit Agenten stoppt vor dem Schreiben. Nur der isolierte Formattest befüllt Tabellen mit Testwerten und vergleicht den vollständigen Anweisungstext nach dem Einlesen. Kein Modell wird gestartet. Die [Dokumentation zu Codex-Hooks](https://developers.openai.com/codex/hooks/) ist Grundlage für die Ereignisprüfung. Die native Durchsetzung bleibt in den späteren Schritten zu belegen.
+
+`activate.py --module demo --entry setup/check` wählt genau einen Eintrag. Dazu gehören die gleichen Profiloptionen, eine separate Vorschau und eine eigene Bestätigung. Entsprechend sind `hooks/<id>`, `jobs/<id>` und `mcp/<id>` adressierbar. `--disable` nimmt eine Markierung zurück. Der Installer von Schritt 3 speichert dafür nur den Freigabestand im Register. Er ändert weder Clientkonfiguration noch Zeitpläne und startet keine Dienste.
+
+Ein bestätigter Einrichtungsschritt unter `setup` führt dagegen den angezeigten Befehl wirklich aus. Dafür nur geprüften Testcode verwenden. Der Prozess bekommt den bestätigten Home-Pfad, den Suchpfad und die Einstellung gegen Python-Bytecode. Ein fehlgeschlagener oder unklarer Schritt bleibt gesperrt. Abhängige Einträge bleiben aus, Skills und Ressourcen bleiben installiert. Eine erfolgreiche Einrichtung braucht einen gesonderten Beleg. Eine Änderung am installierten Modul erfordert eine neue Freigabe. Dazu gehören die unter `extensions/` installierten Beiträge. Ändert sich ein Beitrag oder kommt er durch die Installation eines Anbieters hinzu, werden alle vier Freigabearten des beitragenden Moduls zurückgesetzt. Dasselbe gilt, wenn der Beitrag mit der Entfernung des Anbieters wegfällt. Die Freigaben unveränderter Module bleiben erhalten. Die Rücknahme stellt den vorherigen Registerstand einschließlich der Freigaben wieder her. Die Rücknahme umfasst die verwalteten Dateien und das Register. Sie kann Nebenwirkungen eines frei gewählten Einrichtungsbefehls außerhalb dieser Dateien nicht rückgängig machen.
+
+Der Einrichtungsprozess prüft den tatsächlichen Arbeitsordner und die installierten Moduldateien erneut. Der Prüfcode wird direkt an einen isolierten Python-Prozess übergeben. Er importiert keine Dateien aus der veränderbaren Quellkopie. Ein direkt benanntes Skript muss als Datei im Modul enthalten sein. Der Start verwendet eine private Kopie der geprüften Bytes über einen offenen Dateideskriptor. Der Aufruf `python3 scripts/initialize` behält Skriptname, Argumente und Arbeitsordner. Das gilt auch mit einer vorangestellten Option wie `-B`. Andere Werkzeuge müssen für gebundene Dateiargumente den Pfad `/dev/fd/<Nummer>` verarbeiten können. Unterstützt das Werkzeug dies nicht, bleibt die Einrichtung aus. Ein explizit bestätigter Befehl läuft mit den Rechten des Nutzers. Dateien und Programme, die er selbst nachlädt, sowie seine externen Auswirkungen liegen außerhalb der Garantie. Die isolierte Testumgebung führt ausschließlich künstliche Einrichtungsschritte aus.
+
+**Python bei der Einrichtung.** Der Installer akzeptiert eine direkt benannte Skriptdatei oder den im Befehl enthaltenen Text nach `-c`. Ein Schrägstrich in diesem Text ist kein Dateiverweis. Weitere Dateiargumente unterliegen der normalen Pfadprüfung. Davor sind die einfachen Schalter `-b`, `-B`, `-d`, `-E`, `-I`, `-O`, `-q`, `-s`, `-S`, `-u` und `-v` möglich. Bei `python3 -m scripts.setup` würde erst der gestartete Interpreter den Namen auflösen. Das könnte nach der letzten Prüfung ein anderes Programm auswählen. Deshalb stoppt diese Form vor der Aktivierung. Verwende für ein installiertes Skript beispielsweise `python3 scripts/setup.py`. Ein `-m` als Argument hinter dem Skriptnamen bleibt erhalten. Der Interpreter läuft mit `-I -B`. Benötigte Pakete müssen ohne automatische Aufnahme des Arbeits- oder Skriptordners in den Python-Suchpfad erreichbar sein. Eine abgelehnte Einrichtung verhindert weder die Anzeige noch die Entfernung des Moduls.
+
+## Abbruch, Konflikt und Rücknahme
+
+Mit dem zuletzt verwendeten Profil zuerst die passende Vorschau aufrufen. Bei einem Konflikt beide Fassungen und die Sicherung erhalten. Weder durch Löschen eines fremden Ziels noch durch Editieren des Journals einen Fortgang erzwingen.
+
+```sh
+python3 -B scripts/recover.py --config "$CONFIG" --home "$TEST_HOME" --resume
+python3 -B scripts/recover.py --config "$CONFIG" --home "$TEST_HOME" --rollback
+```
+
+- `--resume` führt einen unterbrochenen Vorgang in seiner protokollierten Richtung fort. Das gilt auch für eine unterbrochene Rücknahme. Die Fortsetzung verwendet die bei Bestätigung gesicherten Bytes. Änderungen in der Quellkopie werden dabei nicht nachgeladen.
+- `--rollback` nimmt den letzten offenen oder abgeschlossenen Vorgang zurück. Eine neue Operation eröffnet ein neues Journal. Frühere Sicherungen bleiben erhalten. Die Oberfläche unterstützt kein beliebiges Zurückspringen durch die Historie.
+- Zum Ausführen **eine** Richtung wählen, die Vorschau prüfen, den Befehl um `--apply` ergänzen und mit `yes` bestätigen. Anschließend den Dateistatus und bei Bedarf den gesicherten Ausgangsstand vergleichen. Nach einer vollständigen Entfernung meldet der Status `uninstalled` und endet mit Rückgabewert 1. Nach Rücknahme der allerersten Installation gibt es kein installiertes Register.
+- Bei unklarem Ausgang eines Einrichtungsbefehls die Auswirkungen zunächst separat prüfen. Das Fortsetzen führt den Befehl nie erneut aus. Fehlt der Erfolgsbeleg, bleibt nur die geprüfte Rücknahme der verwalteten Änderungen.
+
+### Warum das nach einem Prozessabbruch geht
+
+Vor dem ersten Eingriff in verwaltete Ziele reserviert der Installer eine Sicherung mit eigener Vorgangs-ID. Er sichert frühere Zustandsdateien, neue Nutzdaten und die zu ersetzenden Dateiinhalte. Der Plan hält Pfade, Objektkennungen und Prüfsummen fest. Für Ordner speichert er, ob sie bereits vorhanden waren. Die Journaldatei verweist mit einer Prüfsumme auf diesen Plan.
+
+Je nach Schritt liegt das ursprüngliche Objekt am Ziel oder unter `object` in der Sicherung. Das neue Objekt liegt unter `new` oder am Ziel. Der Installer verschiebt es jeweils ohne Überschreiben. So kann er auch den Zwischenzustand erkennen, in dem das alte Objekt schon gesichert und das neue noch nicht veröffentlicht ist. Der letzte Schritt wechselt das Register aus. Erst danach wird der Vorgang als abgeschlossen vermerkt. Die Sicherung muss mit den Zielen auf demselben Dateisystem liegen. Erforderlich sind exklusives Umbenennen und atomarer Tausch der Journaldatei. Ein Wechsel über Dateisystemgrenzen wird abgelehnt.
+
+Die Wiederaufnahme prüft Plan, Register, Verzeichnisse, Objektidentität, Inhalt und Linkziele vor dem ersten Eingriff. Ein fehlender Pfad allein ist kein Beweis für einen erfolgreich ausgeführten Schritt. Auch ein Ersatzobjekt mit gleichem Inhalt ist ein Konflikt. Fremde Dateien in einem neu erzeugten Ordner verhindern dessen Aufräumen. Bei der Neuinstallation verhindern sie zusätzlich die Fortsetzung in eine inzwischen belegte Runtime.
+
+Ein Prozessabbruch vor Veröffentlichung des Journals kann einen unbenutzten Sicherungsordner hinterlassen. Dann sind die verwalteten Ziele noch unberührt. Für den nächsten Versuch die Vorschau des ursprünglichen Befehls wiederholen. Die technischen Belege werden nicht automatisch gelöscht. Die Tests simulieren Prozessabbrüche. Sie belegen weder die Haltbarkeit bei einem Datenträgerausfall noch Schutz vor einer Person, die alle Dateien und sämtliche zugehörigen Prüfsummen absichtlich neu erstellt.
+
+Status, Wiederaufnahme und schreibende Befehle verwenden dieselbe [Journalprüfung](../scripts/operation_proof.py). Das gilt auch für die Statusanzeige aus der Runtime. Beim atomaren Tausch verbleibt das vorherige Journal im Sicherungsordner des Vorgangs als `journal-<ID>.json`. Abgebrochene Paketbauten, Clientvorbereitungen und Profileinrichtungen können private Arbeitsordner mit den Präfixen `.aios-paket-`, `.aios-client-test-` und `.aios-einrichtung-` hinterlassen. Das kostet zusätzlichen Speicher. Den Eigentümer und Inhalt vor dem Aufräumen gesondert klären. Der Installer löscht solche Ordner nicht.
+
+### Übergang vom früheren Layout
+
+Beim Update kommt die bisherige Laufzeitfassung aus dem geprüften alten Manifest. Ein vorhandener Befehl oder Link muss zum registrierten Ziel passen. Die bisherige Sprache, das Home-Verzeichnis und die Clientbindungen bleiben erhalten. Bei einem abweichenden Link, einer lokal geänderten Regel oder einer belegten neuen Datei stoppt die Operation.
+
+Beim erneuten Installieren mit verbliebenem Register verlangt der Installer eine abgeschlossene Entfernung, ein passendes Journal und eine fehlende oder leere Runtime. Beim alten Format prüft er den Abschluss je Schritt und gleicht eine vorhandene Installationshistorie ab. Die frühere `installation.json` verleiht für sich genommen keine Schreibrechte. Alle vorhandenen Zustandsdateien werden vor der Neuinstallation gesichert.

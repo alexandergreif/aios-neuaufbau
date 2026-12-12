@@ -1,79 +1,36 @@
 # AIOS
 
-A personal assistant setup for Claude Code and Codex: shared core rules, 19 skills, profile templates and a guarded installer with update and targeted uninstall. The package exists in two languages. An installation uses exactly one of them.
+AIOS shares core rules, profile templates and skills between Claude Code and Codex. This branch is a **development build for isolated test profiles**. Production migration requires a separate decision. [Deutsche Anleitung](README.de.md)
 
-| Folder | Language | Installed under |
+| Language | Core source | Runtime location |
 | --- | --- | --- |
-| `en/` | English | `<runtime>/general/` |
-| `de/` | German, the authoritative source | `<runtime>/allgemein/` |
+| English | `module/kern/en/` | `modules/kern/en/` |
+| German, authoritative | `module/kern/de/` | `modules/kern/de/` |
 
-![AIOS overview: source, setup, installed files, how a task runs, the 19 skills, operation and test status](docs/praesentation/aios-overview.png)
+The [core contract](module/kern/modul.json) lists the version, 20 skills in each language, required tools, capabilities, licenses and extension points. An installation selects one language. Additional modules can use a fallback language, shown in the preview.
 
-The editable diagram is [docs/praesentation/aios-overview.excalidraw](docs/praesentation/aios-overview.excalidraw), the German version is [aios-uebersicht.excalidraw](docs/praesentation/aios-uebersicht.excalidraw).
+## Try the isolated test suite
 
-The scripts in `scripts/` are shared and speak English. Personal data and credentials never go into this repository. Installed files, synthetic tests and loader checks do not prove that services, models or skills work in practice.
-
-## Requirements
-
-macOS with Git, Python 3 and Claude Code and/or Codex in the terminal.
-
-## Install
+Use a complete Git checkout with history, Python 3.9 or newer and a filesystem supporting exclusive rename. From the repository root run
 
 ```sh
-git clone https://github.com/alexandergreif/aios-neuaufbau.git "$HOME/aios-neuaufbau"
-cd "$HOME/aios-neuaufbau"
-sh install.sh
+sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh
 ```
 
-The setup asks in English for:
+The [test runner](pruefungen/umbau-aios-coding/schritt-3/testprofil.sh) copies the source into a temporary directory, sets an isolated home and uses synthetic profiles. Tests cover installation, updates from earlier layouts, conflict handling and recovery across processes. They do not start models, services or scheduled jobs. Live agent mappings and native client acceptance remain open.
 
-1. Language for rules and skills (`en` or `de`, default `en`). You can also pass `--language en` or `--language de`.
-2. Clients (`claude`, `codex` or `both`, default `both`).
-3. Folders for source code, runtime, profile and output. Source code defaults to this checkout and must stay there. The other defaults are `~/aios-runtime`, `~/aios-profile` and `~/aios-output`.
-4. Optional coding roots and customer roots, one path per line, an empty line ends the list. Keep customer roots next to coding roots, not inside them.
-5. Profile details. Unanswered fields stay `open`. If you list several languages, the first one is your output language.
+## Install into a disposable profile
 
-After you confirm the profile, the setup asks whether you want to enter an optional Blockbrain key (default `no`). Two previews are shown, one for the profile and one for the installation. Confirm each by typing `yes`. A read-only status check runs at the end and should report `present`.
+In an isolated environment, run `sh install.sh --home "$TEST_HOME"` with an absolute path to the disposable home. Choose English or German and one or both clients. Confirm the profile and then the installation preview separately with `yes`. Setup creates a private, empty environment file. Keep credentials outside the checkout and runtime.
 
-The profile folder of an English installation contains `paths.json`, `profile.md`, `projects.md`, `knowledge/`, `state/` and `.env`. A German installation uses `pfade.json`, `profil.md`, `projekte.md`, `wissen/` and `zustand/`.
-
-### Try It in an Isolated Folder First
+For an existing English test profile set `CONFIG="$TEST_HOME/aios-profile/paths.json"`. Use `pfade.json` for German. These commands are read-only.
 
 ```sh
-AIOS_TEST_HOME="$(mktemp -d "$HOME/aios-test.XXXXXX")"
-sh install.sh --home "$AIOS_TEST_HOME" --claude-config-dir "$AIOS_TEST_HOME/.claude"
-CLAUDE_CONFIG_DIR="$AIOS_TEST_HOME/.claude" claude --setting-sources user,project
+python3 -B scripts/setup_status.py --config "$CONFIG" --home "$TEST_HOME" --json
+python3 -B scripts/update.py --config "$CONFIG" --home "$TEST_HOME" --source "$MODULE_SOURCE" --module demo
+python3 -B scripts/uninstall.py --config "$CONFIG" --home "$TEST_HOME" --module demo
 ```
 
-Choose `claude`, keep the suggested folders and use test profile details only. Inside Claude Code, `/prepare-brief Plan a one-hour learning block for Python.` is a good first check.
+Set `MODULE_SOURCE` to a local root containing `module/demo/modul.json`. Review the paths and ownership before adding `--apply` and confirming. Omitting `--module` from uninstall selects the entire installation. After interruption, preview `scripts/recover.py` with the same profile and either `--resume` or `--rollback`. If an object has changed, investigate the conflict before proceeding. Keep the profile and the backups.
 
-## Status, Update and Uninstall
-
-Use the configuration file of your installation (`paths.json` for English, `pfade.json` for German). Without `--apply`, update and uninstall only show a preview. The status check only reads.
-
-```sh
-python3 scripts/setup_status.py --config ~/aios-profile/paths.json --home ~
-python3 scripts/update.py --config ~/aios-profile/paths.json --home ~ --apply
-python3 scripts/uninstall.py --config ~/aios-profile/paths.json --home ~ --apply
-```
-
-An update keeps the language of the installation. Switching languages means uninstalling and then running the setup again with a new profile folder and a runtime folder that does not exist yet. Update and uninstall only touch files the installer recorded as its own. Profile data, output and foreign files stay unchanged. Only the installation records in the state folder are updated, and an update keeps a backup of each replaced client rule file there.
-
-## Tests
-
-```sh
-python3 -B -m unittest discover -s tests
-```
-
-### Test Status
-
-Evidenced: 179 automated tests, setup, update and uninstall on a real Mac with 0.1.x, the English 0.2.0-dev in an isolated test home, the update of a real installation to 0.2.0-dev, native loading of the core rules and the skills in Claude Code and Codex (shown for the 21 skills of that state, 19 of them remain in the core), and the content of seven English model cases in Codex.
-
-Open: acceptance of the independent review agent in Codex, English model cases in Claude Code, connected services such as calendar, Microsoft To Do and Jira, and a visual acceptance of the presentation renderer. For a full test of the English version, follow the [English test guide](docs/bestand/english-full-test.md).
-
-## Further Reading
-
-- [English test guide](docs/bestand/english-full-test.md)
-- [Name tables and glossary for the English version](docs/bestand/englische-fassung.md) (German)
-- [Decision log and history](README.de.md) (German)
-- [Current project state](.aios/PLAN.md) (German)
+See the [installer reference](docs/installer.md), [step 3 evidence](pruefungen/umbau-aios-coding/schritt-3-uebergabe.md) and [project status](.aios/PLAN.md) in German. The [older diagrams](docs/praesentation/README.md) describe the pre-module layout.

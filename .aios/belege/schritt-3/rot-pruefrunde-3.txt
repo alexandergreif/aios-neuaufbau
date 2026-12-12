@@ -1,0 +1,32 @@
+REQ-05. Einrichtung im installierten Testmodul mit python3 -m scripts.setup
+Ein Wechsel der künstlichen Moduldatei zwischen der letzten Prüfung und
+dem Start des Interpreters löst einen echten Import der Ersetzung aus.
+Nur isolierte Profile. Im ersten Versuch gab es diesen Eintrag.
+
+activation stopped BestandError
+exchanged after all checks True foreign program ran True register unchanged True foreign bytes preserved True
+
+test_module_selection.py  SHA-256 f5d18925a9fcc6a0846ecc3a320313703f2178bad97f9b263ccb79e884d31721
+FAIL: test_REQ_05_setup_blocks_indirect_python_before_the_module_can_change
+AssertionError: True is not false : Foreign Python module ran after the final check
+Ran 1 test in 2.545s
+FAILED (failures=1)
+
+test_module_selection.py  SHA-256 88a27d87bc5aad170f50806c39ae04304215242ea04116b0f4d44a1bd722da0f
+ERROR: test_REQ_05_setup_rejects_module_modes_without_rejecting_script_arguments
+AttributeError: module 'activation' has no attribute 'setup_args'
+FAIL: test_REQ_05_setup_unchanged_arguments_and_installed_working_directory
+AssertionError: 1 != 0 : Package operation stopped: Setup failed: demo/flag. Dependent entries remain off. No automatic retry.
+Ran 2 tests in 3.595s
+FAILED (failures=1, errors=5)
+
+Die zweite Testfassung enthält auch vier Varianten einer neuen Schutzprüfung
+und positive Aufrufe. Die fünf AttributeError-Meldungen betreffen die in
+dieser Fassung noch fehlende Funktion setup_args. Der Fehlschlag bei flag
+betrifft den Skriptnamen mit einer zusätzlichen Interpreteroption.
+
+Ergebnis nach dem ersten Eingriff und der Erweiterung der Gegenproben
+activation rejected in preview, original register, no replaced file, no foreign module executed
+removal OK
+Ran 3 tests in 8.005s
+OK

@@ -1,0 +1,12 @@
+HEAD 48dc0d002724b85aee7cb9f2d4af82353fd9ef47 vor Umbau
+tests/test_core_contract.py SHA256 e7f5bd9be6e608674ff2391a004405b59ea90a49a7ebeebacd5a71cee53d455f
+FAIL: test_REQ_01_bilingual_skills_and_exact_license (test_core_contract.CoreContract.test_REQ_01_bilingual_skills_and_exact_license)
+AssertionError: 19 != 20
+FAIL: test_REQ_02_undeclared_file_cannot_enter_the_build (test_core_contract.CoreContract.test_REQ_02_undeclared_file_cannot_enter_the_build)
+AssertionError: BuildError not raised
+FAIL: test_REQ_09_contribution_to_weekly_review_is_conditional (test_core_contract.CoreContract.test_REQ_09_contribution_to_weekly_review_is_conditional)
+AssertionError: False is not true : wochenreview
+FAIL: test_REQ_09_no_company_templates_or_prompts (test_core_contract.CoreContract.test_REQ_09_no_company_templates_or_prompts)
+AssertionError: True is not false : de/referenzen/externes-schreiben.md
+Ran 4 tests in 0.161s
+FAILED (failures=4)

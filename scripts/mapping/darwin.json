@@ -1,0 +1,25 @@
+{
+  "scheduler": "launchd",
+  "scheduler_tool": "launchctl",
+  "versions": {
+    "node": [
+      "--version"
+    ],
+    "npm": [
+      "--version"
+    ],
+    "git": [
+      "--version"
+    ],
+    "python3": [
+      "--version"
+    ],
+    "ruby": [
+      "--version"
+    ]
+  },
+  "tools": {
+    "clipboard": "pbcopy",
+    "open-url": "open"
+  }
+}

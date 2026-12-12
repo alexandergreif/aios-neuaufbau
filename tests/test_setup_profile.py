@@ -21,11 +21,11 @@ class SetupProfileTests(unittest.TestCase):
         self.source.mkdir()
         self.target = self.home / "aios-profile"
 
-    def run_cli(self, confirm="yes", key_choice="no", key="", language="de", extra=()):
+    def run_cli(self, confirm="yes", language="de", extra=()):
         answers = iter([
             *([language] if language is not None else []), "both", str(self.source), "", "", "", "", "",
-            "Alex", "Beratung", "Deutsch", "Europe/Berlin", "", "", "",
-            confirm, key_choice,
+            "Sam", "Redaktion", "Deutsch", "Europe/Berlin", "", "", "",
+            confirm,
         ])
         self.prompts = []
         def answer(prompt=""):
@@ -33,7 +33,6 @@ class SetupProfileTests(unittest.TestCase):
             return next(answers)
         out, err = io.StringIO(), io.StringIO()
         with patch("builtins.input", side_effect=answer), \
-             patch.object(einrichten.getpass, "getpass", return_value=key), \
              contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             status = einrichten.main(["--home", str(self.home), *extra])
         return status, out.getvalue(), err.getvalue()
@@ -53,8 +52,8 @@ class SetupProfileTests(unittest.TestCase):
         config = json.loads((self.target / "pfade.json").read_text())
         self.assertTrue(config["confirmed"])
         self.assertEqual(config["clients"], ["claude-code", "codex"])
-        self.assertIn("| Name und Anrede | Alex |", (self.target / "profil.md").read_text())
-        self.assertIn("BLOCKBRAIN_API_KEY=\n", (self.target / ".env").read_text())
+        self.assertIn("| Name und Anrede | Sam |", (self.target / "profil.md").read_text())
+        self.assertEqual((self.target / ".env").stat().st_size, 0)
         self.assertTrue((self.target / "projekte.md").is_file())
         self.assertTrue((self.target / "wissen/INDEX.md").is_file())
         self.assertFalse((self.home / "aios-runtime").exists())
@@ -72,12 +71,12 @@ class SetupProfileTests(unittest.TestCase):
         self.assertEqual(env.read_text(), "KEEP=secret\n")
         self.assertEqual(list(self.target.iterdir()), [env])
 
-    def test_key_not_printed(self):
-        secret = "synthetic-private-token"
-        status, output, error = self.run_cli(key_choice="yes", key=secret)
+    def test_REQ_09_no_secret_question_or_value(self):
+        status, output, error = self.run_cli()
         self.assertEqual(status, 0, error)
-        self.assertNotIn(secret, output + error)
-        self.assertIn(secret, (self.target / ".env").read_text())
+        for word in ("key", "secret", "token"):
+            self.assertNotIn(word, " ".join(self.prompts).lower())
+        self.assertEqual((self.target / ".env").stat().st_size, 0)
 
     def test_profile_values_roundtrip_through_export_and_import(self):
         values = {key: r"Ordner C:\work | Format **kurz**" for key, _ in einrichten.FIELDS}
@@ -119,7 +118,7 @@ class SetupProfileTests(unittest.TestCase):
         self.assertEqual(config["language"], "en")
         self.assertTrue(config["confirmed"])
         profile = (self.target / "profile.md").read_text()
-        self.assertIn("| Name and form of address | Alex |", profile)
+        self.assertIn("| Name and form of address | Sam |", profile)
         self.assertIn("| Working style | open |", profile)
         self.assertIn("Status: set up", profile)
         self.assertNotIn("Confirmed on: open", profile)

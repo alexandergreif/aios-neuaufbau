@@ -11,8 +11,8 @@ from unittest.mock import patch
 
 
 PACKAGE = Path(__file__).resolve().parents[1]
-RENDERER = PACKAGE / "de/werkzeuge/unterlagen/render.py"
-CHECKER = PACKAGE / "de/werkzeuge/praesentationen/check_html.py"
+RENDERER = PACKAGE / "module/kern/de/werkzeuge/unterlagen/render.py"
+CHECKER = PACKAGE / "module/kern/de/werkzeuge/praesentationen/check_html.py"
 
 
 class RendererTransferTests(unittest.TestCase):
@@ -20,7 +20,7 @@ class RendererTransferTests(unittest.TestCase):
     language = "de"
     renderer = RENDERER
     checker = CHECKER
-    runtime_renderer = "allgemein/werkzeuge/unterlagen/render.py"
+    runtime_renderer = "modules/kern/de/werkzeuge/unterlagen/render.py"
     profile = "profiles/hausformat.css"
     duplicate_message = "Doppelter JSON-Schlüssel"
     external_message = "Externe Ressourcen oder Netzwerkaufrufe vorhanden"
@@ -124,7 +124,12 @@ class RendererTransferTests(unittest.TestCase):
         info = self.output.stat()
         self.assertEqual(identities, [(info.st_dev, info.st_ino)])
         self.assertEqual(list(self.output.iterdir()), [])
-        self.assertEqual(list(self.root.glob(".aios-paket-*")), [])
+        # No recursive cleanup of an interrupted build. An unknown writer may have added content.
+        retained = list(self.root.glob(".aios-paket-*"))
+        self.assertEqual(len(retained), 1)
+        self.assertTrue(retained[0].is_dir())
+        self.assertTrue(any(retained[0].iterdir()))
+        self.assertEqual(retained[0].stat().st_mode & 0o777, 0o700)
 
     def test_existing_target_and_race_target_remain_unchanged(self):
         self.output.mkdir()
@@ -183,9 +188,9 @@ class RendererTransferTests(unittest.TestCase):
 
 class EnglishRendererTransferTests(RendererTransferTests):
     language = "en"
-    renderer = PACKAGE / "en/tools/materials/render.py"
-    checker = PACKAGE / "en/tools/presentations/check_html.py"
-    runtime_renderer = "general/tools/materials/render.py"
+    renderer = PACKAGE / "module/kern/en/tools/materials/render.py"
+    checker = PACKAGE / "module/kern/en/tools/presentations/check_html.py"
+    runtime_renderer = "modules/kern/en/tools/materials/render.py"
     profile = "profiles/house-style.css"
     duplicate_message = "Duplicate JSON key"
     external_message = "External resources or network calls present"

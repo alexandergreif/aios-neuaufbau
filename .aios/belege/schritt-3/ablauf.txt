@@ -1,0 +1,20 @@
+Beobachtungen im isolierten Profil. Python 3.13.16 auf darwin
+REQ-01 und REQ-02. Gleiche Installation für zwei Clients je Sprache.
+de Skills 20 längster Skill 2888 längste Beschreibung 220 Summe je Client 3275 längste Zusatzdatei 2632 Regel je Client bei /test 9903
+Zwei unabhängige Bauten bytegleich. SHA256 des Manifests 6dc5372b2f2063ea18a58cab3980406387b5c17a2c7b899e99c77e584c12429b
+en Skills 20 längster Skill 2733 längste Beschreibung 211 Summe je Client 3227 längste Zusatzdatei 2569 Regel je Client bei /test 9644
+Zwei unabhängige Bauten bytegleich. SHA256 des Manifests 21ec3575f1bb0f5af23d89f3987dfc8aa763e7f50d96a09dc69cd523853dbbc8
+REQ-03 bis REQ-08. Deutsche Testkonfiguration mit beiden Clients.
+Vorschau und Ablehnung ohne Änderung.
+Harter Prozessabbruch mit Exit 73 nach Veröffentlichung der Clientregel. Journal running
+Neuer Prozess. Fortsetzung mit unverändertem Regelobjekt. Journal completed
+Kern vor Erweiterung 9f71e6e3c6fdbe21cc111f999afdef2a69a80b9da5f7b688c14ff564b6422e22
+Testmodul hinzugefügt. 21 Befehle. Eigentümer des Testbefehls demo
+Lokale Änderung am Skill stoppt Update mit Exit 1. Kein Schreibunterschied im Home.
+Harter Prozessabbruch mit Exit 73 zwischen Sicherung und Ersatz des Skills.
+--resume stoppt mit Exit 1. Fremde Datei, Verweise und Register unverändert.
+--rollback stoppt mit Exit 1. Fremde Datei, Verweise und Register unverändert.
+Nach getrennter Aufbewahrung der fremden Testdatei Rücknahme. Runtime und Register wie zuvor.
+Kern nach Entfernung 9f71e6e3c6fdbe21cc111f999afdef2a69a80b9da5f7b688c14ff564b6422e22
+Vollständig entfernt, neu installiert, altes Register bytegleich gesichert.
+Unverändert sind Profil, Projekt, Ausgabe und fremder Skill.

@@ -140,6 +140,11 @@ def exchange_at(parent_fd, first_name, second_name):
     _rename_at(parent_fd, first_name, parent_fd, second_name, exchange=True)
 
 
+def exchange_move_at(source_fd, source_name, destination_fd, destination_name):
+    """Atomically exchange two names in separate, already bound directories."""
+    _rename_at(source_fd, source_name, destination_fd, destination_name, exchange=True)
+
+
 def build_directory(destination, contents):
     """Write a new package below the target parent descriptor and publish exclusively."""
     for raw in contents:
@@ -150,8 +155,6 @@ def build_directory(destination, contents):
             raise OSError(errno.EINVAL, "Invalid package path")
     parent_fd, target_name = parent(destination)
     stage_name = ".aios-paket-" + secrets.token_hex(12)
-    stage_identity = None
-    published = False
     try:
         os.mkdir(stage_name, 0o700, dir_fd=parent_fd)
         stage_fd = os.open(stage_name, DIR_FLAGS, dir_fd=parent_fd)
@@ -181,7 +184,6 @@ def build_directory(destination, contents):
                 finally:
                     os.close(current_fd)
             exclusive_rename_at(parent_fd, stage_name, target_name)
-            published = True
             current = os.stat(target_name, dir_fd=parent_fd, follow_symlinks=False)
             if (current.st_dev, current.st_ino) != stage_identity:
                 raise OSError(errno.ESTALE, "Runtime target was replaced")
@@ -189,25 +191,5 @@ def build_directory(destination, contents):
         finally:
             os.close(stage_fd)
     finally:
-        if stage_identity is not None and not published:
-            try:
-                current = os.stat(stage_name, dir_fd=parent_fd, follow_symlinks=False)
-                if (current.st_dev, current.st_ino) == stage_identity:
-                    _remove_tree(parent_fd, stage_name)
-            except FileNotFoundError:
-                pass
+        # Keep an interrupted build for inspection, including any concurrent additions.
         os.close(parent_fd)
-
-
-def _remove_tree(parent_fd, name):
-    fd = os.open(name, DIR_FLAGS, dir_fd=parent_fd)
-    try:
-        for child in os.listdir(fd):
-            info = os.stat(child, dir_fd=fd, follow_symlinks=False)
-            if stat.S_ISDIR(info.st_mode):
-                _remove_tree(fd, child)
-            else:
-                os.unlink(child, dir_fd=fd)
-    finally:
-        os.close(fd)
-    os.rmdir(name, dir_fd=parent_fd)

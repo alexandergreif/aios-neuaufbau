@@ -4,14 +4,15 @@
 import argparse
 import json
 import os
+import secrets
 import stat
 import sys
-import tempfile
 import unicodedata
 from datetime import datetime
 from pathlib import Path
 
 import languages
+import safe_files
 
 
 # Internal JSON keys stay identical in every language. Labels come from the language table.
@@ -55,8 +56,12 @@ def read_file(path):
 
 def fingerprint(path):
     path = check_path(path)
-    info = path.stat(follow_symlinks=False)
-    return (info.st_dev, info.st_ino, info.st_mtime_ns, info.st_size)
+    info = path.lstat()
+    return identity(info)
+
+
+def identity(info):
+    return (info.st_dev, info.st_ino, info.st_mtime_ns, info.st_size, info.st_mode, info.st_nlink)
 
 
 def unchanged(path, initial, identity):
@@ -220,18 +225,55 @@ def confirm():
 
 
 def write_new(path, data):
-    path = check_path(path)
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | NOFOLLOW, 0o600)
+    # A failed write is left for inspection. Its name might already belong to someone else.
+    return safe_files.exclusive_file(check_path(path), data)
+
+
+def replace_profile(dest, old_raw, old_identity, data):
+    """Keep the original as the backup. No move replaces an occupied name."""
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+    backup = dest.with_name(f"{dest.name}.backup-{stamp}")
+    staged = dest.with_name(f".{dest.name}.import-{secrets.token_hex(16)}")
+    parent, name = safe_files.parent(dest)
     try:
-        with os.fdopen(fd, "wb", closefd=False) as stream:
-            stream.write(data)
-            stream.flush()
-            os.fsync(stream.fileno())
-    except Exception:
-        path.unlink(missing_ok=True)
-        raise
+        created = write_new(staged, data)
+        prepared = fingerprint(staged)
+        if prepared[:2] != (created.st_dev, created.st_ino) or not unchanged(staged, data, prepared):
+            raise TransferError("Prepared profile was replaced")
+        fd = os.open(name, os.O_RDONLY | NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
+        try:
+            info = os.fstat(fd)
+            if (identity(info) != old_identity or info.st_nlink != 1 or not stat.S_ISREG(info.st_mode)
+                    or not unchanged(dest, old_raw, old_identity)):
+                raise TransferError("Target profile changed while writing or is shared")
+            safe_files.assert_directory_at_path(dest.parent, parent)
+            safe_files.exclusive_rename_at(parent, name, backup.name)
+            try:
+                if not unchanged(backup, old_raw, old_identity):
+                    raise TransferError("Profile changed during capture")
+                os.fchmod(fd, 0o600)
+                os.fsync(fd)
+                os.fsync(parent)
+                safe_files.assert_directory_at_path(dest.parent, parent)
+                if (not unchanged(backup, old_raw, identity(os.fstat(fd)))
+                        or not unchanged(staged, data, prepared)):
+                    raise TransferError("Profile changed before publication")
+                safe_files.exclusive_rename_at(parent, staged.name, name)
+            except (TransferError, OSError) as exc:
+                try:
+                    safe_files.exclusive_rename_at(parent, backup.name, name)
+                except OSError:
+                    raise TransferError(f"Conflict. Check the target and backup at {backup}") from exc
+                raise
+            if not unchanged(dest, data, prepared):
+                raise TransferError(f"Published profile was replaced. Check the backup at {backup}")
+            os.fsync(parent)
+            safe_files.assert_directory_at_path(dest.parent, parent)
+        finally:
+            os.close(fd)
     finally:
-        os.close(fd)
+        os.close(parent)
+    return backup
 
 
 def present(path):
@@ -315,21 +357,7 @@ def import_profile(args):
         profile_dir.mkdir(mode=0o700, parents=True)
     check_path(profile_dir)
     if old_raw is not None:
-        stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
-        backup = profile_dir / f"{name}.backup-{stamp}"
-        write_new(backup, old_raw)
-        fd, temp_name = tempfile.mkstemp(prefix=f".{name}.import-", dir=profile_dir)
-        temp = Path(temp_name)
-        try:
-            with os.fdopen(fd, "wb") as stream:
-                stream.write(render_profile(doc, language))
-                stream.flush()
-                os.fsync(stream.fileno())
-            if not unchanged(dest, old_raw, old_identity):
-                raise TransferError("Target profile changed while writing")
-            os.replace(temp, dest)
-        finally:
-            temp.unlink(missing_ok=True)
+        backup = replace_profile(dest, old_raw, old_identity, render_profile(doc, language))
         print(f"Profile written. Backup: {backup}")
     else:
         write_new(dest, render_profile(doc, language))

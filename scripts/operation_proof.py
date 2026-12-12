@@ -1,0 +1,190 @@
+"""One read-only operation proof for the installer, recovery and bundled status command."""
+
+from pathlib import Path
+import uuid
+
+import package_inventory as inventory
+
+
+def ensure(ok, message):
+    if not ok:
+        raise inventory.BestandError(message)
+
+
+def optional(path):
+    try:
+        return inventory.read_snapshot(path, private=True)
+    except FileNotFoundError:
+        return None
+
+
+def registry_step(state_dir, original, proposed):
+    def item(data):
+        return None if data is None else {"role": "registry", "sha256": inventory.digest(data)}
+    return {"path": str(state_dir / "bestand.json"), "kind": "add" if original is None else "replace",
+            "before": item(original), "after": item(proposed)}
+
+
+def ancestors(steps, output):
+    result = set()
+    for path in [Path(item["path"]).parent for item in steps] + [Path(output)]:
+        result.update(str(p) for p in (path, *path.parents) if p != Path("/"))
+    return result
+
+
+def verified_bytes(path, signature):
+    value = optional(path)
+    ensure((value is None and signature is None) or
+           (value is not None and inventory.digest(value[0]) == signature), f"Missing or changed backup: {path.name}")
+    return value[0] if value else None
+
+
+def setup_receipt(journal, controls):
+    return inventory.encoded({"plan": journal["plan_sha256"], "entry": controls["activation"],
+                              "operation": journal["id"], "returncode": 0})
+
+
+def read_plan(context, journal):
+    """Derive all endpoints anew from validated inventories. Journal paths grant no rights."""
+    state_dir = context["state_dir"]
+    fields = ("schema_version", "id", "action", "status", "direction", "plan_sha256", "steps", "created", "removed", "setup")
+    inventory.fields(journal, fields)
+    ensure(journal["schema_version"] == 2 and isinstance(journal["id"], str)
+           and str(uuid.UUID(journal["id"])) == journal["id"], "Invalid journal ID")
+    ensure(journal["action"] in ("install", "update", "uninstall", "activate", "deactivate")
+           and journal["direction"] in ("forward", "backward")
+           and journal["status"] in ("running", "interrupted", "completed", "rolled_back"), "Invalid operation")
+    base = state_dir / "sicherungen" / journal["id"]
+    controls = inventory.decode(verified_bytes(base / "plan.json", journal["plan_sha256"]))
+    inventory.fields(controls, ("activation", "id", "action", "config", "before", "after", "identities", "paths", "directories",
+                                "owned_dirs", "history", "previous", "staged_dirs"))
+    ensure(controls["id"] == journal["id"] and controls["action"] == journal["action"], "Operation mismatch")
+    ensure(inventory.digest(context["config_snapshot"][0]) == controls["config"], "Configuration changed")
+    old_raw = verified_bytes(base / "bestand.json", controls["before"])
+    new_raw = verified_bytes(base / "next.json", controls["after"])
+    verified_bytes(base / "operation.json", controls["previous"])
+    verified_bytes(base / "installation.json", controls["history"])
+    history = context["history_snapshot"]
+    ensure((inventory.digest(history[0]) if history else None) == controls["history"], "Changed creation history")
+
+    def validate(raw):
+        return inventory.validate(inventory.decode(raw), context["config"], context["home"],
+                                  context["codex"], context["claude"])
+
+    old = validate(old_raw) if old_raw else None
+    new = validate(new_raw)
+    require_transition(journal["action"], old, new)
+    selection = controls["activation"]
+    is_setup = journal["action"] == "activate" and isinstance(selection, list) and selection[1:2] == ["setup"]
+    if is_setup:
+        ensure(journal["setup"] in ("pending", "started", "succeeded"), "Invalid setup status")
+        if journal["setup"] == "succeeded":
+            receipt = optional(base / "setup.json")
+            ensure(receipt and receipt[0] == setup_receipt(journal, controls), "Missing successful setup evidence")
+    else:
+        ensure(journal["setup"] == "pending", "Unexpected setup result")
+    if journal["action"] in ("activate", "deactivate"):
+        ensure(isinstance(selection, list) and len(selection) == 3, "Missing activation selection")
+        module, kind, name = selection
+        import copy
+        expected = copy.deepcopy(old)
+        expected["activation"][module][kind][name] = journal["action"] == "activate"
+        ensure(new == expected, "Unexpected activation change")
+        if kind == "setup" and journal["action"] == "activate" and journal["status"] == "completed":
+            ensure(journal["setup"] == "succeeded", "Missing successful setup evidence")
+    else:
+        ensure(selection is None, "Unexpected activation")
+    changes = differences(old, new)
+    ensure(isinstance(controls["directories"], dict) and isinstance(controls["staged_dirs"], dict)
+           and set(controls["directories"]) == ancestors(changes, new["paths"]["output"]), "Invalid directory scope")
+    for group in (controls["owned_dirs"], journal["created"], journal["removed"]):
+        ensure(isinstance(group, dict) and group.keys() <= controls["directories"].keys(), "Invalid directory owner")
+    validate_directories(controls, journal)
+    changes.append(registry_step(state_dir, old_raw, new_raw))
+    ensure([item["path"] for item in changes] == controls["paths"], "Changed plan paths")
+    ensure(isinstance(journal["steps"], list) and isinstance(controls["identities"], list)
+           and len(changes) == len(journal["steps"]) == len(controls["identities"]), "Invalid operation length")
+    for index, step in enumerate(changes):
+        record = journal["steps"][index]
+        ensure(isinstance(record, dict) and record.keys() in ({"path", "status"}, {"path", "status", "capture"}),
+               "Invalid step record")
+        ensure(record["path"] == step["path"] and record["status"] in ("pending", "intent", "done", "undone"),
+               "Invalid step path or status")
+        step["identity"], step["prepared"] = controls["identities"][index]
+        for key, item in (("identity", step["before"]), ("prepared", step["after"])):
+            stamp = step[key]
+            ensure((stamp is None and item is None) or
+                   (item is not None and isinstance(stamp, list) and len(stamp) == 9
+                    and all(type(value) is int for value in stamp)), "Invalid identity")
+        if step["kind"] != "keep":
+            step["stage"] = base / str(index)
+    return old, new, controls, changes
+
+
+def require_transition(action, old, new):
+    installed = bool(active(old))
+    ensure((action == "install") != installed, "Invalid starting inventory")
+    ensure(new["status"] == "installed" or action == "uninstall", "Invalid destination inventory")
+    if old:
+        ensure(old["bindings"] == new["bindings"], "Client bindings changed during operation")
+
+
+def active(state):
+    return state["owned"] if state and state["status"] == "installed" else {}
+
+
+def differences(old, new):
+    before, after = active(old), active(new)
+    runtime = Path(new["paths"]["runtime"])
+    entries = []
+    for path in sorted(before.keys() | after.keys()):
+        left, right = before.get(path), after.get(path)
+        if left is not None and right is not None:
+            ensure(left.get("owner", "kern") == right.get("owner", "kern"), f"Owner conflict: {path}")
+        kind = "add" if left is None else "remove" if right is None else "keep" if left == right else "replace"
+        entries.append({"path": path, "before": left, "after": right, "kind": kind})
+    # Materialize files before publishing client links. Remove links before their sources.
+    def order(item):
+        path = Path(item["path"])
+        inside = runtime in path.parents
+        if item["kind"] == "remove":
+            return (0 if not inside else 3, str(path))
+        return (4 if path == runtime / "paket.json" else 1 if inside else 2, str(path))
+    return sorted(entries, key=order)
+
+
+def owners(controls):
+    return {**controls["owned_dirs"], **controls["staged_dirs"]}
+
+
+def validate_directories(controls, journal):
+    original = controls["directories"]
+    staged = controls["staged_dirs"]
+    ensure(set(staged) == {key for key, value in original.items() if value is None},
+           "Invalid directory preparation")
+    ensure(journal["created"] == staged, "Journal cannot claim existing directories")
+    for raw, stamp in controls["owned_dirs"].items():
+        ensure(stamp and stamp == original[raw], "Invalid starting directory ownership")
+    known = owners(controls)
+    for raw, stamp in journal["removed"].items():
+        ensure(stamp and stamp == known.get(raw), "Journal cannot retire foreign directories")
+
+
+def terminal(ctx, journal, old):
+    """Match the register and every step against the same immutable plan."""
+    ensure(journal["status"] in ("completed", "rolled_back"), "Open operation. Use recover.py")
+    previous, current, controls, steps = read_plan(ctx, journal)
+    forward = journal["status"] == "completed"
+    expected = current if forward else previous
+    ensure(old == expected, "Inventory contradicts completed operation")
+    ensure(journal["direction"] == ("forward" if forward else "backward"), "Inconsistent journal direction")
+    ensure(all(record["status"] == ("done" if forward else "undone") for record in journal["steps"]),
+           "Incomplete operation proof")
+    if old and old["status"] == "uninstalled":
+        ensure((forward and journal["action"] == "uninstall") or
+               (not forward and journal["action"] == "install" and controls["previous"]),
+               "Missing prior uninstall")
+    registry = ctx["state_snapshot"]
+    ensure((inventory.digest(registry[0]) if registry else None) == controls["after" if forward else "before"],
+           "Completed registry bytes changed")
+    return forward, controls, steps

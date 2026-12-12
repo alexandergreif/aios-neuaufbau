@@ -6,7 +6,6 @@ from datetime import datetime, timezone
 from functools import partial
 import hashlib
 import json
-import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -33,7 +32,7 @@ def install_fixture(root, env, language=languages.DEFAULT):
     write_private(config_path, json.dumps(config) + "\n")
     # Deliberately invented test values. No content from a real profile.
     write_private(profile / lang.profile_name, "Synthetic test profile\n")
-    write_private(profile / ".env", "BLOCKBRAIN_API_KEY=synthetic-not-a-real-key\n")
+    write_private(profile / ".env", "EXAMPLE_OPTION=synthetic\n")
     originals = {path: path.read_bytes() for path in profile.iterdir()}
     command = [sys.executable, str(PACKAGE / "scripts/install.py"), "--config", str(config_path),
                "--home", str(home), "--codex-home", env["CODEX_HOME"],

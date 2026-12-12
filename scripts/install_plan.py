@@ -10,13 +10,15 @@ import stat
 import sys
 
 import build_package
+from client_mapping import mapping
+import safe_files
 import check_config as pruefer
 import languages
 import package_inventory as bestand
 from setup_profile import reject_symlink_components
 
 
-class PlanError(Exception):
+class PlanError(ValueError):
     pass
 
 
@@ -82,20 +84,43 @@ def client_dir(raw, default, label):
     return path
 
 
-def plan(config, home, codex_home=None, claude_config_dir=None, environ=None):
+def plan(config, home, codex_home=None, claude_config_dir=None, environ=None, allow_empty_runtime=None):
     environ = os.environ if environ is None else environ
     pruefer.validate(config, home)
     language = languages.code_of_config(config)
     paths = {name: pruefer.parse_path(config["paths"][name], f"paths.{name}", home)
              for name in ("source", "runtime", "profile", "output")}
-    codex = client_dir(codex_home, home / ".codex", "--codex-home")
-    claude = client_dir(claude_config_dir, home / ".claude", "--claude-config-dir")
+    codex = client_dir(codex_home, home / mapping("codex")["root"], "--codex-home")
+    claude = client_dir(claude_config_dir, home / mapping("claude-code")["root"], "--claude-config-dir")
     names = skill_names(language)
     conflicts = []
     clarifications = []
     observations = []
     rules = []
     links = []
+
+    if allow_empty_runtime is None:
+        # Standalone preview and the applying command share the same proof.
+        import package_operations
+        profile_config = paths["profile"] / languages.get(language).config_name
+        state_dir = paths["profile"] / languages.get(language).state_dir
+        allow_empty_runtime = False
+        if inspect_path(state_dir, "directory"):
+            conflicts.append("Unsafe state directory")
+        elif state_dir.exists():
+            try:
+                ctx = package_operations.context(profile_config, home, codex_home, claude_config_dir)
+                if ctx["config"] != config:
+                    raise PlanError("Configuration differs from the profile")
+                old, _ = package_operations.completed(ctx)
+                if old and old["status"] == "installed":
+                    raise PlanError("Package already installed")
+                allow_empty_runtime = bool(old)
+                if old:
+                    codex = Path(old["bindings"].get("codex", codex))
+                    claude = Path(old["bindings"].get("claude-code", claude))
+            except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+                conflicts.append(f"Unverified installation state: {error}")
 
     selected_dirs = []
     if "claude-code" in config["clients"]:
@@ -112,7 +137,7 @@ def plan(config, home, codex_home=None, claude_config_dir=None, environ=None):
     if len(selected_dirs) == 2 and pruefer.overlaps(claude, codex):
         conflicts.append("Claude and Codex folders overlap")
     if "codex" in config["clients"]:
-        codex_skill_base = home / ".agents/skills"
+        codex_skill_base = home / mapping("codex")["skills"]
         issue = inspect_path(codex_skill_base, "directory")
         if issue:
             conflicts.append(f"Codex skill base: {issue}")
@@ -123,14 +148,22 @@ def plan(config, home, codex_home=None, claude_config_dir=None, environ=None):
             if pruefer.overlaps(codex_skill_base, directory):
                 conflicts.append(f"Codex skill base overlaps with the {label} folder: {codex_skill_base}")
 
-    for label, path, expected in (("Runtime", paths["runtime"], "absent"),
+    for label, path, expected in (("Runtime", paths["runtime"], "directory" if allow_empty_runtime else "absent"),
                                   ("Output", paths["output"], "directory"),
                                   ("Profile", paths["profile"], "directory")):
         issue = inspect_path(path, expected)
         if issue:
             conflicts.append(f"{label}: {issue}")
         elif path.exists():
-            observations.append(f"{label} exists, content unchecked: {path}")
+            if label == "Runtime" and allow_empty_runtime:
+                directory = safe_files.directory(path)
+                try:
+                    if os.listdir(directory):
+                        conflicts.append("Runtime is not empty")
+                finally:
+                    os.close(directory)
+            else:
+                observations.append(f"{label} exists, content unchecked: {path}")
 
     if "claude-code" in config["clients"]:
         issue = inspect_path(claude, "directory")
@@ -210,10 +243,9 @@ def main(argv=None):
         home = pruefer.resolve_directory_candidate(args.home, "--home")
         if not home.is_dir() or home == Path("/"):
             raise PlanError("--home must be an existing home folder")
-        with args.config.open("r", encoding="utf-8") as stream:
-            config = json.load(stream, object_pairs_hook=pruefer.unique_object)
+        config = bestand.decode(bestand.read_snapshot(args.config.absolute())[0])
         result = plan(config, home, args.codex_home, args.claude_config_dir)
-    except (PlanError, pruefer.ConfigurationError, OSError, UnicodeError, json.JSONDecodeError) as error:
+    except (ValueError, OSError) as error:
         print(f"Invalid installation plan: {error}", file=sys.stderr)
         return 1
     if args.json:

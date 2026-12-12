@@ -8,6 +8,7 @@ import shutil
 import sys
 
 import install
+import package_inventory
 import languages
 import profile_transfer as profil
 import check_config as pruefer
@@ -35,6 +36,8 @@ def main(argv=None):
     parser.add_argument("--claude-config-dir")
     parser.add_argument("--language", choices=languages.CODES,
                         help="Language of rules and skills for a new profile. Asked interactively if omitted.")
+    parser.add_argument("--source", type=Path, default=[], action="append")
+    parser.add_argument("--module", default=[], action="append")
     parser.add_argument("--apply", action="store_true", help="With --config: confirm after the preview")
     args = parser.parse_args(argv)
     if args.config is not None:
@@ -55,18 +58,20 @@ def main(argv=None):
     if config is None:
         return 0
 
-    data = install.load_config(install.file_snapshot(config)[0])
+    data = package_inventory.decode(package_inventory.read_snapshot(config, private=True)[0])
     for client, binary in (("claude-code", "claude"), ("codex", "codex")):
         if client in data["clients"] and shutil.which(binary) is None:
             print(f"Note: {binary} is not available in PATH. The file integration can be set up anyway.")
 
     common = installer_args(config, args)
-    status = install.main([*common, "--apply"])
+    selection = [arg for path in args.source for arg in ("--source", str(path))]
+    selection += [arg for name in args.module for arg in ("--module", name)]
+    status = install.main([*common, *selection, "--apply"])
     if status != 0:
         return status
-    state = config.parent / languages.of_config(data).state_dir / "installation.json"
+    state = config.parent / languages.of_config(data).state_dir / "bestand.json"
     if not state.is_file():
-        command = ["sh", str(INSTALL_SH), *common, "--apply"]
+        command = ["sh", str(INSTALL_SH), *common, *selection, "--apply"]
         print("The confirmed profile is kept. Continue the installation with:")
         print(shlex.join(command))
         return 0

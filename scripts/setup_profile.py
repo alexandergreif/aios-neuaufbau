@@ -5,11 +5,9 @@ import argparse
 import ctypes
 from datetime import date
 import errno
-import getpass
 import json
 import os
 from pathlib import Path
-import shutil
 import sys
 import tempfile
 
@@ -135,27 +133,18 @@ def write_private(path, content):
         stream.write(content)
 
 
-def save_profile(destination, config, values, key, language=languages.DEFAULT):
+def save_profile(destination, config, values, language=languages.DEFAULT):
     lang = languages.get(language)
     staged = Path(tempfile.mkdtemp(prefix=".aios-einrichtung-", dir=destination.parent))
-    os.chmod(staged, 0o700)
-    try:
-        write_private(staged / lang.config_name, json.dumps(config, ensure_ascii=False, indent=2) + "\n")
-        write_private(staged / lang.profile_name, profile_text(values, language))
-        write_private(staged / lang.register_name, template(language, lang.register_template))
-        (staged / lang.knowledge_dir).mkdir(mode=0o700)
-        write_private(staged / lang.knowledge_dir / "INDEX.md", template(language, lang.knowledge_index_template))
-        if key:
-            if any(character in key for character in "\r\n\x00"):
-                raise pruefer.ConfigurationError("Blockbrain key contains invalid characters.")
-            env = "BLOCKBRAIN_API_KEY=" + json.dumps(key, ensure_ascii=False) + "\n"
-        else:
-            env = "# Optional: add the Blockbrain key later. Do not share it.\nBLOCKBRAIN_API_KEY=\n"
-        write_private(staged / ".env", env)
-        exclusive_rename(staged, destination)
-    finally:
-        if staged.exists():
-            shutil.rmtree(staged)
+    # mkdtemp creates a private directory. Never remove by name after publication
+    # or failure: the path or its contents may now belong to another writer.
+    write_private(staged / lang.config_name, json.dumps(config, ensure_ascii=False, indent=2) + "\n")
+    write_private(staged / lang.profile_name, profile_text(values, language))
+    write_private(staged / lang.register_name, template(language, lang.register_template))
+    (staged / lang.knowledge_dir).mkdir(mode=0o700)
+    write_private(staged / lang.knowledge_dir / "INDEX.md", template(language, lang.knowledge_index_template))
+    write_private(staged / ".env", "")
+    exclusive_rename(staged, destination)
 
 
 def interactive(home, language=None):
@@ -192,13 +181,9 @@ def interactive(home, language=None):
     if ask("Save this setup? (yes/no)", "no").lower() != "yes":
         print("Cancelled. No files created.")
         return None
-    if ask("Enter a Blockbrain key? (yes/no)", "no").lower() == "yes":
-        key = getpass.getpass("Blockbrain key (leave empty to skip): ")
-    else:
-        key = ""
     check_destination(paths["profile"], home)
     config["confirmed"] = True
-    save_profile(destination, config, values, key, language)
+    save_profile(destination, config, values, language)
     print(f"Profile set up: {destination}")
     return destination / lang.config_name
 

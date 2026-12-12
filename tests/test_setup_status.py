@@ -22,9 +22,15 @@ class StatusTests(unittest.TestCase):
         self.profile = self.home / "profile"
         self.profile.mkdir()
         self.config_path = self.profile / "pfade.json"
+        # Exercise the v1 matrix with a real pre-modular installer.
+        legacy = Path(self.temp.name) / "legacy"
+        legacy.mkdir()
+        archive = subprocess.run(["git", "-C", str(PACKAGE), "archive", "48dc0d0", "scripts", "de", "en"],
+                                 check=True, capture_output=True)
+        subprocess.run(["tar", "-x", "-C", str(legacy)], input=archive.stdout, check=True)
         self.config_path.write_text(json.dumps({
             "schema_version": 1, "confirmed": True, "clients": ["claude-code", "codex"],
-            "paths": {"source": str(PACKAGE), "runtime": "~/runtime", "profile": "~/profile",
+            "paths": {"source": str(legacy), "runtime": "~/runtime", "profile": "~/profile",
                       "output": "~/output", "coding_roots": [], "customer_roots": []},
         }), encoding="utf-8")
         (self.profile / "profil.md").write_bytes(b"synthetic private")
@@ -33,7 +39,7 @@ class StatusTests(unittest.TestCase):
         env.pop("CODEX_HOME", None)
         env.pop("CLAUDE_CONFIG_DIR", None)
         self.env = env
-        installed = subprocess.run([sys.executable, str(SCRIPTS / "install.py"), "--config", str(self.config_path),
+        installed = subprocess.run([sys.executable, str(legacy / "scripts/install.py"), "--config", str(self.config_path),
                                     "--home", str(self.home), "--apply"], input="yes\n", text=True,
                                    capture_output=True, env=env)
         self.assertEqual(installed.returncode, 0, installed.stderr)

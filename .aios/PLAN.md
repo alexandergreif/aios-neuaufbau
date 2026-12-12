@@ -1,12 +1,14 @@
 # Plan: Umbau zum AIOS mit Modul AIOS Coding
 
-Stand: 11.12.2026. Verbindliche Grundlage ist [docs/PRD.md](../docs/PRD.md). Innerhalb des PRD hat Abschnitt 14 Vorrang vor den Abschnitten 1 bis 13. Der frühere Plan zum AIOS-Neuaufbau bleibt auf `main` und in der Historie erhalten.
+Stand: 12.12.2026. Verbindliche Grundlage ist [docs/PRD.md](../docs/PRD.md). Innerhalb des PRD hat Abschnitt 14 Vorrang vor den Abschnitten 1 bis 13. Der frühere Plan zum AIOS-Neuaufbau bleibt auf `main` und in der Historie erhalten.
 
 ## Ziel
 
 Das AIOS wird zu einem modularen KI-Betriebssystem für Claude Code und Codex. Spartan Forge geht als Modul AIOS Coding (Kennung `aios-coding`) im AIOS auf. Regelkern, Tests, Installer und Zuständigkeiten liegen zentral im AIOS. Einzelheiten stehen in den Abschnitten 1 bis 3 des PRD.
 
 ## Aktueller Stand
+
+Schritt 3 ist ein lokaler Zwischenstand. Installation und Tests liefen ausschließlich in isolierten Testprofilen. Der [Kurzbericht mit Nachstellanleitung](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md) sammelt die Ergebnisse. Schritt 2b bleibt der letzte abgenommene Schritt. Schritt 4 beginnt erst nach einer eigenen Freigabe.
 
 Schritt 1 (Bestand vergleichen) ist auf dem Branch `umbau/aios-coding` bearbeitet. Axel hat ihn am 10.12.2026 im Gespräch abgenommen. Die Ergebnisse liegen unter `pruefungen/umbau-aios-coding/`: [Inventar](../pruefungen/umbau-aios-coding/inventur.md), Dateiliste, Hash-Basis und [Übergabe](../pruefungen/umbau-aios-coding/schritt-1-uebergabe.md). Der Umbau-Branch liegt seit dem 11.12.2026 auch auf GitHub, mit Axels Dauerfreigabe für diesen Branch.
 
@@ -23,7 +25,7 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 | 1 | Bestand vergleichen | abgenommen von Axel am 10.12.2026 |
 | 2 | Allgemeinen Bestand auswählen | bearbeitet am 10.12.2026. Axel hat am selben Tag die Freigabezeile für Schritt 2b eingetragen, die Hauptsession liest das als Abnahme |
 | 2b | Zielstruktur und Modulvertrag | bearbeitet am 10.12.2026 und 11.12.2026 in derselben Hauptsession. Von Axel am 11.12.2026 im Dialog abgenommen, mit der Liste offener Punkte aus Abschnitt 13 der Coding-Ablage |
-| 3 | Installer in Testprofilen | offen |
+| 3 | Installer in Testprofilen | Zwischenstand vom 12.12.2026 nach separater Startbestätigung. Agentenzuordnung, Betriebssystemvorgaben, Zweitmeinung und Abnahme sind offen. Die Bestätigung zur Sperrdatei steht noch aus. |
 | 4 | AIOS Coding übernehmen | offen. Der Forge-Daemon ist seit dem 11.12.2026 entladen und deaktiviert. Vor dem Bau des betroffenen Teils arbeitet Schritt 4 die sieben Punkte aus der zehnten Prüfung durch Codex ein, siehe Abschnitt 13 der Coding-Ablage |
 | 5 | Persönliche und firmeninterne Module | offen |
 | 6 | Clients auf dem Mac | offen |
@@ -41,7 +43,13 @@ Freigabe Schritt 2: Axel, 10.12.2026 wurde von Axel persönlich freigegeben.
 
 Freigabe Schritt 2b: Axel hat das am 10.12.2026 persönlich freigegeben. 
 
+Freigabe Schritt 3: Axel hat das am 12.12.2026 freigegeben.
+
 ## Nächster Schritt
+
+Der Nachtlauf endet mit dem lokalen Zwischenstand zu Schritt 3. Zuerst die [offenen Entscheidungen](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#grenzen-und-entscheidungen-für-den-morgen) klären. Die unabhängige Zweitmeinung von Anthropic braucht vor jeder Übermittlung Axels gesonderte Freigabe für Anbieter, Inhalte und mögliche Kosten. Anschließend entscheidet Axel über die Abnahme. Die reale Agentenzuordnung bleibt offen.
+
+### Bisheriger Ablauf
 
 Schritt 2 ist am 10.12.2026 bearbeitet. Die Ergebnisse stehen in [schritt-2-auswahl.md](../pruefungen/umbau-aios-coding/schritt-2-auswahl.md), die Übergabe mit Abweichungen, offenen Fragen und Risiken in [schritt-2-uebergabe.md](../pruefungen/umbau-aios-coding/schritt-2-uebergabe.md).
 
@@ -73,7 +81,25 @@ Herkunft und Lizenzen sind am 11.12.2026 geklärt: `humanizer` stammt aus `blade
 
 Codex hat die Fassung am 11.12.2026 zum zehnten und letzten Mal geprüft, mit dem Urteil „Vor Schritt 4 zu klären“ und vier blockierenden, zwei wichtigen und zwei geringen Befunden. Axels Abnahme bleibt bestehen. Die Befunde sind nicht in den Regeltext eingearbeitet. Drei hat Axel als Vorgabe für Schritt 4 entschieden, vier stehen als Korrekturen daneben, einer ist in der Übergabe ergänzt. Der Stand steht in der Übergabe, Abschnitt 20.
 
-Nächste Arbeit: Schritt 3 beginnt in einer neuen Hauptsession, sobald Axel die Freigabezeile für Schritt 3 eingetragen hat. Eine weitere Prüfrunde von Codex zur Coding-Ablage gibt es vor Schritt 4 nicht. Schritt 4 arbeitet die sieben Punkte aus der zehnten Prüfung vor dem Bau des betroffenen Teils ein, siehe Abschnitt 13 der Coding-Ablage. Vor der Aufnahme von `humanizer` in den Kern wird der heutige Stand der Quelle neu gelesen und geprüft. Über `excalidraw-diagram` entscheidet Axel beim Modulschnitt in Schritt 5.
+Für den [Nachtlauf](../docs/PRD.md#erster-nachtlauf-für-schritt-3) gilt die [Arbeitsliste](../docs/zielstruktur.md#8-eingaben-für-schritt-3). Der Kern ist umgezogen. Die [isolierten Prüfungen](belege/schritt-3/tests.txt) sind unter Python 3.13.16 und 3.9.6 mit je 253 Tests grün. Die [Abbruchmatrix](belege/schritt-3/abbruchmatrix.txt) belegt 115 Unterbrechungen mit Fortsetzung und anschließender Rücknahme. Bei [114 weiteren Abbrüchen](belege/schritt-3/ruecknahmematrix.txt) während der Rücknahme blieb die Richtung erhalten. Die [Nacharbeit](belege/schritt-3/korrekturen.md) ist festgehalten. Zwei neue Codex-Prüfer haben den gesamten Stand einzeln im [Bug-Scan](belege/schritt-3/bug-scan.md) und im [Code-Review](belege/schritt-3/code-review.md) geprüft. Der [Hash-Vergleich](../pruefungen/umbau-aios-coding/schritt-3/produktiv.md) zeigt keine Änderung der 319 festen Einträge und getrennt ausgewiesene bewegliche Abweichungen. Die Abnahme durch Axel steht aus.
+
+### Schritt 3 im Testprofil
+
+[Contract](contracts/schritt-3.md) und [Belege](belege/schritt-3/). Der Befehl `sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh` führt `python3 -B -m unittest discover -s tests -v` in einer isolierten Quellkopie aus. Die Kennung im Python-Testnamen hat einen Unterstrich anstelle des Bindestrichs.
+
+| Kennung | Abnahme |
+| --- | --- |
+| REQ-01 | Kernumzug, Version aus dem Vertrag, vollständige und sichere Quellen in beiden Sprachen |
+| REQ-02 | Schema, Fähigkeiten, Lizenzen, Host, Voraussetzungen und Kontextgrenzen |
+| REQ-03 | Bestätigte Vorschau, mehrere Modulquellen, eindeutige Pfade und Befehle, deterministische Clientdateien |
+| REQ-04 | Update einschließlich alter Verweise, Konflikte, Schutz von Symlinks und fremden Änderungen |
+| REQ-05 | Einzelne Module hinzufügen und entfernen, Abhängigkeiten und Erweiterungen prüfen, Aktivierungen trennen |
+| REQ-06 | Abbruch und Fortsetzung im neuen Prozess mit überprüftem Journal |
+| REQ-07 | Gesicherten Stand nach Abbruch und Abschluss zurückholen, zwischenzeitliche Änderungen schützen |
+| REQ-08 | Neuinstallation nach belegter Deinstallation, privates Profil, Projekte und Ausgaben erhalten |
+| REQ-09 | Firmenbezüge neutralisieren, Zeitvorschlag nur bei Beitrag, persönliche Unterlagen ins lokale Archiv |
+
+Eine weitere Prüfrunde von Codex zur Coding-Ablage gibt es vor Schritt 4 nicht. Schritt 4 arbeitet die sieben Punkte aus der zehnten Prüfung vor dem Bau des betroffenen Teils ein, siehe Abschnitt 13 der Coding-Ablage. Die Quelle für `humanizer` ist neu gelesen und geprüft. Die gekürzten Fassungen enthalten die Originallizenz. Über `excalidraw-diagram` entscheidet Axel beim Modulschnitt in Schritt 5.
 
 ## Grenzen
 
@@ -82,7 +108,7 @@ Nächste Arbeit: Schritt 3 beginnt in einer neuen Hauptsession, sobald Axel die 
 - In allen Repos außer `aios-neuaufbau` nur `git status`, `git diff`, `git log` und `git ls-files`. Ausgenommen sind seit dem 10.12.2026 die zwei neuen Repos `aios-privat` und `aios-blockbrain`. Für sie gelten laut PRD dieselben Git-Regeln wie für `aios-neuaufbau`.
 - Gebaut wird nur im Repo auf `umbau/aios-coding`. Kein Force-Push, keine geänderte Historie. Nach `main` nur per Pull Request mit Axels Freigabe.
 - Seit dem 11.12.2026 gilt Axels Dauerfreigabe für Pushes auf `umbau/verteilung` in `aios-privat` und `aios-blockbrain`, nie mit Force und nie auf `main`.
-- Seit dem 11.12.2026 gilt Axels Dauerfreigabe für Codex als Prüfer der Arbeit der Hauptsession, ohne Begrenzung der Zahl der Aufträge. Codex prüft nur lesend.
+- Seit dem 11.12.2026 gilt Axels Dauerfreigabe für Codex als rein lesenden Prüfer ohne Begrenzung der Zahl der Aufträge. Für den ersten Nachtlauf von Schritt 3 übernimmt Astra zusätzlich die Hauptsession und die Umsetzung. Die beiden Codex-Prüfer bleiben davon getrennt.
 - Das Kern-Repo ist auf GitHub öffentlich. Seit dem 11.12.2026 gilt Axels Dauerfreigabe für Pushes von `umbau/aios-coding` nach `origin`, nie mit Force und nie auf `main`. Die Prüfunterlagen sind damit öffentlich. Der Push von `05efdea` auf `main` am 10.12.2026 war eine einmalige Ausnahme auf Axels Auftrag.
 - Der Forge-Daemon ist seit dem 11.12.2026 auf Axels ausdrücklichen Auftrag entladen und deaktiviert. Der Auftrag galt für diese eine Aktion. `~/Library/LaunchAgents` bleibt sonst gesperrt, auch der Rückweg braucht Axels Auftrag.
-- Offene Wahl oder mehrdeutiger Befund: Optionen mit Empfehlung vorlegen und warten.
+- Bei einer offenen Wahl oder einem mehrdeutigen Befund Optionen mit Empfehlung vorlegen und warten. Im ersten Nachtlauf von Schritt 3 dürfen unabhängige Arbeiten nach Abschnitt 14 des PRD weiterlaufen.

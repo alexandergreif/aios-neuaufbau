@@ -50,7 +50,7 @@ class InstallationPlanTests(unittest.TestCase):
                          {str(self.home / ".claude/CLAUDE.md"), str(self.home / ".codex/AGENTS.md")})
         self.assertTrue(plan["skills"])
         self.assertEqual(plan["language"], "de")
-        self.assertTrue(all(item["source"].startswith(str(self.home / "runtime/allgemein/skills/")) for item in plan["skills"]))
+        self.assertTrue(all(item["source"].startswith(str(self.home / "runtime/modules/kern/de/skills/")) for item in plan["skills"]))
         self.assertEqual(list(self.home.iterdir()), [])
 
     def test_existing_foreign_rules_and_skills_are_unchanged(self):
@@ -183,7 +183,7 @@ class InstallationPlanTests(unittest.TestCase):
         self.assertEqual(list(self.home.iterdir()), [])
 
     def test_english_plan_links_into_general_skills(self):
-        if not any((PACKAGE / "en/skills").glob("*/SKILL.md")):
+        if not any((PACKAGE / "module/kern/en/skills").glob("*/SKILL.md")):
             self.skipTest("English skills not present")
         self.config["language"] = "en"
         result = self.run_plan()
@@ -193,7 +193,7 @@ class InstallationPlanTests(unittest.TestCase):
         names = {item["name"] for item in plan["skills"]}
         self.assertIn("prepare-brief", names)
         self.assertNotIn("auftrag-vorbereiten", names)
-        self.assertTrue(all(item["source"].startswith(str(self.home / "runtime/general/skills/")) for item in plan["skills"]))
+        self.assertTrue(all(item["source"].startswith(str(self.home / "runtime/modules/kern/en/skills/")) for item in plan["skills"]))
 
 
 if __name__ == "__main__":

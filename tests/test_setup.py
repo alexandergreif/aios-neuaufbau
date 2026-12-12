@@ -29,7 +29,7 @@ class SetupTests(unittest.TestCase):
     def run_setup(self, profile="yes", install="yes", extra=(), env_override=None, language="de"):
         answers = [language, "both", "", "", "", "", "", "", *([""] * 7), profile]
         if profile == "yes":
-            answers += ["no", install]
+            answers += [install]
         env = os.environ.copy()
         env.pop("CODEX_HOME", None)
         env.pop("CLAUDE_CONFIG_DIR", None)
@@ -49,7 +49,7 @@ class SetupTests(unittest.TestCase):
         self.assertFalse(any(ch in result.stdout + result.stderr for ch in "äöüÄÖÜß"))
         config = json.loads((self.home / "aios-profile/pfade.json").read_text())
         self.assertTrue(config["confirmed"])
-        self.assertEqual(json.loads((self.home / "aios-profile/zustand/installation.json").read_text())["status"], "installed")
+        self.assertEqual(json.loads((self.home / "aios-profile/zustand/bestand.json").read_text())["status"], "installed")
         self.assertTrue((self.codex / "AGENTS.md").is_file())
         self.assertTrue((self.claude / "CLAUDE.md").is_file())
 

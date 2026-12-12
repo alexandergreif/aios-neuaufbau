@@ -1,0 +1,20 @@
+REQ-05. Unterbrechung zwischen Elternprüfung und Start des Einrichtungsprozesses.
+Isolierte Testkopie. Ausgetauscht wurde ausschließlich die künstliche Quellkopie.
+test_module_selection.py  SHA-256 1a9f971a866f99c39928dc9c9c162c528ba00f6a638e95417e0620418ca20e42
+FAIL: test_REQ_05_setup_never_reimports_the_source_copy_after_confirmation
+AssertionError: True is not false : Foreign installer source ran inside the setup child
+Ran 1 test in 2.801s
+FAILED (failures=1)
+
+REQ-07. Getrennte Prozesse im künstlichen Zustandsordner
+Erster Prozess hält betrieb.lock. Zweiter Prozess versucht dieselbe Sperre.
+Vergleich nach Wiederbelegung des Sperrnamens mit einer fremden Datei.
+old ist 48dc0d0, current ist der Stand der zweiten Prüfrunde.
+
+old original blocked
+old replaced admitted
+current original blocked
+current replaced admitted
+
+Die fremde Datei blieb in dieser Probe erhalten. Der Versuch belegt die
+gleichzeitige Vergabe der Sperre, keinen Verlust von Nutzdaten.

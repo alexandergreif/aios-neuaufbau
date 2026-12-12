@@ -1,0 +1,565 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIOS module contract, schema 1",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)(?!.*\\/$)[^\\\\\\x00-\\x1f\\x7f]+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-dev)?$"
+    },
+    "languagePaths": {
+      "type": "object",
+      "properties": {
+        "de": {
+          "$ref": "#/$defs/path"
+        },
+        "en": {
+          "$ref": "#/$defs/path"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "origin": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "own"
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "ported",
+                "third-party"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^[^\\s@]+@[^\\s@]+$"
+            }
+          },
+          "required": [
+            "type",
+            "source"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "license": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "own",
+                "unclear"
+              ]
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "licensed"
+              ]
+            },
+            "spdx": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9.+-]+$"
+            },
+            "files": {
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/path"
+              }
+            }
+          },
+          "required": [
+            "status",
+            "spdx",
+            "files"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "command": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[^\\s\\x00-\\x1f][^\\x00-\\x1f]*$"
+        },
+        {
+          "type": "array",
+          "uniqueItems": false,
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[^\\x00-\\x1f]+$"
+          }
+        }
+      ]
+    },
+    "component": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/path"
+            },
+            {
+              "$ref": "#/$defs/languagePaths"
+            }
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "origin": {
+          "$ref": "#/$defs/origin"
+        },
+        "license": {
+          "$ref": "#/$defs/license"
+        }
+      },
+      "required": [
+        "id",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "skill": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/languagePaths"
+        },
+        "needs": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 0,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*\\.(read|prepare|write)$"
+          }
+        },
+        "uses": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 0,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*\\.(read|prepare|write)$"
+          }
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "origin": {
+          "$ref": "#/$defs/origin"
+        },
+        "license": {
+          "$ref": "#/$defs/license"
+        }
+      },
+      "required": [
+        "id",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "agent": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/languagePaths"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "origin": {
+          "$ref": "#/$defs/origin"
+        },
+        "license": {
+          "$ref": "#/$defs/license"
+        }
+      },
+      "required": [
+        "id",
+        "source"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "class": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "core": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "$ref": "#/$defs/version"
+        },
+        "below": {
+          "$ref": "#/$defs/version"
+        }
+      },
+      "required": [
+        "min"
+      ],
+      "additionalProperties": false
+    },
+    "origin": {
+      "$ref": "#/$defs/origin"
+    },
+    "license": {
+      "$ref": "#/$defs/license"
+    },
+    "languages": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "de",
+          "en"
+        ]
+      }
+    },
+    "clients": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "claude-code",
+          "codex"
+        ]
+      }
+    },
+    "requires": {
+      "type": "object",
+      "properties": {
+        "modules": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 0,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "min": {
+                "$ref": "#/$defs/version"
+              }
+            },
+            "required": [
+              "id",
+              "min"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "runtime": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 0,
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.+-]*$"
+              },
+              "min": {
+                "type": "string",
+                "pattern": "^[0-9]+(?:\\.[0-9]+){0,3}$"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "env": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 0,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z_][A-Z_0-9]*$"
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "skills": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/skill"
+      }
+    },
+    "agents": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/agent"
+      }
+    },
+    "tools": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    },
+    "resources": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    },
+    "rules": {
+      "$ref": "#/$defs/languagePaths"
+    },
+    "extension_points": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "extends": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "properties": {
+          "point": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "source": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/path"
+              },
+              {
+                "$ref": "#/$defs/languagePaths"
+              }
+            ]
+          }
+        },
+        "required": [
+          "point",
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "hooks": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "event": {
+            "enum": [
+              "before-edit",
+              "before-commit"
+            ]
+          },
+          "script": {
+            "$ref": "#/$defs/path"
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3600
+          },
+          "on_error": {
+            "enum": [
+              "block",
+              "warn"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "event",
+          "script",
+          "timeout_seconds",
+          "on_error"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "jobs": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "schedule": {
+            "type": "string",
+            "pattern": "^(?:\\*|[0-9]{1,2})(?: (?:\\*|[0-9]{1,2})){4}$"
+          },
+          "command": {
+            "$ref": "#/$defs/command"
+          },
+          "client": {
+            "enum": [
+              "claude-code",
+              "codex"
+            ]
+          },
+          "needs": {
+            "type": "array",
+            "uniqueItems": true,
+            "minItems": 0,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*\\.(read|prepare|write)$"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "schedule",
+          "command",
+          "client"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "mcp": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "command": {
+            "$ref": "#/$defs/command"
+          },
+          "provides": {
+            "type": "array",
+            "uniqueItems": true,
+            "minItems": 0,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*\\.(read|prepare|write)$"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "command",
+          "provides"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "setup": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "command": {
+            "$ref": "#/$defs/command"
+          }
+        },
+        "required": [
+          "id",
+          "command"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "version",
+    "class",
+    "origin",
+    "license",
+    "languages",
+    "clients"
+  ],
+  "additionalProperties": false
+}

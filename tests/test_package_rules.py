@@ -18,12 +18,12 @@ class PackagePolicyTests(unittest.TestCase):
 
     def test_private_paths_and_invalid_names_rejected_by_one_policy(self):
         policy = self.load("package_rules")
-        for raw in ("allgemein/secrets/token.txt", "allgemein/credentials/token.txt",
-                    "allgemein/journals/action.json", "allgemein/profil.md", ".env",
-                    "allgemein/foo/../bar.md", "/allgemein/x.md", "allgemein/x\x00.md"):
+        for raw in ("modules/kern/de/secrets/token.txt", "modules/kern/de/credentials/token.txt",
+                    "modules/kern/de/journals/action.json", "modules/kern/de/profil.md", ".env",
+                    "modules/kern/de/foo/../bar.md", "/modules/kern/de/x.md", "modules/kern/de/x\x00.md"):
             with self.subTest(raw=raw):
                 self.assertFalse(policy.allowed_file(raw))
-        for raw in ("allgemein/secrets", "allgemein/credentials", "allgemein/journals"):
+        for raw in ("modules/kern/de/secrets", "modules/kern/de/credentials", "modules/kern/de/journals"):
             self.assertFalse(policy.allowed_directory(raw))
 
     def test_approved_templates_and_regular_package_are_accepted(self):
@@ -43,11 +43,11 @@ class PackagePolicyTests(unittest.TestCase):
 
     def test_language_roots_and_legacy_scripts_are_separated(self):
         policy = self.load("package_rules")
-        self.assertTrue(policy.allowed_file("general/templates/profile.md", "en"))
-        self.assertFalse(policy.allowed_file("general/templates/profile.md", "de"))
-        self.assertFalse(policy.allowed_file("allgemein/regeln/kern.md", "en"))
-        for raw in ("general/profile.md", "general/paths.json", "general/state/x.json",
-                    "general/knowledge/INDEX.md", "general/templates/knowledge/private.md"):
+        self.assertTrue(policy.allowed_file("modules/kern/en/templates/profile.md", "en"))
+        self.assertFalse(policy.allowed_file("modules/kern/en/templates/profile.md", "de"))
+        self.assertFalse(policy.allowed_file("modules/kern/de/regeln/kern.md", "en"))
+        for raw in ("modules/kern/en/profile.md", "modules/kern/en/paths.json", "modules/kern/en/state/x.json",
+                    "modules/kern/en/knowledge/INDEX.md", "modules/kern/en/templates/knowledge/private.md"):
             with self.subTest(raw=raw):
                 self.assertFalse(policy.allowed_file(raw, "en"))
         self.assertFalse(policy.allowed_file("scripts/einrichten.py"))
@@ -56,12 +56,12 @@ class PackagePolicyTests(unittest.TestCase):
 
     def test_env_example_exception_is_only_for_a_file(self):
         policy = self.load("package_rules")
-        for raw in ("allgemein/.env.example/token.txt",
-                    "allgemein/konfiguration/.ENV.EXAMPLE/nested/file.md"):
+        for raw in ("modules/kern/de/.env.example/token.txt",
+                    "modules/kern/de/konfiguration/.ENV.EXAMPLE/nested/file.md"):
             with self.subTest(raw=raw):
                 self.assertFalse(policy.allowed_file(raw))
-        self.assertTrue(policy.allowed_file("allgemein/.env.example"))
-        self.assertTrue(policy.allowed_file("allgemein/konfiguration/.env.example"))
+        self.assertTrue(policy.allowed_file("modules/kern/de/.env.example"))
+        self.assertTrue(policy.allowed_file("modules/kern/de/konfiguration/.env.example"))
 
 
 if __name__ == "__main__":

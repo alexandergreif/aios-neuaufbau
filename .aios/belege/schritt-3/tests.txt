@@ -1,0 +1,31 @@
+Schritt 3, nur Dateiintegration auf macOS. Isolierte Testprofile.
+Befehl im Kern-Repo
+sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh
+Zweiter Lauf mit PATH=/usr/bin:/bin:/usr/sbin:/sbin für Python 3.9.6
+
+Python 3.13.16
+Ran 253 tests in 439.821s
+OK
+
+Python 3.9.6
+Ran 253 tests in 540.752s
+OK
+
+Identische Testnamen in beiden Läufen. Keine übersprungenen Tests.
+Prüfstand mit 190 Dateien, SHA-256 über pruefstand.tsv
+a1c48bd6a3b54d3cca937ac137e54e58f9199c45c70d81f2c1ab60bf55264afd
+Die Liste enthält je Zeile SHA-256, oktale Rechte und relativen Pfad.
+Umfang sind install.sh, scripts/, tests/, module/ und der isolierte Testaufruf.
+Die Tabelle tests.tsv gibt jeden Test einmal mit beiden Ergebnissen wieder.
+Bestand bezeichnet die Tests ohne REQ-Kennung.
+
+Bestand  178
+REQ-01  2
+REQ-02  13
+REQ-03  6
+REQ-04  8
+REQ-05  17
+REQ-06  5
+REQ-07  15
+REQ-08  6
+REQ-09  3

@@ -3,9 +3,7 @@
 
 import argparse
 import hashlib
-import os
 from pathlib import Path
-import shutil
 import sys
 import tempfile
 
@@ -63,23 +61,20 @@ def generated_core(raw, language=languages.DEFAULT):
 def prepare(destination, contents, language=languages.DEFAULT):
     lang = languages.get(language)
     staged = Path(tempfile.mkdtemp(prefix=".aios-client-test-", dir=destination.parent))
-    os.chmod(staged, 0o700)
-    try:
-        for relative in sorted(contents):
-            current = staged
-            for part in Path(relative).parts[:-1]:
-                current = current / part
-                if not current.is_dir():
-                    current.mkdir(mode=0o700)
-            write_private(staged / relative, contents[relative].decode("utf-8"))
-        core = generated_core(contents[Path(lang.core_path)], language)
-        write_private(staged / "AGENTS.md", core)
-        write_private(staged / "CLAUDE.md", core)
-        destination_path(str(destination))
-        exclusive_rename(staged, destination)
-    finally:
-        if staged.exists():
-            shutil.rmtree(staged)
+    # mkdtemp creates a private directory. Never remove by name after publication
+    # or failure: the path or its contents may now belong to another writer.
+    for relative in sorted(contents):
+        current = staged
+        for part in Path(relative).parts[:-1]:
+            current = current / part
+            if not current.is_dir():
+                current.mkdir(mode=0o700)
+        write_private(staged / relative, contents[relative].decode("utf-8"))
+    core = generated_core(contents[Path(lang.core_path)], language)
+    write_private(staged / "AGENTS.md", core)
+    write_private(staged / "CLAUDE.md", core)
+    destination_path(str(destination))
+    exclusive_rename(staged, destination)
 
 
 def main(argv=None):
