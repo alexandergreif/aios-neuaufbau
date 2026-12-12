@@ -76,13 +76,46 @@ Dazu gehört `$MODULE_SOURCE/module/demo/en/skills/demo/SKILL.md`.
 ```markdown
 ---
 name: demo
-description: Report a synthetic example.
+description: >-
+  Report a synthetic example
+  using the supplied notes.
+metadata:
+  category: test
+  tags: [example, review]
+  contributors:
+    - name: Example
+      roles:
+        - reviewer
 ---
 
 Summarize only the supplied example.
 ```
 
 Eine deutsche Installation zeigt den Rückgriff auf Englisch an. Die Tests bauen vergleichbare Testquellen bei jedem Lauf neu auf.
+
+### Kopfzeilen von Skills
+
+Für `SKILL.md` liest der [Installer](../scripts/skill_frontmatter.py) eine begrenzte Auswahl von YAML. Beide Clientpfade zeigen auf die unveränderte Datei. Auch zusätzliche Felder, Kommentare und Zeilenenden bleiben erhalten. Was ein Client mit den zusätzlichen Feldern macht, prüft der Installer nicht.
+
+- Setze vor und nach den Feldern je eine eigene Zeile mit `---`. Verwende UTF-8 und Leerzeichen für die Einrückung. Ein eingerücktes `---` in einem Textblock beendet den Kopf nicht. Danach muss ein Text für den Skill folgen.
+- Oben stehen `name` und `description` jeweils genau einmal. Eine Beschreibung darf über mehrere Zeilen laufen. `>` verbindet aufeinanderfolgende Textzeilen im selben Absatz mit Leerzeichen, `|` erhält ihre Umbrüche. Ein angehängtes `-` entfernt abschließende Umbrüche, ein `+` behält alle. Ohne Zusatz bleibt bei Text ein abschließender Umbruch. Im Beispiel ergibt `>-` den Text `Report a synthetic example using the supplied notes.`
+- Für einfache Texte sind auch eingerückte Folgezeilen, einfache Anführungszeichen mit verdoppeltem Apostroph oder doppelte Anführungszeichen mit JSON-Escapes möglich. Texte mit Doppelpunkt und folgendem Leerzeichen, einem wörtlichen Kommentarzeichen nach einem Leerzeichen oder rein numerischen Werten am besten in Anführungszeichen setzen. `null`, `~`, `true` und `false` brauchen als wörtlicher Name oder Beschreibung ebenfalls Anführungszeichen.
+- Metadaten können weitere Schlüssel und Listen enthalten, sowohl eingerückt als auch in `{…}` und `[…]`. Ein gleichnamiger Eintrag unter `metadata` ersetzt kein oberstes Feld. Setze bei Feldnamen ohne Anführungszeichen auch in `{…}` ein Leerzeichen nach dem Doppelpunkt.
+- Die Prüfung zählt die gelesene Beschreibung einschließlich verbleibender Umbrüche. Bei mehr als 300 Zeichen stoppt Klasse A. Für B und C erscheint eine Warnung. In die Grenze von 6.000 Zeichen für die ganze Datei fließt auch der Kopf ein. Weitere Werte stehen in den [Kontextgrenzen](zielstruktur.md#7-kontextgrenzen).
+- Verwende einfache Feldnamen aus Buchstaben des englischen Alphabets, Ziffern und Unterstrichen. Nach dem ersten Zeichen sind auch Bindestrich, Punkt und Schrägstrich möglich. Doppelte Schlüssel innerhalb derselben Zuordnung, Tabulatoren, Anker, Aliasse, explizite YAML-Tags und mehr als 32 Verschachtelungsebenen werden abgewiesen. Bei einem Formatfehler nennt die Meldung Modul und Datei. Korrigiere die Quelle und prüfe die Vorschau erneut.
+
+Mit `sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh test_skill_frontmatter` lassen sich die [Beispiele und Gegenproben](../tests/test_skill_frontmatter.py) im Testprofil prüfen. Die getrennte Einzeilenregel für Agenten gilt weiter.
+
+### Aufrufart eines Skills
+
+Soll ein Skill nur auf ausdrücklichen Aufruf starten, setze im Kopf der `SKILL.md` auf oberster Ebene `disable-model-invocation: true`. Verweise im Rumpf auf `agents/openai.yaml` im Skill-Ordner und lege dort die passende Codex-Regel ab.
+
+```yaml
+policy:
+  allow_implicit_invocation: false
+```
+
+Ohne den Schalter in `SKILL.md` und ohne diese Zusatzdatei geht der Installer für beide Clients von einem erlaubten impliziten Aufruf aus. Ist die Zusatzdatei vorhanden, muss die Vorgabe direkt unter `policy` stehen. Andere Einträge dürfen daneben stehen. Eine Zeile in einer Beschreibung oder unter einem anderen Schlüssel ersetzt die Vorgabe nicht. Beide Schalter verlangen `true` oder `false` in Kleinschreibung ohne Anführungszeichen. Die Prüfung kontrolliert die Übereinstimmung der beiden Quellen. Ein tatsächlicher Aufruf im Client gehört zur gesonderten Ladeprüfung.
 
 ## Vertrag und Prüfung
 
@@ -92,7 +125,7 @@ Das vollständige [JSON-Schema](../scripts/mapping/modul.schema.json) definiert 
 - `class` ist A, B oder C. Eine Quelle hat eine Klasse. A liegt bei der Kernquelle und hat immer `de` und `en`. B und C kommen aus separaten lokalen Quellen. Ein Eintrag unter `requires.modules` nennt ID und Mindestversion. Er darf auf die eigene Quelle oder den Kern bzw. AIOS Coding in der Kernquelle zeigen. Zyklen, Doppelbelegungen und unpassende Versionen sperren die Auswahl.
 - `origin.type` ist `own`, `ported` oder `third-party`. Bei fremder oder übernommener Herkunft gehört `source` in der Form `Quelle@Stand` dazu. `license.status` ist `own`, `licensed` oder `unclear`. `licensed` verlangt `spdx` und `files` mit Lizenz und Copyright. `unclear` blockiert die Installation. Die Prüfung kontrolliert vorhandene Dateien und Textmerkmale. Die inhaltliche Lizenzklärung bleibt nötig. Das Beispiel [Humanizer](../module/kern/de/skills/humanizer/SKILL.md) enthält die [unveränderte MIT-Lizenz](../module/kern/de/skills/humanizer/LICENSE) des [geprüften Quellstands](https://github.com/blader/humanizer/tree/a32f24407364c74c812b43c15926d638bee1e072).
 - `languages` nennt die vorhandenen Sprachfassungen, `clients` die unterstützten Clients. `skills` und `agents` haben je eine fachliche ID und Sprachpfade unter `source`. Der Skillname entspricht dem Ordnernamen und bei Klasse A in Deutsch der ID. Der Clientaufruf verwendet den installierten Namen. Agenten verwenden die ID als Namen. Die Quelle hat einen Markdown-Kopf mit `name`, `description` und `model_class`. Unterstützt sind einzelne Textzeilen je Feld, auch mit JSON-Anführungszeichen. Ein unbekanntes Agentenfeld führt zu einer Warnung.
-- Auch im Kopf einer `SKILL.md` erwartet die aktuelle Prüfung je Feld eine einzelne Textzeile. Eingerückte Metadaten oder mehrzeilige Beschreibungen können die Installation des ganzen Moduls verhindern. Bei `requires.env` prüft der Installer auf vorhandene Variablennamen. Ein leerer Wert genügt, ein fehlender Name sperrt bereits die Vorschau. Die Einrichtung erhält diese Werte nicht. Für die isolierte Prüfung ausschließlich künstliche Testdaten verwenden.
+- Für Skills gelten die [Regeln für Kopfzeilen](#kopfzeilen-von-skills). Bei `requires.env` prüft der Installer auf vorhandene Variablennamen. Ein leerer Wert genügt, ein fehlender Name sperrt bereits die Vorschau. Die Einrichtung erhält diese Werte nicht. Für die isolierte Prüfung ausschließlich künstliche Testdaten verwenden.
 - `tools` und `resources` nennen Dateien oder Ordner, entweder einmal oder je Sprache. `extension_points` enthält die Namen eigener Punkte. `extends` nennt den vollen `point` und eine Datei als `source`. Pfade sind relativ zum Modul, ohne Sprünge nach oben oder symbolische Links. Für ein ausgewähltes Modul prüft der Installer auch die nicht installierte Sprachfassung. Tests sind kein Paketinhalt. Das gilt auch für private Daten. Angaben außerhalb der erklärten Bestandteile sperren den Bau, ausgenommen Lizenzen, README und Tests.
 - `requires.runtime` nennt Programme mit `name` und optionalem `min`. `requires.env` nennt nur Variablennamen. Das Modul benennt keinen Host. Die zentralen Zuordnungen für [macOS](../scripts/mapping/darwin.json) und [Linux](../scripts/mapping/linux.json) bestimmen Programmnamen, zulässige Versionsabfragen und Zeitplanformat. Ohne sichere Versionsprüfung wird eine geforderte Mindestversion abgelehnt. Die Linux-Zuordnung verwendet cron und braucht kein launchd.
 - `hooks` haben `event`, `script`, `timeout_seconds` von 1 bis 3600 und `on_error` mit `block` oder `warn`. Die Ereignisse heißen `before-edit` und `before-commit`. Die Dateien vermerken mögliche Zuordnungen für einzelne Werkzeugaufrufe. Ein universeller Sperrpunkt vor einem Commit ist in beiden Zuordnungen offen. Ein fehlendes Ereignis führt zu einer Warnung, der Eintrag bleibt ausgeschaltet.

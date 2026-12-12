@@ -20,6 +20,14 @@ REQ-04, REQ-07. Wird ein benötigter, vom Installer angelegter Ordner ausgetausc
 
 Ein Wechsel zwischen Vorschau und Bestätigung, ein weiterer ungelöster Konflikt, Verknüpfungen, Ordner, Register und fremde Ziele schließen die Übernahme aus. Auch die neuen Sicherungsdateien gehören nur in den bestätigten Vorgangsordner. In einem Ersatzordner darf die Übernahme nichts anlegen. Während eines offenen Vorgangs gilt für Fortsetzung und Rücknahme unverändert die volle Objektprüfung. Ein Prozessabbruch bei der Übernahme darf keine Teilfreigabe ergeben.
 
+## Ergänzung für fremde Skills vom 12.12.2026
+
+REQ-02, REQ-03. Der Installer versteht in `SKILL.md` auch mehrzeilige Beschreibungen, eingerückte Metadaten, Listen und verschachtelte Felder. Für die Kontextgrenzen zählt der gelesene Beschreibungstext einschließlich der verbleibenden Zeilenumbrüche. Ausschließlich die obersten Felder bestimmen Name, Beschreibung und Aufrufregel. Doppelte Schlüssel, fehlende Pflichtwerte, ungültige Einrückung, unzulässige Strukturen in Pflichtfeldern und widersprüchliche Aufrufregeln sperren den Vorgang vor der Installation. Die Feldprüfung lädt keinen fremden Code.
+
+Die Vorschau verändert das Testprofil nicht. Bei Installation und Update bleibt die vollständige Quelldatei einschließlich zusätzlicher Felder und Zeilenenden für beide Clients bytegleich. Die Prüfung umfasst das Entfernen des Zusatzmoduls und den Erhalt des Kerns. Die Regeln für Agenten und die Freigabe ihrer Zuordnung bleiben unberührt.
+
+REQ-02, REQ-03. Für den Abgleich der Aufrufart eines Skills zählt in einer vorhandenen `agents/openai.yaml` nur der eindeutige Wahrheitswert `policy.allow_implicit_invocation`. Weder ein gleichnamiger Eintrag unter einem anderen Schlüssel noch eine Zeile in einem Textblock darf diesen Wert ersetzen. Eine ungültige Vorgabe stoppt Installation und Update vor einer Änderung des Testprofils.
+
 ## Erhalt und Rücknahme
 
 REQ-06, REQ-07, REQ-08. Vor dem ersten Eingriff in verwaltete Ziele liegt eine Sicherung vor. Nach einem Prozessabbruch beschreibt das Journal, welche Schritte sicher fortgesetzt oder umgekehrt werden können. Ein neuer Prozess prüft die tatsächlichen Ziele und die Sicherung. Er darf zwischenzeitlich entstandene Dateien, veränderte Inhalte, ausgetauschte Links und fremde Ersatzobjekte nicht überschreiben oder löschen. Ein unklarer Zustand bleibt als Konflikt stehen. Nach Rücknahme werden Dateien, Links und Register mit dem Ausgangszustand verglichen. Technische Belege bleiben erhalten. Die erneute Installation mit bestehenden Zustandsdateien ist nur nach belegter abgeschlossener Deinstallation, Sicherung und bei leerer oder fehlender Runtime zulässig. Keine Umschaltung einer produktiven Umgebung.

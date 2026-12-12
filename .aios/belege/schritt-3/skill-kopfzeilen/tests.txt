@@ -1,0 +1,50 @@
+Schritt 3, Skill-Kopfzeilen auf dem Mac am 12.12.2026
+Nur isolierte Testprofile. Zeiten in Berlin. Beide Läufe überlappten sich.
+SHA-256 von pruefstand.tsv
+6b15e355c85233243d75369c050d3f5bd081780b6f7866188ca42cfeeeee76e1
+
+Python 3.13.16, 13:36:18 bis 13:45:19 Uhr
+sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh
+Ran 292 tests in 541.171s
+OK
+
+Python 3.9.6, 13:36:21 bis 13:47:46 Uhr
+PATH=/usr/bin:/bin:/usr/sbin:/sbin sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh
+Ran 292 tests in 684.683s
+OK
+
+Identische Testnamen, alle erfolgreich, keine Auslassungen. In tests.tsv
+steht jeder Name einmal mit beiden Ergebnissen. Alle 273 bisherigen Tests
+sind enthalten. Hinzu kommen 19 Fälle in tests/test_skill_frontmatter.py.
+Bestand bezeichnet die Tests ohne REQ-Kennung.
+
+Bestand  178
+REQ-01     2
+REQ-02    26
+REQ-03    12
+REQ-04     9
+REQ-05    17
+REQ-06     6
+REQ-07    33
+REQ-08     6
+REQ-09     3
+
+REQ-02, REQ-03
+Vor der Änderung wies die Einzeilenprüfung gültige Beschreibungen und
+Metadaten zurück. Eine Liste anstelle der Beschreibung nahm der Installer
+an. Die Auszüge der vier Fehltestläufe stehen in rot.txt. Bei den später
+ergänzten Schreibweisen scheiterten zunächst die umgebrochenen Texte,
+Listen über mehrere Zeilen, die Typ- und Kommentarproben sowie der
+Abgleich mit der Ladeprüfung. Der neue Test für ein fehlerhaftes Update
+bestätigte den Erhalt des bisherigen Stands schon beim ersten Versuch.
+Die fünf nach dem Bug-Scan ergänzten Fälle kontrollieren den genauen
+Pfad und den Typ der Aufrufvorgabe sowie den Abbruch von Installation
+und Update ohne Änderung der vorhandenen Dateien. Den ersten Stand
+und die abweichenden Prüfurteile beschreibt pruefrunde-1.md.
+
+Die Abbruchmatrizen in matrizen.txt und die zusätzlichen Proben in
+zusatzproben.md sind getrennt von den 292 Tests pro Interpreter.
+Die Liste pruefstand.tsv erfasst install.sh, scripts/, tests/, module/
+und den isolierten Testaufruf. Jede Zeile enthält SHA-256, oktale Rechte
+und den relativen Pfad. Vor Beginn und nach den Läufen wurde der Stand
+erneut ermittelt und verglichen.

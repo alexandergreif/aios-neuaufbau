@@ -5,7 +5,7 @@ import re
 
 import check_config
 from client_mapping import frontmatter, mapping
-from module_contract import command_args, components, licenses, python_operands, require, script_argument
+from module_contract import ContractError, command_args, components, licenses, python_operands, require, script_argument
 from package_rules import allowed_source, valid_relative
 
 
@@ -135,12 +135,19 @@ def limit(contract, actual, bound, label, warnings):
 
 
 def inspect_skills(contract, files, lang, warnings):
+    # Only the source checkout inspects skill text. The installed verifier checks
+    # the manifest and hashes and must still work with the original runtime file set.
+    from skill_frontmatter import implicit_invocation, parse
+
     count = 0
     invocation = {}
     for skill in contract.get("skills", []):
         path = skill["source"][lang]
         raw = files[path + "/SKILL.md"][0]
-        fields, body = frontmatter(raw)
+        try:
+            fields, body = parse(raw)
+        except ContractError as error:
+            raise ContractError(f"{contract['id']}/{path}/SKILL.md: {error}") from error
         require(body.strip() and fields["name"] == PurePosixPath(path).name,
                 f"Skill name and directory differ: {path}")
         if lang == "de" and contract["class"] == "A":
@@ -150,15 +157,14 @@ def inspect_skills(contract, files, lang, warnings):
         limit(contract, size, 300, path + " description", warnings)
         count += size
         policy = files.get(path + "/agents/openai.yaml")
-        disabled = fields.get("disable-model-invocation", "false")
-        require(disabled in ("true", "false"), "Invalid invocation flag")
+        disabled = fields.get("disable-model-invocation", "false") == "true"
         implicit = True
         if policy:
-            matches = re.findall(r"(?m)^\s+allow_implicit_invocation:\s*(true|false)\s*$",
-                                 policy[0].decode())
-            require(len(matches) == 1, "Missing or ambiguous invocation policy")
-            implicit = matches[0] == "true"
-        require((disabled == "true") == (not implicit), f"Inconsistent invocation policy in {path}")
+            try:
+                implicit = implicit_invocation(policy[0])
+            except ContractError as error:
+                raise ContractError(f"{contract['id']}/{path}/agents/openai.yaml: {error}") from error
+        require(disabled != implicit, f"Inconsistent invocation policy in {path}")
         invocation[skill["id"]] = implicit
         for other, (data, _) in files.items():
             if other.startswith(path + "/") and other != path + "/SKILL.md":

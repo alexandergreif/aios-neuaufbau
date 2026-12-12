@@ -10,6 +10,7 @@ import shutil
 import tempfile
 
 import languages
+import skill_frontmatter
 from prepare_client import PACKAGE, destination_path, prepare, source_contents
 from setup_profile import reject_symlink_components, write_private
 from check_client_loader import environment, codex_probe, codex_request_probe, claude_probe, skill_listing, run
@@ -27,6 +28,17 @@ def skill_sources(language=languages.DEFAULT):
     if not result:
         raise ValueError("No skill sources present")
     return result
+
+
+def skill_expectations(sources):
+    """Derive both probe inputs from the same bytes and field rules as the installer."""
+    metadata, bodies = {}, {}
+    for path, data in sources.items():
+        if len(path.parts) == 2 and path.name == "SKILL.md":
+            fields, body = skill_frontmatter.parse(data)
+            metadata[path.parts[0]] = fields["description"].strip()
+            bodies[path.parts[0]] = body.strip()
+    return metadata, bodies
 
 
 def main(argv=None):
@@ -56,20 +68,14 @@ def main(argv=None):
             path = skill_root / relative
             path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
             path.write_bytes(data)
-        names = sorted(path.parts[0] for path in sources if len(path.parts) == 2 and path.name == "SKILL.md")
+        metadata, bodies = skill_expectations(sources)
+        names = sorted(metadata)
         for client_folder in (".claude", ".agents"):
             links = workspace / client_folder / "skills"
             links.mkdir(parents=True, mode=0o700)
             for name in names:
                 (links / name).symlink_to(skill_root / name, target_is_directory=True)
         env = environment(root)
-        bodies = {name: (skill_root / name / "SKILL.md").read_text(encoding="utf-8").split("---", 2)[2].strip()
-                  for name in names}
-        metadata = {}
-        for name in names:
-            skill = (skill_root / name / "SKILL.md").read_text(encoding="utf-8")
-            metadata[name] = next(line.removeprefix("description: ") for line in skill.splitlines()
-                                  if line.startswith("description: "))
         for name, binary, probe, invocation in (("codex", args.codex, codex_probe, "$"),
                                                 ("claude-code", args.claude, claude_probe, "/")):
             discovery = probe(binary, root, workspace, env, actual_home, core, expected_texts=metadata)

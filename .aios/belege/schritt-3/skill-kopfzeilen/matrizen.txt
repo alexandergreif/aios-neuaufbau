@@ -1,0 +1,36 @@
+REQ-06 und REQ-07, Abbruch nach exklusiver Verschiebung
+12.12.2026, macOS, Berliner Zeit. Die Läufe überlappten sich.
+SHA-256 von pruefstand.tsv
+6b15e355c85233243d75369c050d3f5bd081780b6f7866188ca42cfeeeee76e1
+
+13:36:24 bis 13:41:22 Uhr
+sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh --abbruchmatrix
+Isolated profile. Only synthetic modules and local history.
+REQ-06 / REQ-07 darwin 3.13.16
+install  46/46  exit 73, resume, rollback, original files and register OK
+update  23/23  exit 73, resume, rollback, original files and register OK
+uninstall  46/46  exit 73, resume, rollback, original files and register OK
+OK  115  297.539s
+
+13:36:27 bis 13:41:22 Uhr
+sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh --ruecknahmematrix
+Isolated profile. Only synthetic modules and local history.
+REQ-06 / REQ-07 darwin 3.13.16
+install  45/45  exit 73 during rollback, resume backward, rolled_back, original files and register OK
+update  23/23  exit 73 during rollback, resume backward, rolled_back, original files and register OK
+uninstall  46/46  exit 73 during rollback, resume backward, rolled_back, original files and register OK
+OK  114  295.092s
+
+Jede Position lief in einem eigenen isolierten Profil mit dem kleinen
+Kern-Testpaket. Ein Prozess endet nach der gewählten Verschiebung mit
+Rückgabewert 73. Auf dem Hinweg muss die Fortsetzung den geplanten
+Registerstand erreichen. Dann folgt die Rücknahme. Bei Abbruch während
+des Rückwegs muss die Fortsetzung die Richtung beibehalten und rolled_back
+erreichen. Beide Vergleiche prüfen reguläre Dateien, Verknüpfungen und
+Register einschließlich Inhalt, Linkziel, Gerät, Inode und Rechten.
+
+Die Matrix zählt die Aufrufe von exclusive_move_at. Sie vergleicht keine
+Ordner und keine technischen Belege außerhalb des Registers. Sie zählt
+weder das Vorbereiten der Dateien noch den atomaren Tausch des Journals.
+Die Probe vor und nach dem Journaltausch bei einer Übernahme von
+zwei Dateien gehört zur regulären Suite. Sie ist nicht Teil dieser Zählung.

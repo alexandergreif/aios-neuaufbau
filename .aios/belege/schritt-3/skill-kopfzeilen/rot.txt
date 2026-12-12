@@ -1,0 +1,125 @@
+REQ-02 und REQ-03 am 12.12.2026 unter macOS mit Python 3.13.16
+Produktcode 366cb6a, vor Änderungen in scripts/.
+Befehl  sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh test_skill_frontmatter
+SHA-256 der Testdatei vor weiteren Gegenproben  d33bb9baeb2bbff0e94cc554da4a7c3aee42717687a8b8b6f4159f9dff28fa42
+Beginn 2026-12-12 13:10:57 +0100, Ende 2026-12-12 13:11:02 +0100.
+
+Gekürzte Ausgabe ohne temporäre Pfade. Die Fehlerzahlen enthalten Untertests.
+test_REQ_02_count_complete_block_for_each_class (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_count_complete_block_for_each_class) ... FAIL
+test_REQ_02_invocation_is_checked_after_nested_metadata (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_invocation_is_checked_after_nested_metadata) ... ERROR
+test_REQ_02_literal_folded_and_wrapped_descriptions (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_literal_folded_and_wrapped_descriptions) ...
+test_REQ_02_nested_fields_cannot_change_invocation_or_description (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_nested_fields_cannot_change_invocation_or_description) ...
+test_REQ_02_reject_missing_duplicate_or_structured_control_fields (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_reject_missing_duplicate_or_structured_control_fields) ...
+test_REQ_03_structured_skills_do_not_relax_agent_fields (test_skill_frontmatter.SkillFrontmatter.test_REQ_03_structured_skills_do_not_relax_agent_fields) ... ok
+test_REQ_03_invalid_skill_cannot_change_test_profile (test_skill_frontmatter.SkillInstallation.test_REQ_03_invalid_skill_cannot_change_test_profile) ... FAIL
+test_REQ_03_structured_skill_preview_install_update_and_remove (test_skill_frontmatter.SkillInstallation.test_REQ_03_structured_skill_preview_install_update_and_remove) ... FAIL
+Ran 8 tests in 4.079s
+FAILED (failures=12, errors=11)
+
+REQ-02. Die Prüfung in scripts/module_layout.py, Zeile 143, verwendet die
+Einzeilenprüfung aus scripts/client_mapping.py, Zeilen 27 bis 37.
+Statt die Beschreibung mit 301 Zeichen zu zählen, stoppt die erste
+eingerückte Textzeile. Ein verschachteltes Feld wird in A, B und C abgelehnt.
+Beim Feld mit Text in einfachen Anführungszeichen samt Kommentar zählt
+der bisherige Code 31 statt 19 Zeichen.
+AssertionError: "300 characters \(301\)" does not match "Invalid client field"
+module_contract.ContractError: Empty or invalid client field
+AssertionError: ContractError not raised
+
+REQ-03. Das Hinzufügen des B-Moduls scheitert schon in der Vorschau.
+AssertionError: 1 != 0 : Package operation stopped: Invalid module package: Invalid client field. No automatic retry.
+Bei description als Liste im C-Modul liefert die bestätigte Installation
+dagegen fälschlich Erfolg. Erwartet ist ein Abbruch vor dem Schreiben.
+AssertionError: 0 != 1
+Die Kontrollprobe für die getrennte Agentenquelle ist bereits grün.
+
+REQ-02 und REQ-03. Erweiterte Gegenproben mit demselben Befehl und Interpreter.
+Beginn 2026-12-12 13:14:27 +0100, Ende 2026-12-12 13:14:33 +0100.
+Die ersten acht Tests bestanden bereits. Für die neuen Schreibweisen,
+die Erwartungswerte der späteren Clientprüfung und die Lokalisierung eines
+ungültigen Skills fehlte noch die Unterstützung. Auszug und SHA-256 der
+betroffenen Dateien vor der Ergänzung. Keine Clientausführung.
+bdb9ad0ee5ba3f44ca26f9b55dc11cd5a2994c75f44e90fd39f8650d7ea16353  tests/test_skill_frontmatter.py
+857fa78bd1d2d32abd58454d1f8beb1e913a63cbb1c2dc4ff5c6f463e74a2f69  scripts/skill_frontmatter.py
+825b54a8264c439b251199fbde81d649cb6e82e440aab13ee30772bd6e525169  scripts/module_layout.py
+46958c4d3a04da3f5dc8045940f6580a502540715d973f87eb8b8ff04f3e76c0  scripts/check_skill_loader.py
+
+ERROR: test_REQ_02_compact_and_indented_collections (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_compact_and_indented_collections)
+module_contract.ContractError: Missing or too deeply nested skill field
+ERROR: test_REQ_02_parsed_text_and_body_boundaries (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_parsed_text_and_body_boundaries) (value='\n  Text on the\n  following lines')
+module_contract.ContractError: Invalid or duplicate skill field
+ERROR: test_REQ_02_parsed_text_and_body_boundaries (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_parsed_text_and_body_boundaries) (value='"Double quoted\n  continuation"')
+module_contract.ContractError: Invalid quoted skill string
+ERROR: test_REQ_02_parsed_text_and_body_boundaries (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_parsed_text_and_body_boundaries) (value="'Single quoted\n  continuation'")
+module_contract.ContractError: Unterminated skill string
+ERROR: test_REQ_03_loader_expectations_use_full_header_without_running_clients (test_skill_frontmatter.SkillFrontmatter.test_REQ_03_loader_expectations_use_full_header_without_running_clients)
+AttributeError: module 'check_skill_loader' has no attribute 'skill_expectations'
+FAIL: test_REQ_02_ambiguous_values_and_unsupported_syntax_stop (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_ambiguous_values_and_unsupported_syntax_stop) (value='null')
+AssertionError: ContractError not raised
+FAIL: test_REQ_02_ambiguous_values_and_unsupported_syntax_stop (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_ambiguous_values_and_unsupported_syntax_stop) (value='~')
+AssertionError: ContractError not raised
+FAIL: test_REQ_02_ambiguous_values_and_unsupported_syntax_stop (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_ambiguous_values_and_unsupported_syntax_stop) (value='text # end\n  hidden')
+AssertionError: ContractError not raised
+FAIL: test_REQ_03_invalid_skill_cannot_change_test_profile (test_skill_frontmatter.SkillInstallation.test_REQ_03_invalid_skill_cannot_change_test_profile)
+AssertionError: 'demo/en/skills/demo/SKILL.md' not found in 'Package operation stopped: Invalid module package: Skill name and description are required. No automatic retry.\n'
+Ran 12 tests in 5.140s
+FAILED (failures=4, errors=5)
+
+REQ-02. Zusätzliche Typ- und Kommentarproben mit demselben Befehl und Interpreter.
+Beginn 2026-12-12 13:17:18 +0100, Ende 2026-12-12 13:17:24 +0100.
+Die ersten zwölf Tests bestanden bereits. In diesen weiteren Fällen
+wurden Kommentare nach einem zitierten Wert abgelehnt und unzitierte
+Wahrheitswerte und Zahlen als Beschreibung angenommen. Die neue
+Gegenprobe für den Erhalt der Installation bei fehlerhaftem Update
+bestand bereits. Auszug und SHA-256 vor der Ergänzung.
+216dc7a6b1ad5e0bc92519c29b344373258639821ec937afd7b2821003fd018e  tests/test_skill_frontmatter.py
+d718c5f03cfccc7fd0e9fe0e9a294e7f8f59d4538220f8154f91e6346dfdff04  scripts/skill_frontmatter.py
+cc881609f97a82c8cf260f0c1125af98e6b59bb16206e042e715f7e650496819  scripts/module_layout.py
+15864deac094b768ff0fdcff2ea5d9ea8b585b5af1e9f2e0753a77f909d29e15  scripts/check_skill_loader.py
+
+ERROR: test_REQ_02_indented_comments_never_switch_fields (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_indented_comments_never_switch_fields)
+module_contract.ContractError: Unexpected text after skill value
+module_contract.ContractError: sample/de/skills/demo/SKILL.md: Unexpected text after skill value
+FAIL: test_REQ_02_text_fields_require_text_not_implicit_boolean_or_number (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_text_fields_require_text_not_implicit_boolean_or_number) (value='true')
+AssertionError: ContractError not raised
+FAIL: test_REQ_02_text_fields_require_text_not_implicit_boolean_or_number (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_text_fields_require_text_not_implicit_boolean_or_number) (value='False')
+AssertionError: ContractError not raised
+FAIL: test_REQ_02_text_fields_require_text_not_implicit_boolean_or_number (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_text_fields_require_text_not_implicit_boolean_or_number) (value='123')
+AssertionError: ContractError not raised
+FAIL: test_REQ_02_text_fields_require_text_not_implicit_boolean_or_number (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_text_fields_require_text_not_implicit_boolean_or_number) (value='-12.75')
+AssertionError: ContractError not raised
+FAIL: test_REQ_02_text_fields_require_text_not_implicit_boolean_or_number (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_text_fields_require_text_not_implicit_boolean_or_number) (value='1.5e+4')
+AssertionError: ContractError not raised
+Ran 14 tests in 5.178s
+FAILED (failures=5, errors=1)
+
+REQ-02 und REQ-03 nach dem ersten Bug-Scan der Skill-Kopfzeilen
+Beginn 2026-12-12 13:35:20 +0100, Ende 2026-12-12 13:35:25 +0100.
+Befehl  sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh _policy_
+Python 3.13.16. Der Produktionscode entspricht dem ersten Prüfstand
+der Skill-Erweiterung. SHA-256 vor der Korrektur der Aufrufprüfung
+74afbda912fd971ceff2126ffa4e5c2b756d0d56f609ff587a5d5b957d2d2de3  tests/test_skill_frontmatter.py
+ccc20e62310feee031a4b7a558b4ebd91fe200a97d62c4c7c90a85c6177a3b90  scripts/skill_frontmatter.py
+cc881609f97a82c8cf260f0c1125af98e6b59bb16206e042e715f7e650496819  scripts/module_layout.py
+
+Vorprobe der Hauptsession im isolierten Profil
+Isolated profile. Only synthetic modules and local history.
+REQ-02: other accepted during preview, profile unchanged.
+REQ-02: literal accepted during preview, profile unchanged.
+REQ-02: real accepted during preview, profile unchanged.
+
+Auszug der zusätzlichen Fehltests. Die Zahlen enthalten Untertests.
+test_REQ_02_policy_accepts_correct_field_with_other_metadata (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_policy_accepts_correct_field_with_other_metadata) ...
+test_REQ_02_policy_checks_the_declared_boolean_only (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_policy_checks_the_declared_boolean_only) ...
+test_REQ_02_policy_switch_is_not_a_quoted_or_literal_string (test_skill_frontmatter.SkillFrontmatter.test_REQ_02_policy_switch_is_not_a_quoted_or_literal_string) ...
+test_REQ_03_policy_text_in_block_cannot_update_existing_module (test_skill_frontmatter.SkillInstallation.test_REQ_03_policy_text_in_block_cannot_update_existing_module) ... FAIL
+test_REQ_03_policy_wrong_path_blocks_install (test_skill_frontmatter.SkillInstallation.test_REQ_03_policy_wrong_path_blocks_install) ... FAIL
+Ran 5 tests in 4.252s
+FAILED (failures=11, errors=5)
+
+Ein gleichnamiger Wert unter other genügte für eine bestätigte
+Installation. Auch das bestätigte Update mit der Zeile in einem
+Textblock lieferte Erfolg. Beide sollten mit Rückgabewert 1 stoppen.
+Zweimal AssertionError: 0 != 1
+Eine korrekt gesetzte Vorgabe mit Kommentar scheiterte hingegen.
+module_contract.ContractError: Missing or ambiguous invocation policy

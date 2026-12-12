@@ -1,6 +1,21 @@
 # Produktive Ablage vor und nach den Testläufen
 
-**Alle 319 festen Einträge stimmen in beiden Zeiträumen mit der Basis aus Schritt 1 überein.** In der Nacht wichen vier bewegliche Einträge ab. Bei der Mac-Nacharbeit wichen nach der ersten und vierten Runde jeweils drei Einträge ab, nach der zweiten und dritten jeweils einer. Beim Schlussvergleich wich nur die Claude-Pluginliste ab. Der Vergleich belegt keine pauschale Unverändertheit der gesamten produktiven Ablage.
+**In allen drei Zeiträumen stimmten die 319 festen Einträge mit der Basis aus Schritt 1 überein.** In der Nacht wichen vier bewegliche Einträge ab. Bei der ersten Mac-Nacharbeit wich zum Schluss nur die Claude-Pluginliste vom Beginn dieser Nacharbeit ab. Die Prüfung der Skill-Kopfzeilen hat einen eigenen Ausgangsstand. Axel akzeptiert die dokumentierten Messgrenzen für isolierte Testprofile. Die Messungen belegen weder die jeweilige Ursache noch die Unverändertheit aller produktiven Dateien.
+
+## Skill-Kopfzeilen auf dem Mac
+
+Die Messungen vom 12.12.2026 beziehen sich auf die [Erweiterung der Skill-Felder](../schritt-3-uebergabe.md#nacharbeit-für-die-skill-kopfzeilen). Zeiten in Berlin. Das unveränderte [Messskript](../hash_basis.py) las vor der ersten Änderung und nach den Prüfungen die vorgesehenen Einträge. Keine unlesbaren Einträge. Beide Vergleichsspalten zählen nur bewegliche Unterschiede. Der erste Vergleich bezieht sich auf die Referenz vom 07.12., der zweite auf die neue Ausgangsmessung um 13:08:47 Uhr.
+
+| Messung | Fest | Beweglich | Zu Schritt 1 | Zum Beginn | SHA-256 der Datenzeilen |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Vor der Erweiterung, 13:08:47 Uhr | 319 | 577 | 250 | 0 | `94eb01215a3c568c3b7cb1923b197d51231287fbd3c2c1e88009323cf08f9e21` |
+| Nach der ersten Testrunde, 13:30:52 Uhr | 319 | 577 | 250 | 1 | `0b195d7f841223e1e96157b1f9210bf3715a5100cb702e97e3a16311c75f425a` |
+| Nach der Korrektur und erneuten Tests, 13:47:51 Uhr | 319 | 577 | 250 | 1 | `4c94caab1fe52e2939e2c6b1da204fed3e70b281fd5ca3f529b1cfa2f65e382b` |
+| Nach Bug-Scan und Code-Review, 13:50:33 Uhr | 319 | 577 | 250 | 1 | `4c94caab1fe52e2939e2c6b1da204fed3e70b281fd5ca3f529b1cfa2f65e382b` |
+
+Bei den beiden Messungen nach den Tests und beim Schlussvergleich wichen der Inhalts-Hash und die Änderungszeit der Claude-Pluginliste `~/.claude/plugins/known_marketplaces.json` vom Beginn dieser Erweiterung ab. Das ist jeweils der einzige festgestellte Unterschied zur Ausgangsmessung. Die Ursache bleibt offen. Die Messungen um 13:47:51 und 13:50:33 Uhr stimmen in allen 896 erfassten Datenzeilen überein.
+
+Die festen Datenzeilen haben durchgängig die SHA-256-Summe `29fb2d7f524c45ee79c6d13eb30fd0a94b319a6443e182943b70ebbb9b182f1f`. Für die Metadaten der 14 Zugangsdateien gilt durchgängig `c6ce2c4308086c72a920355ce161b4c204429701a249c5f3ee24c5b910f13b73`. Diese Dateien wurden nicht inhaltlich gelesen. Die [Berechnung der Summen](#sha-256-und-verfahren) bleibt unverändert.
 
 ## Nacharbeit auf dem Mac
 

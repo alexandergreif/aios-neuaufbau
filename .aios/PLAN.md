@@ -8,7 +8,11 @@ Das AIOS wird zu einem modularen KI-Betriebssystem für Claude Code und Codex. S
 
 ## Aktueller Stand
 
-Mit dem korrigierten Installer bestanden unter Python 3.13 und 3.9 je [273 Tests](belege/schritt-3/nacharbeit-mac/tests.txt) in isolierten Mac-Profilen. Die [229 gesonderten Abbruchfälle](belege/schritt-3/nacharbeit-mac/matrizen.txt) liefen einmal mit Python 3.13. Die Nacharbeit schließt die in der [Zweitmeinung](belege/schritt-3/zweitmeinung.md) angesprochene Lücke bei wiederhergestellten Dateien. Die Statusanzeige erkennt ausgetauschte verwaltete Ordner. Der [Kurzbericht mit Nachstellanleitung](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md) sammelt die Ergebnisse und die [Korrekturen aus den unabhängigen Prüfungen](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#was-die-unabhängigen-prüfungen-geändert-haben). Der [Bug-Scan](belege/schritt-3/nacharbeit-mac/bug-scan.md) und das getrennte [Code-Review](belege/schritt-3/nacharbeit-mac/code-review.md) am korrigierten Stand ergaben keinen neuen blockierenden Befund. Bei der [Schlussmessung](../pruefungen/umbau-aios-coding/schritt-3/produktiv.md#nacharbeit-auf-dem-mac) wich nur die Claude-Pluginliste vom Beginn der Nacharbeit ab.
+Der Installer liest [mehrzeilige und strukturierte Skill-Felder](../docs/installer.md#kopfzeilen-von-skills) in der Quelle. Die [Zusatzproben](belege/schritt-3/skill-kopfzeilen/zusatzproben.md) belegen den Übergang von `366cb6a`, den Erhalt der bisherigen Kern-Skills und den Schutz fremder Änderungen bei Abbruch und Rücknahme. Die [frühere Nacharbeit](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#was-die-unabhängigen-prüfungen-geändert-haben) löste die Sperre bei wiederhergestellten Dateien durch eine ausdrückliche Übernahme nach Prüfung und Sicherung.
+
+Im isolierten Mac-Profil bestanden auf beiden Python-Versionen je [292 Tests](belege/schritt-3/skill-kopfzeilen/tests.txt). Dazu kamen [229 Abbruchfälle](belege/schritt-3/skill-kopfzeilen/matrizen.txt) mit Python 3.13. Der [Kurzbericht](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md) enthält die Ergebnisse und die Anleitung zum Nachstellen.
+
+Der [Bug-Scan](belege/schritt-3/skill-kopfzeilen/bug-scan.md) und das getrennte [Code-Review](belege/schritt-3/skill-kopfzeilen/code-review.md) meldeten nach der Korrektur der Aufrufprüfung keinen neuen blockierenden Fehler. Beim [Schlussvergleich](../pruefungen/umbau-aios-coding/schritt-3/produktiv.md#skill-kopfzeilen-auf-dem-mac) wich nur die Claude-Pluginliste von der Ausgangsmessung der Erweiterung ab. Die Ursache bleibt offen.
 
 Schritt 2b bleibt der letzte abgenommene Schritt. Schritt 4 beginnt erst nach einer eigenen Freigabe.
 
@@ -27,7 +31,7 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 | 1 | Bestand vergleichen | abgenommen von Axel am 10.12.2026 |
 | 2 | Allgemeinen Bestand auswählen | bearbeitet am 10.12.2026. Axel hat am selben Tag die Freigabezeile für Schritt 2b eingetragen, die Hauptsession liest das als Abnahme |
 | 2b | Zielstruktur und Modulvertrag | bearbeitet am 10.12.2026 und 11.12.2026 in derselben Hauptsession. Von Axel am 11.12.2026 im Dialog abgenommen, mit der Liste offener Punkte aus Abschnitt 13 der Coding-Ablage |
-| 3 | Installer in Testprofilen | Mac-Nacharbeit vom 12.12.2026 nach der [Zweitmeinung](belege/schritt-3/zweitmeinung.md). Abnahme offen. Axel hat die [Korrektur der Betriebssperre](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#betriebssperre) zurückgestellt. |
+| 3 | Installer in Testprofilen | Axel hat am 12.12.2026 die fünf Fragen nach der [Zweitmeinung](belege/schritt-3/zweitmeinung.md) entschieden. Abnahme offen. Die [Korrektur der Betriebssperre](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#betriebssperre) bleibt zurückgestellt. |
 | 4 | AIOS Coding übernehmen | offen. Der Forge-Daemon ist seit dem 11.12.2026 entladen und deaktiviert. Vor dem Bau des betroffenen Teils arbeitet Schritt 4 die sieben Punkte aus der zehnten Prüfung durch Codex ein, siehe Abschnitt 13 der Coding-Ablage |
 | 5 | Persönliche und firmeninterne Module | offen |
 | 6 | Clients auf dem Mac | offen |
@@ -49,7 +53,7 @@ Freigabe Schritt 3: Axel hat das am 12.12.2026 freigegeben.
 
 ## Nächster Schritt
 
-Vor der Abnahme die [Ergebnisse der Nacharbeit](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#kurzbericht-für-axel) und die verbleibenden Grenzen im Testprofil durchgehen. Der geprüfte Stand ist für den Push auf den Umbau-Branch des Kern-Repos freigegeben. Die [offenen Entscheidungen](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#grenzen-und-entscheidungen-für-den-morgen) betreffen die Agentenzuordnung, die Betriebssystemvorgaben, die Umgebungsvariablen, das Format fremder Skills und die Grenzen des Produktivvergleichs. Axel entscheidet über die Abnahme von Schritt 3. Keine weitere Übermittlung an Anthropic ist freigegeben.
+Axel entscheidet über die Abnahme von Schritt 3 für isolierte Mac-Testprofile. Die [fünf Entscheidungen vom 12.12.2026](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#grenzen-und-entscheidungen-für-den-morgen) liegen vor. Vor Schritt 4 ist mit Axel die echte Agentenzuordnung zu klären. Der geprüfte Stand ist für den Push auf den Umbau-Branch des Kern-Repos freigegeben. Keine weitere Übermittlung an Anthropic ist freigegeben.
 
 ### Bisheriger Ablauf
 
@@ -92,8 +96,8 @@ Für den [Nachtlauf](../docs/PRD.md#erster-nachtlauf-für-schritt-3) gilt die [A
 | Kennung | Abnahme |
 | --- | --- |
 | REQ-01 | Kernumzug, Version aus dem Vertrag, vollständige und sichere Quellen in beiden Sprachen |
-| REQ-02 | Schema, Fähigkeiten, Lizenzen, Host, Voraussetzungen und Kontextgrenzen |
-| REQ-03 | Bestätigte Vorschau, mehrere Modulquellen, eindeutige Pfade und Befehle, deterministische Clientdateien |
+| REQ-02 | Schema, Fähigkeiten, Lizenzen, Host, Voraussetzungen, strukturierte Skill-Felder und Kontextgrenzen |
+| REQ-03 | Bestätigte Vorschau, mehrere Modulquellen, eindeutige Pfade und Befehle, deterministische Clientdateien und bytegleiche Skills |
 | REQ-04 | Update einschließlich alter Verweise, Konfliktanzeige bei Ordnerwechsel, Schutz von Symlinks und fremden Änderungen |
 | REQ-05 | Einzelne Module hinzufügen und entfernen, Abhängigkeiten und Erweiterungen prüfen, Aktivierungen trennen |
 | REQ-06 | Abbruch und Fortsetzung im neuen Prozess mit überprüftem Journal |
