@@ -25,7 +25,7 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 | 1 | Bestand vergleichen | abgenommen von Axel am 10.12.2026 |
 | 2 | Allgemeinen Bestand auswählen | bearbeitet am 10.12.2026. Axel hat am selben Tag die Freigabezeile für Schritt 2b eingetragen, die Hauptsession liest das als Abnahme |
 | 2b | Zielstruktur und Modulvertrag | bearbeitet am 10.12.2026 und 11.12.2026 in derselben Hauptsession. Von Axel am 11.12.2026 im Dialog abgenommen, mit der Liste offener Punkte aus Abschnitt 13 der Coding-Ablage |
-| 3 | Installer in Testprofilen | Zwischenstand vom 12.12.2026 nach separater Startbestätigung. Agentenzuordnung, Betriebssystemvorgaben, Zweitmeinung und Abnahme sind offen. Die Bestätigung zur Sperrdatei steht noch aus. |
+| 3 | Installer in Testprofilen | Zwischenstand vom 12.12.2026 nach separater Startbestätigung. Agentenzuordnung, Betriebssystemvorgaben, Zweitmeinung und Abnahme sind offen. Axel hat die [Korrektur der Betriebssperre](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#betriebssperre) zurückgestellt. |
 | 4 | AIOS Coding übernehmen | offen. Der Forge-Daemon ist seit dem 11.12.2026 entladen und deaktiviert. Vor dem Bau des betroffenen Teils arbeitet Schritt 4 die sieben Punkte aus der zehnten Prüfung durch Codex ein, siehe Abschnitt 13 der Coding-Ablage |
 | 5 | Persönliche und firmeninterne Module | offen |
 | 6 | Clients auf dem Mac | offen |
