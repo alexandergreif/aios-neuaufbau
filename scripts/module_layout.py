@@ -55,7 +55,7 @@ def install_paths(contract, files, lang, points, warnings):
     for group, path in roots(contract, lang):
         found = [raw for raw in files if matches(raw, path)]
         require(found, f"{name}: declared path missing: {path}")
-        if group in ("agents", "rules", "hooks"):
+        if group in ("agents", "rules", "hooks", "statuslines"):
             require(found == [path], f"Expected a single {group} file")
         if group == "skills":
             require(path + "/SKILL.md" in found, f"{name}: SKILL.md missing")
@@ -169,7 +169,14 @@ def inspect_skills(contract, files, lang, warnings):
         for other, (data, _) in files.items():
             if other.startswith(path + "/") and other != path + "/SKILL.md":
                 relative = other[len(path) + 1:]
-                limit(contract, len(data.decode()), 12000, other, warnings)
+                if PurePosixPath(other).suffix.lower() == ".woff2":
+                    require(data.startswith(b"wOF2"), f"Invalid WOFF2 signature in {other}")
+                else:
+                    try:
+                        length = len(data.decode("utf-8"))
+                    except UnicodeError as error:
+                        raise ContractError(f"Invalid UTF-8 in {contract['id']}/{other}") from error
+                    limit(contract, length, 12000, other, warnings)
                 if relative not in body:
                     message = f"{path}: missing reference to {relative} in SKILL.md"
                     require(contract["class"] != "A", message)

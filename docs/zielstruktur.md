@@ -1,5 +1,7 @@
 # Zielstruktur und Modulvertrag
 
+**Stand von Schritt 5 am 12.12.2026.** Die [Auswahl in Abschnitt 14 des PRD](PRD.md#auswahl-für-schritt-5) ersetzt den früheren Vorschlag für B und C. Die Abschnitte 4, 5 und 6 sowie die [Installer-Anleitung](installer.md) berücksichtigen die Entscheidung.
+
 **Ergänzung vom 12.12.2026.** Die folgende Einordnung beschreibt den Abschluss von Schritt 2b. Inzwischen sind die [sieben Vorgaben der zehnten Prüfung](coding-ablage.md#aus-der-zehnten-prüfung-durch-codex) in die Detailregeln eingeflossen. Der [Modulvertrag von AIOS Coding](../module/aios-coding/modul.json) und die [Übergabe zu Schritt 4](../pruefungen/umbau-aios-coding/schritt-4-uebergabe.md) dokumentieren den Umsetzungsstand.
 
 **Historischer Stand vom 11.12.2026.** Axel hat Schritt 2b an diesem Tag mit der Liste offener Punkte in [coding-ablage.md](coding-ablage.md), Abschnitt 13, abgenommen. Der damalige Entwurf berücksichtigte seine Entscheidungen zu den acht offenen Wahlen. Die Befunde der vierten bis zehnten Prüfung durch Codex betrafen vor allem die Coding-Ablage. Die Abschnitte 13 bis 20 der [damaligen Übergabe](../pruefungen/umbau-aios-coding/schritt-2b-uebergabe.md) dokumentieren sie. Sieben Punkte aus der zehnten Prüfung gingen als Vorgaben und Korrekturen in Schritt 4. Der achte betraf die Übergabe und wurde dort ergänzt. Axel beendete damit die Prüfungen zu Schritt 2b. Grundlage ist das [PRD](PRD.md), vor allem die Abschnitte 3 bis 5 und 14. Dieses Dokument legt fest, wo die Quellen liegen und was ein Modul über sich erklärt. Die Ablage in Coding-Projekten steht in [coding-ablage.md](coding-ablage.md).
@@ -52,7 +54,7 @@ aios-privat/                         aios-blockbrain/
                                      └── README.md
 ```
 
-Der Branch `main` entsteht in beiden Repos erst mit dieser Struktur. Der Umzug der Dateien in die Modulordner gehört zu Schritt 5.
+Die installierbaren Fassungen liegen in `module/`. Die ursprünglichen Bestände bleiben getrennt erhalten. In Schritt 5 bleibt der jeweilige Arbeitsbranch bestehen.
 
 ### Was sich gegenüber heute ändert
 
@@ -62,7 +64,7 @@ Der Branch `main` entsteht in beiden Repos erst mit dieser Struktur. Der Umzug d
 | Kein Manifest in der Quelle. Der Bau scannt den Sprachordner und erzeugt `paket.json` | Jedes Modul trägt `modul.json`. Der Bau erzeugt daraus weiter die Dateiliste mit Prüfsummen |
 | Version in `scripts/build_package.py`, heute `0.2.0-dev` | Version in `module/kern/modul.json`, der Bau liest sie dort. Der umgebaute Kern beginnt mit `0.3.0-dev` |
 | Skills nur aus `<sprache>/skills` des Pakets | Skills aus jedem aktiven Modul jeder Modulquelle |
-| Keine Agenten, Hooks, Jobs oder MCP-Server im Paket | Im Vertrag erklärbar. Hooks, Jobs, MCP-Server und Einrichtungsschritte brauchen eine eigene Aktivierung |
+| Keine Agenten, Hooks, Jobs oder MCP-Server im Paket | Im Vertrag erklärbar. Hooks, Statuszeilen, Jobs, MCP-Server und Einrichtungsschritte brauchen eine eigene Aktivierung |
 | Quellen der Konnektor-Skills stehen nur im Fließtext | Fähigkeiten stehen je Skill im Vertrag |
 
 ## 3. Aufbau eines Moduls
@@ -113,6 +115,7 @@ Die Tabelle nennt die Felder und ihren Inhalt. Das vollständige Schema mit dem 
 | `extension_points` | nein | Erweiterungspunkte, die das Modul anbietet, siehe Abschnitt 5 |
 | `extends` | nein | Dateien, die das Modul in den Erweiterungspunkt eines anderen Moduls legt |
 | `hooks` | nein | Je Hook: ID, Ereignis, Skript, Zeitlimit und Verhalten bei einem Fehler des Skripts. Eigene Aktivierung |
+| `statuslines` | nein | Je Anzeige eine ID, ein Skript und ein Zeitlimit. Eigene Freigabe je Eintrag. Höchstens eine aktive Anzeige je unterstütztem Client |
 | `jobs` | nein | Je Job: ID, Zeitplan, Befehl, der Client, den er startet, und die Fähigkeiten, die er braucht. Eigene Aktivierung |
 | `mcp` | nein | Je MCP-Server: ID, Startbefehl und die Fähigkeiten, die er mitbringt. Eigene Aktivierung |
 | `setup` | nein | Einrichtungsschritte, die vor der Nutzung laufen müssen, etwa ein Bauschritt. Eigene Aktivierung |
@@ -124,9 +127,9 @@ Die Tabelle nennt die Felder und ihren Inhalt. Das vollständige Schema mit dem 
 - **Version.** Die Kernversion steht nur in `module/kern/modul.json`. Passt sie nicht zu `core`, aktiviert der Installer das Modul nicht und nennt den Grund. Der Zusatz `-dev` zählt bei keinem Versionsvergleich im Vertrag, auch nicht bei `requires.modules`.
 - **Sprache.** Eine Installation hat eine Sprache. Hat ein Modul diese Sprache nicht, installiert der Installer die vorhandene und zeigt das in der Vorschau.
 - **Abhängigkeiten.** Feste Abhängigkeiten gibt es nur auf den Kern, auf AIOS Coding oder auf Module derselben Modulquelle. Zwischen B und C gibt es nur Erweiterungen: Das erweiterte Modul läuft auch ohne die Erweiterung.
-- **Eigene Aktivierung.** Hooks, Jobs, MCP-Server und Einrichtungsschritte werden mit dem Modul installiert, aber nicht eingeschaltet oder ausgeführt. Einschalten ist ein eigener bestätigter Schritt des Installers und steht im Installationsregister. Das gilt auch für die zwei Hooks von AIOS Coding. Der Ablauf-Skill prüft beim Start, ob sie aktiv sind, und meldet sonst die Lücke.
-- **Reihenfolge beim Einschalten.** Hat ein Modul Einrichtungsschritte, schaltet der Installer dessen MCP-Server, Jobs und Hooks erst ein, wenn alle Einrichtungsschritte erfolgreich gelaufen sind. Scheitert ein Einrichtungsschritt, bleiben MCP-Server, Jobs und Hooks dieses Moduls ausgeschaltet, und der Installer nennt den Schritt. Skills und Ressourcen bleiben installiert. Fehlt einem Skill dadurch eine Fähigkeit, meldet er das zur Laufzeit wie jede fehlende Fähigkeit.
-- **Befehle.** Befehle unter `setup`, `mcp` und `jobs` laufen mit dem Ordner des installierten Moduls als Arbeitsverzeichnis. Pfade unter `hooks` und `tools` beziehen sich auf denselben Ordner. Das Arbeitsverzeichnis eines Hooks bestimmt der Client. Wo der Ordner liegt, legt Schritt 3 mit den Zielpfaden fest.
+- **Eigene Aktivierung.** Hooks, Statuszeilen, Jobs, MCP-Server und Einrichtungsschritte werden mit dem Modul installiert, aber nicht eingeschaltet oder ausgeführt. Einschalten ist ein eigener bestätigter Schritt des Installers und steht im Installationsregister. Das gilt auch für die zwei Hooks von AIOS Coding. Der Ablauf-Skill prüft beim Start, ob sie aktiv sind, und meldet sonst die Lücke.
+- **Reihenfolge beim Einschalten.** Hat ein Modul Einrichtungsschritte, schaltet der Installer dessen MCP-Server, Jobs, Statuszeilen und Hooks erst ein, wenn alle Einrichtungsschritte erfolgreich gelaufen sind. Scheitert ein Einrichtungsschritt, bleiben MCP-Server, Jobs, Statuszeilen und Hooks dieses Moduls ausgeschaltet, und der Installer nennt den Schritt. Skills und Ressourcen bleiben installiert. Fehlt einem Skill dadurch eine Fähigkeit, meldet er das zur Laufzeit wie jede fehlende Fähigkeit.
+- **Befehle.** Befehle unter `setup`, `mcp` und `jobs` laufen mit dem Ordner des installierten Moduls als Arbeitsverzeichnis. Pfade unter `hooks`, `statuslines` und `tools` beziehen sich auf denselben Ordner. Das Arbeitsverzeichnis eines Hooks bestimmt der Client. Wo der Ordner liegt, legt Schritt 3 mit den Zielpfaden fest.
 - **Erweiterung ohne Ziel.** Ist das Modul, das einen Erweiterungspunkt anbietet, nicht installiert, installiert der Installer das erweiternde Modul trotzdem. Die Dateien dieses Eintrags unter `extends` legt er nicht ab und nennt das in der Vorschau. Kommt das anbietende Modul später dazu, holt der Installer die Ablage in diesem Lauf nach. Wird es entfernt, entfernt er auch die abgelegten Dateien. Ein Eintrag unter `extends` ist damit nie ein Grund, ein Modul abzulehnen. Wer ein anderes Modul zwingend braucht, nennt es unter `requires.modules`, soweit die Regel zu Abhängigkeiten das erlaubt.
 - **Kein Host im Vertrag.** Ein Job nennt nur seinen Zeitplan. Ob und wie der Rechner ihn ausführt, steht in der Mapping-Datei des Hosts. Unterstützt ein Client ein Hook-Ereignis nicht, meldet der Installer eine Warnung und rät nicht.
 - **Zugangsdaten.** Der Vertrag nennt nur die Namen der Umgebungsvariablen, nie Werte und nie den Ort einer Datei mit Zugangsdaten.
@@ -305,14 +308,13 @@ Ein Erweiterungspunkt ist ein benannter Ordner in der Installation, den ein ande
 - Ein anderes Modul erklärt unter `extends`, welche Dateien es in welchen Punkt legt.
 - Anbieter ist ein Skill oder eine Referenz des Moduls. Der Anbieter nennt den Ordner. Wer ihm folgt, liest, was dort liegt. Ist der Ordner leer, gilt nur, was der Anbieter selbst sagt.
 
-Vorgeschlagene Punkte:
+Erweiterungspunkte im Kern:
 
 | Punkt | Anbieter | Wer befüllt ihn |
 | --- | --- | --- |
-| `kern/pr-review` | Kern-Skill `pr-review` | Firmeneigener Review-Ablauf aus Klasse C |
-| `kern/timetracking` | Kern-Referenz `Externes Schreiben` und Kern-Skill `wochenreview` | Modul Zeiterfassung aus Klasse C mit den Regeln seines Exportziels. Der Punkt ist für Module gedacht, die Zeiterfassung anbieten. Der Installer prüft das nicht. Liegt dort ein Beitrag, weist `wochenreview` auf den Zeitvorschlag hin. Die zwei Zeilen zum Exportziel, die heute in den Referenzen `Externes Schreiben` und `Verbindungen` stehen, wandern dorthin. Das ist der neutrale Erweiterungspunkt für Zeiterfassung und Exportziel aus dem PRD, siehe Wahl 8 in Abschnitt 9 |
-| `kern/use-case-konzept` | Kern-Skill `use-case-konzept` | Konzept-Renderer mit Stildatei aus Klasse C |
-| `lernvideo/stil` | Modul `lernvideo` aus Klasse B | Blockbrain-Stil aus Klasse C |
+| `kern/pr-review` | Kern-Skill `pr-review` | Bleibt frei. Die aktuellen versionierten Regeln des Zielprojekts haben Vorrang. |
+| `kern/timetracking` | Kernreferenz zum externen Schreiben und Wochenreview | Optionaler Beitrag für Zeiterfassung und Exportziel. Nur bei vorhandenem Beitrag weist der Wochenreview auf den Zeitvorschlag hin. |
+| `kern/use-case-konzept` | Kern-Skill `use-case-konzept` | Optionaler Beitrag für die Gestaltung eines Konzepts |
 
 ## 6. Inhalt der Module
 
@@ -350,32 +352,24 @@ Forge bringt fünf Befehle mit, die sich unabhängig von Gedächtnis, Wiki und L
 
 ### 6.3 Persönliche Module (Klasse B, `aios-privat`)
 
-Dieser Schnitt ist der Ausgangspunkt für Schritt 5 und wird dort Modul für Modul umgesetzt.
+| Modul | Auswahl am 12.12.2026 |
+| --- | --- |
+| Hyperframes | Zwölf Video-Skills als ein Paket mit Lizenztexten. Kein zusätzlicher Server. |
+| Lernvideo | Nur neutral, benötigt das Medienpaket. Keine Stilquelle aus C. |
+| Arbeitszeit-Morgenlauf | Eigenständig. Der Job benötigt eine gesonderte Freigabe. |
+| Persönliche Benachrichtigungen und Statuszeilen | Ein Modul mit zwei unabhängigen Schaltern. Der Installer nennt ausgelassene Varianten je Client. |
 
-| Modul | Inhalt | Offen |
-| --- | --- | --- |
-| `hyperframes` | Zwölf Video-Skills fremder Herkunft, darunter `media-use`, `faceless-explainer` und `general-video` | Lizenz liegt nicht bei. Ein Hyperframes-MCP liegt nicht im Repo |
-| `lernvideo` | Eigener Skill für deutsche Lernvideos. Braucht `hyperframes`. Bietet den Erweiterungspunkt `lernvideo/stil` | Läuft heute nur mit dem Blockbrain-Stil aus C. Braucht einen neutralen Standardstil |
-| `excalidraw-diagram` | Skill fremder Herkunft | Lizenz liegt nicht bei |
-| `arbeitszeit-morgenlauf` | Werkzeug mit Job | Verhältnis zum Freitagslauf klären |
-| `persoenliche-hooks` | Tonsignal-Hooks und Statuszeilen | Kommen laut Entscheidung in Schritt 5 ins Repo |
-
-Solange Lizenztext und Copyright-Hinweis nicht beiliegen, installiert der Installer `hyperframes` und `excalidraw-diagram` nach der Regel aus Abschnitt 4 nicht, siehe Wahl 7 in Abschnitt 9.
+Excalidraw bleibt bis zur Lizenzklärung gesperrt. Die Sperrprobe ist kein weiteres installierbares Modul.
 
 ### 6.4 Firmeninterne Erweiterungen (Klasse C, `aios-blockbrain`)
 
-| Modul | Inhalt | Offen |
-| --- | --- | --- |
-| `zeiterfassung` | `zeiterfassung-vorbereiten`, `planhat-zeiterfassung`, Freitagslauf als Job, Sammelskript. Befüllt `kern/timetracking` | Rechenregeln des Freitagslaufs |
-| `wissen-blockbrain` | Knowledge-MCP mit Blockbrain-RAG, dazu `youtube-wissen`. Bringt `knowledge.read` und `knowledge.write` mit | `youtube-wissen` ist laut Axel weitgehend überholt und könnte entfallen |
-| `steuerweg` | MCP-Server für den Schreibweg in die Blockbrain-Umgebung | Wird laut Notizen spätestens in Schritt 5 geklärt, weil sein bisheriges Ziel nicht weiter gepflegt wird |
-| `blockbrain-api` | Python-Client `bbapi`, `route-audit`, API-Referenz | Wer `bbapi` nutzt |
-| `blockbrain-design` | `blockbrain-slides`, der Stil für `lernvideo`, der Konzept-Renderer mit Stildatei und Test. Befüllt `lernvideo/stil` und `kern/use-case-konzept` | Schnitt in Schritt 5 prüfen |
-| `agentic-workflow-bauen` | Skill | Verweist auf alte Pfade |
-| `pr-review-blockbrain` | Firmeneigener Review-Ablauf. Befüllt `kern/pr-review` | Entsteht in Schritt 5 |
-| `grafana` | Startskript des MCP-Servers | Kommt laut Entscheidung in Schritt 5 ins Repo |
+| Modul | Auswahl am 12.12.2026 |
+| --- | --- |
+| Zeiterfassung | Deutsche und englische Skills, optionaler Freitagslauf und Beitrag zu `kern/timetracking`. Der Export bleibt getrennt. |
+| Wissen | Suche und Lesen nach dem [neutralen Zugriffsvertrag](installer.md#wissen-suchen-und-lesen). Fehlt die zusätzliche Quelle, bleibt der lokale Speicher mit Lückenhinweis nutzbar. |
+| Design | Folien und Konzeptgestaltung in einem Modul mit Beitrag zu `kern/use-case-konzept`. |
 
-`altbestand/` bleibt Material und wird kein Modul.
+Der Steuerweg bleibt zurückgestellt. Es entsteht kein eigener Bestand an Firmenregeln für PRs. Die übrigen Altbestände sind keine Modulquellen. Einzelheiten und Nachweise liegen in den privaten Repos.
 
 ## 7. Kontextgrenzen
 
@@ -414,13 +408,13 @@ Für Klasse A sind es harte Grenzen, die ein Test im Kern-Repo prüft. Für B un
 | 2 | Beschreibung eines Skills | höchstens 300 | 220 |
 | 3 | Summe der Beschreibungen von Kern und AIOS Coding je Sprache | höchstens 5.000 | 3.127 |
 | 4 | Erzeugte Regeldatei je Client | höchstens 12.000. Nur der Kern trägt dazu bei | 9.575 für den Regelkern |
-| 5 | Zusatzdatei in einem Skill-Ordner | höchstens 12.000. Die `SKILL.md` nennt jede Zusatzdatei mit dem Anlass, zu dem sie gelesen wird | 2.632 |
+| 5 | Zusatzdatei in einem Skill-Ordner | höchstens 12.000 Zeichen je Textdatei. Die `SKILL.md` nennt jede Zusatzdatei mit dem Anlass, zu dem sie gelesen wird | 2.632 |
 | 6 | Summe der Beschreibungen aller aktiven Module je Client | Der Installer zeigt sie in der Vorschau und warnt über 8.000. Das ist der Wert, den Codex bei unbekanntem Kontextfenster ansetzt | nicht gemessen |
 | 7 | Hooks | Im Erfolgsfall keine Ausgabe. Beim Blockieren höchstens 15 Zeilen | keine Hooks |
 | 8 | `.aios/PLAN.md` eines Coding-Auftrags | Das Übergabe-Skript warnt über 12.000 | nicht gemessen |
 
 - Grenze 3 zählt auch Skills, die nur auf ausdrücklichen Aufruf starten. Claude Code lädt deren Beschreibung nicht. Für Codex ist das nicht belegt, deshalb zählt der Test vorsichtig alle.
-- Fremdpakete in B und C, etwa die HyperFrames-Skills, dürften über den Grenzen 1 und 5 liegen. Gemessen ist das nicht.
+- Seit Schritt 5 entfällt bei Dateien mit der Endung `.woff2` und der Signatur `wOF2` nur die Zeichenzählung. Der Installer prüft weiter Verweise, Pfade und Prüfsummen. Eine falsche Signatur und beschädigter UTF-8-Text stoppen die Installation. Die Vorschau zeigt Überschreitungen in B und C bei der jeweiligen Auswahl.
 - `humanizer` überschreitet Grenze 1 heute um ein Mehrfaches. Er wird deshalb für den Kern gekürzt oder in Zusatzdateien aufgeteilt. Eine gekürzte Fassung sehen die Notizen ohnehin vor.
 
 ## 8. Eingaben für Schritt 3
@@ -448,7 +442,7 @@ Axel hat die acht offenen Wahlen am 11.12.2026 entschieden. Die zwei Entwürfe s
 | 3 | Ausnahmen an den Sperrpunkten | Der Agent trägt Art und Contract-Angabe selbst ein. Die Übergabe listet jede Ausnahme und jede Lockerung. Das Review prüft sie mit zusätzlichen Prüfpunkten über die zwei Prüffragen des PRD hinaus, siehe [coding-ablage.md](coding-ablage.md), Abschnitt 9. Bei Axels Entscheidung waren es drei, nach den zwei Prüfungen durch Codex sind es sechs. Axel hat am 11.12.2026 bestätigt, dass es auch für Build-Dateien bei Liste und Review bleibt | Freigabezeile des Auftraggebers für jeden Schritt der Arten `Refactoring` und `Einrichtung` |
 | 4 | Kontextgrenzen | Die Werte aus Abschnitt 7 gelten. Grenze 6 warnt nur. `humanizer` wird für den Kern gekürzt oder aufgeteilt | Strengere oder lockerere Werte. Sperre bei Grenze 6 |
 | 5 | Forge-Befehle als Skills | Keiner der vier Befehle wird ein eigener Skill. Der Satz im PRD ist angepasst | `e2e` oder `mcp-builder` als Skill in AIOS Coding |
-| 6 | Modulschnitt für B und C | Die Tabellen in 6.3 und 6.4 sind der Ausgangspunkt für Schritt 5 | Anderer Schnitt |
+| 6 | Modulschnitt für B und C | Die ursprünglichen Tabellen waren der Ausgangspunkt. Die Abschnitte 6.3 und 6.4 zeigen jetzt die Auswahl vom 12.12.2026 nach Abschnitt 14 des PRD | Anderer Schnitt |
 | 7 | Ungeklärte Lizenz in B und C | Der Installer installiert einen Bestandteil erst, wenn Lizenztext und Copyright-Hinweis beiliegen. So verlangt es das PRD | Installierbar mit Warnung |
 | 8 | Erweiterungspunkt Zeiterfassung | Der Punkt `kern/timetracking` gehört zur Referenz `Externes Schreiben`, auf die der Regelkern verweist. Zusätzlich weist `wochenreview` auf den Zeitvorschlag hin, wenn das Modul Zeiterfassung installiert ist. Der Kern erkennt das daran, dass im Punkt ein Beitrag liegt, denn den Namen eines Firmenmoduls kennt er nicht | Nur die Referenz, ohne Hinweis in `wochenreview` |
 
@@ -469,10 +463,10 @@ Folge von Wahl 8: Die Regeln des Exportziels, die heute mit je einer Zeile in de
 Diese Punkte stehen so nicht im PRD und gelten seit Axels Abnahme vom 11.12.2026. Die Ergänzungen zur Ablage in Coding-Projekten stehen in [coding-ablage.md](coding-ablage.md), Abschnitt 12.
 
 - Der Kern ist selbst ein Modul mit Vertrag. Der umgebaute Kern beginnt mit der Version `0.3.0-dev`. Der Zusatz `-dev` zählt bei keinem Versionsvergleich im Vertrag.
-- Der Vertrag kennt über die Liste des PRD hinaus die Bestandteile `resources`, `rules`, `jobs`, `mcp` und `setup` und die Felder `extension_points` und `extends`.
+- Der Vertrag kennt über die Liste des PRD hinaus die Bestandteile `resources`, `rules`, `statuslines`, `jobs`, `mcp` und `setup` und die Felder `extension_points` und `extends`.
 - `requires` nennt auch Programme und die Namen von Umgebungsvariablen.
 - MCP-Server und Einrichtungsschritte brauchen wie Hooks und Jobs eine eigene Aktivierung. Jobs und MCP-Server nennen ihre Fähigkeiten.
-- Einrichtungsschritte laufen vor dem Einschalten von MCP-Servern, Jobs und Hooks desselben Moduls. Scheitert einer, bleiben diese ausgeschaltet.
+- Einrichtungsschritte laufen vor dem Einschalten von MCP-Servern, Jobs, Statuszeilen und Hooks desselben Moduls. Scheitert einer, bleiben diese ausgeschaltet.
 - Befehle eines Moduls laufen im Ordner des installierten Moduls.
 - Fehlt das Modul, das einen Erweiterungspunkt anbietet, wird das erweiternde Modul trotzdem installiert und nur die Ablage in den Punkt zurückgestellt.
 - Der Ablauf-Skill prüft beim Start, ob die Hooks von AIOS Coding aktiv sind.
@@ -494,6 +488,6 @@ Diese Punkte stehen so nicht im PRD und gelten seit Axels Abnahme vom 11.12.2026
 
 - Zielpfade der Installation, Aufbau des Registers und Format der Mapping-Dateien (Schritt 3).
 - Wortlaut der Skills, des Reviewer-Agenten und der Hooks von AIOS Coding (Schritt 4).
-- Ob Statuszeilen ein eigenes Vertragsfeld brauchen. Das klärt Schritt 5 mit dem Modul `persoenliche-hooks`.
+- Statuszeilen waren in Schritt 2b offen. Seit Schritt 5 haben sie das Vertragsfeld `statuslines`.
 - Umzug der Dateien in `aios-privat` und `aios-blockbrain` und die Verträge der einzelnen Module (Schritt 5).
 - Ordnerstruktur des lokalen Wissensspeichers und Format der Quellen-Konfiguration. Das ist ein Prüfpunkt aus Abschnitt 13 des PRD ohne festen Schritt.

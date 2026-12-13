@@ -404,7 +404,7 @@ def main(action, argv=None):
         parser.add_argument("--module", default=[], action="append")
     if action == "activate":
         parser.add_argument("--module", required=True)
-        parser.add_argument("--entry", required=True, help="setup/id, hooks/id, jobs/id or mcp/id")
+        parser.add_argument("--entry", required=True, help="setup/id, hooks/id, statuslines/id, jobs/id or mcp/id")
         parser.add_argument("--disable", action="store_true")
     if action == "recover":
         group = parser.add_mutually_exclusive_group(required=True)

@@ -138,8 +138,9 @@ def components(contract):
     for group in ("skills", "agents", "resources", "tools", "extends"):
         for item in contract.get(group, []):
             yield group, item["source"]
-    for entry in contract.get("hooks", []):
-        yield "hooks", entry["script"]
+    for group in ("hooks", "statuslines"):
+        for entry in contract.get(group, []):
+            yield group, entry["script"]
     if "rules" in contract:
         yield "rules", contract["rules"]
 
@@ -169,11 +170,14 @@ def validate(contract, expected_id, schema=None):
     langs = set(contract["languages"])
     if contract["class"] == "A":
         require(langs == {"de", "en"}, "Class A needs both languages")
-    for group in ("skills", "agents", "tools", "resources", "hooks", "mcp", "jobs", "setup"):
+    for group in ("skills", "agents", "tools", "resources", "hooks", "statuslines", "mcp", "jobs", "setup"):
         entries = contract.get(group, [])
         distinct(entries)
         for item in entries:
             require(not set(item.get("needs", ())) & set(item.get("uses", ())), "Capability both needed and optional")
+    if expected_id == "aios-coding":
+        for hook in contract.get("hooks", []):
+            require(hook["event"] in ("before-edit", "before-commit"), "Unsupported coding hook")
     declared = set()
     for group, source in components(contract):
         if isinstance(source, dict):

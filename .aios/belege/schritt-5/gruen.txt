@@ -1,0 +1,12 @@
+Isolated profile. Only synthetic modules and local history.
+test_req_18_font (test_module_additions.ModuleAdditions.test_req_18_font) ... ok
+test_req_18_invalid (test_module_additions.ModuleAdditions.test_req_18_invalid) ... ok
+test_req_18_setup (test_module_additions.ModuleAdditions.test_req_18_setup) ... ok
+test_req_18_switches (test_module_additions.ModuleAdditions.test_req_18_switches) ... ok
+test_req_18_text (test_module_additions.ModuleAdditions.test_req_18_text) ... ok
+test_req_18_unsupported (test_module_additions.ModuleAdditions.test_req_18_unsupported) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 20.645s
+
+OK

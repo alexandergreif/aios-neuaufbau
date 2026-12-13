@@ -1,0 +1,19 @@
+test_req_19_req_20_req_21_req_22_req_23_req_24_req_25_req_26 (__main__.Combined.test_req_19_req_20_req_21_req_22_req_23_req_24_req_25_req_26) ... Missing runtime blocked, full home unchanged OK
+7 module selections plus core and coding, cancelled preview unchanged and installation OK
+Two jobs, one hook and one status line separately recorded OK
+License and dependency blocks with full home unchanged OK
+Removal, all remaining neighbors, rollback incl register and removal OK
+Removal, all remaining neighbors, rollback incl register and removal OK
+Removal, all remaining neighbors, rollback incl register and removal OK
+Removal, all remaining neighbors, rollback incl register and removal OK
+Removal, all remaining neighbors, rollback incl register and removal OK
+Removal, all remaining neighbors, rollback incl register and removal OK
+Changed installed font blocks update and removal OK
+Removal, all remaining neighbors, rollback incl register and removal OK
+Compared seven source modules and one license case with initial copies OK
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 206.977s
+
+OK

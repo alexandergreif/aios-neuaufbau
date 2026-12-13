@@ -426,9 +426,14 @@
             "$ref": "#/$defs/id"
           },
           "event": {
-            "enum": [
-              "before-edit",
-              "before-commit"
+            "oneOf": [
+              {"enum": ["before-edit", "before-commit", "stop", "subagent-stop", "notification"]},
+              {
+                "type": "array",
+                "uniqueItems": true,
+                "minItems": 1,
+                "items": {"enum": ["stop", "subagent-stop", "notification"]}
+              }
             ]
           },
           "script": {
@@ -453,6 +458,20 @@
           "timeout_seconds",
           "on_error"
         ],
+        "additionalProperties": false
+      }
+    },
+    "statuslines": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "script": {"$ref": "#/$defs/path"},
+          "timeout_seconds": {"type": "integer", "minimum": 1, "maximum": 3600}
+        },
+        "required": ["id", "script", "timeout_seconds"],
         "additionalProperties": false
       }
     },

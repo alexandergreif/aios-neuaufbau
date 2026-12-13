@@ -1,0 +1,8 @@
+# Zweite unabhängige Prüfung zu Schritt 5
+
+Zwei neue, unbeteiligte Codex-Kontexte prüften nach dem vollständigen Testlauf den relevanten lokalen Bestand aller drei Repos. Die [öffentliche Liste](runde-2/stand.tsv) enthält 38 Pfade einschließlich der Nachträge vor Schritt 5. Ihr SHA-256-Wert ist `b379c02f2a273c2374ed83e4bf91086a4f4f2629865868c8d8f1eef65a616211`. Die gemeinsame Kennung nach dem [Verfahren der ersten Runde](runde-1.md) lautet `00e9ea05f5594b53c6d51a098b7ca7c2a779993fee7abc8e830cf6532e890efd`. Alle 565 Pfade waren vor und nach den beiden Prüfungen bytegleich. Die drei Indizes blieben leer.
+
+- Der Bug-Scan in `/root/zustand_zwei` verfolgte Installer, Register, Aktualisierung, Entfernung, Rücknahme und installierte Einstiege. Zwei Konflikte beim Schreiben privater Ergebnisse erhielten Priorität 1.
+- Das Code-Review in `/root/review_zwei` verglich Umsetzung, Aufrufstellen, Verträge und Belegkraft der Tests. Zwei Befunde zum lokalen Medienpfad erhielten Priorität 1 und 2. Eine zunächst vermutete Nachweislücke bei den Zeitwechseln wurde nach Sichtung der Installationsproben zurückgenommen.
+
+Zu REQ-18 gab es keinen belegten Fehler. Beide Prüfer arbeiteten rein lesend. Nach dem Abgleich mit den Quellen war je ein Befund der beiden Rollen bereits im Ausgangsbestand vorhanden. Axel bestätigte am 13.12.2026 die beiden Diagnosen und die Korrektur ausschließlich in den Modulversionen. Die ursprünglichen Fassungen bleiben erhalten. Befunde, Folgetests und Grenzen sind in den jeweiligen privaten Repos unter `.aios/belege/schritt-5/runde-2.md` zugeordnet. Die Korrekturen erfordern neue Tests und beide vollständigen unabhängigen Prüfungen.

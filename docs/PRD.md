@@ -445,3 +445,9 @@ Bis zur unabhängigen Zweitmeinung von Anthropic am Morgen bleibt das Ergebnis e
 Für den unabhängigen Prüfer von AIOS Coding gilt die [entschiedene Zuordnung](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#agentenzuordnung-nach-der-abnahme). Name, Beschreibung und knappe Grundanweisungen stimmen in beiden Clients überein. Die fachlichen Prüffragen stehen in den Skills. Der Prüfer übernimmt in Claude Code das Modell der Hauptsession, in Codex deren Modell und Denkaufwand. Diese Vorgabe betrifft den zu bauenden Prüfer. Die Rollen für den Umbau selbst richten sich weiter nach „Modelle und Sessions während des Umbaus“.
 
 Eine optionale Gegenprüfung durch eine andere Modellfamilie oder einen anderen Anbieter im fertigen AIOS ist für die Zeit nach dem Umbau vorgemerkt. Die Freigabe für Schritt 4 umfasst keine weitere Übermittlung an Anthropic und keine produktive Umstellung.
+
+### Auswahl für Schritt 5
+
+Axel hat am 12.12.2026 vier persönliche und drei firmeninterne Module ausgewählt. Persönlich sind das die zwölf Hyperframes-Skills als gemeinsames Paket ohne zusätzlichen Server, das rein neutrale Lernvideo, der eigenständige Arbeitszeit-Morgenlauf sowie Benachrichtigungen und Statuszeilen mit getrennten Schaltern. Der Modulvertrag erhält ein eigenes Feld für Statuszeilen. Excalidraw bleibt bis zur Lizenzklärung gesperrt. Schritt 5 prüft die Sperre.
+
+Die drei firmeninternen Module umfassen Zeiterfassung, Wissensanbindung und das gemeinsame Design für Folien und Konzepte. Der Steuerweg bleibt zurückgestellt. Für firmeninterne PR-Regeln gelten die aktuellen Regeln des Zielprojekts. Der neutrale Erweiterungspunkt bleibt bestehen. Für die Abnahme gelten die bisherigen Prüfungen aus den Abschnitten 12 und 14. Der Freitagslauf bleibt vom Morgenlauf getrennt. Seine Rechenregeln und Testdaten liegen ausschließlich in Klasse C.

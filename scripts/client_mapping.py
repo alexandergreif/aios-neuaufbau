@@ -124,6 +124,27 @@ def hook_route(settings, module, event):
     return settings["events"].get(event)
 
 
+def registry_routes(contract, clients, group, item):
+    """Resolve each explicitly declared variant without creating client settings."""
+    events = item.get("event", "statusline")
+    if isinstance(events, str):
+        events = [events]
+    routes, skipped = {}, []
+    for client in sorted(set(clients) & set(contract["clients"])):
+        adapter = mapping(client)
+        for event in events:
+            if group == "statuslines":
+                native = adapter["statusline"]
+            else:
+                route = hook_route(adapter, contract["id"], event)
+                native = route and route["event"]
+            if native:
+                routes.setdefault(client, []).append(native)
+            else:
+                skipped.append(f"{contract['id']}: {event} unsupported in {client}, variant remains off")
+    return routes, skipped
+
+
 def coding_hooks(state):
     """Project the explicitly enabled gates into otherwise vacant client files."""
     module = "aios-coding"
@@ -157,11 +178,10 @@ def prerequisites(modules, clients, warnings, host=None):
             check_tool(tool, host)
         for key in required.get("env", []):
             require(key in os.environ, f"{name} requires environment variable {key}")
-        for client in sorted(set(clients) & set(contract["clients"])):
-            adapter = mapping(client)
-            for hook in contract.get("hooks", []):
-                if not hook_route(adapter, name, hook["event"]):
-                    warnings.append(f"{name}: {hook['event']} unsupported in {client}, hook remains off")
+        for group in ("hooks", "statuslines"):
+            for item in contract.get(group, []):
+                _, skipped = registry_routes(contract, clients, group, item)
+                warnings.extend(skipped)
         for job in contract.get("jobs", []):
             schedule_info = scheduler_entry(job["schedule"], host)
             warnings.append(f"{name}: {host['scheduler']} {schedule_info}, job remains off")

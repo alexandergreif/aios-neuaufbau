@@ -1,0 +1,6 @@
+Isolated profile. Only synthetic modules and local history.
+REQ-06 / REQ-07 darwin 3.13.16
+install  45/45  exit 73 during rollback, resume backward, rolled_back, original files and register OK
+update  23/23  exit 73 during rollback, resume backward, rolled_back, original files and register OK
+uninstall  46/46  exit 73 during rollback, resume backward, rolled_back, original files and register OK
+OK  114  384.629s

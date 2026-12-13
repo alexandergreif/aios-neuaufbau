@@ -139,3 +139,45 @@ Eine weitere Prüfrunde von Codex zur Coding-Ablage gibt es vor Schritt 4 nicht.
 - Das Kern-Repo ist auf GitHub öffentlich. Seit dem 11.12.2026 gilt Axels Dauerfreigabe für Pushes von `umbau/aios-coding` nach `origin`, nie mit Force und nie auf `main`. Die Prüfunterlagen sind damit öffentlich. Der Push von `05efdea` auf `main` am 10.12.2026 war eine einmalige Ausnahme auf Axels Auftrag.
 - Der Forge-Daemon ist seit dem 11.12.2026 auf Axels ausdrücklichen Auftrag entladen und deaktiviert. Der Auftrag galt für diese eine Aktion. `~/Library/LaunchAgents` bleibt sonst gesperrt, auch der Rückweg braucht Axels Auftrag.
 - Bei einer offenen Wahl oder einem mehrdeutigen Befund Optionen mit Empfehlung vorlegen und warten. Im ersten Nachtlauf von Schritt 3 dürfen unabhängige Arbeiten nach Abschnitt 14 des PRD weiterlaufen.
+
+## Schritt 5 im isolierten Profil
+
+**Aktualisierung vom 12.12.2026 nach der Startmeldung.** Axel hat den Start separat bestätigt. Die frühere Angabe zur ausstehenden Bestätigung beschreibt den Übergabestand. Maßgeblich ist die [Auswahl in Abschnitt 14](../docs/PRD.md#auswahl-für-schritt-5). Im Kern gilt der [Contract](contracts/REQ-18-module.md). Die privaten Repos führen die übrigen Contracts, Testdaten und Einzelbelege selbst.
+
+| Kennung | Prüfbares Ziel |
+| --- | --- |
+| REQ-18 | Binäre Skillbeigaben erhalten, beschädigten Text sperren. Ereignisse und Statuszeilen gezielt freigeben, Konflikte und Rücknahme prüfen |
+| REQ-19 | Zwölf Video-Skills gemeinsam mit Lizenzen und ohne zusätzlichen Server |
+| REQ-20 | Neutrales Lernvideo mit lokalem Medienziel |
+| REQ-21 | Sperre bei ungeklärter Lizenz bleibt wirksam |
+| REQ-22 | Eigenständiger persönlicher Morgenlauf |
+| REQ-23 | Signale und Statusanzeige unabhängig schalten |
+| REQ-24 | Zeitvorschlag mit maschinellem Wochenvergleich und getrenntem Export |
+| REQ-25 | Lesender Wissenszugriff und lokaler Rückfall |
+| REQ-26 | Gemeinsames Design für Folien und Konzepte, Kern bleibt eigenständig |
+
+Zuerst die Fehlerfälle belegen, dann die Module einzeln mit dem Installer prüfen. Nur synthetische Testprofile, ein Schreiber je Profil. Keine produktive Aktivierung. Die Hauptsitzung koordiniert Schlussprüfungen, Nachhervergleich und Abnahme.
+
+**Stand der Eigenprüfung am 12.12.2026.** REQ-18 bis REQ-26 sind in den isolierten Zielen umgesetzt und getestet. Die [Übergabe im Entwurf](../pruefungen/umbau-aios-coding/schritt-5-uebergabe.md) ordnet die Ergebnisse den einzelnen Kennungen zu und nennt die nicht ausgeführten Prüfungen. Die [Testliste des öffentlichen Repos](belege/schritt-5/tests.tsv) und die beiden privaten Listen liegen vor. Der Schritt bleibt in Arbeit. Als Nächstes koordiniert die Hauptsitzung den getrennten Bug-Scan und das Code-Review über alle drei aktuellen Arbeitsbäume, danach den Nachhervergleich und die Vorlage an Axel. Die Abnahme steht aus.
+
+**Nachprüfung am 13.12.2026.** Die privaten Korrekturen zur [ersten Runde](belege/schritt-5/runde-1.md) und die erneute gemeinsame Installationsprobe liegen vor. Vor den beiden frischen, unabhängigen Prüfungen müssen die vollständigen Testläufe beendet und ihre Stände abgeglichen sein. Die Hauptsitzung koordiniert danach den getrennten Nachhervergleich, die lokalen Commits und die Abnahme. Keine produktive Aktivierung oder Arbeit am nächsten Schritt.
+
+**Zweite Nachprüfung am 13.12.2026.** Der [öffentliche Stand](belege/schritt-5/runde-2/stand.tsv) der zweiten Prüfung blieb beim Lesen unverändert. Die vier Befunde betreffen die privaten Module. Axel bestätigte die beiden übernommenen Fehler. Die Korrekturen und ihre Tests bleiben in der jeweiligen Klasse. Danach werden alle sieben Module gemeinsam geprüft und beide unabhängigen Prüfungen am vollständigen Stand wiederholt. Keine produktive Aktivierung oder Abnahme.
+
+**Vor der dritten unabhängigen Prüfung am 13.12.2026.** Die vier Korrekturen sind in den isolierten Zielen geprüft. Die [Übergabe](../pruefungen/umbau-aios-coding/schritt-5-uebergabe.md) ordnet die aktuellen Belege zu. Als Nächstes folgen die beiden getrennten Prüfungen des aktuellen Gesamtstands, anschließend der Vergleich der lokalen Prüflisten. Der produktive Nachhervergleich, die örtlichen Commits und die Abnahme bleiben der Hauptsitzung vorbehalten.
+
+**Nach der dritten Prüfung am 13.12.2026.** Die Prüflisten vor und nach beiden Prüfungen sind bytegleich. Die fünf Befunde betreffen persönliche und firmeninterne Module. Die erforderliche Entscheidung liegt vor. Als Nächstes folgen die Fehlerproben, Korrekturen und die erneute gemeinsame Installation. Anschließend prüfen zwei unbeteiligte Codex-Kontexte den Gesamtstand. Produktivvergleich, Commits und Abnahme bleiben der Hauptsitzung vorbehalten.
+
+**Zwischenstand am 13.12.2026.** Die [Gesamtläufe](belege/schritt-5/tests.md) und die gemeinsame Rücknahmeprobe sind abgeschlossen. Eine neue Diagnose aus der Durchsicht weiterer Aufrufstellen in einem persönlichen Modul wartet auf Axels Bestätigung in der Hauptsitzung. Nach der Entscheidung stehen die betroffenen Korrekturen, erneuten Testläufe und zwei frische unabhängige Prüfungen aus. Der produktive Vergleich, Commits und Abnahme bleiben der Hauptsitzung vorbehalten.
+
+**Nach der Entscheidung vom 13.12.2026.** Die erneute gemeinsame Probe der sieben Module und alle Rücknahmen bestanden. Die abgesprochene Änderung in REQ-19 ist getestet. Eine getrennte Diagnose am installierten Ziel belegt einen weiteren unsicheren Schreibweg. Die [Übergabe](../pruefungen/umbau-aios-coding/schritt-5-uebergabe.md) ordnet die Belege zu. Vor dem Eingriff und der vierten unabhängigen Gesamtprüfung steht die Diagnoseentscheidung in der Hauptsitzung aus. Kein Produktivvergleich und keine Umschaltung.
+
+**Fortsetzung am 13.12.2026.** Die Hauptsitzung stellt den zusätzlich belegten Fehler in REQ-19 ausdrücklich zurück. Die fehlgeschlagene Probe und die Einschränkung für den produktiven Einsatz bleiben in der [Übergabe](../pruefungen/umbau-aios-coding/schritt-5-uebergabe.md) sichtbar. Es folgen die beiden unabhängigen Gesamtprüfungen einschließlich des Risikos. Keine Änderung der Schutzvorgaben. Der Nachhervergleich, zulässige lokale Commits und die Abnahme bleiben der Hauptsitzung vorbehalten.
+
+**Nach der vierten Prüfung am 13.12.2026.** Die Zeitangabe in REQ-24 ist korrigiert und erneut am installierten Ziel geprüft. Die [gemeinsamen Proben](belege/schritt-5/tests.md) bestanden. Die zurückgestellten Videorisiken und die rote Schutzprobe bleiben offen. Als Nächstes folgen die fünfte vollständige Prüfung durch zwei neue Codex-Kontexte und der Vergleich der Prüflisten. Keine Produktivfreigabe und kein Commit.
+
+**Nach der fünften unabhängigen Prüfung am 13.12.2026.** Der [Prüfbeleg](belege/schritt-5/runde-5.md) und die [Übergabe](../pruefungen/umbau-aios-coding/schritt-5-uebergabe.md) ordnen alle neun Kennungen zu. Kein weiterer belegter Fehler. Die rote Schutzprobe in REQ-19 und zwei statische Risiken bleiben offen. In B fehlt die grüne Suite für einen Commit. Die Hauptsitzung koordiniert als Nächstes den Nachhervergleich, die zulässigen lokalen Commits und die Abnahme. Letzter abgenommener Schritt bleibt Schritt 4. Keine produktive Aktivierung und kein Beginn des nächsten Schritts.
+
+**Schlussmessung vom 13.12.2026.** Der [direkte Vergleich](belege/schritt-5/produktiv.md) ist für den erreichten Teilstand abgeschlossen. Alle festen Einträge und die Zugangsmetadaten blieben gleich. Eine bewegliche Dateizeile änderte sich. Der offene Schutzfall in REQ-19 bleibt rot. Der [Übergabe](../pruefungen/umbau-aios-coding/schritt-5-uebergabe.md) folgen die getrennte Beurteilung zulässiger lokaler Commits durch die Hauptsitzung und die Entscheidung über die Abnahme. Schritt 4 bleibt der letzte abgenommene Schritt.
+
+**Vorlage zur Abnahme am 13.12.2026.** Axel hat die lokalen Commits in A und C beauftragt. Die Ursache der einzelnen beweglichen Abweichung bleibt offen. Der [Teilstand](../pruefungen/umbau-aios-coding/schritt-5-uebergabe.md) wird mit dem offenen Schutzfall und zwei statischen Risiken in B vorgelegt. B bleibt vollständig außerhalb des Index. Die Entscheidung über die Abnahme steht aus. Schritt 4 bleibt der letzte abgenommene Schritt.

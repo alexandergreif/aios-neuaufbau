@@ -1,0 +1,45 @@
+A	umbau/aios-coding	2494047a84c2ff6681bc73fa9d65508a49162079
+Indexänderung	Arbeitsbaum	Indexmodus Objekt Stufe	Modus	Bytes	SHA256	Pfad
+nein	geändert	100644 1bd92a8e0b5ab0caba23c074884e52f5d419b54e 0	0644	158504	1df76b06fe65e4e13467a5700d6d85b4625d0cea3d2601b024bb26383cbcc65d	.aios/NOTIZEN.md
+nein	geändert	100644 5877b8772f6b73dcaaaef2c5a1839fe37da9aa5c 0	0644	24616	694632f9e73f755c5ded457900044a3cf3d7dc8abfcf61e554ff020ea56dd21a	.aios/PLAN.md
+nein	neu	-	0644	30446	6dc79610ab6c55c0a81c08ecd10f456858252196f12b494c7959624c5f7fd1fa	.aios/belege/schritt-4/claude-live-bericht.txt
+nein	neu	-	0644	10032	e8057b64c313e2695edb78918d7c45ea02d4a1c3d8c2ebb88391e8eb8968a01e	.aios/belege/schritt-4/claude-live.md
+nein	geändert	100644 6d213d47f6f8044ff10335b0890d9c24c88a07d8 0	0644	11050	bc1af738b21999c76f03c355cbfce16a2da595f130ab542baf7e37a321d096e6	.aios/belege/schritt-4/clients.md
+nein	geändert	100644 40433201b2e6b4e3fb95f719c8848138a28fcbf8 0	0644	8622	05572361818d73f32f14e141612053aaf199130c244f906b09c654fa076a4a59	.aios/belege/schritt-4/produktiv.md
+nein	geändert	100644 5b226dd691708a8b5fa61030c9c337ba4fa244f9 0	0644	14425	0e6dcef2529d486a5e7bfd907fed0e99c91a881aac1a9af0486ef8fb4c92d40e	.aios/belege/schritt-4/tests.md
+nein	geändert	100644 1a798baecaae744cfd4e3a3ebc9907b282c31d90 0	0644	3521	ce3e594f516966b9fabbbec8471f54af58abdd5384f40138510f1dcf12ce3008	.aios/belege/schritt-4/wiederaufnahme.md
+nein	neu	-	0644	332	c1977d24119c338afb937bbe8461e0c63b2024642ed990eba3c509dd57d7d7fa	.aios/belege/schritt-5/abbruch.txt
+nein	neu	-	0644	1136	89b7b157a77048172fa6d65b56af6061b291c697cab7650ae13a3fe103500c6e	.aios/belege/schritt-5/gemeinsam.txt
+nein	neu	-	0644	675	e045f0fb8087ce631032b31bf9d6dca0994289c8d4697b5803d57db1611a58a7	.aios/belege/schritt-5/gruen.txt
+nein	neu	-	0644	27416	294ce55c312b2a5b3668e446d0d64152a5ad3874e0359f40884c3aace12f7506	.aios/belege/schritt-5/pruefstand.tsv
+nein	neu	-	0644	3926	48c041a60ae2814e66a87e136ef9d12b3467cbdbd6533f76088961ff515f1646	.aios/belege/schritt-5/rot.txt
+nein	neu	-	0644	416	68a220e700e5ab5fe91cd9698d17c6941c579b18dc9fe538d4353f13dd099fd9	.aios/belege/schritt-5/ruecknahme.txt
+nein	neu	-	0644	1987	7856f85353203bbc19309e0971602852671635df1c1298bb3ab5a11ad208d455	.aios/belege/schritt-5/runde-1.md
+nein	neu	-	0644	5077	b0f6922977e3fdefad21749dbeb3419872561bffc8f7a1e4017329c2a8195042	.aios/belege/schritt-5/runde-1/stand.tsv
+nein	neu	-	0644	1688	feefbf6f79d1120e9059737995f348ed5460809b4860cd791d1faa269fc780c6	.aios/belege/schritt-5/runde-2.md
+nein	neu	-	0644	332	262fb44bfaac7735e70b71a88bedacda0de060cf8517bfefe9482a24931c704d	.aios/belege/schritt-5/runde-2/abbruch.txt
+nein	neu	-	0644	1136	6dabeff1230a6e38b8f2d981303a76880114821b580c353d924e184a97b3ea45	.aios/belege/schritt-5/runde-2/gemeinsam.txt
+nein	neu	-	0644	416	01e9f6e2fdb7aa502297fdeb5aec6e17734758c3a65a798dcb6cb14cffc325e1	.aios/belege/schritt-5/runde-2/ruecknahme.txt
+nein	neu	-	0644	5714	b379c02f2a273c2374ed83e4bf91086a4f4f2629865868c8d8f1eef65a616211	.aios/belege/schritt-5/runde-2/stand.tsv
+nein	neu	-	0644	332	a10b3f1b14b28ad7b67671d60d84805f19bbd1d2810c4fc45033513b76ce4162	.aios/belege/schritt-5/runde-3/abbruch.txt
+nein	neu	-	0644	1136	32705dae5984244a1869589076a963d1f50c4eb5adc19cdec228b5ad3e9dab95	.aios/belege/schritt-5/runde-3/gemeinsam.txt
+nein	neu	-	0644	416	627ac98604999193c07878476ddea8ccfcaac5994a7c38f9d975f86e36d95ba5	.aios/belege/schritt-5/runde-3/ruecknahme.txt
+nein	neu	-	0644	11324	69f4c6fcb15eb21c0a945be4a45e3c6e051332fd160d8d1cbbee1f891f0f12a5	.aios/belege/schritt-5/tests.md
+nein	neu	-	0644	42962	7709009ae743f0e08c088a4ea9f26f1ac7246720e88aba145f05ca7baaa9b534	.aios/belege/schritt-5/tests.tsv
+nein	neu	-	0644	1794	6126321a9c58c7168f9f73462784073901ca984c2a90b8101e29c7b204f5b27f	.aios/contracts/REQ-18-module.md
+nein	geändert	100644 7bfed72c03fd66bf0877722c2f5a3d4930238c55 0	0644	62035	b587ad4324aecebb1e90b631980a30cd4d6a489565cddfbf52edb5c9a22edc5b	docs/PRD.md
+nein	geändert	100644 e6d91906c793109b2b7ee04c1ff2f2736737cc1a 0	0644	39189	50e817c9dc56ff7537637a7fde382e2f2e57fc7ebb54126c01ec99d4c55f9a55	docs/installer.md
+nein	geändert	100644 662ec48c17c4ffc87e43e87e837ecf9ec36ddef5 0	0644	39862	a98355043735ee66ff7aabaabc21c4fee438f365ea3a8c0f9f97954f66c65fcb	docs/zielstruktur.md
+nein	geändert	100644 1c80b9edd886c5c42be3017f65517da0bb904f0b 0	0644	15158	2514ed50dac060228ab77046b76619e624d356be4deb35f593e795dfe727fba5	pruefungen/umbau-aios-coding/schritt-4-uebergabe.md
+nein	neu	-	0644	5103	f54df898aeea5c4aa20e47f7fa563015cd8339f10f68c0b91d818ade6c075929	pruefungen/umbau-aios-coding/schritt-5-startprompt.md
+nein	neu	-	0644	9275	378ab14d15660f8b348bfec0defc2bf07cde677b491c8efac8ad6860273c2256	pruefungen/umbau-aios-coding/schritt-5-uebergabe.md
+nein	geändert	100644 988780bfdbf6149cc9b6f418a1ec0931c145f45b 0	0644	8279	cbc10b550d264b63978c462dca6fcaf408c7c88d27be58837ba08d8a0fe9e003	scripts/activation.py
+nein	geändert	100644 a2d586aa76dbdbc87b76b179d8c0a066af9122a7 0	0644	9469	0d33c5b901c358bca5b599c08675c73fde133897cba77a2c10c9d4ba01b51f8c	scripts/client_mapping.py
+nein	geändert	100644 a1d3805ce09921229d54f03588ab7c3c1d0d265b 0	0644	1083	9678a7b3af81da33002336c75a66fea0df7f9b88c9d4a70ffd6f76e5437b9944	scripts/mapping/claude-code.json
+nein	geändert	100644 8e288032182d03814a6c0792749f3077a859ee8a 0	0644	1038	597086961b89b40cd45d2eeceb4d3f7f239b7294b49f43b392a950d3361c6192	scripts/mapping/codex.json
+nein	geändert	100644 9b4c81d93f7376b9242b546efff0c9778435be71 0	0644	12689	b37d28ac28ce363b5ec26e67c6fd34dacbf345b06354f13391903f59cfb56d9e	scripts/mapping/modul.schema.json
+nein	geändert	100644 278ee04023f4046c5df73925715ab3ec26c76b4e 0	0644	11953	a7e12d6d644fcb599e8364516fcfc1d111d76d75ef1719e07034ffbabad5d85b	scripts/module_contract.py
+nein	geändert	100644 43c2dcb5e0e60afae65280372536371adfa27612 0	0644	13367	63c60d148b64b3d2a69bc06663be7150086540a3c4327dadd6683b26236422b5	scripts/module_layout.py
+nein	geändert	100644 ef96cc6988970dc0f0ec63c7da754fae89757ef2 0	0644	25266	563b6c2c81875d85cf41d0448f857fd8b089ac03d9276d00fc2a7cddd66a6160	scripts/package_inventory.py
+nein	geändert	100644 98fea342de621fc8cfc9717a5f0d648490bda7f8 0	0644	22368	ee9629f578061ae19eb97c4e630f9056bc50501a3cb24cfb3b641be0ff0856e8	scripts/package_operations.py
+nein	neu	-	0644	7341	040a3d9decc39546643cc72d0439154a9414d3d7b792630e69ec7868f7ca46e9	tests/test_module_additions.py

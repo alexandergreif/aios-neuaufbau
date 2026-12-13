@@ -15,7 +15,11 @@
       "model": "inherit"
     }
   },
+  "statusline": "statusLine",
   "events": {
+    "stop": {"event": "Stop"},
+    "subagent-stop": {"event": "SubagentStop"},
+    "notification": {"event": "Notification"},
     "before-edit": {
       "event": "PreToolUse",
       "matcher": "Edit|Write"

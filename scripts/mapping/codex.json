@@ -13,7 +13,11 @@
   "models": {
     "inherit": {}
   },
+  "statusline": null,
   "events": {
+    "stop": {"event": "Stop"},
+    "subagent-stop": {"event": "SubagentStop"},
+    "notification": null,
     "before-edit": {
       "event": "PreToolUse",
       "matcher": "apply_patch"

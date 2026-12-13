@@ -1,0 +1,32 @@
+REQ-18 | 2494047 | sh pruefungen/umbau-aios-coding/schritt-3/testprofil.sh req_18
+040a3d9decc39546643cc72d0439154a9414d3d7b792630e69ec7868f7ca46e9  tests/test_module_additions.py
+FAIL: test_req_18_font (test_module_additions.ModuleAdditions.test_req_18_font)
+AssertionError: 1 != 0 : Package operation stopped: Invalid module package: 'utf-8' codec can't decode byte 0xff in position 4: invalid start byte. No automatic retry.
+FAIL: test_req_18_invalid (test_module_additions.ModuleAdditions.test_req_18_invalid) (update={'script': '../outside'})
+AssertionError: 'script' not found in 'package operation stopped: invalid module package: missing or unknown field in modul.json. no automatic retry.\n'
+FAIL: test_req_18_invalid (test_module_additions.ModuleAdditions.test_req_18_invalid) (update={'script': 'signal.py'})
+AssertionError: 'overlapping' not found in 'package operation stopped: invalid module package: missing or unknown field in modul.json. no automatic retry.\n'
+FAIL: test_req_18_invalid (test_module_additions.ModuleAdditions.test_req_18_invalid) (update={'timeout_seconds': 0})
+AssertionError: 'timeout_seconds' not found in 'package operation stopped: invalid module package: missing or unknown field in modul.json. no automatic retry.\n'
+FAIL: test_req_18_invalid (test_module_additions.ModuleAdditions.test_req_18_invalid) (update=None)
+AssertionError: 'duplicate' not found in 'package operation stopped: invalid module package: missing or unknown field in modul.json. no automatic retry.\n'
+FAIL: test_req_18_invalid (test_module_additions.ModuleAdditions.test_req_18_invalid) (update={'event': ['stop', 'before-commit']})
+AssertionError: 'event' not found in 'package operation stopped: invalid module package: missing or unknown field in modul.json. no automatic retry.\n'
+FAIL: test_req_18_invalid (test_module_additions.ModuleAdditions.test_req_18_invalid) (update={'event': ['notification', 'notification']})
+AssertionError: 'event' not found in 'package operation stopped: invalid module package: missing or unknown field in modul.json. no automatic retry.\n'
+FAIL: test_req_18_invalid (test_module_additions.ModuleAdditions.test_req_18_invalid) (update={'event': []})
+AssertionError: 'event' not found in 'package operation stopped: invalid module package: missing or unknown field in modul.json. no automatic retry.\n'
+FAIL: test_req_18_invalid (test_module_additions.ModuleAdditions.test_req_18_invalid) (update={'event': 'unmapped'})
+AssertionError: 'event' not found in 'package operation stopped: invalid module package: missing or unknown field in modul.json. no automatic retry.\n'
+FAIL: test_req_18_setup (test_module_additions.ModuleAdditions.test_req_18_setup)
+AssertionError: 1 != 0 : Package operation stopped: Invalid module package: Missing or unknown field in modul.json. No automatic retry.
+FAIL: test_req_18_switches (test_module_additions.ModuleAdditions.test_req_18_switches)
+AssertionError: 1 != 0 : Package operation stopped: Invalid module package: Missing or unknown field in modul.json. No automatic retry.
+FAIL: test_req_18_text (test_module_additions.ModuleAdditions.test_req_18_text) (leaf='bad.md', error='UTF-8')
+AssertionError: 'UTF-8' not found in "Package operation stopped: Invalid module package: 'utf-8' codec can't decode byte 0xff in position 4: invalid start byte. No automatic retry.\n"
+FAIL: test_req_18_text (test_module_additions.ModuleAdditions.test_req_18_text) (leaf='bad.woff2', error='WOFF2')
+AssertionError: 'WOFF2' not found in "Package operation stopped: Invalid module package: 'utf-8' codec can't decode byte 0xff in position 4: invalid start byte. No automatic retry.\n"
+FAIL: test_req_18_unsupported (test_module_additions.ModuleAdditions.test_req_18_unsupported)
+AssertionError: 1 != 0 : Package operation stopped: Invalid module package: Missing or unknown field in modul.json. No automatic retry.
+Ran 6 tests in 3.156s
+FAILED (failures=14)

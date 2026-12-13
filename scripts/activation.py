@@ -9,15 +9,15 @@ import subprocess
 import sys
 import tempfile
 
-from client_mapping import hook_route, host_mapping, mapping, prerequisites, runtime_program
+from client_mapping import host_mapping, prerequisites, registry_routes, runtime_program
 from module_contract import command_args, python_operands, python_program, require, script_argument
 import package_inventory as inventory
 
 
 def entry(state, selection):
     module, group, name = selection
-    require(module in state.get("activation", {}) and group in ("setup", "hooks", "mcp", "jobs")
-            and name in state["activation"][module][group], "Unknown installed entry")
+    require(module in state.get("activation", {}) and name in state["activation"][module].get(group, {}),
+            "Unknown installed entry")
     contract = state["manifest"]["modules"][module]["contract"]
     return next(item for item in contract[group] if item["id"] == name)
 
@@ -47,13 +47,15 @@ def proposal(old, selection, action):
         prerequisites({module: contract}, old["clients"], [])
         if group != "setup":
             require(all(status["setup"].values()), f"{module}: finish setup before enabling {group}/{name}")
-        if group == "hooks":
-            for client in set(old["clients"]) & set(contract["clients"]):
-                require(hook_route(mapping(client), module, item["event"]), f"Unsupported hook event in {client}")
+        if group in ("hooks", "statuslines"):
+            routes, skipped = registry_routes(contract, old["clients"], group, item)
+            require(routes, "No supported variant. " + ", ".join(skipped))
+            if group == "hooks" and item["event"] in ("before-edit", "before-commit"):
+                require(not skipped, "Unsupported hook event. " + ", ".join(skipped))
         if group == "jobs":
             require(item["client"] in old["clients"], "Job client not installed")
     elif group == "setup":
-        require(not any(any(status[k].values()) for k in ("hooks", "jobs", "mcp")),
+        require(not inventory.dependents_enabled(status),
                 "Disable dependent entries first")
     status[group][name] = enabled
     return new
@@ -73,6 +75,13 @@ def describe(state, selection):
         print("Install or remove native PreToolUse settings. No Git configuration changes.")
         print("Only dedicated, previously vacant settings files. Verify trust and coverage in each client.")
     else:
+        if group in ("hooks", "statuslines"):
+            contract = state["manifest"]["modules"][module]["contract"]
+            routes, skipped = registry_routes(contract, state["clients"], group, item)
+            for client, events in routes.items():
+                print(f"{client}: {', '.join(events)}")
+            for message in skipped:
+                print("Warning:", message)
         print("Local registry only. No client, scheduler, job, hook or MCP server will be started.")
 
 

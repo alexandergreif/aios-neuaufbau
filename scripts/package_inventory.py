@@ -17,7 +17,7 @@ from setup_profile import reject_symlink_components
 from package_rules import allowed_old_file, MAPPING_FILES, SCRIPT_NAMES
 import module_contract
 import module_layout
-from client_mapping import coding_hooks, mapping
+from client_mapping import coding_hooks, mapping, registry_routes
 
 
 class BestandError(ValueError):
@@ -269,8 +269,14 @@ def commands_for(manifest, paths, clients, bound):
 
 
 def inactive(modules):
+    # Preserve the exact shape of existing schema 3 inventories and their journals.
     return {name: {group: {item["id"]: False for item in contract.get(group, [])}
-                   for group in ("setup", "hooks", "mcp", "jobs")} for name, contract in modules.items()}
+                   for group in ("setup", "hooks", "mcp", "jobs", "statuslines")
+                   if group != "statuslines" or group in contract} for name, contract in modules.items()}
+
+
+def dependents_enabled(status):
+    return any(any(items.values()) for group, items in status.items() if group != "setup")
 
 
 def hook_targets(state):
@@ -313,6 +319,7 @@ def validate_module_state(state, paths, bound):
         raise BestandError("Invalid command ownership")
     expected = inactive(modules)
     fields(state["activation"], expected)
+    displays = set()
     for name, groups in expected.items():
         status = state["activation"][name]
         fields(status, groups)
@@ -320,8 +327,14 @@ def validate_module_state(state, paths, bound):
             fields(status[group], items)
             if not all(type(v) is bool for v in status[group].values()):
                 raise BestandError("Invalid activation state")
-        if not all(status["setup"].values()) and any(any(status[k].values()) for k in ("hooks", "jobs", "mcp")):
+        if not all(status["setup"].values()) and dependents_enabled(status):
             raise BestandError("Activation before successful setup")
+        for item in modules[name].get("statuslines", []):
+            if status["statuslines"][item["id"]]:
+                routes, _ = registry_routes(modules[name], state["clients"], "statuslines", item)
+                if not routes or displays.intersection(routes):
+                    raise BestandError("Unsupported statusline or statusline collision")
+                displays.update(routes)
 
 
 def validate(state, config, home, codex=None, claude=None):
