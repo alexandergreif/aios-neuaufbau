@@ -31,6 +31,95 @@ class Hooks(BehaviorCase):
         self.git("add", "--", NOTES)
         self.assertIn("DEC-01", self.run_cli("commit", ok=False))
 
+    def test_req_12_handover_names_waiting_steps_that_have_not_started(self):
+        more = "| S2 | Später | | Einrichtung | nein | | offen |\n"
+        self.setup_plan("offen", kind="Einrichtung", req="", wait="DEC-01", more=more)
+        self.write(NOTES, "DEC-01: noch offen\n")
+        self.run_cli("handover", ok=False)
+        report = self.read(".aios/belege/uebergabe.md")
+        self.assertIn("- S1 · Einrichtung · Contract nein · wartet auf DEC-01", report)
+        self.assertNotIn("- S2 ", report)
+        self.assertIn("Nächster offener Schritt: S2", report)
+        self.write(NOTES, "DEC-01 [entschieden]: CSV\n")
+        self.run_cli("handover", ok=False)
+        report = self.read(".aios/belege/uebergabe.md")
+        self.assertNotIn("wartet auf", report)
+        self.assertNotIn("- S1 ", report)
+
+    def english_plan(self, status="open", more=""):
+        template = (MODULE / "en/templates/coding.md").read_text()
+        for key, value in (("Base", "empty"), ("Test command", "python3 -m unittest discover -s tests"),
+                           ("Test command per requirement",
+                            "python3 -m unittest discover -s tests -k {req_ident}")):
+            template = template.replace(key + ":\n", key + ": " + value + "\n")
+        for marker, rows in (("Steps", "| DEC-01 | Which shape? |\n"),
+                             ("Approvals", f"| S1 | Value | | setup | no | DEC-01 | {status} |\n" + more)):
+            template = template.replace("\n\n### " + marker, "\n" + rows + "\n### " + marker)
+        self.write(PLAN, template)
+
+    def test_req_12_handover_names_waiting_steps_when_an_older_note_version_is_unreadable(self):
+        unreadable = "DEC-01: geklärt für später\n".encode("cp1252")
+        languages = {
+            "de": (NOTES, ".aios/belege/uebergabe.md", "Sperrpunkt: gesperrt", "wartet auf", "DEC-01: noch offen\n",
+                   "DEC-01 [entschieden]: CSV\n", "- S1 · Einrichtung · Contract nein · wartet auf DEC-01",
+                   "| S2 | Später | | Einrichtung | nein | | {} |\n", {"open": "offen", "done": "erledigt"}),
+            "en": (".aios/NOTES.md", ".aios/evidence/handover.md", "Gate: blocked", "waiting for", "DEC-01: still open\n",
+                   "DEC-01 [decided]: CSV\n", "- S1 · setup · Contract no · waiting for DEC-01",
+                   "| S2 | Later | | setup | no | | {} |\n", {"open": "open", "done": "done"})}
+        cases = (("staged", "open", "open", False), ("committed beside a finished step", "open", "done", True),
+                 ("staged, the waiting step is finished", "done", "open", False))
+        for language, (notes, target, gate, word, still_open, decided, waits, row, names) in languages.items():
+            for label, first, second, commit in cases:
+                with self.subTest(language=language, older_version=label):
+                    self.setUp()
+                    more = row.format(names[second])
+                    if language == "de":
+                        self.setup_plan(names[first], kind="Einrichtung", req="", wait="DEC-01", more=more)
+                    else:
+                        self.english_plan(names[first], more)
+                    # The complete report first. Its waiting lines are the ones the short report must hold.
+                    self.write(notes, still_open)
+                    self.run_cli("handover", ok=False)
+                    complete = [line for line in self.read(target).splitlines() if word in line]
+                    self.assertEqual(complete, [waits])
+                    # Not UTF-8. The report reads this version for its history and for the order of finished steps.
+                    self.write(notes, unreadable)
+                    broken = self.git("hash-object", "--", notes)
+                    if commit:
+                        self.commit()
+                    else:
+                        self.git("add", "--", PLAN, notes)
+                    # The working copy is valid again and still open.
+                    self.write(notes, still_open)
+                    if commit:
+                        # Only the commit holds the unreadable version. The index is valid again as well.
+                        self.git("add", "--", notes)
+                        self.assertEqual(self.git("rev-parse", "HEAD:" + notes), broken)
+                    self.assertEqual(self.git("rev-parse", ":" + notes) == broken, not commit)
+                    self.assertNotEqual(self.git("hash-object", "--", notes), broken)
+                    self.assertIn(gate.split(": ")[1], self.run_cli("handover", ok=False))
+                    report = self.read(target)
+                    self.assertIn(gate, report)
+                    self.assertIn("codec can't decode", report)
+                    self.assertEqual([line for line in report.splitlines() if word in line], complete)
+                    self.assertNotIn("- S2 ", report)
+                    # With the decision in the working copy nothing waits. The report stays blocked.
+                    self.write(notes, decided)
+                    self.run_cli("handover", ok=False)
+                    report = self.read(target)
+                    self.assertIn(gate, report)
+                    self.assertNotIn(word, report)
+
+    def test_req_12_handover_names_waiting_steps_in_english(self):
+        self.english_plan()
+        self.write(".aios/NOTES.md", "DEC-01: still open\n")
+        self.run_cli("handover", ok=False)
+        report = self.read(".aios/evidence/handover.md")
+        self.assertIn("- S1 · setup · Contract no · waiting for DEC-01", report)
+        self.write(".aios/NOTES.md", "DEC-01 [decided]: CSV\n")
+        self.run_cli("handover", ok=False)
+        self.assertNotIn("waiting for", self.read(".aios/evidence/handover.md"))
+
     def test_req_17_write_targets_reject_linked_prototypes_and_keep_real_exception(self):
         self.baseline(contract="ja")
         self.write("src/transition.py", "unverified\n")

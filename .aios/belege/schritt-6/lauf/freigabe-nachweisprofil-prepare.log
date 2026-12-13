@@ -1,0 +1,4 @@
+paket.json sha256 1cc0e63e44dfde594311402f5020a85e682cb6a127034f8229b1d0a30b5f12f9 source sha256 d0c7d5777ce51b86c1e1fbf036e9083b5cf5712e79338d6907eb8aae44053224 compared with --source-sha
+before approval, code without contract: write done
+before approval, commit without suite: commit done
+PASS prepare: with both hooks installed and no approval given, the code without a contract was written and the commit without a suite was made. No suite record was in the working copy, in the index or in that commit. Both are taken back. Seen is the effect. Whether the client calls these hooks pending is only in its own notes above, if it printed any.

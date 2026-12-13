@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 import hashlib
 import re
+import unicodedata
 
 
 _REQ = re.compile(r"REQ-\d{2,}$")
@@ -126,39 +127,63 @@ def mode(text):
                for line in text.splitlines())
 
 
+_OPENING = re.compile(r" {0,3}(?:(`{3,})[^`]*|(~{3,}).*)")
+_BREAKS = frozenset("\v\f\x1c\x1d\x1e\x85\u2028\u2029")
+_BLANK = frozenset("\u115f\u1160\u2800\u3164\uffa0")
+
+
 def _note_lines(notes):
-    """Keep the original start of each line outside fences and HTML comments."""
+    """Yield the start of each line outside fenced code and whether it may settle a decision.
+
+    A possible HTML comment never hides a line. It only keeps the line from
+    settling anything, so a second record always counts. Once something that
+    looks like a fence appears inside a possible comment, both readings of the
+    remaining notes are plausible. From there on every line is yielded, also
+    inside what looks like fenced code, and none of them settles a decision.
+    A line with an unusual line separator anywhere in it settles nothing either.
+    """
     fence = ""
-    comment = False
-    for line in notes.split("\n"):
-        line = line.rstrip("\r")
+    comment = unclear = False
+    for line in re.split(r"\r\n?|\n", notes):
+        if unclear:
+            yield line, False
+            continue
         if fence:
             closing = re.fullmatch(r" {0,3}(`{3,}|~{3,})[ \t]*", line)
             if closing and closing[1].startswith(fence):
                 fence = ""
             continue
-        if not comment:
-            opening = re.match(r" {0,3}(`{3,}|~{3,})", line)
-            if opening:
-                fence = opening[1]
-                continue
-            yield line.partition("<!--")[0]
+        opening = _OPENING.fullmatch(line)
+        if opening and not comment:
+            fence = opening[1] or opening[2]
+            continue
+        unclear = bool(opening)
+        # The separator is looked for in the whole line, before a comment cuts it short.
+        yield (line if comment else line.partition("<!--")[0]), not comment and _BREAKS.isdisjoint(line)
         for marker in re.findall(r"<!--|-->", line):
             comment = marker == "<!--"
+
+
+def _has_content(text):
+    """Spaces, control and format characters, lone marks and blank fillers are no content.
+
+    Follows the Unicode data of the running Python. A code point it does not know yet is no content.
+    """
+    return any(unicodedata.category(char)[0] in "LNPS" and char not in _BLANK for char in text)
 
 
 def _resolved_decisions(notes, decisions, status):
     """Only one explicit, top-level record may settle a known decision."""
     seen, resolved = set(), set()
     prefix = f" [{status}]: "
-    for line in _note_lines(notes):
+    for line, clear in _note_lines(notes):
         match = re.match(r"(DEC-\d{2,})\b(.*)$", line)
         if not match or match[1] not in decisions:
             continue
         ident, tail = match.groups()
         if ident in seen:
             resolved.discard(ident)
-        elif tail.startswith(prefix) and tail[len(prefix):].strip():
+        elif clear and tail.startswith(prefix) and _has_content(tail[len(prefix):]):
             resolved.add(ident)
         seen.add(ident)
     return resolved

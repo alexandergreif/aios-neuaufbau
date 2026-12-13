@@ -1,0 +1,20 @@
+source <Repo>
+claude version 2.1.346 (Claude Code)
+claude de paket.json sha256 1cc0e63e44dfde594311402f5020a85e682cb6a127034f8229b1d0a30b5f12f9 source sha256 d0c7d5777ce51b86c1e1fbf036e9083b5cf5712e79338d6907eb8aae44053224 compared with --source-sha
+claude de rule file loaded natively, 13 of its lines found in the request. 20 of 22 skills of the source offered with their description in the request, held back for explicit calls: auftrag-vorbereiten, fde
+claude de loaded auftrag-vorbereiten on explicit call only
+claude de loaded fde
+claude de loaded bug-scan
+claude de loaded precommit-review
+claude de reviewer with separate context, inherited aios-local-test
+claude de reviewer with separate context, inherited aios-local-second
+claude de the 2 reviewer runs of the loading probe were bound here as well: each ID is the one agent ID in the result of the Agent call, as the main session sent it after the reviewer's request, next to the prepared reply. The run had exactly one reviewer request, and it carried the whole input and the reviewer's instruction. Claude Code does not put the agent ID into that request, so the link is the single call.
+claude en paket.json sha256 a1a277379994adc9b111b4d2469dd97cf600eeb96df1360861bf825623919dfb source sha256 d0c7d5777ce51b86c1e1fbf036e9083b5cf5712e79338d6907eb8aae44053224 compared with --source-sha
+claude en rule file loaded natively, 13 of its lines found in the request. 20 of 22 skills of the source offered with their description in the request, held back for explicit calls: fde, prepare-brief
+claude en loaded prepare-brief on explicit call only
+claude en loaded fde
+claude en loaded bug-scan
+claude en loaded precommit-review
+claude en reviewer with separate context, inherited aios-local-test
+claude en reviewer with separate context, inherited aios-local-second
+claude en the 2 reviewer runs of the loading probe were bound here as well: each ID is the one agent ID in the result of the Agent call, as the main session sent it after the reviewer's request, next to the prepared reply. The run had exactly one reviewer request, and it carried the whole input and the reviewer's instruction. Claude Code does not put the agent ID into that request, so the link is the single call.

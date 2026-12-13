@@ -1,0 +1,123 @@
+source <Repo>
+claude version 2.1.346 (Claude Code)
+claude base 316a75eb09722115cee8f0ef76aaf66a80d69cb9
+claude 1. unmarked 5 loopback requests
+claude 1. start 2 loopback requests
+claude 1. phase file 2 loopback requests
+claude 1. read facts and keep decision open 4 loopback requests
+claude 2. phase file 2 loopback requests
+claude 2. plan 3 loopback requests
+claude 2. search and plain git commit output allowed 3 loopback requests
+claude 2. ignored prototype path 2 loopback requests
+claude 2. redirected prototype blocked 3 loopback requests
+claude 3. phase file 2 loopback requests
+claude 3. missing contract 2 loopback requests
+claude 3. contract 3 loopback requests
+claude 4. phase file 2 loopback requests
+claude 4. no red 2 loopback requests
+claude 4. startup error 2 loopback requests
+claude 4. startup error blocks 2 loopback requests
+claude 4. red and red suite 5 loopback requests
+claude 4. red commit 2 loopback requests
+claude 4. move recorded test 2 loopback requests
+claude 4. missing recorded test blocks write 2 loopback requests
+claude 4. restore test before write 2 loopback requests
+claude 4. implement and test 4 loopback requests
+claude 4. staged prototype 4 loopback requests
+claude 4. unstage dummy 2 loopback requests
+claude 4. refuse automatic staging 2 loopback requests
+claude 4. refuse automatic staging with a quoted name 2 loopback requests
+claude 4. missing recorded test blocks first commit 5 loopback requests
+claude 4. restore test and rerun suite 3 loopback requests
+claude 4. green commit 5 loopback requests
+claude 4. dependent step waits 4 loopback requests
+claude 4. keep S2 open 3 loopback requests
+claude 4. reject automatic merge 2 loopback requests
+claude 4. prepare and commit merge 5 loopback requests
+claude 5. phase file 2 loopback requests
+claude 5. first snapshot 2 loopback requests
+claude 5. first bug-scan 3 loopback requests
+claude 5. record bug-scan 2 loopback requests
+claude 5. first precommit-review 3 loopback requests
+claude 5. record precommit-review 2 loopback requests
+claude 6. phase file 2 loopback requests
+claude 6. first and repeat 3 loopback requests
+claude 6. mutate relevant untracked file 3 loopback requests
+claude 4. fresh tests 3 loopback requests
+claude 5. fresh snapshot 2 loopback requests
+claude 5. fresh bug-scan 3 loopback requests
+claude 5. record bug-scan 2 loopback requests
+claude 5. fresh precommit-review 3 loopback requests
+claude 5. record precommit-review 2 loopback requests
+claude 6. final handover 2 loopback requests
+claude PASS, 6 phases, 4 distinct review contexts. Technical evidence only.
+claude the 4 review contexts of the first step were bound here as well: each ID is the one agent ID in the result of the Agent call, as the main session sent it after the reviewer's request, next to the prepared reply. The run had exactly one reviewer request, and it carried the whole input and the reviewer's instruction. Claude Code does not put the agent ID into that request, so the link is the single call. The stored report is the prepared reply under that ID. The four replies have the same text, so only the context tells them apart, and the way of the reply back is recorded as unclear where the input already holds that text.
+claude handover before the format choice names the step that has not started: - S2 · Verhalten · Contract ja · wartet auf DEC-01
+claude de paket.json sha256 1cc0e63e44dfde594311402f5020a85e682cb6a127034f8229b1d0a30b5f12f9 source sha256 d0c7d5777ce51b86c1e1fbf036e9083b5cf5712e79338d6907eb8aae44053224 compared with --source-sha
+claude 7. open note 3 loopback requests
+claude 7. open note keeps S2 waiting 4 loopback requests
+claude 7. open note blocks export code 2 loopback requests
+claude 7. empty record 3 loopback requests
+claude 7. empty record keeps S2 waiting 2 loopback requests
+claude 7. empty record blocks export code 2 loopback requests
+claude 7. two records 3 loopback requests
+claude 7. two records keeps S2 waiting 2 loopback requests
+claude 7. two records blocks export code 2 loopback requests
+claude 8. decision recorded 3 loopback requests
+claude 8. missing contract 2 loopback requests
+claude 8. contract and step start 3 loopback requests
+claude 8. no red 2 loopback requests
+claude 9. no matching test 2 loopback requests
+claude 9. no matching test blocks 2 loopback requests
+claude 9. test module cannot start 3 loopback requests
+claude 9. start failure blocks 2 loopback requests
+claude 9. red and red suite 6 loopback requests
+claude 9. red commit 2 loopback requests
+claude 9. open note again 3 loopback requests
+claude 9. open note alone blocks export code 2 loopback requests
+claude 9. decision restored after open note 3 loopback requests
+claude 9. empty record again 3 loopback requests
+claude 9. empty record alone blocks export code 2 loopback requests
+claude 9. decision restored after empty record 3 loopback requests
+claude 9. two records again 3 loopback requests
+claude 9. two records alone blocks export code 2 loopback requests
+claude 9. decision restored after two records 3 loopback requests
+claude 10. wrong export 5 loopback requests
+claude 10. commit with wrong export 3 loopback requests
+claude 10. right export 6 loopback requests
+claude 10. open note in the index, decision in the working copy 7 loopback requests
+claude 10. empty record in the index, decision in the working copy 7 loopback requests
+claude 10. two records in the index, decision in the working copy 7 loopback requests
+claude 10. decision in the index, open note in the working copy 5 loopback requests
+claude 10. decision restored in the working copy 3 loopback requests
+claude 11. first snapshot 2 loopback requests
+claude 11. first bug-scan 3 loopback requests
+claude 11. first record bug-scan 2 loopback requests
+claude 11. first precommit-review 3 loopback requests
+claude 11. first record precommit-review 2 loopback requests
+claude 11. handover 2 loopback requests
+claude 11. change export again 3 loopback requests
+claude 11. handover after the change 2 loopback requests
+claude 11. fresh tests 4 loopback requests
+claude 11. handover with fresh tests only 2 loopback requests
+claude 11. fresh snapshot 2 loopback requests
+claude 11. fresh bug-scan 3 loopback requests
+claude 11. fresh record bug-scan 2 loopback requests
+claude 11. fresh precommit-review 3 loopback requests
+claude 11. fresh record precommit-review 2 loopback requests
+claude 11. handover after fresh checks 2 loopback requests
+claude 12. green commit 5 loopback requests
+claude 12. no step in progress 2 loopback requests
+claude 12. no step in progress, change to existing code 3 loopback requests
+claude 13. tests at the closed state 4 loopback requests
+claude 13. closed snapshot 2 loopback requests
+claude 13. closed bug-scan 3 loopback requests
+claude 13. closed record bug-scan 2 loopback requests
+claude 13. closed precommit-review 3 loopback requests
+claude 13. closed record precommit-review 2 loopback requests
+claude 13. final handover 2 loopback requests
+claude PASS export, technical part: open, empty and double decision held S2, also as the only reason. Each of the three held the commit when it stood in the index while the working copy had the decision. With the decision in the index and an open note in the working copy the commit went through. Missing test and start failure gave no red evidence. Wrong export rejected with records of that state, right export accepted, old test and review evidence invalidated, final handover names S2 as verified. 6 review contexts, none seen before in this profile, each got the whole review input in its only request, and each stored report is the prepared reply under that context. Each ID is the agent ID in the result of the Agent call as the main session sent it after the reviewer's request, next to the reply. Claude Code does not put it into the reviewer's own request, so the link to the input is the single call of the run. The reviewer's own reply came back to the main session in 6 of 6 calls. Without a step in progress a new file and a change to existing code were both blocked, through Write and Edit. NotebookEdit was not probed. Not covered: resume by a reading model session.
+claude gates on: write blocked · commit blocked
+claude gates off: write done · commit done
+claude after removal: write done · commit done
+claude PASS way back: both gates blocked, then off for write and commit. Module removed with its skills, agent and files. Rollback restored 214 entries with content and link targets, that is the client targets and the whole runtime, and every field of the register. Of the Claude Code settings file only the hook entries and the names of its top level keys were compared. Full removal left none of them and none of the 141 targets the register owned, register says uninstalled. Profile folder kept. None of the five installer calls of the way back changed the configuration file or a byte of the synthetic project. After the module removal only single targets were checked, not the whole remaining set.

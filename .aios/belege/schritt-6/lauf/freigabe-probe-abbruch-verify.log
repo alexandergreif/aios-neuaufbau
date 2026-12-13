@@ -1,0 +1,13 @@
+removed 2 leftover Codex links to its own binary under tmp/arg0-*
+Traceback (most recent call last):
+  File "<Repo>/pruefungen/umbau-aios-coding/schritt-6/hooks_freigabe.py", line 691, in <module>
+    status = {"prepare": prepare, "dialog": dialog, "verify": verify}[args.part](profile)
+  File "<Repo>/pruefungen/umbau-aios-coding/schritt-6/hooks_freigabe.py", line 541, in verify
+    check(last is not None and last.get("client_exit") == 0,
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          "The dialog started last in this profile did not end regularly. Run dialog again and leave it with /quit.")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<Repo>/pruefungen/umbau-aios-coding/schritt-4/clients.py", line 19, in check
+    raise RuntimeError(label)
+RuntimeError: The dialog started last in this profile did not end regularly. Run dialog again and leave it with /quit.
+EXIT 1

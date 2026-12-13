@@ -3,6 +3,7 @@
 import hashlib
 from pathlib import Path
 import sys
+import unicodedata
 import unittest
 
 
@@ -169,6 +170,121 @@ class CodingPlanTests(unittest.TestCase):
             with self.subTest(language=language, resolved=True):
                 notes = "```\n" + answer + "\n```\n" + answer + "\n"
                 self.assertEqual(plan.parse(text, notes, language).waiting(step), [])
+
+    def test_req_12_line_ends_fences_comments_and_invisible_content(self):
+        for language, text, step, status, pending in (
+                ("de", DE, "S2", "entschieden", "noch offen"),
+                ("en", EN, "S1", "decided", "still open")):
+            answer = f"DEC-01 [{status}]: CSV"
+            open_line = f"DEC-01: {pending}"
+            holds = [answer + end + other for end in "\r\v\f\x1c\x1d\x1e\x85\u2028\u2029"
+                     for other in (open_line, answer.replace("CSV", "JSON"))]
+            # A comment before the separator must not hide it.
+            holds += [answer + before + end + open_line for end in "\v\f\x1c\x1d\x1e\x85\u2028\u2029"
+                      for before in ("<!-- note -->", " <!-- note -->", " <!--")]
+            holds += ["See\u2028" + answer, "See\x0c" + answer,
+                      # A backtick in the info string makes the line inline code, not a fence.
+                      "```Beispiel```\n```\n" + answer + "\n```",
+                      "``` a`b\n```\n" + answer + "\n```",
+                      "~~~ `x`\n" + answer + "\n~~~",
+                      # Four backticks open a block. Three do not close it.
+                      "````\n" + answer + "\n````",
+                      "````\n```\n" + answer + "\n````",
+                      "````\n" + answer + "\n```",
+                      # Nothing that merely looks like a comment may hide a second record.
+                      answer + "\n`<!--`\n" + open_line,
+                      answer + "\n    <!--\n" + open_line,
+                      answer + "\n\t<!--\n" + open_line,
+                      answer + "\n`` x\ntext <!-- y ``\n" + open_line,
+                      answer + "\n<textarea>\n<!--\n</textarea>\n" + open_line,
+                      answer + "\n<!--\n" + open_line + "\n-->",
+                      answer + "\n<!-- " + open_line + " -->\n<!--\n" + answer + "\n-->",
+                      "`<!--`\n" + answer + "\n-->",
+                      # A possible fence inside a possible comment leaves the rest unclear.
+                      answer + "\n`<!--`\n```\n-->\n```\n" + open_line,
+                      answer + "\n<!--\n```\n-->\n" + open_line,
+                      "<!--\n~~~\n-->\n" + answer]
+            holds += [f"DEC-01 [{status}]: " + blank for blank in (
+                "\u200b", "\u200b\u2060\ufeff", "\u00a0\u2003", "\u3164", "\u115f\u1160\uffa0",
+                "\u2800", "\u0301", "\u200d\ufe0f", "\U000e0041", "\x00", "\u200b<!-- CSV -->")]
+            for note in holds:
+                with self.subTest(language=language, note=note):
+                    self.assertEqual(plan.parse(text, note, language).waiting(step), ["DEC-01"])
+            for note in ("# Notes\r" + answer + "\r", "# Notes\r\n\r\n" + answer + "\r\n",
+                         "```Beispiel```\n" + answer, "Use `<!--` and `-->` in prose.\n" + answer,
+                         "<!-- note -->\n" + answer, "<!--\nnote\n-->\n" + answer + "\n<!-- end -->",
+                         "    <!-- note -->\n" + answer, "\t<!-- note -->\n" + answer,
+                         answer + " <!-- note -->", "```\n" + open_line + "\n```\n" + answer,
+                         "````\n" + open_line + "\n```\n" + open_line + "\n````\n" + answer,
+                         answer.replace("CSV", "\u200bCSV"), answer.replace("CSV", "Größe 5"),
+                         answer.replace("CSV", "是"), answer.replace("CSV", "?"),
+                         answer.replace("CSV", "a\tb")):
+                with self.subTest(language=language, resolved=note):
+                    self.assertEqual(plan.parse(text, note, language).waiting(step), [])
+
+    def test_req_12_possible_fence_in_possible_comment_leaves_all_later_lines_unclear(self):
+        for language, text, step, status, pending in (
+                ("de", DE, "S2", "entschieden", "noch offen"),
+                ("en", EN, "S1", "decided", "still open")):
+            for row in ("| DEC-01 | Welches Format? |", "| DEC-01 | Format? |"):
+                text = text.replace(row, row + "\n| DEC-02 | Farbe? |")
+            first, second = f"DEC-01 [{status}]: CSV", f"DEC-02 [{status}]: Blau"
+            unclear = "<!--\n~~~\n-->\n"
+
+            def settled(notes):
+                parsed = plan.parse(text, notes, language)
+                self.assertEqual(sorted(parsed.decisions), ["DEC-01", "DEC-02"])
+                return sorted(parsed.resolved)
+
+            with self.subTest(language=language):
+                self.assertEqual(settled(first + "\n" + second), ["DEC-01", "DEC-02"])
+                # An earlier record stays valid. A later one no longer settles anything.
+                self.assertEqual(settled(first + "\n" + unclear + second), ["DEC-01"])
+                self.assertEqual(plan.parse(text, first + "\n" + unclear + second, language).waiting(step), [])
+                # After the unclear place every later line counts, also in what looks like a code block.
+                later = "~~~\nDEC-01: " + pending + "\n~~~\n"
+                self.assertEqual(settled(first + "\n" + unclear + later + second), [])
+                self.assertEqual(plan.parse(text, first + "\n" + unclear + later, language).waiting(step), ["DEC-01"])
+                self.assertEqual(settled(first + "\n" + second + "\n" + unclear + "```\n" + second + "\n```"),
+                                 ["DEC-01"])
+                # Without the unclear place the same code block is an example and does not count.
+                self.assertEqual(settled(first + "\n" + second + "\n```\n" + second + "\n```"),
+                                 ["DEC-01", "DEC-02"])
+
+    def test_req_12_comment_in_one_line_is_no_record_comment_over_lines_is(self):
+        for language, text, step, status, pending in (
+                ("de", DE, "S2", "entschieden", "noch offen"),
+                ("en", EN, "S1", "decided", "still open")):
+            answer = f"DEC-01 [{status}]: CSV"
+            open_line = f"DEC-01: {pending}"
+            other = answer.replace("CSV", "JSON")
+            # The comment starts in the line before the identifier. The line does not begin with
+            # the identifier, so it is no record and the decision beside it stays valid.
+            for note in (answer + "\n<!-- " + open_line + " -->", "<!-- " + open_line + " -->\n" + answer,
+                         answer + "\n<!-- " + other + " -->", answer + "\n  <!-- " + open_line + " -->"):
+                with self.subTest(language=language, one_line=note):
+                    self.assertEqual(plan.parse(text, note, language).waiting(step), [])
+            # Such a line settles nothing on its own either.
+            with self.subTest(language=language, one_line_alone=True):
+                self.assertEqual(plan.parse(text, "<!-- " + answer + " -->", language).waiting(step), ["DEC-01"])
+            # Inside a comment over several lines the line begins with the identifier. It is a second record.
+            for note in (answer + "\n<!--\n" + open_line + "\n-->", "<!--\n" + open_line + "\n-->\n" + answer,
+                         answer + "\n<!--\n" + other + "\n-->", answer + "\n<!-- old\n" + open_line + " -->"):
+                with self.subTest(language=language, several_lines=note):
+                    self.assertEqual(plan.parse(text, note, language).waiting(step), ["DEC-01"])
+
+    def test_req_12_content_follows_the_unicode_data_of_the_running_python(self):
+        known = tuple(int(part) for part in unicodedata.unidata_version.split(".")) >= (14,)
+        for language, text, step, status in (("de", DE, "S2", "entschieden"), ("en", EN, "S1", "decided")):
+            record = f"DEC-01 [{status}]: "
+            with self.subTest(language=language):
+                # U+1FAE0 was assigned in Unicode 14. An older database does not know it and the step keeps waiting.
+                alone = plan.parse(text, record + "\U0001fae0", language).waiting(step)
+                self.assertEqual(alone, [] if known else ["DEC-01"])
+                # With one known character beside it the record counts under every version.
+                self.assertEqual(plan.parse(text, record + "\U0001fae0 CSV", language).waiting(step), [])
+                # A code point that is never assigned is no content under any version.
+                self.assertEqual(plan.parse(text, record + "\uffff", language).waiting(step), ["DEC-01"])
 
     def test_req_12_decisions_are_independent(self):
         text = DE.replace("| DEC-01 | Welches Format? |",

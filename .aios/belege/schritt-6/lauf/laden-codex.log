@@ -1,0 +1,20 @@
+source <Repo>
+codex version codex-cli 0.177.1
+codex de paket.json sha256 1cc0e63e44dfde594311402f5020a85e682cb6a127034f8229b1d0a30b5f12f9 source sha256 d0c7d5777ce51b86c1e1fbf036e9083b5cf5712e79338d6907eb8aae44053224 printed only, not compared
+codex de rule file loaded natively, 13 of its lines found in the request. 20 of 22 skills of the source offered with their file path in the request, held back for explicit calls: auftrag-vorbereiten, fde
+codex de loaded auftrag-vorbereiten on explicit call only
+codex de loaded fde
+codex de loaded bug-scan
+codex de loaded precommit-review
+codex de reviewer with separate context, inherited aios-local-test high
+codex de reviewer with separate context, inherited aios-local-second medium
+codex de the 2 reviewer runs of the loading probe were bound here as well: each ID is the agent ID the spawn call returned to the main session and the thread ID of the one reviewer request of the run. That request carried the whole input and the reviewer's instruction and names the only main thread as its parent.
+codex en paket.json sha256 a1a277379994adc9b111b4d2469dd97cf600eeb96df1360861bf825623919dfb source sha256 d0c7d5777ce51b86c1e1fbf036e9083b5cf5712e79338d6907eb8aae44053224 printed only, not compared
+codex en rule file loaded natively, 13 of its lines found in the request. 20 of 22 skills of the source offered with their file path in the request, held back for explicit calls: fde, prepare-brief
+codex en loaded prepare-brief on explicit call only
+codex en loaded fde
+codex en loaded bug-scan
+codex en loaded precommit-review
+codex en reviewer with separate context, inherited aios-local-test high
+codex en reviewer with separate context, inherited aios-local-second medium
+codex en the 2 reviewer runs of the loading probe were bound here as well: each ID is the agent ID the spawn call returned to the main session and the thread ID of the one reviewer request of the run. That request carried the whole input and the reviewer's instruction and names the only main thread as its parent.

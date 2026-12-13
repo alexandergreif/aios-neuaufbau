@@ -1,0 +1,36 @@
+== Umgebung
+Linux aarch64
+Debian GNU/Linux 12 (bookworm)
+Python 3.9.25
+git version 2.39.5
+1000
+== launchd
+launchctl fehlt
+launchd fehlt
+/Library/LaunchAgents fehlt
+== Netz
+Netz gesperrt: OSError
+== Stand
+4602f8650cf5471ec1c6ee78fd67cbde41381289
+6
+== Lauf regulaer
+exit=0 dauer=349s
+add: <Testprofil>/home/.claude/skills/wochenreview (owner=kern, link=<Testprofil>/home/runtime/modules/kern/de/skills/wochenreview)
+add: <Testprofil>/home/.codex/AGENTS.md (owner=kern)
+add: <Testprofil>/home/runtime/paket.json (owner=kern)
+Preview. Client and service function unchecked.
+== Lauf --abbruchmatrix
+exit=0 dauer=69s
+install  46/46  exit 73, resume, rollback, original files and register OK
+update  23/23  exit 73, resume, rollback, original files and register OK
+uninstall  46/46  exit 73, resume, rollback, original files and register OK
+OK  115  68.409s
+== Lauf --ruecknahmematrix
+exit=0 dauer=69s
+install  45/45  exit 73 during rollback, resume backward, rolled_back, original files and register OK
+update  23/23  exit 73 during rollback, resume backward, rolled_back, original files and register OK
+uninstall  46/46  exit 73 during rollback, resume backward, rolled_back, original files and register OK
+OK  114  68.598s
+== Stand danach
+6
+regulaer: Ran 427 tests in 348.752s OK

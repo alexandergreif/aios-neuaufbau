@@ -8,9 +8,11 @@ Das AIOS wird zu einem modularen KI-Betriebssystem für Claude Code und Codex. S
 
 ## Aktueller Stand
 
+**Axel hat Schritt 6 am 13.12.2026 als Teilstand abgenommen.** Codex und Claude Code luden in getrennten Testprofilen Regeln und Skills selbst. Beide Sperren griffen mit den geprüften Werkzeugen. Die Antworten waren vorgegeben. Sieben Fehler bei offenen Entscheidungen sind behoben und getestet. Die [Übergabe](../pruefungen/umbau-aios-coding/schritt-6-uebergabe.md) hält die Grenzen fest. Für Schritt 7 ist nur die Vorbereitung beauftragt.
+
 **Schritt 5 ist seit dem 13.12.2026 als Teilstand abgenommen.** Das neutrale Lernvideo bleibt Beta. Die Schutzprobe für den Videoablauf ist fehlgeschlagen. Die [Übergabe zu Schritt 5](../pruefungen/umbau-aios-coding/schritt-5-uebergabe.md) dokumentiert die Ausnahmen. Es gibt keine produktive Freigabe.
 
-Die Prüfung offener Entscheidungen in AIOS Coding wurde nach der Teilabnahme korrigiert. Alle 13 Lernkarten sind besprochen. Der [Testplan](../tests/verhalten/README.md) enthält die ausgewählten Gegenproben. Der Nachweis im normalen Betrieb beider Clients steht aus.
+Die Prüfung offener Entscheidungen in AIOS Coding wurde nach der Teilabnahme korrigiert. Alle 13 Lernkarten sind besprochen. Der [Testplan](../tests/verhalten/README.md) enthält die ausgewählten Gegenproben. Der technische Nachweis in beiden Clients liegt seit Schritt 6 vor. Der Nachweis mit echtem Modell steht aus.
 
 ### Frühere Prüfstände
 
@@ -34,7 +36,7 @@ Schritt 2 (Allgemeinen Bestand auswählen) ist am 10.12.2026 bearbeitet. Der Ker
 
 ## Schritte
 
-Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Ergänzungen in Abschnitt 14. Die Tabelle zeigt den Stand am 13.12.2026 vor der Freigabe von Schritt 6. Für spätere Freigaben gilt Axels persönlicher Eintrag unter [Freigaben](#freigaben).
+Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Ergänzungen in Abschnitt 14. Die Tabelle zeigt den Stand am 13.12.2026. Für Freigaben gilt Axels persönlicher Eintrag unter [Freigaben](#freigaben).
 
 | Schritt | Inhalt | Status |
 | --- | --- | --- |
@@ -44,8 +46,8 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 | 3 | Installer in Testprofilen | Am 12.12.2026 von Axel nach den Prüfungen auf macOS und Linux abgeschlossen. Die [Korrektur der Betriebssperre](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#betriebssperre) bleibt zurückgestellt. |
 | 4 | AIOS Coding übernehmen | Am 12.12.2026 abgenommen. Der Forge-Daemon ist entladen und deaktiviert. |
 | 5 | Persönliche und firmeninterne Module | Am 13.12.2026 als Teilstand abgenommen. Die Videobefunde und das neutrale Lernvideo bleiben ausgenommen. |
-| 6 | Clients auf dem Mac | Vorbereitet. Persönliche Freigabe und separate Startbestätigung stehen aus. |
-| 7 | Kontrolliert umschalten | offen |
+| 6 | Clients auf dem Mac | Am 13.12.2026 als Teilstand abgenommen. Die [offenen Nachweise](#zurückgestellt-aus-schritt-6) bleiben erhalten. |
+| 7 | Kontrolliert umschalten | [Vorbereitung](../pruefungen/umbau-aios-coding/schritt-7-vorbereitung.md) beauftragt. Freigabe und Startbestätigung fehlen. |
 | 8 | VPS und OpenBot | offen |
 
 ## Freigaben
@@ -65,9 +67,9 @@ Freigabe Schritt 4: Axel, 12.12.2026
 
 ## Nächster Schritt
 
-**Schritt 6 ist vorbereitet und noch nicht gestartet.** Erst nach Axels [persönlicher Freigabe](#freigaben) den [Starttext für Schritt 6](../pruefungen/umbau-aios-coding/schritt-6-startprompt.md) in einer neuen Codex-Hauptsitzung verwenden. Die Sitzung gleicht PRD, Plan, Notizen und [Übergabe zu Schritt 5](../pruefungen/umbau-aios-coding/schritt-5-uebergabe.md) zunächst nur lesend ab. Vor Tests und Änderungen wartet sie nach ihrer Rückmeldung auf Axels separate Startbestätigung.
+**Schritt 7 vorbereiten.** Die [Checkliste für beide Macs](../pruefungen/umbau-aios-coding/schritt-7-vorbereitung.md) beginnt mit der offenen Frage, wie sich bei gemeinsamer Installation ein Client abschalten lässt, während der andere geschützt weiterläuft. Vor der Umschaltung den Rückweg und die Wiederherstellung aus der Sicherung tatsächlich nachweisen. Zuerst kommt das private MacBook, danach der Arbeits-Mac.
 
-Danach Codex und Claude Code in getrennten Testprofilen auf dem Arbeits-Mac prüfen. Das native Laden von Regeln und Skills sowie die Durchsetzung der Hooks je Client belegen. Zusätzlich den Installer im Linux-Container ohne `launchd` testen. Der produktive Wechsel gehört zu Schritt 7.
+Die neue Codex-Hauptsitzung für Schritt 7 beginnt nur lesend. Erst nach Axels eigener Freigabezeile in diesem Plan und seiner separaten Bestätigung nach der Startmeldung darf sie Schritt 7 ausführen. Bis dahin bleiben Installationen, echte Profile, Jobs und Dienste unberührt. Die strategische Planung für OpenBot ist von der späteren Erprobung in Schritt 8 getrennt.
 
 ### Abnahme von Schritt 4
 
@@ -145,7 +147,7 @@ Eine weitere Prüfrunde von Codex zur Coding-Ablage gibt es vor Schritt 4 nicht.
 - In allen Repos außer `aios-neuaufbau` nur `git status`, `git diff`, `git log` und `git ls-files`. Ausgenommen sind seit dem 10.12.2026 die zwei neuen Repos `aios-privat` und `aios-blockbrain`. Für sie gelten laut PRD dieselben Git-Regeln wie für `aios-neuaufbau`.
 - Gebaut wird nur im Repo auf `umbau/aios-coding`. Kein Force-Push, keine geänderte Historie. Nach `main` nur per Pull Request mit Axels Freigabe.
 - Seit dem 11.12.2026 gilt Axels Dauerfreigabe für Pushes auf `umbau/verteilung` in `aios-privat` und `aios-blockbrain`, nie mit Force und nie auf `main`.
-- Ab Schritt 4 läuft der weitere Umbau [ausschließlich mit Codex](../docs/PRD.md#modelle-und-sessions-während-des-umbaus). Zwei frische, unbeteiligte Codex-Prüfer übernehmen Bug-Scan und Code-Review getrennt und nur lesend. Die Unterstützung und die Abnahmekriterien für beide Clients bleiben bestehen. Fehlende Nachweise sind offen auszuweisen.
+- Die Ausnahme für Schritt 6 ist beendet. Für Planung, Umsetzung und Prüfung gilt wieder [ausschließlich Codex](../docs/PRD.md#modelle-und-sessions-während-des-umbaus). Zwei frische, unbeteiligte Codex-Prüfer übernehmen Bug-Scan und Code-Review getrennt und nur lesend. Die Unterstützung und die Abnahmekriterien für beide Clients bleiben bestehen. Fehlende Nachweise sind offen auszuweisen.
 - Das Kern-Repo ist auf GitHub öffentlich. Seit dem 11.12.2026 gilt Axels Dauerfreigabe für Pushes von `umbau/aios-coding` nach `origin`, nie mit Force und nie auf `main`. Die Prüfunterlagen sind damit öffentlich. Der Push von `05efdea` auf `main` am 10.12.2026 war eine einmalige Ausnahme auf Axels Auftrag.
 - Der Forge-Daemon ist seit dem 11.12.2026 auf Axels ausdrücklichen Auftrag entladen und deaktiviert. Der Auftrag galt für diese eine Aktion. `~/Library/LaunchAgents` bleibt sonst gesperrt, auch der Rückweg braucht Axels Auftrag.
 - Bei einer offenen Wahl oder einem mehrdeutigen Befund Optionen mit Empfehlung vorlegen und warten. Im ersten Nachtlauf von Schritt 3 dürfen unabhängige Arbeiten nach Abschnitt 14 des PRD weiterlaufen.
@@ -198,7 +200,7 @@ Zuerst die Fehlerfälle belegen, dann die Module einzeln mit dem Installer prüf
 
 Die lokalen Commits `b330361` in A und `508c116` in C halten den ursprünglichen Prüfstand fest. Der fachlich akzeptierte Textnachtrag in C wurde nur statisch geprüft. Bei der Abnahme waren er und die Abnahmedokumentation noch lokal. B bleibt ohne Commit zu Schritt 5.
 
-**Nächster Schritt.** Hier stoppen. Schritt 6 ist nicht freigegeben. Erst nach Axels eigener gesonderter Freigabezeile gleicht eine neue Codex-Hauptsession PRD, Plan, Notizen und Übergabe lesend ab. Sie nennt Stand, Umfang, offene Punkte und Grenzen und wartet vor Änderungen auf Axels separate Startbestätigung gemäß [PRD §14](../docs/PRD.md#modelle-und-sessions-während-des-umbaus).
+**Stand bei der Teilabnahme von Schritt 5.** Damals endete der Auftrag vor Schritt 6. Für die spätere Wahl der Hauptsitzung und den Start gelten der [aktuelle nächste Schritt](#nächster-schritt) und [PRD §14](../docs/PRD.md#modelle-und-sessions-während-des-umbaus).
 
 **Sicherungsauftrag vom 13.12.2026 nach der Teilabnahme.** Axel hat die Sicherung der Ergebnisse auf den bestehenden GitHub-Arbeitsbranches von A und C beauftragt. Der geprüfte Funktionsumfang in A bleibt unverändert. Die früheren lokalen Nachträge zu Schritt 4, die persönlichen Freigaben und der vorgefundene Startauftrag bleiben außerhalb dieses Commits. Die [Übergabe](../pruefungen/umbau-aios-coding/schritt-5-uebergabe.md) hält die Ausnahmen fest. Keine Freigabe für Schritt 6.
 
@@ -209,3 +211,34 @@ Auf gesonderten Auftrag ist die Prüfung offener Entscheidungen in AIOS Coding k
 **Für die spätere Clientabnahme ausgewählt.** Die [drei Gegenproben zur Ergebnisprüfung](../tests/verhalten/ergebnispruefung.md) liegen als Testdaten mit getrennten Sollwerten vor. Ihre Durchführung in beiden Clients steht aus. Schritt 6 bleibt ohne Startfreigabe.
 
 **Lernkarten vom 13.12.2026.** Alle 13 Karten sind besprochen. Die [Entscheidungen](NOTIZEN.md) und der [Testplan](../tests/verhalten/README.md) halten fest, was übernommen oder zurückgestellt ist. Bei der späteren Clientabnahme im Beispielauftrag die Wiederaufnahme vor der Formatwahl und den Export mit vertauschten Zuständen prüfen. Die zusätzlichen OpenBot-Fälle gehören zu Schritt 8.
+
+## 13.12.2026. Schritt 6 als Teilstand abgenommen
+
+**Claude hat in T3 Code die Clientabnahme auf dem Mac geführt.** Grundlage war `4602f8650cf5471ec1c6ee78fd67cbde41381289`. Axel hatte die Freigabezeile selbst eingetragen und den Start im Gespräch bestätigt.
+
+- [Clients](belege/schritt-6/clients.md): natives Laden und Hook-Durchsetzung in beiden Clients, Beispielauftrag mit Export der Wiederaufnahmestände und Rückweg im Testprofil, alles mit festen Antworten. Die Wiederaufnahme selbst einschließlich JSON-Antwort, Sollvergleich und Rückfrage steht aus.
+- [Tests](belege/schritt-6/tests.md): 427 Tests auf dem Mac und im Linux-Container ohne `launchd`, je Python 3.13 und 3.9.
+- [Nachtrag zu REQ-12](belege/REQ-12-entscheidungsstatus.md#nachtrag-aus-schritt-6-am-13122026) mit sieben nach bestätigter Diagnose behobenen Fehlern.
+- [Prüfrunden](belege/schritt-6/pruefrunden.md): neun Runden mit je zwei neuen Codex-Prüfern. Nach der neunten hat Axel entschieden, hier abzuschließen. Sieben Randfälle der Prüfskripte bleiben benannte Grenzen.
+- [Produktive Ablage](belege/schritt-6/produktiv.md): feste Einträge, Zugangsmetadaten und Git-Einträge unverändert, fünf bewegliche Abweichungen mit offener Ursache.
+
+Bei der ersten Übergabe fehlte der Abschlusscommit. Danach hat Axel die Teilabnahme erklärt, die Sicherung auf dem bestehenden GitHub-Zweig beauftragt und die Auswahl der Prüfskripte der Hauptsitzung überlassen. Beide [Nachweiswerkzeuge](../pruefungen/umbau-aios-coding/schritt-6/README.md) gehören mit ihren bekannten Grenzen zum Teilstand. Eine produktive Umschaltung und ein OpenBot-Test sind nicht erfolgt.
+
+### Zurückgestellt aus Schritt 6
+
+Die Nummern aus der ersten Übergabe bleiben erhalten. Die Teilabnahme und der Auftrag zur Sicherung sind geklärt. Den Erfolg der Sicherung zeigt der Abgleich der Commit-Kennungen. Punkte 3 bis 10 bleiben offen, bis sie erledigt oder ausdrücklich gestrichen sind.
+
+| Nr. | Punkt | Wann |
+| ---: | --- | --- |
+| 1 | Korrektur zu REQ-12, Belege, Übergabe, zugehörige Teile von Plan und Notizen sowie beide Prüfskripte auf `umbau/aios-coding` sichern | Beauftragt am 13.12.2026 |
+| 2 | Schritt 6 als Teilstand abgenommen | Entschieden am 13.12.2026 |
+| 3 | Hook-Freigabe in Codex über `/hooks` mit Gegenprobe. Ohne Freigabe sperren die Hooks in Codex nichts | Spätestens bei der Umschaltung in Schritt 7, auf jedem Mac |
+| 4 | Rückweg bei gemeinsamer Installation beider Clients. Geprüft ist er nur mit je einem Client | Vor der Umschaltung in Schritt 7 |
+| 5 | Verhaltensfälle mit echtem Modell und die Wiederaufnahme mit frischer Sitzung und Rückfrage | Auf dem zweiten Mac oder nach Axels Entscheidung |
+| 6 | Commit ganz ohne Suite bei Claude Code, `NotebookEdit`, Normalbetrieb mit Berechtigungsabfragen | Bei Gelegenheit, spätestens vor der Abnahme des Umbaus |
+| 7 | Rückweg der Prüferantwort bei Codex | Bei Gelegenheit |
+| 8 | Drei Produktfragen: zählen Zeilen im Codeblock als Eintrag, Handbuchtabelle gegen Code bei erledigten wartenden Schritten, breitere Fehlerbehandlung der Übergabe | Axels Entscheidung |
+| 9 | Sieben Randfälle der Prüfskripte härten oder so belassen | Axels Entscheidung |
+| 10 | Aufräumen: Testordner unter `/private/tmp`, zwei lokale Docker-Abbilder, ein `__pycache__` unter `pruefungen/umbau-aios-coding/schritt-4` | Axels Entscheidung |
+
+Einzelheiten zu jedem Punkt stehen in der [Übergabe zu Schritt 6](../pruefungen/umbau-aios-coding/schritt-6-uebergabe.md).

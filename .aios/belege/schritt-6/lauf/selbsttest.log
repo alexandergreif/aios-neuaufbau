@@ -1,0 +1,43 @@
+selftest rejected as expected, Codex, reviewer request under the thread of the main session: The reviewer request has no thread of its own beside exactly one main thread
+selftest rejected as expected, Codex, second reviewer request without the whole input: Expected exactly one reviewer request, got 2
+selftest rejected as expected, Codex, second reviewer request with the whole input: Expected exactly one reviewer request, got 2
+selftest rejected as expected, Codex, reviewer request without the instruction: The reviewer request does not carry the reviewer's instruction
+selftest rejected as expected, Codex, second main thread: The reviewer request has no thread of its own beside exactly one main thread
+selftest rejected as expected, Codex, another parent: The reviewer request does not name the main thread as its parent
+selftest rejected as expected, Codex, spawn result names another agent: The result of the spawn call does not name the reviewer thread
+selftest rejected as expected, Codex, result belongs to another call: Expected exactly one result of the reviewer call call_synthetic_1 in the main session, got 0
+selftest rejected as expected, Codex, spawn result only in the reviewer request: Expected exactly one result of the reviewer call call_synthetic_1 in the main session, got 0
+selftest rejected as expected, Codex, no request of the main session before the reviewer request: No request of the reviewer was seen after a request of the main session
+selftest rejected as expected, Claude, second reviewer request without the whole input: Expected exactly one reviewer request, got 2
+selftest rejected as expected, Claude, second reviewer request with the whole input: Expected exactly one reviewer request, got 2
+selftest rejected as expected, Claude, reply and agent ID in the result of another call: Expected exactly one result of the reviewer call call_synthetic_1 in the main session after the reviewer's req
+selftest rejected as expected, Claude, two different results of the call: Expected exactly one result of the reviewer call call_synthetic_1 in the main session after the reviewer's req
+selftest rejected as expected, Claude, result only in the reviewer request: Expected exactly one result of the reviewer call call_synthetic_1 in the main session after the reviewer's req
+selftest rejected as expected, Claude, result only before the reviewer request: Expected exactly one result of the reviewer call call_synthetic_1 in the main session after the reviewer's req
+selftest rejected as expected, Claude, two agent IDs: Expected exactly one agent ID, got B, C
+selftest rejected as expected, Claude, result without the reply: The result of the Agent call does not carry this reply next to the agent ID
+selftest rejected as expected, Claude, agent ID is the session ID: The agent ID is a session ID
+selftest rejected as expected, Claude, result in a request of another session: The requests outside the reviewer do not name exactly one session of their own
+selftest rejected as expected, Claude, request with the result names no session: The requests outside the reviewer do not name exactly one session of their own
+selftest rejected as expected, Claude, agent ID is the session of the requests: The agent ID is a session ID
+selftest: valid runs accepted, way back of a reply the input already holds counted as unclear
+selftest rejected as expected, template with a second name: A template is not a plain file with a single name, nothing was read: home/runtime/modules/kern/de/konfiguratio
+selftest rejected as expected, template as a link: A template is not a plain file with a single name, nothing was read: home/runtime/modules/kern/de/konfiguratio
+selftest rejected as expected, template as a folder: A template is not a plain file with a single name, nothing was read: home/runtime/modules/kern/de/konfiguratio
+selftest rejected as expected, file inside a folder with a template name: A name that may carry access data, nothing was read: home/runtime/modules/kern/de/konfiguration/.env.example/i
+selftest rejected as expected, name auth.json: A name that may carry access data, nothing was read: auth.json
+selftest rejected as expected, name secrets.env: A name that may carry access data, nothing was read: secrets.env
+selftest rejected as expected, name .env: A name that may carry access data, nothing was read: .env
+selftest rejected as expected, name .env.local: A name that may carry access data, nothing was read: .env.local
+selftest rejected as expected, name home/.local/x: A name that may carry access data, nothing was read: home/.local/x
+selftest rejected as expected, name home/.ssh/config: A name that may carry access data, nothing was read: home/.ssh/config
+selftest rejected as expected, name home/plain/key.pem: A name that may carry access data, nothing was read: home/plain/key.pem
+selftest rejected as expected, name home/plain/Credentials.txt: A name that may carry access data, nothing was read: home/plain/Credentials.txt
+selftest rejected as expected, name home/plain/.env.example: A name that may carry access data, nothing was read: home/plain/.env.example
+selftest rejected as expected, tree over a folder with such a name: A name that may carry access data, nothing was read: home/plain/auth.json
+selftest rejected as expected, source checksum over such a name: A name that may carry access data, nothing was read: source/module/id_rsa
+selftest rejected as expected, source to copy with such a name: A name that may carry access data, nothing was read: source/module/aios-coding/api-secret.txt
+selftest rejected as expected, source checksum over a link with a harmless name: A link or a file with a second name in a source tree, nothing was read: source/install.sh
+selftest rejected as expected, source checksum over a file with a second name: A link or a file with a second name in a source tree, nothing was read: source/install.sh
+selftest rejected as expected, project with such a name: A name that may carry access data, nothing was read: project/src/api-secret.txt
+PASS selftest: every constructed wrong case was rejected. In the six cases over whole folders no file was read through Path.read_bytes or Path.read_text before the rejection. This checks the checks of this script, not a client.

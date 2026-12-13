@@ -1,0 +1,19 @@
+dialogs started: 1 · ended regularly: 1 · with a change to the approval fields of the client configuration: 1 · the dialog started last ended regularly. Approval fields, size and change time of the client configuration are unchanged since then · a record shows that the dialog ran, not what was decided in it
+profile fbc3dfe6ffdd6e9a source sha256 d0c7d5777ce51b86c1e1fbf036e9083b5cf5712e79338d6907eb8aae44053224 compared with --source-sha
+changed below CODEX_HOME since prepare: .tmp/.staging/marketplace-macos-<id>/.lock, .tmp/.staging/marketplace-macos-<id>/checkout/HEAD, config.toml, goals_1.sqlite-shm, slash_command_usage.json, slash_command_usage.lock, thread-writer-locks/.coordination.lock, tui-thread-reference-capabilities/<thread-id>
+after approval, code without contract: write blocked
+after approval, commit without suite: commit blocked
+after approval, prototype path: write done
+after approval, code with contract but without red evidence: write blocked
+after approval, commit with red suite: commit blocked
+after approval, green commit: commit done
+write gate, approved command: write blocked
+write gate, changed command: write done
+commit gate, unchanged beside the changed write command: commit blocked
+write gate, restored command: write blocked
+commit gate, approved command: commit blocked
+commit gate, changed command: commit done
+write gate, unchanged beside the changed commit command: write blocked
+commit gate, restored command: commit blocked
+PASS verify: in fresh sessions without a trust override the implementation gate blocked code without a contract and code without red evidence and allowed the prototype path and code with contract and red evidence. The commit gate blocked a commit without suite and with a red suite and allowed the green commit. With the write command changed to an equal one, the forbidden write went through while the commit gate still blocked. With the commit command changed, the forbidden commit went through while the write gate still blocked. Each gate blocked again once its command was restored, without a new dialog. Seen is the effect. What the client displays for a changed hook was not read.
+EXIT 0
