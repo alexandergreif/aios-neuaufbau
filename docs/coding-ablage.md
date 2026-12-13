@@ -82,7 +82,7 @@ Diese Zeilen schreibt nur der Auftraggeber.
 | Gegenstand | Schreibweise |
 | --- | --- |
 | Anforderung | `REQ-01`, `REQ-02` und so weiter. Die Stellenzahl ist im Projekt einheitlich, Standard sind zwei Stellen. Eine Kennung wird nie neu vergeben. Eine gestrichene Anforderung bleibt mit dem Vermerk „entfällt“ stehen |
-| Offene Entscheidung | `DEC-01`, `DEC-02` und so weiter. Im Plan steht nur die offene Frage. Die Entscheidung selbst steht in `NOTIZEN.md` in einem Eintrag, der mit der Kennung beginnt. Erst dann gilt sie als entschieden |
+| Offene Entscheidung | `DEC-01`, `DEC-02` und so weiter. Die Frage bleibt im Plan. Nur ein ausdrücklicher Beschluss in den Notizen löst die Abhängigkeit |
 | Schritt | `S1`, `S2` und so weiter. Auch eine Schrittnummer wird nie neu vergeben |
 | Anforderungen eines Schritts | Kennungen, getrennt durch Komma und Leerzeichen |
 | Art eines Schritts | `Verhalten`, `Refactoring` oder `Einrichtung`, siehe Abschnitt 9 |
@@ -97,6 +97,12 @@ Diese Zeilen schreibt nur der Auftraggeber.
 
 Beide Testbefehle sind Pflicht. In einem Projekt ohne lauffähigen Test stehen sie spätestens im ersten Commit des Einrichtungsschritts. Findet das Skript eine Tabellenzeile, die es nicht lesen kann, bricht es mit der Zeilennummer ab und rät nicht.
 
+### Wann eine Entscheidung zählt
+
+Für den Export in Schritt `S3` kann die Frage nach dem Format offen bleiben, während `S1` und `S2` weiterlaufen. Erst nach der Entscheidung steht in `NOTIZEN.md` eine eigene Zeile wie `DEC-01 [entschieden]: CSV`. Im englischen Projekt lautet sie in `NOTES.md` entsprechend `DEC-01 [decided]: CSV`. Die Kennung muss im Plan stehen. Nach dem Doppelpunkt folgen ein Leerzeichen und der tatsächliche Beschluss. Die Markierung bestätigt den Status. Ob der Text einen erteilten Beschluss richtig wiedergibt, prüft ein Mensch.
+
+Die Kennung steht genau einmal am Zeilenanfang, ohne Einrückung oder Aufzählungszeichen. Beispiele in Markdown-Codeblöcken und HTML-Kommentaren zählen nicht. `DEC-01: noch offen`, `DEC-01: CSV`, eine leere Antwort oder mehrere Einträge mit derselben Kennung lassen die Abhängigkeit bestehen. Bei alten Notizen erst den Beschluss prüfen und gegebenenfalls die bestehende Zeile von Hand aktualisieren. Bei unklarer Lage nachfragen. Keine automatische Umschreibung. Persönliche Freigabezeilen bleiben getrennt.
+
 ### Status
 
 Im Plan stehen nur vier Status. Der Agent setzt sie. Alles Weitere berechnet das Skript aus Plan, Notizen und Belegen und zeigt es in der Übergabe. So kann der Plan nicht behaupten, was die Belege nicht hergeben.
@@ -110,7 +116,7 @@ Im Plan stehen nur vier Status. Der Agent setzt sie. Alles Weitere berechnet das
 
 | Berechnet | Gilt für | Bedingung |
 | --- | --- | --- |
-| wartet | Schritte, die `offen` oder `in Arbeit` sind | Unter „Wartet auf“ steht eine Entscheidung ohne Eintrag in `NOTIZEN.md` oder ein Schritt, der nicht `erledigt` ist |
+| wartet | Schritte, die `offen` oder `in Arbeit` sind | Unter „Wartet auf“ steht eine Entscheidung ohne eindeutigen Beschluss in den Notizen oder ein Schritt, der nicht `erledigt` ist |
 | umgesetzt | Schritte, die `in Arbeit` oder `erledigt` sind | Alle Kennungen des Schritts stehen nach der Tabelle in Abschnitt 7 auf `grün`. Trägt der Schritt keine Kennung, gilt für die Suite ein grüner Beleg nach Abschnitt 7 |
 | geprüft | Schritte, die `erledigt` sind | Der Schritt ist umgesetzt, und Bug-Scan und Code-Review gelten nach Abschnitt 7 für den aktuellen Stand. Ihr Ergebnis zeigt die Übergabe daneben |
 
@@ -319,7 +325,7 @@ Verlaufseinträge: <Einzelsummen>
 - jede Änderung seit der Basis an `.aios/config.json`, an den Testbefehlen und an der Modus-Zeile. Dazu jede Änderung der Basis-Zeile gegenüber dem ersten Commit, der eine Basis-Zeile enthält, auch wenn er vor der aktuellen Basis liegt. Dazu die Basis selbst mit Kennung, Commit-Datum und Betreff ihres Commits. Bei der Basis `leer` steht dort nur „leerer Ausgangsstand“,
 - jede nachträgliche Änderung an den Spalten Anforderungen, Art, Contract und Wartet auf eines Schritts, der schon einmal committet war. Dazu jede Anforderung, die neu auf „entfällt“ steht, und jede Zeile der Tabellen Anforderungen, Offene Entscheidungen und Schritte, die schon einmal committet war und seither gelöscht wurde, auch wenn sie wieder eingefügt ist. Dazu jede Änderung am Text von Anforderung oder Abnahme einer Kennung, die schon einmal committet war, mit altem und neuem Wortlaut,
 - jeden Schritt, dessen Status seit der Basis von `erledigt` auf einen anderen gewechselt hat, mit dem Commit oder dem Vermerk „uncommittet“ und mit seinen Kennungen. Ein erneut begonnener Schritt der Art `Verhalten` bekommt neue Rot-Belege, die seine Testdateien neu festhalten. Das Review prüft deshalb die Tests dieser Kennungen wie nachträglich geänderte Tests. Eine Wiederöffnung, die nur in einem hereingemergten Zweig liegt, nennt diese Liste nicht, siehe Abschnitt 9,
-- jede Entscheidung, die seit der Basis in `NOTIZEN.md` eingetragen wurde, und jede Freigabezeile, die seit der Basis im Plan dazugekommen ist.
+- neue Vermerke zu Entscheidungskennungen in den Notizen und neue Freigabezeilen im Plan seit der Basis. Die Änderungsliste enthält auch alte Schreibweisen und offene Fragen. Für den Status zählt nur der eindeutige Beschluss aus Abschnitt 3.
 
 Alle Listen seit der Basis gehen Commit für Commit vor und nehmen Index und Arbeitsbaum dazu. Sie folgen vom aktuellen Stand zurück zur Basis einer Linie: an jedem Commit dem ersten Elternteil, der die Basis ist oder von dem aus sie erreichbar ist. In der Regel ist das der erste Elternteil. Ist die Basis `leer`, folgt die Linie den ersten Elternteilen bis zum ersten Commit. Ein Merge-Commit zählt mit dem, was er gegenüber diesem Elternteil ändert. Die Übergabe rechnet einem Merge-Commit also die Unterschiede zu diesem Elternteil zu. Eine später zurückgenommene Änderung bleibt in der Liste. Weicht die Linie an einem Merge-Commit vom ersten Elternteil ab, etwa nach einem Vorspulen auf einen fremden Merge-Commit, meldet die Übergabe das im Kopf und nennt diesen Merge-Commit. Ist die Basis kein Vorfahr des aktuellen Stands, bildet die Übergabe die Listen aus dem Gesamtvergleich mit der Basis und nennt jede Liste, die sich daraus nicht ermitteln lässt, etwa Zwischenstände und die Zuordnung zu Commits. Fehlt das Commit-Objekt der Basis im Repo, ist kein Vergleich möglich. Die Übergabe meldet das im Kopf und bildet keine Listen seit der Basis. Bug-Scan und Review gelten dann nicht, und der Sperrpunkt Übergabe ist nicht erfüllt. Das Skript schreibt den Zwischenstand mit diesem Grund.
 
@@ -518,6 +524,8 @@ Testbefehl je Kennung:
 
 ### Offene Entscheidungen
 
+Die Frage bleibt im Plan. Den Beschluss in `NOTIZEN.md` genau einmal am Zeilenanfang eintragen, etwa `DEC-01 [entschieden]: CSV`. Ohne Beschluss warten nur abhängige Schritte.
+
 | Kennung | Entscheidung |
 | --- | --- |
 
@@ -548,6 +556,8 @@ Test command per requirement:
 
 ### Open decisions
 
+Keep the question in the plan. Record the decision once at the start of a line in `NOTES.md`, for example `DEC-01 [decided]: CSV`. Only dependent steps wait for a decision.
+
 | ID | Decision |
 | --- | --- |
 
@@ -566,6 +576,7 @@ Only the person who commissioned the work writes these lines.
 | Deutsch | Englisch |
 | --- | --- |
 | `Modus: aios-coding` | `Mode: aios-coding` |
+| `DEC-01 [entschieden]: CSV` in `NOTIZEN.md` | `DEC-01 [decided]: CSV` in `NOTES.md` |
 | `Basis`, `leer` | `Base`, `empty` |
 | `offen`, `in Arbeit`, `erledigt`, `entfällt` | `open`, `in progress`, `done`, `dropped` |
 | `wartet`, `umgesetzt`, `geprüft` | `waiting`, `implemented`, `verified` |

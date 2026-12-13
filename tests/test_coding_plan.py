@@ -121,7 +121,7 @@ test_req_01_export
 
 class CodingPlanTests(unittest.TestCase):
     def test_req_12_de_fields_dependencies_checksum_and_escaping(self):
-        parsed = plan.parse(DE, "DEC-01: CSV beschlossen\n", "de")
+        parsed = plan.parse(DE, "DEC-01 [entschieden]: CSV\n", "de")
         self.assertEqual(parsed.base, "a1b2c3d")
         self.assertEqual(parsed.active.id, "S2")
         self.assertEqual(parsed.steps["S2"].kind, "behavior")
@@ -139,12 +139,45 @@ class CodingPlanTests(unittest.TestCase):
         parsed = plan.parse(EN, "# Notes\n\nDEC-01: not a decision yet in prose\n", "en")
         self.assertEqual(parsed.base, "")
         self.assertIsNone(parsed.active)
-        self.assertEqual(parsed.waiting("S1"), [])
+        self.assertEqual(parsed.waiting("S1"), ["DEC-01"])
         self.assertIsNone(plan.validate_contracts(parsed, "S1", {"REQ-01-export.md": CONTRACT_EN}))
         parsed = plan.parse(EN, "The DEC-01 question is open.\n", "en")
         self.assertEqual(parsed.waiting("S1"), ["DEC-01"])
         parsed = plan.parse(EN, "DEC-01:\n", "en")
         self.assertEqual(parsed.waiting("S1"), ["DEC-01"])
+
+    def test_req_12_only_an_explicit_decision_releases_its_dependents(self):
+        for language, text, step, status, other, pending in (
+                ("de", DE, "S2", "entschieden", "decided", "noch offen"),
+                ("en", EN, "S1", "decided", "entschieden", "still open")):
+            answer = f"DEC-01 [{status}]: CSV"
+            for note in ("", "DEC-01:", f"DEC-01: {pending}", "DEC-01 CSV",
+                         "DEC-01: CSV", f"DEC-01 [{status}]:  \t",
+                         f"DEC-01 [{other}]: CSV", f"DEC-01 [pending]: CSV",
+                         "See " + answer, "    " + answer, "- " + answer, "> " + answer,
+                         "```text\n" + answer + "\n```", "~~~~\n~~~\n" + answer + "\n~~~~",
+                         "```\n    ```\n" + answer + "\n```", "<!--\n" + answer + "\n-->",
+                         "<!-- example --> <!--\n" + answer + "\n-->", answer.replace("CSV", "<!-- -->"),
+                         answer.replace("DEC-01", "DEC-010"), answer + "\n" + answer,
+                         answer + "\n" + answer.replace("CSV", "JSON"),
+                         answer + f"\nDEC-01: {pending}", f"DEC-01: {pending}\n" + answer):
+                with self.subTest(language=language, note=note):
+                    parsed = plan.parse(text, note, language)
+                    self.assertEqual(parsed.waiting(step), ["DEC-01"])
+                    if language == "de":
+                        self.assertEqual(parsed.waiting("S1"), [])
+            with self.subTest(language=language, resolved=True):
+                notes = "```\n" + answer + "\n```\n" + answer + "\n"
+                self.assertEqual(plan.parse(text, notes, language).waiting(step), [])
+
+    def test_req_12_decisions_are_independent(self):
+        text = DE.replace("| DEC-01 | Welches Format? |",
+                          "| DEC-01 | Welches Format? |\n| DEC-02 | Welche Farbe? |")
+        text = text.replace("DEC-01, S1", "DEC-01, DEC-02, S1")
+        notes = "DEC-02 [entschieden]: Blau\nDEC-01: noch offen\n"
+        self.assertEqual(plan.parse(text, notes, "de").waiting("S2"), ["DEC-01"])
+        self.assertEqual(plan.parse(text, notes.replace(": noch offen", " [entschieden]: PDF"),
+                                    "de").waiting("S2"), [])
 
     def test_req_12_mode_exact_and_empty_commands_during_setup(self):
         self.assertTrue(plan.mode("Mode: aios-coding\n"))

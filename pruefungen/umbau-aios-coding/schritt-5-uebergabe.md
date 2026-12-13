@@ -19,6 +19,17 @@ Die lokalen Commits `b330361` in A und `508c116` in C halten den ursprünglichen
 
 **Sicherungsauftrag nach der Teilabnahme am 13.12.2026.** Die Angaben zur lokalen Ablage und zur Prüfung ohne neuen Lauf beschreiben den Stand bei der Abnahme. Danach beauftragte Axel die Sicherung auf den bestehenden GitHub-Arbeitsbranches von A und C. Für den Sicherungscommit in C bestand die reguläre Suite mit allen 47 Methoden erneut, ohne gesonderte Ausführung der manuellen Textanweisung. In A entsprechen alle 246 erfassten Quell- und Testdateien dem geprüften Stand. Die Unterlagen aus Schritt 4, die schon vor Beginn von Schritt 5 lokal geändert oder neu waren, die persönlichen Freigabezeilen und der vorgefundene Startauftrag bleiben außerhalb des Nachtrags. Für B ist eine getrennte private Sicherung ohne Commit oder Branchänderung vorgesehen. Die offene Schutzprobe bleibt rot.
 
+### Ausgangsstand je Client vor der Sicherung der Entscheidungskorrektur
+
+| Client | Erste lokale Prüfung | GitHub-Stand nach der Sicherung von Schritt 5 | Auf dem Arbeits-Mac installiert | Im normalen Clientlauf beobachtet |
+| --- | --- | --- | --- | --- |
+| Codex | [Entscheidungskorrektur, 38 ausgewählte Tests](../../.aios/belege/REQ-12-entscheidungsstatus.md) | `2a168e01d283` ohne Korrektur | Bei der Bestandsaufnahme AIOS `0.2.0-dev` ohne Korrektur | Wirkung der Korrektur noch offen |
+| Claude Code | [Entscheidungskorrektur, 38 ausgewählte Tests](../../.aios/belege/REQ-12-entscheidungsstatus.md) | `2a168e01d283` ohne Korrektur | Bei der Bestandsaufnahme AIOS `0.2.0-dev` ohne Korrektur | Wirkung der Korrektur noch offen |
+
+Die 38 ausgewählten Tests prüften die gemeinsame Quelle. Durch die zusätzliche Gegenprobe zum falschen Rückgabewert stieg die Auswahl auf 39 Tests. Danach bestanden alle 420 regulären Tests auf Python 3.13.16 und 3.9.6. Die [früheren Clientproben](../../.aios/belege/schritt-4/clients.md) betreffen einen älteren Stand. Bei der späteren Abnahme je Client die tatsächlich verwendete Revision einschließlich lokaler Abweichungen, die Paketprüfsumme, das Installationsziel und den Beleg der beobachteten Aktion festhalten.
+
+Für den [Einstieg in Schritt 6](schritt-6-startprompt.md) den [Testplan](../../tests/verhalten/README.md) und die [Prüfbelege zur Entscheidungskorrektur](../../.aios/belege/REQ-12-entscheidungsstatus.md) heranziehen. Die lokalen Tests belegen keine native Durchsetzung. Die Videobefunde bleiben offen.
+
 **Hier endet der Auftrag.** Schritt 6 ist weder freigegeben noch begonnen. Erst nach Axels eigener gesonderter Freigabezeile liest eine neue Codex-Hauptsession gemäß [PRD §14](../../docs/PRD.md#modelle-und-sessions-während-des-umbaus) das PRD, den Plan, die Notizen und diese Übergabe. Sie gleicht die Angaben ab, meldet den erreichten Teilstand, den freigegebenen Umfang, offene Punkte und Grenzen und wartet auf Axels separate Startbestätigung. Bei fehlender Freigabe oder Widersprüchen stoppt sie.
 
 ## Historischer Prüfverlauf vor der Teilabnahme

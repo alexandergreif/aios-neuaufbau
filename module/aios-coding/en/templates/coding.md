@@ -12,6 +12,8 @@ Test command per requirement:
 
 ### Open decisions
 
+Keep the question in the plan. Record the decision once at the start of a line in `NOTES.md`, for example `DEC-01 [decided]: CSV`. Only dependent steps wait for a decision.
+
 | ID | Decision |
 | --- | --- |
 

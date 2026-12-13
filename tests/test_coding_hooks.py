@@ -2,10 +2,35 @@
 import json
 
 from coding_case import MODULE
-from test_coding_gates import BehaviorCase, CODE, PLAN, REQ
+from test_coding_gates import BehaviorCase, CODE, NOTES, PLAN, REQ, SUITE
 
 
 class Hooks(BehaviorCase):
+    def test_req_12_pending_notes_hold_start_writes_index_and_handover(self):
+        self.setup_plan(kind="Einrichtung", req="", wait="DEC-01")
+        self.write("tests/test_setup.py", "import unittest\nfrom pathlib import Path\n"
+                   "class Test(unittest.TestCase):\n"
+                   "    def test_setup(self): self.assertTrue(Path('.aios/PLAN.md').is_file())\n")
+        self.write(NOTES, "DEC-01: noch offen\n")
+        self.assertIn("DEC-01", self.run_cli("step", "S1", ok=False))
+        self.write_hook(False)
+        self.run_cli("handover", ok=False)
+        self.assertIn("wartet auf DEC-01", self.read(".aios/belege/uebergabe.md"))
+        self.run_cli("suite")
+        self.git("add", "--", PLAN, NOTES, SUITE, "tests")
+        self.write(NOTES, "DEC-01 [entschieden]: CSV\n")
+        self.run_cli("step", "S1")
+        self.write_hook(True)
+        self.assertIn("DEC-01", self.run_cli("commit", ok=False))
+        self.git("add", "--", NOTES)
+        self.run_cli("commit")
+        self.write(NOTES, "DEC-01 [entschieden]: CSV\nDEC-01: noch offen\n")
+        self.write_hook(False)
+        # Until the conflict is staged, the index still contains a single decision.
+        self.run_cli("commit")
+        self.git("add", "--", NOTES)
+        self.assertIn("DEC-01", self.run_cli("commit", ok=False))
+
     def test_req_17_write_targets_reject_linked_prototypes_and_keep_real_exception(self):
         self.baseline(contract="ja")
         self.write("src/transition.py", "unverified\n")

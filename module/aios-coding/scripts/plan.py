@@ -16,6 +16,7 @@ _WORDS = {
         "command": "Testbefehl", "per_requirement": "Testbefehl je Kennung",
         "requirements": ("Anforderungen", ("Kennung", "Anforderung", "Abnahme")),
         "decisions": ("Offene Entscheidungen", ("Kennung", "Entscheidung")),
+        "decided": "entschieden",
         "steps": ("Schritte", ("Nr.", "Schritt", "Anforderungen", "Art", "Contract", "Wartet auf", "Status")),
         "kinds": {"Verhalten": "behavior", "Einrichtung": "setup", "Refactoring": "refactoring"},
         "statuses": {"offen": "open", "in Arbeit": "in progress", "erledigt": "done", "entfällt": "dropped"},
@@ -28,6 +29,7 @@ _WORDS = {
         "command": "Test command", "per_requirement": "Test command per requirement",
         "requirements": ("Requirements", ("ID", "Requirement", "Acceptance")),
         "decisions": ("Open decisions", ("ID", "Decision")),
+        "decided": "decided",
         "steps": ("Steps", ("No.", "Step", "Requirements", "Type", "Contract", "Waits for", "Status")),
         "kinds": {"behavior": "behavior", "setup": "setup", "refactoring": "refactoring"},
         "statuses": {"open": "open", "in progress": "in progress", "done": "done", "dropped": "dropped"},
@@ -122,6 +124,44 @@ def mode(text):
     """Whether either exact, standalone mode line occurs."""
     return any(line in ("Modus: aios-coding", "Mode: aios-coding")
                for line in text.splitlines())
+
+
+def _note_lines(notes):
+    """Keep the original start of each line outside fences and HTML comments."""
+    fence = ""
+    comment = False
+    for line in notes.split("\n"):
+        line = line.rstrip("\r")
+        if fence:
+            closing = re.fullmatch(r" {0,3}(`{3,}|~{3,})[ \t]*", line)
+            if closing and closing[1].startswith(fence):
+                fence = ""
+            continue
+        if not comment:
+            opening = re.match(r" {0,3}(`{3,}|~{3,})", line)
+            if opening:
+                fence = opening[1]
+                continue
+            yield line.partition("<!--")[0]
+        for marker in re.findall(r"<!--|-->", line):
+            comment = marker == "<!--"
+
+
+def _resolved_decisions(notes, decisions, status):
+    """Only one explicit, top-level record may settle a known decision."""
+    seen, resolved = set(), set()
+    prefix = f" [{status}]: "
+    for line in _note_lines(notes):
+        match = re.match(r"(DEC-\d{2,})\b(.*)$", line)
+        if not match or match[1] not in decisions:
+            continue
+        ident, tail = match.groups()
+        if ident in seen:
+            resolved.discard(ident)
+        elif tail.startswith(prefix) and tail[len(prefix):].strip():
+            resolved.add(ident)
+        seen.add(ident)
+    return resolved
 
 
 def parse(text, notes, language, *, allow_empty_commands=False):
@@ -262,11 +302,7 @@ def parse(text, notes, language, *, allow_empty_commands=False):
                 _error(number, "unknown dependency " + dependency)
             if dependency == cells[0]:
                 _error(number, "step depends on itself")
-    resolved = set()
-    for line in notes.splitlines():
-        match = re.match(r"^\s*(DEC-\d{2,})(?!\d)\b(.*)$", line)
-        if match and match.group(1) in decisions and match.group(2).lstrip(" \t:").strip():
-            resolved.add(match.group(1))
+    resolved = _resolved_decisions(notes, decisions, words["decided"])
     checksum_text = "".join("\t".join((ident, *requirements[ident])) + "\n"
                             for ident in sorted(requirements))
     checksum = "sha256:" + hashlib.sha256(checksum_text.encode("utf-8")).hexdigest()

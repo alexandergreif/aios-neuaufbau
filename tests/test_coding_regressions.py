@@ -1,12 +1,26 @@
 """Regression cases for issues observed while building the optional module."""
 import json
 from coding_case import ProjectCase
-from test_coding_gates import BehaviorCase, CODE, GOOD, PLAN, REQ, SUITE, TEST, TESTS
+from test_coding_gates import BAD, BehaviorCase, CODE, CONTRACT, GOOD, PLAN, REQ, SUITE, TEST, TESTS
 
 REPORT = ".aios/belege/uebergabe.md"
 
 
 class Regressions(BehaviorCase):
+    def test_req_14_existing_file_must_not_hide_wrong_value(self):
+        self.setup_plan(contract="ja")
+        self.write(".aios/contracts/REQ-01-result.md", CONTRACT)
+        self.write(TEST, TESTS)
+        # Keep the path and test fixed. Only the return value changes.
+        for source, expected in ((GOOD, "green"), (BAD, "red"), (GOOD, "green")):
+            with self.subTest(source=source):
+                self.write(CODE, source)
+                self.run_cli("test", "REQ-01", ok=expected == "green")
+                evidence = self.json(REQ + "test.json")
+                self.assertEqual(evidence["result"], expected)
+                self.assertEqual(evidence["names"], ["test_req_01_value"])
+                self.assertEqual(evidence["tests_failed"], ["test_req_01_value"] if expected == "red" else [])
+
     def test_req_14_complete_duplicate_junit_name_with_missing_file(self):
         self.write("emit.py", """from pathlib import Path
 import sys

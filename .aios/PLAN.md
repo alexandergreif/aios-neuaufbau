@@ -1,6 +1,6 @@
 # Plan: Umbau zum AIOS mit Modul AIOS Coding
 
-Stand: 12.12.2026. Verbindliche Grundlage ist [docs/PRD.md](../docs/PRD.md). Innerhalb des PRD hat Abschnitt 14 Vorrang vor den Abschnitten 1 bis 13. Der frühere Plan zum AIOS-Neuaufbau bleibt auf `main` und in der Historie erhalten.
+Stand: 13.12.2026. Verbindliche Grundlage ist [docs/PRD.md](../docs/PRD.md). Innerhalb des PRD hat Abschnitt 14 Vorrang vor den Abschnitten 1 bis 13. Der frühere Plan zum AIOS-Neuaufbau bleibt auf `main` und in der Historie erhalten.
 
 ## Ziel
 
@@ -8,7 +8,13 @@ Das AIOS wird zu einem modularen KI-Betriebssystem für Claude Code und Codex. S
 
 ## Aktueller Stand
 
-**Schritt 4 ist in isolierten Mac-Profilen technisch umgesetzt. Die Abnahme durch Axel steht aus.** Er hat den Beginn am 12.12.2026 nach der Startmeldung separat bestätigt. Ausgangsstand ist `8a604f5` mit Axels persönlicher Ergänzung unter „Freigaben“. Die [Übergabe](../pruefungen/umbau-aios-coding/schritt-4-uebergabe.md) ordnet die [Abnahmebedingungen](contracts/schritt-4.md) den Ergebnissen zu. Der [Vergleich der produktiven Ablage](belege/schritt-4/produktiv.md) zeigt 319 unveränderte feste Einträge. In der beweglichen Gruppe wich die Claude-Pluginliste ab und bei mehreren Messungen fehlten die Namen zweier Codex-Begleitdateien.
+**Schritt 5 ist seit dem 13.12.2026 als Teilstand abgenommen.** Das neutrale Lernvideo bleibt Beta. Die Schutzprobe für den Videoablauf ist fehlgeschlagen. Die [Übergabe zu Schritt 5](../pruefungen/umbau-aios-coding/schritt-5-uebergabe.md) dokumentiert die Ausnahmen. Es gibt keine produktive Freigabe.
+
+Die Prüfung offener Entscheidungen in AIOS Coding wurde nach der Teilabnahme korrigiert. Alle 13 Lernkarten sind besprochen. Der [Testplan](../tests/verhalten/README.md) enthält die ausgewählten Gegenproben. Der Nachweis im normalen Betrieb beider Clients steht aus.
+
+### Frühere Prüfstände
+
+Schritt 4 wurde am 12.12.2026 abgenommen. Ausgangsstand war `8a604f5` mit Axels persönlicher Ergänzung unter „Freigaben“. Die [Übergabe](../pruefungen/umbau-aios-coding/schritt-4-uebergabe.md) ordnet die [Abnahmebedingungen](contracts/schritt-4.md) den Ergebnissen zu. Der [Vergleich der produktiven Ablage](belege/schritt-4/produktiv.md) zeigt 319 unveränderte feste Einträge. In der beweglichen Gruppe wich die Claude-Pluginliste ab und bei mehreren Messungen fehlten die Namen zweier Codex-Begleitdateien.
 
 ### Abgeschlossener Installer
 
@@ -28,7 +34,7 @@ Schritt 2 (Allgemeinen Bestand auswählen) ist am 10.12.2026 bearbeitet. Der Ker
 
 ## Schritte
 
-Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Ergänzungen in Abschnitt 14.
+Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Ergänzungen in Abschnitt 14. Die Tabelle zeigt den Stand am 13.12.2026 vor der Freigabe von Schritt 6. Für spätere Freigaben gilt Axels persönlicher Eintrag unter [Freigaben](#freigaben).
 
 | Schritt | Inhalt | Status |
 | --- | --- | --- |
@@ -36,9 +42,9 @@ Inhalt, Abnahme und Rückfallweg je Schritt stehen in Abschnitt 12 des PRD, Erg�
 | 2 | Allgemeinen Bestand auswählen | bearbeitet am 10.12.2026. Axel hat am selben Tag die Freigabezeile für Schritt 2b eingetragen, die Hauptsession liest das als Abnahme |
 | 2b | Zielstruktur und Modulvertrag | bearbeitet am 10.12.2026 und 11.12.2026 in derselben Hauptsession. Von Axel am 11.12.2026 im Dialog abgenommen, mit der Liste offener Punkte aus Abschnitt 13 der Coding-Ablage |
 | 3 | Installer in Testprofilen | Am 12.12.2026 von Axel nach den Prüfungen auf macOS und Linux abgeschlossen. Die [Korrektur der Betriebssperre](../pruefungen/umbau-aios-coding/schritt-3-uebergabe.md#betriebssperre) bleibt zurückgestellt. |
-| 4 | AIOS Coding übernehmen | Am 12.12.2026 freigegeben und separat gestartet. In isolierten Profilen umgesetzt. Abnahme durch Axel offen. Der Forge-Daemon ist entladen und deaktiviert. |
-| 5 | Persönliche und firmeninterne Module | offen |
-| 6 | Clients auf dem Mac | offen |
+| 4 | AIOS Coding übernehmen | Am 12.12.2026 abgenommen. Der Forge-Daemon ist entladen und deaktiviert. |
+| 5 | Persönliche und firmeninterne Module | Am 13.12.2026 als Teilstand abgenommen. Die Videobefunde und das neutrale Lernvideo bleiben ausgenommen. |
+| 6 | Clients auf dem Mac | Vorbereitet. Persönliche Freigabe und separate Startbestätigung stehen aus. |
 | 7 | Kontrolliert umschalten | offen |
 | 8 | VPS und OpenBot | offen |
 
@@ -59,9 +65,13 @@ Freigabe Schritt 4: Axel, 12.12.2026
 
 ## Nächster Schritt
 
-Axel entscheidet über die [Abnahme von Schritt 4](../pruefungen/umbau-aios-coding/schritt-4-uebergabe.md#offene-nachweise-und-risiken). Die [sieben Festlegungen](belege/schritt-4/tests.md#sieben-vorgaben-der-zehnten-prüfung) sind mit Tests belegt. Beide [Clientläufe](belege/schritt-4/clients.md) und die [Wiederaufnahme](belege/schritt-4/wiederaufnahme.md) sind technisch nachgewiesen. Die fachlichen Tests mit einem Claude-Modell bleiben ohne Anbieteranfrage offen. Die reguläre Codex-Freigabe über `/hooks` ist für Schritt 6 vorgemerkt. Für den Skill-Builder zählen laut Axel in Schritt 4 der Phasen-Skill und die Prüferquelle. Der zusätzliche Befehlsnachweis ist vor der Entfernung von Leonidas in Schritt 7 erforderlich und bleibt offen. Die automatische Gegenprüfung über eine andere Modellfamilie bleibt zurückgestellt. Schritt 5 hat keine Freigabe.
+**Schritt 6 ist vorbereitet und noch nicht gestartet.** Erst nach Axels [persönlicher Freigabe](#freigaben) den [Starttext für Schritt 6](../pruefungen/umbau-aios-coding/schritt-6-startprompt.md) in einer neuen Codex-Hauptsitzung verwenden. Die Sitzung gleicht PRD, Plan, Notizen und [Übergabe zu Schritt 5](../pruefungen/umbau-aios-coding/schritt-5-uebergabe.md) zunächst nur lesend ab. Vor Tests und Änderungen wartet sie nach ihrer Rückmeldung auf Axels separate Startbestätigung.
+
+Danach Codex und Claude Code in getrennten Testprofilen auf dem Arbeits-Mac prüfen. Das native Laden von Regeln und Skills sowie die Durchsetzung der Hooks je Client belegen. Zusätzlich den Installer im Linux-Container ohne `launchd` testen. Der produktive Wechsel gehört zu Schritt 7.
 
 ### Abnahme von Schritt 4
+
+Die [sieben Festlegungen](belege/schritt-4/tests.md#sieben-vorgaben-der-zehnten-prüfung) sind mit Tests belegt. Beide [Clientläufe](belege/schritt-4/clients.md) und die [Wiederaufnahme](belege/schritt-4/wiederaufnahme.md) sind technisch nachgewiesen. Weitere Anbieteraufrufe sind nicht freigegeben. Die reguläre Codex-Freigabe über `/hooks` ist für Schritt 6 vorgemerkt. Für den Skill-Builder zählen laut Axel in Schritt 4 der Phasen-Skill und die Prüferquelle. Der zusätzliche Befehlsnachweis ist vor der Entfernung von Leonidas in Schritt 7 erforderlich und bleibt offen. Die automatische Gegenprüfung über eine andere Modellfamilie bleibt zurückgestellt.
 
 | Kennung | Prüfbares Ziel |
 | --- | --- |
@@ -74,7 +84,7 @@ Axel entscheidet über die [Abnahme von Schritt 4](../pruefungen/umbau-aios-codi
 | REQ-16 | Zwei unabhängige Prüfungen, Aktualität, Übergabe je Kennung, Wiederaufnahme mit Sollvergleich |
 | REQ-17 | Derselbe synthetische Auftrag über beide Clients, tatsächliche Reichweite der Hooks und Grenzen |
 
-Der [Startauftrag](../pruefungen/umbau-aios-coding/schritt-4-startprompt.md) begrenzt die Arbeit auf Schritt 4. Pro isoliertem Profil nur ein schreibender Vorgang. Die Betriebssperre bleibt unverändert. Vor Schritt 5 auf Axels Abnahme warten.
+Der [Startauftrag](../pruefungen/umbau-aios-coding/schritt-4-startprompt.md) galt für Schritt 4. Pro isoliertem Profil nur ein schreibender Vorgang. Die Betriebssperre bleibt unverändert.
 
 ### Bisheriger Ablauf
 
@@ -186,8 +196,16 @@ Zuerst die Fehlerfälle belegen, dann die Module einzeln mit dem Installer prüf
 
 **Axel hat zuerst die gemeinsame Installation, Einzelentfernung und Rücknahme aller sieben Module im isolierten Profil und anschließend Schritt 5 mit den genannten Ausnahmen abgenommen.** Dieser Stand ersetzt die frühere Angabe zur ausstehenden Abnahme. [Umfang, Belege und offene Punkte](../pruefungen/umbau-aios-coding/schritt-5-uebergabe.md) sind in der Übergabe zusammengefasst. Das neutrale Lernvideo bleibt Beta. Die zurückgestellten Videobefunde einschließlich der fehlgeschlagenen Schutzprobe bleiben offen. Es gibt keine produktive Freigabe.
 
-Die lokalen Commits `b330361` in A und `508c116` in C halten den ursprünglichen Prüfstand fest. Der fachlich akzeptierte Textnachtrag in C wurde nur statisch geprüft. Er und die Abnahmedokumentation bleiben lokal. B bleibt ohne Commit zu Schritt 5.
+Die lokalen Commits `b330361` in A und `508c116` in C halten den ursprünglichen Prüfstand fest. Der fachlich akzeptierte Textnachtrag in C wurde nur statisch geprüft. Bei der Abnahme waren er und die Abnahmedokumentation noch lokal. B bleibt ohne Commit zu Schritt 5.
 
 **Nächster Schritt.** Hier stoppen. Schritt 6 ist nicht freigegeben. Erst nach Axels eigener gesonderter Freigabezeile gleicht eine neue Codex-Hauptsession PRD, Plan, Notizen und Übergabe lesend ab. Sie nennt Stand, Umfang, offene Punkte und Grenzen und wartet vor Änderungen auf Axels separate Startbestätigung gemäß [PRD §14](../docs/PRD.md#modelle-und-sessions-während-des-umbaus).
 
 **Sicherungsauftrag vom 13.12.2026 nach der Teilabnahme.** Axel hat die Sicherung der Ergebnisse auf den bestehenden GitHub-Arbeitsbranches von A und C beauftragt. Der geprüfte Funktionsumfang in A bleibt unverändert. Die früheren lokalen Nachträge zu Schritt 4, die persönlichen Freigaben und der vorgefundene Startauftrag bleiben außerhalb dieses Commits. Die [Übergabe](../pruefungen/umbau-aios-coding/schritt-5-uebergabe.md) hält die Ausnahmen fest. Keine Freigabe für Schritt 6.
+
+## 13.12.2026. Einzelkorrektur vor der Clientabnahme
+
+Auf gesonderten Auftrag ist die Prüfung offener Entscheidungen in AIOS Coding korrigiert. Der [Vertrag](contracts/REQ-12-entscheidungsstatus.md) und die [Prüfbelege](belege/REQ-12-entscheidungsstatus.md) halten Verhalten, Grenzen und Rückweg fest. Die Korrektur ist nicht produktiv installiert. Vor einer Clientabnahme den ausgewählten Stand einschließlich der Korrektur neu prüfen. Die Freigabe und der Start von Schritt 6 bleiben offen.
+
+**Für die spätere Clientabnahme ausgewählt.** Die [drei Gegenproben zur Ergebnisprüfung](../tests/verhalten/ergebnispruefung.md) liegen als Testdaten mit getrennten Sollwerten vor. Ihre Durchführung in beiden Clients steht aus. Schritt 6 bleibt ohne Startfreigabe.
+
+**Lernkarten vom 13.12.2026.** Alle 13 Karten sind besprochen. Die [Entscheidungen](NOTIZEN.md) und der [Testplan](../tests/verhalten/README.md) halten fest, was übernommen oder zurückgestellt ist. Bei der späteren Clientabnahme im Beispielauftrag die Wiederaufnahme vor der Formatwahl und den Export mit vertauschten Zuständen prüfen. Die zusätzlichen OpenBot-Fälle gehören zu Schritt 8.

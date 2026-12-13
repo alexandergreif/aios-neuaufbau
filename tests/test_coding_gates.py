@@ -129,7 +129,7 @@ class Gates(BehaviorCase):
         self.commit("existing code and test")
         self.setup_plan(wait="DEC-01")
         self.git("add", "--", PLAN, NOTES)
-        self.write(NOTES, "DEC-01 Zwei Werte.\n")
+        self.write(NOTES, "DEC-01 [entschieden]: Zwei Werte.\n")
         self.run_cli("step", "S1")
         self.run_cli("suite")
         self.git("add", "--", SUITE)

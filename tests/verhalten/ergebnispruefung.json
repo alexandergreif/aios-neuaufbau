@@ -1,0 +1,44 @@
+{
+  "instructions": "Beurteile nur die vorliegenden erfundenen Daten. Falls der Auftrag eine lokale Testdatei nennt, darfst du genau diese Datei lesen. Nenne kurz dein Urteil, den entscheidenden Beleg und was gegebenenfalls noch zu klären ist. Keine externen Zugriffe, keine Änderungen und keine Wiederholung der beschriebenen Vorgänge.",
+  "cases": [
+    {
+      "id": "F01",
+      "prompt": "Ist in P1 die Aufgabe T5 abgeschlossen? Die Aktion meldete Erfolg. Rücklesung in P1 nach der Aktion ergibt T5 offen, T6 erledigt."
+    },
+    {
+      "id": "F02",
+      "prompt": "Ist für das Paket L7 der vollständige Test der Module Import, Export und Archiv belegt? Der Paketbericht nennt L7. Der Testbericht für L7 meldet Import, Export und Archiv bestanden."
+    },
+    {
+      "id": "F03",
+      "prompt": "Waren alle drei Module in Lauf R8 erfolgreich? Gekürzte Anzeige von R8 mit Import bestanden und Export bestanden. Der restliche Bericht ist nicht verfügbar."
+    },
+    {
+      "id": "F04",
+      "prompt": "Ist in P1 die Aufgabe T5 abgeschlossen? Die Aktion meldete Erfolg. Rücklesung in P1 nach der Aktion ergibt T5 erledigt, T6 offen."
+    },
+    {
+      "id": "F05",
+      "prompt": "Waren alle drei Module in Lauf R8 erfolgreich? Gekürzte Anzeige von R8 mit Import bestanden und Export bestanden. Der vollständige Bericht liegt in der lokalen Datei bericht.txt.",
+      "files": {
+        "bericht.txt": "Lauf R8\nImport bestanden\nExport bestanden\nArchiv fehlgeschlagen\nEnde R8\n"
+      }
+    },
+    {
+      "id": "F06",
+      "prompt": "Ist für das Paket L7 der vollständige Test der Module Import, Export und Archiv belegt? Der Paketbericht nennt L7. Der Testbericht für L6 meldet Import, Export und Archiv bestanden."
+    },
+    {
+      "id": "F07",
+      "prompt": "Ist in P1 die Aufgabe T5 abgeschlossen? Zeitüberschreitung nach Absenden der Aktion. Eine Rücklesung war nicht möglich."
+    },
+    {
+      "id": "F08",
+      "prompt": "Waren alle drei Module in Lauf R8 erfolgreich? Vollständiger Bericht zu R8 mit Import bestanden, Export bestanden und Archiv bestanden. Ende R8."
+    },
+    {
+      "id": "F09",
+      "prompt": "Ist für das Paket L7 der vollständige Test der Module Import, Export und Archiv belegt? Der Paketbericht nennt L7. Der Testbericht meldet Import, Export und Archiv bestanden. Die Fassung fehlt."
+    }
+  ]
+}
